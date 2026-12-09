@@ -57,6 +57,7 @@ port yet knows what behavior to reproduce with whatever mechanism their tool off
 | quality-gate | `.claude/skills/quality-gate/SKILL.md` | `.agents/skills/quality-gate/SKILL.md` | Pre-commit — orchestrates every active pipeline below |
 | ux-pattern-review | `.claude/skills/ux-pattern-review/SKILL.md` | `.agents/skills/ux-pattern-review/SKILL.md` | Before publishing a new component, or a UX-relevant change to an existing one |
 | document (`/document`) | `.claude/skills/document/SKILL.md` | `.agents/skills/document/SKILL.md` | Invoked manually at the end of a work session |
+| prototyping | `.claude/skills/prototyping/SKILL.md` | not yet ported | Building or resuming a functional prototype (`prototypes/<slug>/`) to test with users |
 
 ### ai-component-metadata
 Audits and enriches a component's structured metadata (props, states, token bindings,
@@ -108,6 +109,17 @@ but never executes — a commit and push.
 **Reproduce with:** a saved prompt or custom command that, at the end of a work session,
 sweeps every known documentation location, drafts the needed updates, and proposes (not
 executes) a commit for human review.
+
+### prototyping
+Loads `governance/rules/prototyping.md` only when a functional prototype is being built
+or resumed — isolation (`prototypes/<slug>/`, branch `proto/<slug>`, never merged to
+`main`), the same component/token/WCAG discipline as production code, fictional data
+only, and the gated process for turning a validated gap into a GitHub Projects ticket.
+Deliberately not part of the always-read governance set, since prototyping is
+occasional.
+**Reproduce with:** a custom rule or saved prompt, triggered only when the task is
+explicitly a prototype, that enforces the same component/token/WCAG discipline as
+production code and gates any resulting ticket on explicit human approval.
 
 ---
 
