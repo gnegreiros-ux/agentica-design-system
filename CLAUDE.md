@@ -31,6 +31,9 @@ Key skills to know when working in this repo with Claude Code:
   been approved by the human.**
 - `ux-pattern-review` — invoke before publishing a new component or a UX-relevant
   change to an existing one.
+- `prototyping` — invoke when building a functional prototype (HTML/CSS/JS) to
+  test behavior with users; loads `governance/rules/prototyping.md` (component/
+  token discipline, isolation, WCAG, gap tickets). Occasional, not read by default.
 
 The full list, with triggers and what each one does, is in `.claude/skills/` itself;
 `governance/ai-skills-reference.md` is the human/agent-agnostic summary of the same
