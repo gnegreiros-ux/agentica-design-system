@@ -95,10 +95,17 @@ human sign-off before a commit is allowed to proceed.
 
 ### ux-pattern-review
 Before a new or UX-relevant-modified component ships, presents the human with the
-reference UX patterns from Agentica's 5 source-of-truth references (with direct links),
-captures their decision, and propagates it across 6 documentation surfaces.
+reference UX patterns from Agentica's 6 behavioral source-of-truth references (with
+direct links), captures their decision, and propagates it across 6 documentation
+surfaces. For structural changes (new component, variant/prop, token, or public API),
+it also checks the change against `governance/rules/design-systems-benchmark.md` — a
+registry of mature production design systems (NYSDS, Material, Web Awesome, USWDS,
+GOV.UK, Carbon, Atlassian, Spectrum, Polaris) used as naming/API/accessibility
+precedent, with every divergence recorded and justified rather than silently copied.
 **Reproduce with:** a rule requiring that any new or changed interactive pattern cite its
-reference sources and record an explicit human decision in the docs before merge.
+behavioral reference sources, and that any new component/variant/token/API cite at
+least one benchmark design system's convention (adopted or deliberately diverged from),
+recording an explicit human decision in the docs before merge.
 
 ### document (`/document`)
 A post-work documentation orchestrator invoked manually. Given what was just done in a
@@ -134,7 +141,7 @@ quality-gate's building blocks, run in this order:
 | tokens-audit | ✅ Active — **CI-enforced** | Token system consistency (primitive → semantic → component) |
 | language-audit | ✅ Active | English-only content policy (ADR-070/071/075) |
 | wcag | ✅ Active | WCAG 2.2 AA compliance checklist |
-| ux-patterns | ✅ Active | Blocking guardrail requiring `ux-pattern-review` before publishing |
+| ux-patterns | ✅ Active | Blocking guardrail requiring `ux-pattern-review` before publishing, incl. the structural design-systems-benchmark check for new components/variants/tokens/API |
 | adr-conformity | ✅ Active | Change complies with every active ADR |
 | adr-triggers | ✅ Active | Whether the change requires a new ADR |
 | docs | ✅ Active | Canonical checklist of every documentation surface to update |
