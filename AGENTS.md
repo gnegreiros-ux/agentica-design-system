@@ -63,7 +63,8 @@ The orchestrator coordinates the agents. It decides:
 DESIGN.md                                    ← portable contract — always read first
 governance/rules/project-overview.md         ← project context
 governance/rules/tokens-system.md            ← token rules
-governance/rules/ux-patterns-sources.md      ← sources + UX pattern review (before any component)
+governance/rules/ux-patterns-sources.md      ← behavioral sources + UX pattern review (before any component)
+governance/rules/design-systems-benchmark.md ← structural benchmark (tokens/API/a11y) against real design systems
 governance/rules/figma-components.md         ← Figma rules (properties, auto-layout, naming, API)
 governance/instructions/codebase-context.md  ← technical context
 governance/instructions/verification-standards.md ← how to verify and report your own work
