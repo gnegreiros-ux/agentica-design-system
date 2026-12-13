@@ -4,7 +4,7 @@
 > users. Not production code; never merged into `main`.
 > **Type:** rule
 > **Logical path:** governance/rules/prototyping.md
-> **Read before:** AGENTS.md, GOVERNANCE.md
+> **Read before:** AGENTS.md, governance/rules/foundation.md
 > **Relations:** .claude/skills/prototyping/SKILL.md, governance/rules/tokens-system.md, governance/rules/git-workflow.md, decisions/ADR-107-prototyping-rule-triggered-skill.md
 
 ---
@@ -24,7 +24,7 @@ tracked as a separate ticket and rebuilt through the normal flow.
 
 ## 2. Non-negotiable criteria
 
-These criteria come from the foundation (`GOVERNANCE.md`). They are not relaxed
+These criteria come from Agentica's foundation (`governance/rules/foundation.md`). They are not relaxed
 "because it's a prototype" — that is precisely what lets a prototype stress-test
 the system.
 

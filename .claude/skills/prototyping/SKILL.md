@@ -10,7 +10,7 @@ description: Rules for building a functional prototype (HTML/CSS/JS) with Agenti
 > always-read governance set, since prototyping is occasional.
 > **Type:** skill
 > **Logical path:** .claude/skills/prototyping/SKILL.md
-> **Read before:** AGENTS.md, GOVERNANCE.md, governance/rules/prototyping.md
+> **Read before:** AGENTS.md, governance/rules/foundation.md, governance/rules/prototyping.md
 > **Relations:** governance/rules/prototyping.md, governance/rules/tokens-system.md, governance/rules/git-workflow.md, decisions/ADR-107-prototyping-rule-triggered-skill.md
 
 ---

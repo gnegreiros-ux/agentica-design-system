@@ -61,6 +61,7 @@ The orchestrator coordinates the agents. It decides:
 
 ```
 DESIGN.md                                    ← portable contract — always read first
+governance/rules/foundation.md               ← the 4 non-negotiable rules (WCAG 2.2 AA, human final word, no hard-coded style, no primitive token)
 governance/rules/project-overview.md         ← project context
 governance/rules/tokens-system.md            ← token rules
 governance/rules/ux-patterns-sources.md      ← behavioral sources + UX pattern review (before any component)

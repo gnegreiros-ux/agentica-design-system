@@ -7627,6 +7627,7 @@ function buildAgents() {
   const readingOrder = [
     ['AGENTS.md','<span class="lang-fr">Routeur d\'agents — première lecture obligatoire</span><span class="lang-en">Agent router — mandatory first read</span>'],
     ['DESIGN.md','<span class="lang-fr">Contrat de marque portable</span><span class="lang-en">Portable brand contract</span>'],
+    ['governance/rules/foundation.md','<span class="lang-fr">Les 4 règles non négociables</span><span class="lang-en">The 4 non-negotiable rules</span>'],
     ['governance/rules/project-overview.md','<span class="lang-fr">Contexte général</span><span class="lang-en">General context</span>'],
     ['governance/rules/tokens-system.md','<span class="lang-fr">Règles des tokens</span><span class="lang-en">Token rules</span>'],
     ['governance/rules/development.md','<span class="lang-fr">Règles de développement</span><span class="lang-en">Development rules</span>'],
