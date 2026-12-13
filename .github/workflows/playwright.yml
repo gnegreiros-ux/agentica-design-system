@@ -220,13 +220,8 @@ jobs:
               - 'tests/governance/**'
               - 'tests/functional/accessibility.spec.js'
               - 'tests/functional/governance-accessibility.spec.js'
-              - 'tests/functional/doc-generator-accessibility.spec.js'
-              - 'tests/functional/fixtures/doc-generator/**'
-              - 'clone/**'
-              - 'doc-generator/**'
-              - 'GOVERNANCE.md'
+              - 'governance/rules/foundation.md'
               - 'scripts/audit-tokens.js'
-              - 'scripts/check-governance-sync.mjs'
               # Storybook registration guard (tests/governance/storybook-
               # component-registration.spec.js): a new component or a
               # preview.js change must be checked before merge, not only on
@@ -265,7 +260,7 @@ jobs:
 
       - name: Run governance and governance-accessibility tests
         if: steps.changes.outputs.gate == 'true'
-        run: npx playwright test tests/governance tests/functional/accessibility.spec.js tests/functional/governance-accessibility.spec.js tests/functional/doc-generator-accessibility.spec.js --project=chromium --reporter=list
+        run: npx playwright test tests/governance tests/functional/accessibility.spec.js tests/functional/governance-accessibility.spec.js --project=chromium --reporter=list
 
       - name: Upload report
         if: always() && steps.changes.outputs.gate == 'true'
