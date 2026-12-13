@@ -124,7 +124,7 @@
 <div class="adr-header">
   <div class="adr-header-eyebrow">
     <code class="adr-number">ADR-099</code>
-    <agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge>
+    <agtc-badge variant="danger" size="sm"><span class="lang-fr">Déprécié</span><span class="lang-en">Deprecated</span></agtc-badge>
     <span class="adr-type">governance</span>
   </div>
   <h1 class="adr-page-title">Workstream version tracks the published package state, not an independent counter</h1>
@@ -138,7 +138,10 @@
       <dd>Guilherme Negreiros — Design System Lead</dd>
     </div>
   </dl>
-</div><h2>Context</h2>
+</div><blockquote><p><strong>Deprecation notice (2026-12-13).</strong> This record should never have been an ADR. It describes a project-management choice — when to tag the repository and how to name a workstream milestone — not a decision about Agentica's tokens, components, contracts or governance. Project management lives in GitHub Projects (ADR-069), not in <code>decisions/</code>.</p></blockquote>
+<blockquote><p>It is no longer valid and must not be applied: in particular, Agentica's <code>v1.0.0</code> does <strong>not</strong> wait for the decoupling workstream (Clone, Master Skill, doc-generator) to close. That workstream left this repository on 2026-12-13 for its own repository, <code>agentica-builder</code>. Nothing replaces this ADR, hence <code>Deprecated</code> rather than <code>Superseded</code>. The body below is left unchanged, as a record of what was decided at the time.</p></blockquote>
+<hr>
+<h2>Context</h2>
 <p>Two separate version numbers exist for "Agentica" with no stated relationship between them:</p>
 <ul><li>The repo's own workstream tags (<code>v0.1.0</code> → <code>v0.4.0</code>, root <code>package.json</code> at <code>0.4.0</code>) track</li></ul>
 <p>  the decoupling workstream's own milestones, most recently synced 0.1.0 → 0.4.0 in PR #116.</p>
