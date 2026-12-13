@@ -5,9 +5,8 @@
 // Statement / Why / Verification triplet: a rule without a stated
 // verification is a rule nobody can check.
 //
-// Agentica's own copy of the foundation (ADR-109). It replaces nothing yet:
-// governance-rule-structure.spec.js keeps covering the builder's
-// GOVERNANCE.md until the builder leaves this repository.
+// Agentica's own copy of the foundation (ADR-109). The builder's
+// GOVERNANCE.md and its own structure spec live in agentica-builder.
 //
 // The expected titles are hardcoded on purpose: a title rename is exactly
 // the drift this test exists to catch.

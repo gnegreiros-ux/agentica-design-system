@@ -457,10 +457,6 @@ function main() {
     'packages/tokens/tailwind/',
     'packages/tokens/tokens/',
     'packages/components/',
-    // doc-generator output built fresh by playwright.config.js's webServer for
-    // the C5-06 accessibility spec (gitignored) — only ever skipped before by
-    // accident, via the 'dist' substring in its name.
-    'tests/functional/fixtures/doc-generator-dist/',
   ];
   // decisions/*.md cite historical hex values as part of explaining a past
   // decision (e.g. "teal.9 -> a resolved hex") — an ADR is immutable once active
@@ -484,19 +480,7 @@ function main() {
     'docs/',
     '.changeset/',
   ];
-  // clone/personnalisation/branding/ is the Clone's primitive-token
-  // authoring layer (see clone/personnalisation/GUIDE.md) — a raw hex/rgb/hsl
-  // value there is correct by design, the same way tokens/primitives.json is
-  // (that file is never scanned here at all, since .json isn't in
-  // SOURCE_EXTENSIONS). This is a different reason than DOCS_AND_PLUGIN_PATHS
-  // above (that's narrative citation of a value; this is the primitive layer
-  // itself) — kept as its own list so the two don't get conflated. theme/ and
-  // core-source/ deliberately stay in scope: a semantic token must only ever
-  // reference a primitive (Rule 4 of GOVERNANCE.md), never a raw value.
-  const PRIMITIVE_LAYER_PATHS = [
-    'clone/personnalisation/branding/',
-  ];
-  const EXCLUDED_PATHS = [...GENERATED_PATHS, ...DOCS_AND_PLUGIN_PATHS, ...PRIMITIVE_LAYER_PATHS];
+  const EXCLUDED_PATHS = [...GENERATED_PATHS, ...DOCS_AND_PLUGIN_PATHS];
   // No substring test on 'dist' here: dist/ directories are already skipped by
   // exact basename in getSourceFiles(), while f.includes('dist') matched the
   // absolute path — any file under distribution/, a *dist*.js name, or a clone

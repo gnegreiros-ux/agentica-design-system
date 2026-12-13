@@ -6,7 +6,7 @@
 > **Type:** governance
 > **Logical path:** decisions/ADR-109-agentica-owns-its-foundation.md
 > **Read before:** AGENTS.md, governance/rules/foundation.md
-> **Relations:** governance/rules/foundation.md, tests/governance/foundation-rule-structure.spec.js, GOVERNANCE.md (builder, leaving), decisions/ADR-098-primitive-direct-blocking-in-ci.md, decisions/ADR-099-workstream-version-follows-published-packages.md (deprecated), decisions/ADR-105-clone-core-source-rename.md
+> **Relations:** governance/rules/foundation.md, tests/governance/foundation-rule-structure.spec.js, decisions/CHANGELOG-structure.md, decisions/ADR-098-primitive-direct-blocking-in-ci.md, decisions/ADR-099-workstream-version-follows-published-packages.md (deprecated), decisions/ADR-105-clone-core-source-rename.md
 
 ---
 
@@ -45,10 +45,12 @@ developed.
    the site's agent reading order list `foundation.md` right after `DESIGN.md`.
 3. **`tests/governance/foundation-rule-structure.spec.js`** fails if a rule is renumbered,
    renamed, added or removed, or loses its Statement / Why / Verification.
-4. **The builder leaves this repository**, in two later steps: first the remaining links
-   are cut (audit exemptions, Playwright fixture server, npm scripts, CI filters), then
-   the builder's files and specs are removed. Its decisions (ADR-100, ADR-105 and others)
-   stay in `decisions/` as history.
+4. **The builder leaves this repository**, in one step: its files and specs are removed
+   together with every link that only existed to accommodate it (audit exemptions,
+   Playwright fixture server, npm scripts, CI filters). The two cannot be split: each
+   link serves a builder file, and cutting it first turns CI red. The move is logged in
+   `decisions/CHANGELOG-structure.md`. The builder's decisions (ADR-100, ADR-105 and
+   others) stay in `decisions/` as history.
 
 ## Rationale
 
@@ -71,7 +73,5 @@ developed.
 
 - Agentica's foundation can now diverge from the builder's `GOVERNANCE.md`. Changes to
   one never propagate to the other.
-- Until the builder is removed, both `GOVERNANCE.md` and `foundation.md` exist here, each
-  with its own structure spec.
 - ADR-099, which tied Agentica's `v1.0.0` to the builder workstream, is deprecated
   separately: it recorded a project-management choice, not a design system decision.
