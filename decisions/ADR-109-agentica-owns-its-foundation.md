@@ -1,7 +1,7 @@
 # ADR-109 — Agentica owns its foundation; the builder leaves this repository
 
 > **Date:** 2026-12-13
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** governance
 > **Logical path:** decisions/ADR-109-agentica-owns-its-foundation.md
