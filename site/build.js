@@ -7508,7 +7508,7 @@ function buildDecisionsIndex(adrs) {
 <tr>
   <td class="adr-num" style="white-space:nowrap">ADR-${String(a.num).padStart(3,'0')}</td>
   <td class="adr-title"><a href="${a.slug}.html">${codeSpans(a.title)}</a></td>
-  <td><agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge></td>
+  <td>${adrStatusBadge(a.status)}</td>
   <td style="white-space:nowrap">${a.date}</td>
 </tr>`).join('');
 
@@ -7526,8 +7526,8 @@ function buildDecisionsIndex(adrs) {
 
 <h2 class="first"><span class="lang-fr">Index des ADRs</span><span class="lang-en">ADR index</span></h2>
 <p>
-  <span class="lang-fr">${adrs.length} décisions actives. Un ADR ne se supprime jamais — on le marque <em>remplacé</em> ou <em>déprécié</em>.</span>
-  <span class="lang-en">${adrs.length} active decisions. An ADR is never deleted — it is marked <em>superseded</em> or <em>deprecated</em>.</span>
+  <span class="lang-fr">${adrs.length} décisions, dont ${adrs.filter(a => a.status.key === 'active').length} actives. Un ADR ne se supprime jamais — on le marque <em>remplacé</em> ou <em>déprécié</em>.</span>
+  <span class="lang-en">${adrs.length} decisions, ${adrs.filter(a => a.status.key === 'active').length} of them active. An ADR is never deleted — it is marked <em>superseded</em> or <em>deprecated</em>.</span>
 </p>
 <table>
   <thead><tr><th>ADR</th><th><span class="lang-fr">Titre</span><span class="lang-en">Title</span></th><th><span class="lang-fr">Statut</span><span class="lang-en">Status</span></th><th><span class="lang-fr">Date</span><span class="lang-en">Date</span></th></tr></thead>
@@ -7578,7 +7578,7 @@ function buildADR(adr, adrs) {
       + `<div class="lang-fr">${parseMd(stripADRHeader(frMarkerSplit[1]))}</div>`
     : parseMd(stripADRHeader(adr.content));
 
-  const statusBadge = `<agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge>`;
+  const statusBadge = adrStatusBadge(adr.status);
   const typeBadge = adr.type ? `<span class="adr-type">${esc(adr.type)}</span>` : '';
   const meta = `
 <div class="adr-header">
@@ -8102,6 +8102,23 @@ function buildRobotsAndSitemap(adrs) {
 }
 
 // ─── LOAD ADRS ──────────────────────────────────────────────────────────────
+// Maps an ADR's `Status:` line to one of the four states decisions/README.md allows
+// (proposed | active | superseded | deprecated) and to the agtc-badge variant that
+// guidelines/components/badge.md assigns to that kind of status. Anything that is not
+// recognisably proposed, superseded or deprecated is treated as active — the badge
+// used to be hardcoded to "Active" for every ADR, whatever its real status.
+function adrStatus(raw) {
+  // Only the leading word counts (after any emoji): "Active — … superseded by ADR-104"
+  // is still an active ADR whose detail mentions another one (ADR-065).
+  const s = raw.replace(/^[^a-zà-ÿ]+/i, '').toLowerCase();
+  if (/^(deprecated|d[ée]pr[ée]ci[ée])/.test(s)) return { key: 'deprecated', variant: 'danger',  fr: 'Déprécié', en: 'Deprecated' };
+  if (/^(superseded|remplac[ée])/.test(s))       return { key: 'superseded', variant: 'neutral', fr: 'Remplacé', en: 'Superseded' };
+  if (/^(proposed|propos[ée])/.test(s))          return { key: 'proposed',   variant: 'warning', fr: 'Proposé',  en: 'Proposed' };
+  return { key: 'active', variant: 'success', fr: 'Actif', en: 'Active' };
+}
+const adrStatusBadge = st =>
+  `<agtc-badge variant="${st.variant}" size="sm"><span class="lang-fr">${st.fr}</span><span class="lang-en">${st.en}</span></agtc-badge>`;
+
 function loadADRs() {
   const files = fs.readdirSync(DEC_DIR).filter(f => f.match(/^ADR-\d+.*\.md$/i) && f !== 'README.md');
   return files.map(f => {
@@ -8117,8 +8134,11 @@ function loadADRs() {
     // naturally picks the right one for both cases.
     const decidersMatch = content.match(/\*\*(?:D[ée]cideurs|Decision-makers)\s*:\*\*\s*(.+)/);
     const typeMatch = content.match(/\*\*Type\s*:\*\*\s*(.+)/);
+    // Same English-first logic as decidersMatch: "Status" (ADR-071+ and translated
+    // sections) or "Statut" (untranslated French frontmatter).
+    const statusMatch = content.match(/\*\*(?:Status|Statut)\s*:\*\*\s*(.+)/);
     const slug = `adr-${String(num).padStart(3,'0')}`;
-    return { num, title, date: dateMatch ? dateMatch[1].trim() : '2026-05-28', deciders: decidersMatch ? decidersMatch[1].trim() : '', type: typeMatch ? typeMatch[1].trim() : '', slug, content, file: f };
+    return { num, title, date: dateMatch ? dateMatch[1].trim() : '2026-05-28', deciders: decidersMatch ? decidersMatch[1].trim() : '', type: typeMatch ? typeMatch[1].trim() : '', status: adrStatus(statusMatch ? statusMatch[1] : ''), slug, content, file: f };
   }).sort((a,b) => a.num - b.num);
 }
 

@@ -1,12 +1,24 @@
 # ADR-099 — Workstream version tracks the published package state, not an independent counter
 
 > **Date:** 2026-09-23
-> **Status:** ✅ Active
+> **Status:** ⛔ Deprecated (2026-12-13) — not a design system decision; kept for history only
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** governance
 > **Logical path:** decisions/ADR-099-workstream-version-follows-published-packages.md
 > **Read before:** AGENTS.md, DESIGN.md, decisions/ADR-072-npm-package-architecture.md
 > **Relations:** ADR-072 (independent package versioning — not touched by this decision), ADR-074, `package.json` (root), `Temp/plan-de-tests-decouplage-v0.4.0.md` (gitignored, local)
+
+> **Deprecation notice (2026-12-13).** This record should never have been an ADR. It
+> describes a project-management choice — when to tag the repository and how to name a
+> workstream milestone — not a decision about Agentica's tokens, components, contracts or
+> governance. Project management lives in GitHub Projects (ADR-069), not in `decisions/`.
+
+> It is no longer valid and must not be applied: in particular, Agentica's `v1.0.0` does
+> **not** wait for the decoupling workstream (Clone, Master Skill, doc-generator) to close.
+> That workstream left this repository on 2026-12-13 for its own repository,
+> `agentica-builder`. Nothing replaces this ADR, hence `Deprecated` rather than
+> `Superseded`. The body below is left unchanged, as a record of what was decided at the
+> time.
 
 ---
 
