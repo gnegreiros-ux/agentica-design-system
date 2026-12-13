@@ -170,7 +170,7 @@ decisions that were already settled.
 | [ADR-105](ADR-105-clone-core-source-rename.md) | "core" names two things — `GOVERNANCE.md`'s abstract foundation concept (untouched) and the Clone's literal source path, renamed `clone/core/` → `clone/core-source/` to stop the collision | 2026-10-07 | ✅ Active |
 | [ADR-107](ADR-107-prototyping-rule-triggered-skill.md) | Prototyping rule lives at `governance/rules/prototyping.md` (not a root `rules/` folder) and loads via a triggered `prototyping` skill, not AGENTS.md's always-read list; written in English per ADR-071 | 2026-12-09 | ✅ Active |
 | [ADR-108](ADR-108-design-systems-benchmark-registry.md) | New `design-systems-benchmark.md` registry (NYSDS, Material, Web Awesome, USWDS, GOV.UK, Carbon, Atlassian, Spectrum, Polaris) for structural precedent (tokens, API, a11y); consulted inside the existing `ux-pattern-review` skill/`ux-patterns` pipeline via a new structural trigger matrix, not a parallel flow | 2026-12-11 | ✅ Active |
-| [ADR-109](ADR-109-agentica-owns-its-foundation.md) | Agentica owns its foundation: the 4 non-negotiable rules move from the builder's `GOVERNANCE.md` to `governance/rules/foundation.md`; the builder leaves this repository for `agentica-builder` | 2026-12-13 | 🔶 Proposed |
+| [ADR-109](ADR-109-agentica-owns-its-foundation.md) | Agentica owns its foundation: the 4 non-negotiable rules move from the builder's `GOVERNANCE.md` to `governance/rules/foundation.md`; the builder leaves this repository for `agentica-builder` | 2026-12-13 | ✅ Active |
 
 ---
 
