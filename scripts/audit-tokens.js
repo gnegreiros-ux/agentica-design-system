@@ -327,7 +327,7 @@ function auditHardcodedValues(sourceFiles) {
         // sections) instead of the literal emoji.
         if (/icon\(\s*['"](circle-x|x)['"]/.test(line)) return;
         // COLOR_EXCEPTION_LINE covers literal-color shapes only. It deliberately
-        // does NOT apply to primitive-direct (Rule 4 of GOVERNANCE.md, ADR-098):
+        // does NOT apply to primitive-direct (Rule 4 of governance/rules/foundation.md, ADR-098):
         // a primitive reference with a literal-color fallback after it is still a
         // primitive reference, and the fallback must never launder it.
         if (colorPatternNames.has(pattern.name) && COLOR_EXCEPTION_LINE.test(line)) return;
