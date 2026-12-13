@@ -1,5 +1,5 @@
 // C2-05 — Rule 4 (never consume a primitive token directly): asserts what
-// GOVERNANCE.md's Rule 4 requires — scripts/audit-tokens.js --ci must fail
+// governance/rules/foundation.md's Rule 4 requires — scripts/audit-tokens.js --ci must fail
 // when a component consumes a primitive token directly.
 //
 // scripts/audit-tokens.js declares its "primitive-direct" detection with

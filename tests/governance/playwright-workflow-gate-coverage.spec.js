@@ -1,5 +1,5 @@
-// Precondition for campaign C5 (doc-generator), not a numbered C5 test itself.
-// Guards the CI governance layer that C5 depends on: the "Governance &
+// Written as a precondition for campaign C5 (the doc-generator, since moved to
+// agentica-builder, ADR-109); not a numbered C5 test itself. Guards the CI governance layer that C5 depends on: the "Governance &
 // accessibility fixtures (PR gate)" job in .github/workflows/playwright.yml
 // must actually run on every governance-relevant PR, and — the gap this file
 // exists to catch — being required to run is not the same as being a

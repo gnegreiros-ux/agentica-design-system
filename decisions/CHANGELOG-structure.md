@@ -99,3 +99,32 @@ record of repo state at the time it was written).
 Related: issue #225 (separate, pre-existing gap found while verifying this rename —
 the personalization architecture decided 2026-09-12 named a `personnalisation/composants/`
 tier that was never built; out of scope for this move).
+
+---
+
+## 2026-12-13 — Builder moved out to `agentica-builder`
+
+Governing decision: [ADR-109](ADR-109-agentica-owns-its-foundation.md).
+
+The builder — brand-agnostic tools to build any agentic design system — left this
+repository for its own, `gnegreiros-ux/agentica-builder`, extracted with the history of
+every file listed below. Its test suite passes there on its own.
+
+| Removed from this repository | Now in `agentica-builder` |
+|---|---|
+| `GOVERNANCE.md` | `GOVERNANCE.md` |
+| `clone/` (18 files) | `clone/` |
+| `master-skill/` (9 files) | `master-skill/` |
+| `doc-generator/` (6 files) | `doc-generator/` |
+| `scripts/sync-governance.mjs`, `scripts/check-governance-sync.mjs` | `scripts/` |
+| 15 specs in `tests/governance/` (`clone-*`, `doc-generator-*`, `governance-sync-*`, `governance-brand-agnostic`, `governance-drift-detection`, `governance-reference-copies-fidelity`, `governance-rule-structure`) and `tests/governance/support/brand-blacklist.mjs` | `tests/governance/` |
+| `tests/functional/doc-generator-accessibility.spec.js`, `tests/functional/fixtures/doc-generator/` | `tests/functional/` |
+| `.github/workflows/governance-sync.yml` | `.github/workflows/` |
+
+Agentica's four rules stay here, in `governance/rules/foundation.md`. Removed with the
+builder because they only existed to accommodate it: the `clone/personnalisation/branding/`
+exemption and the doc-generator fixture exclusion in `scripts/audit-tokens.js` (and
+`tests/governance/tokens-audit-primitive-layer-scope.spec.js`, which tested that
+exemption), the doc-generator fixture server in `playwright.config.js`, the
+`sync:governance` / `check:governance-sync` npm scripts, the builder paths in the PR gate
+filter of `.github/workflows/playwright.yml`, and one `.gitignore` line.
