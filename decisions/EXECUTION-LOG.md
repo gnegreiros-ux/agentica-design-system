@@ -49,6 +49,170 @@ logged when it is:
 
 ---
 
+## EXEC-018 — 2026-12-13 — Token compilation: stay on Style Dictionary, plan the 3.9 to 4 migration as its own ticket; Terrazzo analysed, not adopted
+
+**Status:** Active
+
+**Decision:** Style Dictionary stays the token compiler (ADR-003 unchanged). The
+migration from 3.9.2 to 4 is added to the Angular delivery plan as a **separate
+ticket, independent of the Angular work**, and starts with a spike. Terrazzo (the
+compiler NYSDS uses) is not adopted. Compilation stays on the maintainer side: product
+teams consume the compiled `@agentica-ds/tokens` CSS and never run a token compiler.
+
+**Why:** Research done on 2026-12-13.
+
+- **Who compiles, and when.** In every system studied the maintainers compile at
+  release and publish the CSS in the npm package; the consumer installs it and adds one
+  line to `angular.json`. NYSDS uses Terrazzo (`build:all`, then
+  `npm publish --workspaces`), Kanso Protocol uses Style Dictionary 4 (devDependency,
+  `build:tokens`), Ignite UI ships prebuilt CSS themes (compiler not determined), Web
+  Awesome ships precompiled CSS (compiler not documented). Agentica already works this
+  way: `npm run tokens`, then `packages/tokens/build.js`.
+- **What Terrazzo is** (read on terrazzo.app with the built-in browser, 2026-12-13).
+  A compiler centered on the DTCG format: `@terrazzo/cli` (version 2.x) with commands
+  `init`, `build` (also lints), `lint`, `check` and `bundle`. Its docs claim to be the
+  only tool supporting the full DTCG format, including the 2025.10 resolvers, and say
+  Style Dictionary is following its path. Plugins: CSS, Sass, JS/TS, CSS-in-JS,
+  Tailwind (v4 theme), Storybook, Vanilla Extract, Swift and Android (both marked
+  experimental), plus a plugin API for custom outputs. The CSS plugin maps resolver
+  inputs (themes, modes) to any selector through `permutations`, and downconverts
+  wide-gamut colors. Built-in lint rules include `core/descriptions`,
+  `core/required-type`, `core/consistent-naming`, `core/required-modes`,
+  `a11y/min-contrast` (WCAG 2.2 token pairs) and `a11y/min-font-size`; color and
+  dimension rules accept legacy formats through a `legacyFormat` option.
+- **How NYSDS uses it** (`packages/tokens/terrazzo.config.js`, read in a local clone):
+  one source file; one CSS plugin writing `tokens.css`; seven themes mapped to
+  `[data-theme="X"]` and `.nys-theme-X`, default theme on `:root`; seven more plugin
+  instances each writing a per-theme file holding only that theme's overrides; a custom
+  `variableName` function producing `--nys-*` names. **NYSDS publishes no rationale for
+  choosing Terrazzo** (no comment in the config, nothing in the pages or release notes
+  read), so its choice cannot be borrowed on trust. A plausible reading: strict DTCG,
+  one CSS target and many themes is what Terrazzo expresses most simply.
+- **Fit with Agentica.** Terrazzo can produce most of our targets, but not the same
+  files. Swift: an Xcode asset catalog (`.xcassets`), experimental, where we ship a
+  `AgenticaTokens.swift` class. Android: a Jetpack Compose Kotlin file, colors only,
+  experimental, where we ship `tokens.colors.xml` and `tokens.dimens.xml`. Tailwind: a
+  v4 `@theme` CSS file, where we ship a `theme.extend` JS module. The Material Angular M3
+  SCSS theme has no equivalent and would need a custom plugin. Switching would therefore
+  change the contract of every non-web output for its consumers. Terrazzo's real
+  advantages for us are native lint rules (a11y contrast, descriptions, required modes,
+  which overlap `scripts/audit-tokens.js`) and full DTCG 2025.10 support, which Style
+  Dictionary 4 only partly has. Neither justifies a migration now; both are the reasons
+  to re-evaluate if the mobile outputs are dropped or the lint overlap becomes costly.
+  An earlier version of this entry said Terrazzo does not produce Swift, Android or
+  Tailwind output: that was wrong, drawn from search excerpts before the docs were read.
+- **Style Dictionary 4 migration notes** (from the official migration guide).
+  `style-dictionary/build.cjs` is about 350 lines, CommonJS, version 3.9.2: one parser,
+  two transforms, one transform group, three custom formats (dark-mode selector,
+  Tailwind extension, Material Angular M3), six platforms plus a dark-mode build. Token
+  sources are already DTCG (ADR-052); the `normalize()` parser only makes version 3 read
+  them and should disappear with `usesDtcg`. Version 4 needs Node 18+ and is ESM-only;
+  `StyleDictionary.extend(config)` becomes `new StyleDictionary(config)` and
+  `buildAllPlatforms()` is async; hooks move under `hooks` with plural keys, and
+  `transformer`, `formatter`, `matcher` become `transform`, `format`, `filter`; parsers
+  are applied by name; built-ins are renamed (`name/cti/*` to `name/*`, `content/icon`
+  to `html/icon`); CTI categories are no longer required. A codemod exists:
+  `npx codemod styledictionary/4/migration-recipe`. The DTCG 2025.10 format is not fully
+  supported in v4, which should not matter for our current sources.
+- **Acceptance for the migration:** `dist/tokens/**` byte-identical or with an explained
+  diff; `tests/governance/packages-published-build-determinism.spec.js` and
+  `npm run tokens-audit -- --ci` green.
+- **Unverified.** Open risk for the spike: filters on the custom `attributes.level`
+  attribute (our per-layer CSS files) are not covered by the migration guide; changes to
+  `path` and `attributes` on token objects are not detailed either. For Terrazzo, the
+  CLI reference, config reference and plugin API pages were not read, nor how the Sass
+  plugin or a custom plugin would reproduce the M3 mapping; the stability of the
+  experimental Swift and Android plugins is unknown.
+
+**Related:** EXEC-017, ADR-003, ADR-030, ADR-052, `style-dictionary/build.cjs`,
+`packages/tokens/build.js`. Sources: https://designsystem.ny.gov/get-started/developers/ ,
+https://github.com/ITS-HCD/nysds , https://github.com/GregNBlack/kanso-protocol ,
+https://styledictionary.com/versions/v4/migration/ , https://terrazzo.app/docs (getting
+started, linting, resolvers, CSS, Tailwind, Swift and Android pages).
+
+**Logged by:** Claude (decided by gnegreiros-ux)
+
+---
+
+## EXEC-017 — 2026-12-13 — Framework delivery: examples per framework replace the starter kit; Material theme becomes an optional bridge; agent layer ships with the package
+
+**Status:** Active
+
+**Decision:** Following NYSDS, Agentica plans to offer **examples per framework** and no
+single starter kit: a `framework-examples/` folder, one small app per framework, each
+rendering the same pages and sharing the same tests, first plain HTML and Angular
+(standalone, strict templates, no Angular Material), with a matching "get started" page
+on the site. The current `starter-kit/` is to be removed once the plain example exists.
+The Material Angular M3 output (`dist/tokens/angular/`) is kept but documented as an
+**optional bridge** for teams that already use Angular Material, and is not used in the
+Angular example. Component metadata (`custom-elements.json`, types, editor data) and an
+agent `SKILL.md` are to ship inside the npm package; an MCP server is a later option on
+the same manifest. Angular wrappers are decided by evidence: pilot first with raw custom
+elements and `CUSTOM_ELEMENTS_SCHEMA`, then generate wrappers from the manifest if the
+pilot shows friction. The product team's pilot app stays in a separate repository, and
+gaps it finds become tickets here, never workarounds there. Making the form components
+form-associated is a component-contract change and goes through the escalation rule of
+`AGENTS.md`. Tracking is done as GitHub Projects tickets, not in this repository.
+
+**Why:** Research done on 2026-12-13.
+
+- **NYSDS examples.** `framework-examples/` in the monorepo: React (Vite), Vue (Vite),
+  Next, Angular standalone, Angular NgModule. Every example renders the same three pages
+  (kitchen-sink, forms, events) and imports the same Playwright assertions from
+  `shared-tests/`. CI runs each over a version matrix (`matrix.json`: Angular 20, 21,
+  22; React 18.3, 19; Vue 3.4, 3.5) and a script pins the Angular version.
+- **NYSDS Angular wrapper** (`@nysds/angular`): standalone components, per-component
+  sub-path exports, Angular 20+, no `CUSTOM_ELEMENTS_SCHEMA`, CSS added in
+  `angular.json`. Generated from `custom-elements.json` by
+  `@custom-elements-manifest/analyzer` plugins (package `@nysds/codegen`); generated
+  sources are gitignored and built at release with `ng-packagr`. The hand-written
+  `overrides/` folder exists but **is empty** (read in the clone).
+- **NYSDS forms.** Components are form-associated through `ElementInternals` (shared
+  base classes). A JSDoc tag `@formControl <kind> <changeEvent> [inputEvent]` on each
+  form component tells the generator how to emit the `ControlValueAccessor`; a script
+  checks that contract when the manifest is built.
+- **Web Awesome** ships no Angular wrapper: `CUSTOM_ELEMENTS_SCHEMA`, theme CSS in
+  `angular.json`, and an import of both the type and the side-effect module or Angular
+  tree-shakes the component. React wrappers exist only for React 18 and below.
+- **No Angular Material anywhere.** Kanso Protocol lists no Material dependency; Ignite
+  UI's theming skill tells agents to use prebuilt CSS and not Angular's `core()` /
+  `theme()` Sass mixins; NYSDS loads its CSS from `angular.json`. Angular Material
+  theming is Sass-based and applied at build time; its documented override path is the
+  `mat.theme-overrides` mixin, treating `--mat-*` variables as read-only. One
+  third-party post reports a custom setup breaking after an upgrade (anecdotal).
+- **Agent layer.** Web Awesome ships a `SKILL.md` (frontmatter, components by category,
+  theming, forms, framework integration) inside the npm package. Ignite UI ships
+  `skills/`, `custom-elements.json`, `css-data.json`, `html-data.json`, `web-types.json`
+  and a theming MCP server started with `npx`. NYSDS publishes `@nysds/mcp-server`. Kanso
+  Protocol has an MCP server with 12 tools. Adobe Spectrum has a draft "agent surface"
+  specification (one operation contract exposed as CLI, MCP server and Agent Skill). A
+  web-components library can feed a skill or an MCP server from `custom-elements.json`.
+- **Agentica today.** `@agentica-ds/components` 1.0.1 ships `agtc-*.js` only (no
+  manifest, no types). `agtc-input`, `agtc-checkbox` and `agtc-toggle` are not
+  form-associated; values travel through `agtc-input` / `agtc-change` events.
+  `starter-kit/package.json` depends on `@agentica-ds/*` `^0.1.3`, which does not accept
+  the published 1.0.1 and 1.1.0. `_m3-theme.scss` is built but not published
+  (`packages/tokens/build.js` keeps `angular/` root-only).
+- **Unverified.** The generated `ControlValueAccessor` code of NYSDS (documented, not
+  read); Angular SSR and hydration with Lit components (untested, for NYSDS and for
+  Agentica); the NYSDS React and Vue wrapper contents and its CI workflows; Web
+  Awesome's `custom-elements.json` and how its React wrappers are generated; Ignite UI's
+  `llms.txt` and skill installation commands (from an unconfirmed summary); whether
+  Adobe's agent MCP package is published on npm. Kanso Protocol is a single-maintainer
+  project with experimental 0.x elements.
+
+**Related:** EXEC-018, ADR-002, ADR-030, ADR-072, `starter-kit/`,
+`governance/rules/prototyping.md`. Sources: https://designsystem.ny.gov/get-started/developers/angular ,
+https://github.com/ITS-HCD/nysds (read from a local clone) ,
+https://webawesome.com/docs/frameworks/angular ,
+https://github.com/IgniteUI/igniteui-webcomponents , https://github.com/GregNBlack/kanso-protocol ,
+https://opensource.adobe.com/spectrum-design-data/spec/agent-surface/ ,
+https://next.material.angular.io/guide/system-variables
+
+**Logged by:** Claude (decided by gnegreiros-ux)
+
+---
+
 ## EXEC-016 — 2026-10-13 — Cherry-pick onto #228 instead of `--admin`, to keep main's required checks continuously green
 
 **Status:** Active
