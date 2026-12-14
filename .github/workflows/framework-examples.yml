@@ -1,0 +1,69 @@
+name: Framework examples
+
+# Builds each app of framework-examples/ against the PUBLISHED @agentica-ds packages
+# (never workspace links) and runs the shared Playwright assertions on it. The apps to
+# run come from framework-examples/matrix.json: adding a framework example means adding
+# one entry there.
+#
+# Runs on changes to the examples, and weekly: the examples resolve ^ ranges, so a new
+# release of the packages that breaks them is caught within a week, not by a product team.
+
+on:
+  push:
+    branches: [main]
+    paths: ['framework-examples/**', '.github/workflows/framework-examples.yml']
+  pull_request:
+    paths: ['framework-examples/**', '.github/workflows/framework-examples.yml']
+  schedule:
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  matrix:
+    name: Read matrix
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.read.outputs.apps }}
+      node: ${{ steps.read.outputs.node }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: read
+        run: |
+          echo "apps=$(jq -c '.apps' framework-examples/matrix.json)" >> "$GITHUB_OUTPUT"
+          echo "node=$(jq -r '.node' framework-examples/matrix.json)" >> "$GITHUB_OUTPUT"
+
+  example:
+    name: Example — ${{ matrix.app.name }}
+    needs: matrix
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.matrix.outputs.apps) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.app.dir }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ needs.matrix.outputs.node }}
+          cache: npm
+          cache-dependency-path: ${{ matrix.app.dir }}/package-lock.json
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm test
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.app.name }}
+          path: ${{ matrix.app.dir }}/test-results
+          retention-days: 7

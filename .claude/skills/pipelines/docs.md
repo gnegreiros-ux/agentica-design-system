@@ -31,7 +31,7 @@
 | **Site changelog** (`site/build.js` → `buildChangelog()`) | Any user-visible feature, fix, or decision shipped — one bilingual bullet per notable change, added to the current unreleased version block |
 | **GitHub Projects (Backlog/board)** | Any chantier completed, started, or newly identified — status/domain/date fields, per ADR-069. Never tracked in a local versioned file instead |
 | `packages/tokens/README.md` / `packages/components/README.md` | Change to a published npm package's API, exports, or usage |
-| `starter-kit/README.md` | Change to the consumer-facing quickstart flow it demonstrates |
+| `framework-examples/README.md` | Change to the consumer-facing quickstart flow it demonstrates, or a new example app |
 | `components/agtc-*.stories.js` (`parameters.docs.description`) | Component behavior or UX pattern change |
 | `components/agtc-*.js` header comment (the "WHY" block) | A non-obvious constraint, workaround, or applied UX pattern changes |
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events — Agentica vanilla example</title>
+  <script type="module" src="/src/events.js"></script>
+</head>
+<body>
+  <header class="page-header" id="app-header"></header>
+  <main class="page-content">
+
+    <h1>Events</h1>
+    <agtc-card variant="elevated">
+      <agtc-input label="Search" name="search"></agtc-input>
+      <agtc-toggle label="Dark mode" name="dark"></agtc-toggle>
+      <agtc-tabs label="Sections" selected="overview">
+        <div slot="overview">Overview panel.</div>
+        <div slot="tokens">Tokens panel.</div>
+      </agtc-tabs>
+      <agtc-button variant="primary">Click me</agtc-button>
+    </agtc-card>
+    <h2>Event log</h2>
+    <pre data-testid="event-log" aria-live="polite"></pre>
+  </main>
+</body>
+</html>
