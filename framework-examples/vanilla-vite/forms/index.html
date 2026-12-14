@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forms — Agentica vanilla example</title>
+  <script type="module" src="/src/forms.js"></script>
+</head>
+<body>
+  <header class="page-header" id="app-header"></header>
+  <main class="page-content">
+
+    <h1>Forms</h1>
+    <agtc-card variant="elevated">
+      <h2>Create an account</h2>
+      <agtc-input label="Full name" name="fullname"></agtc-input>
+      <agtc-input label="Email" name="email" type="email"></agtc-input>
+      <agtc-radio-group label="Billing" name="plan">
+        <agtc-radio value="monthly" label="Monthly"></agtc-radio>
+        <agtc-radio value="yearly" label="Yearly"></agtc-radio>
+      </agtc-radio-group>
+      <agtc-toggle label="Email notifications" name="notifications"></agtc-toggle>
+      <agtc-checkbox label="I accept the terms" name="terms"></agtc-checkbox>
+      <agtc-checkbox label="Locked option" name="locked" disabled></agtc-checkbox>
+      <div class="row">
+        <agtc-button id="submit" variant="primary">Submit</agtc-button>
+        <agtc-button id="reset" variant="secondary">Reset</agtc-button>
+      </div>
+    </agtc-card>
+    <h2>Submitted values</h2>
+    <pre data-testid="submitted-values" aria-live="polite">{}</pre>
+  </main>
+</body>
+</html>

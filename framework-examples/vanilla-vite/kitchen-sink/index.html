@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitchen sink — Agentica vanilla example</title>
+  <script type="module" src="/src/kitchen-sink.js"></script>
+</head>
+<body>
+  <header class="page-header" id="app-header"></header>
+  <main class="page-content">
+
+    <h1>Kitchen sink</h1>
+    <section aria-labelledby="ks-content"><h2 id="ks-content">Content</h2>
+      <div class="row">
+        <agtc-icon name="check" decorative></agtc-icon>
+        <agtc-image src="/assets/logo-color.svg" alt="Agentica logo" width="48" height="48"></agtc-image>
+        <agtc-badge variant="success">Available</agtc-badge>
+        <agtc-link href="https://agentica.design" external>agentica.design</agtc-link>
+      </div>
+      <agtc-banner variant="info" heading="Information">A read-only message.</agtc-banner>
+      <agtc-feature-card heading="Feature card" heading-level="3">Short supporting text.</agtc-feature-card>
+      <agtc-card variant="elevated"><h3>Card</h3><p>Card content.</p></agtc-card>
+      <agtc-code-block language="html"><code>&lt;agtc-button&gt;Save&lt;/agtc-button&gt;</code></agtc-code-block>
+      <agtc-table id="ks-table" caption="Tokens"></agtc-table>
+    </section>
+    <section aria-labelledby="ks-controls"><h2 id="ks-controls">Controls</h2>
+      <div class="row">
+        <agtc-button variant="primary">Primary</agtc-button>
+        <agtc-segmented id="ks-segmented" label="Language"></agtc-segmented>
+      </div>
+      <agtc-input label="Full name" name="fullname"></agtc-input>
+      <agtc-checkbox label="Accept" name="accept"></agtc-checkbox>
+      <agtc-radio-group label="Plan" name="plan">
+        <agtc-radio value="monthly" label="Monthly"></agtc-radio>
+        <agtc-radio value="yearly" label="Yearly"></agtc-radio>
+      </agtc-radio-group>
+      <agtc-toggle label="Notifications" name="notifications"></agtc-toggle>
+    </section>
+    <section aria-labelledby="ks-nav"><h2 id="ks-nav">Navigation</h2>
+      <agtc-tabs id="ks-tabs" label="Sections" selected="one">
+        <div slot="one">First panel.</div>
+        <div slot="two">Second panel.</div>
+      </agtc-tabs>
+      <agtc-top-nav id="ks-top-nav" nav-label="Example navigation"></agtc-top-nav>
+    </section>
+  </main>
+</body>
+</html>

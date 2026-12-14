@@ -1,0 +1,6 @@
+{
+  "node": "20",
+  "apps": [
+    { "name": "vanilla-vite", "dir": "framework-examples/vanilla-vite" }
+  ]
+}

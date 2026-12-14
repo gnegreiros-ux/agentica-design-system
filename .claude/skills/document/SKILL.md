@@ -1,6 +1,6 @@
 ---
 name: document
-description: Post-work documentation orchestrator for this repository. Given what was just done in the session, checks every documentation surface (guidelines, ADRs, git-workflow rules, site changelog, GitHub Projects, npm/starter-kit READMEs, component stories), writes the relevant ones, verifies the build/tests, and proposes — never executes — a commit and push. Invoke as `/document`, optionally followed by a short description of what to document.
+description: Post-work documentation orchestrator for this repository. Given what was just done in the session, checks every documentation surface (guidelines, ADRs, git-workflow rules, site changelog, GitHub Projects, npm/framework-examples READMEs, component stories), writes the relevant ones, verifies the build/tests, and proposes — never executes — a commit and push. Invoke as `/document`, optionally followed by a short description of what to document.
 ---
 
 # Skill: document

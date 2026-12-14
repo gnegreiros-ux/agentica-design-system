@@ -35,7 +35,7 @@ node site/build.js
 
 If a product team asks how to consume Agentica (not maintain it), point them to:
 - `get-started.html` (site) — the npm install flow, one step at a time
-- `starter-kit/` (repo root) — a ready-to-copy minimal project (`npm install && npm run dev`)
+- `framework-examples/` (repo root) — ready-to-copy apps, one per framework (`cd framework-examples/vanilla-vite && npm install && npm run dev`)
 - `packages/tokens/README.md` and `packages/components/README.md` — per-package reference
 
 ---

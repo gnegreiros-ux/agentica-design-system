@@ -1,6 +1,6 @@
 ---
 name: document
-description: Post-work documentation orchestrator for the Agentica repository. Given what was just done in the session, checks every documentation surface (guidelines, ADRs, git-workflow rules, site changelog, GitHub Projects, npm/starter-kit READMEs, component stories), writes the relevant ones, verifies the build/tests, and proposes — never executes — a commit and push. Use after a chunk of work is functionally done, to catch up documentation surfaces that are easy to forget.
+description: Post-work documentation orchestrator for the Agentica repository. Given what was just done in the session, checks every documentation surface (guidelines, ADRs, git-workflow rules, site changelog, GitHub Projects, npm/framework-examples READMEs, component stories), writes the relevant ones, verifies the build/tests, and proposes — never executes — a commit and push. Use after a chunk of work is functionally done, to catch up documentation surfaces that are easy to forget.
 ---
 
 # Skill: document

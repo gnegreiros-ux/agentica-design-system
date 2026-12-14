@@ -1,0 +1,22 @@
+{
+  "name": "agentica-example-vanilla-vite",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Example: consuming @agentica-ds/tokens and @agentica-ds/components from the npm registry with plain HTML, JavaScript and Vite.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@agentica-ds/components": "^1.0.1",
+    "@agentica-ds/tokens": "^1.1.0",
+    "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "vite": "^8.0.0"
+  }
+}

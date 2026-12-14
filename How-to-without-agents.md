@@ -128,8 +128,8 @@ in a file in the repo — nothing to log manually here.
 - The installation flow documented in `site/dist/get-started.html` works without
   any agent: `npm install @agentica-ds/tokens @agentica-ds/components`, import
   `@agentica-ds/tokens/css` + `/css/dark`, mount the Web Components (`agtc-*`,
-  Lit as a peer dependency). `starter-kit/` in the repository is a ready-to-copy
-  minimal project demonstrating the whole flow.
+  Lit as a peer dependency). `framework-examples/` in the repository holds ready-to-copy
+  apps (one per framework) demonstrating the whole flow.
 - `guidelines/components/*.md` = human-readable contract, usable as-is
 - `DESIGN.md` = brand reference, usable as-is
 
