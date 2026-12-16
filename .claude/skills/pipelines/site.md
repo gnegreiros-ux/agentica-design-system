@@ -27,13 +27,16 @@ cd site && node build.js
 ```
 
 > **Timing (2026-11-20, recurring `site-freshness` failures on #278/#290/#296):**
-> `auditSourcesDate()` sets `sitemap.xml`'s `<lastmod>` and `audit.html`'s date from
+> `auditSourcesDate()` sets `audit.html`'s date (and its `sitemap.xml` `<lastmod>`) from
 > `git log -1` over `site`, `tokens`, `decisions`, `guidelines`, `components`, `Brand`,
 > `package.json`/`package-lock.json` (excluding `site/dist` itself). If the change you're
 > rebuilding for touches any of those paths — which includes `site/build.js` itself, so
 > almost always — a rebuild run **before** that content is committed reads the *previous*
 > commit's date and is stale the moment you commit. This isn't a flake; it reproduces every
 > time, and running the build again pre-commit doesn't fix it either (same stale read).
+>
+> Every other page's `sitemap.xml` `<lastmod>` comes from `site/sitemap-lastmod.json`
+> (content hash → date per page): commit that manifest together with the content change.
 >
 > **Required sequence when this applies:**
 > 1. Commit the content change first (without `site/dist/`).

@@ -11,6 +11,7 @@ const TOKENS_DIR = path.join(ROOT, 'tokens');
 const DEC_DIR    = path.join(ROOT, 'decisions');
 
 const { execSync, execFileSync } = require('child_process');
+const crypto = require('crypto');
 const { runAudit, MANUAL_CHECKS } = require('./audit-lib');
 
 const ensureDir = (d) => { if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true }); };
@@ -3917,7 +3918,7 @@ function buildHome(adrs) {
 </section>
 
 <!-- Navigation documentation — SEO et agents -->
-<nav class="doc-nav" aria-label="Documentation" style="display:none" aria-hidden="true">
+<nav class="doc-nav" aria-label="Documentation" style="display:none">
   <a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
   <a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
   <a href="tokens/index.html">Tokens</a>
@@ -8086,12 +8087,44 @@ function buildRobotsAndSitemap(adrs) {
 
   const allPages = [...staticPages, ...adrPages, ...pipelinePages];
 
+  // lastmod = date the page's *rendered content* last changed, tracked in a
+  // committed manifest (page → content hash + date). A new date is only
+  // written when the hash differs, so rebuilds stay bit-identical (CI
+  // site-freshness) and a change to one page no longer moves all of them —
+  // unlike the old max(git date of build.js, tokens…), shared by every page.
+  const manifestPath = path.join(ROOT, 'site', 'sitemap-lastmod.json');
+  const manifest = readJson(manifestPath);
+  const nextManifest = {};
+  const today = new Date().toISOString().split('T')[0];
+  const contentLastmod = (pagePath) => {
+    const rel = pagePath || 'index.html';
+    // audit.html embeds a locale-formatted date whose connector differs between
+    // Node/ICU builds (local vs CI) — hashing it would flip its lastmod on CI.
+    // It is already derived from git (see auditSourcesDate), so keep that.
+    if (rel === 'audit.html') {
+      const date = auditSourcesDate().toISOString().split('T')[0];
+      nextManifest[rel] = { lastmod: date };
+      return date;
+    }
+    const html = read(path.join(DIST, rel));
+    if (!html) throw new Error(`sitemap: ${rel} missing from dist — cannot compute lastmod`);
+    const hash = crypto.createHash('sha256').update(html).digest('hex').slice(0, 16);
+    const prev = manifest[rel];
+    // First time a page is tracked: seed with the git-derived date (no invented history).
+    const date = prev && prev.hash === hash ? prev.lastmod
+      : prev ? today
+      : pageLastmod(sitemapSources(pagePath, adrs));
+    nextManifest[rel] = { hash, lastmod: date };
+    return date;
+  };
+
   const urls = allPages.map(([pagePath, freq, prio]) => {
     const url = pagePath ? `${SITE_URL}/${pagePath}` : SITE_URL;
-    const lastmod = pageLastmod(sitemapSources(pagePath, adrs));
+    const lastmod = contentLastmod(pagePath);
     return `  <url>\n    <loc>${url}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${prio}</priority>\n  </url>`;
   }).join('\n');
 
+  fs.writeFileSync(manifestPath, JSON.stringify(nextManifest, null, 2) + '\n', 'utf8');
   write(path.join(DIST, 'sitemap.xml'), [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
