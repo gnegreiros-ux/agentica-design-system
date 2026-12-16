@@ -15,7 +15,7 @@ imports the same Playwright assertions, so the frameworks stay comparable.
 | App | Stack | Status |
 |---|---|---|
 | [`vanilla-vite/`](vanilla-vite) | Plain HTML, JavaScript and Vite 8 | Available |
-| `angular-app/` | Angular standalone, strict templates, no Angular Material | Planned |
+| [`angular-app/`](angular-app) | Angular standalone, zoneless, strict templates, signals, no Angular Material. Also holds the measured friction notes | Available (Angular 21 and 22 in CI) |
 
 Each app depends on the **published** packages (`^1.0.1` and `^1.1.0`), not on workspace
 links: what works here is what works for a product team. Copy an app folder as a
@@ -30,7 +30,7 @@ npm run dev        # development server
 npm test           # builds, serves the production build, runs the shared assertions
 ```
 
-Node 20 or newer is required (Vite 8 and Playwright). The first `npm test` may need
+Node 20 or newer is required (Vite 8 and Playwright; Angular 22 needs Node 22.22.3+). The first `npm test` may need
 `npx playwright install chromium`.
 
 ## Shared tests

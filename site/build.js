@@ -8206,11 +8206,22 @@ import '@agentica-ds/components/agtc-button.js';`);
   const wcHtmlCode = esc(`<agtc-button variant="primary">Save</agtc-button>
 <agtc-button variant="critical">Delete folder</agtc-button>`);
 
-  const ngCode = esc(`// app.module.ts (NgModule) — or on a standalone component
-@NgModule({
+  const ngCode = esc(`// angular.json → projects.<app>.architect.build.options.styles
+"styles": [
+  "node_modules/@agentica-ds/tokens/css/all.css",
+  "node_modules/@agentica-ds/tokens/css/dark.css",
+  "src/styles.css"
+]
+
+// main.ts — registers the agtc-* custom elements
+import '@agentica-ds/components';
+
+// any standalone component using them (NgModule: put it in the module's schemas)
+@Component({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`<agtc-button variant="primary" (agtc-click)="save()">Save</agtc-button>\`,
 })
-export class AppModule {}`);
+export class SaveBar {}`);
 
   const ngScssCode = esc(`// theme.scss — Material M3 theme generated from the same tokens
 // (clone-only — dist/tokens/angular/, not published to npm)
@@ -8425,6 +8436,10 @@ import '@agentica-ds/components';`)}</code></pre>
         <span class="lang-en"><strong>Required configuration:</strong> add <code>CUSTOM_ELEMENTS_SCHEMA</code> to the module (or to a standalone component's <code>schemas</code>). Property and event binding is then native.</span></p>
         <pre class="code-block"><code class="lang-js">${ngCode}</code></pre>
         <p>
+          <span class="lang-fr">Une application Angular complète (standalone, sans zone, signals, sans Angular Material), testée en CI sur Angular 21 et 22, est dans <a href="${REPO}/tree/main/framework-examples/angular-app" target="_blank" rel="noopener noreferrer"><code>framework-examples/angular-app</code></a>. Son README mesure la friction réelle : <code>ngModel</code> ne fonctionne qu'avec <code>agtc-input</code>, les événements arrivent en <code>Event</code> brut, et l'import global pèse environ 570 ko de plus qu'un import composant par composant.</span>
+          <span class="lang-en">A complete Angular app (standalone, zoneless, signals, no Angular Material), tested in CI on Angular 21 and 22, lives in <a href="${REPO}/tree/main/framework-examples/angular-app" target="_blank" rel="noopener noreferrer"><code>framework-examples/angular-app</code></a>. Its README measures the real friction: <code>ngModel</code> only works with <code>agtc-input</code>, events arrive as a plain <code>Event</code>, and the global import costs about 570 kB more than importing components one by one.</span>
+        </p>
+        <p>
           <span class="lang-fr">Le pipeline Style Dictionary génère aussi un thème Material Angular M3 à partir des mêmes tokens — clone-only, pas publié sur npm (voir le tableau des plateformes de sortie plus bas).</span>
           <span class="lang-en">The Style Dictionary pipeline also generates a Material Angular M3 theme from the same tokens — clone-only, not published to npm (see the output-platforms table below).</span>
         </p>
@@ -8544,6 +8559,7 @@ function buildChangelog() {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
         { fr:'Exemples par framework', en:'Framework examples', items:[
+          {fr:'<code>framework-examples/angular-app</code> : application Angular standalone (sans zone, signals, templates stricts, sans Angular Material) qui rend les mêmes trois pages et importe les mêmes tests partagés. La matrice CI la teste sur Angular 21 (Node 20) et Angular 22 (Node 24). Son README documente la friction mesurée : <code>ngModel</code> et les formulaires réactifs ne fonctionnent qu\'avec <code>agtc-input</code> (via <code>ngDefaultControl</code>), les événements arrivent en <code>Event</code> brut, <code>CUSTOM_ELEMENTS_SCHEMA</code> désactive la vérification des gabarits, et l\'import global pèse environ 570 ko de plus qu\'un import composant par composant',en:'<code>framework-examples/angular-app</code>: standalone Angular app (zoneless, signals, strict templates, no Angular Material) rendering the same three pages and importing the same shared tests. The CI matrix tests it on Angular 21 (Node 20) and Angular 22 (Node 24). Its README documents the measured friction: <code>ngModel</code> and reactive forms only work with <code>agtc-input</code> (through <code>ngDefaultControl</code>), events arrive as a plain <code>Event</code>, <code>CUSTOM_ELEMENTS_SCHEMA</code> turns template checking off, and the global import costs about 570 kB more than importing components one by one'},
           {fr:'<code>framework-examples/</code> remplace <code>starter-kit/</code> (dont les dépendances <code>^0.1.3</code> ne fonctionnaient plus contre les versions publiées) : un exemple par framework, qui consomme les paquets npm publiés et rend les mêmes trois pages (<code>/kitchen-sink</code>, <code>/forms</code>, <code>/events</code>). Premier exemple : <code>vanilla-vite/</code> (HTML, JavaScript et Vite)',en:'<code>framework-examples/</code> replaces <code>starter-kit/</code> (whose <code>^0.1.3</code> dependencies no longer worked against the published versions): one example per framework, consuming the published npm packages and rendering the same three pages (<code>/kitchen-sink</code>, <code>/forms</code>, <code>/events</code>). First example: <code>vanilla-vite/</code> (HTML, JavaScript and Vite)'},
           {fr:'<code>framework-examples/shared-tests/</code> : assertions Playwright indépendantes du framework, importées par chaque exemple (18 composants définis et mis à niveau, formulaire, événements, aucune erreur console). Nouveau workflow <code>framework-examples.yml</code> : une matrice lue dans <code>matrix.json</code>, exécutée sur chaque changement des exemples et chaque lundi pour détecter une publication qui les casserait',en:'<code>framework-examples/shared-tests/</code>: framework-independent Playwright assertions imported by every example (18 components defined and upgraded, form, events, no console errors). New <code>framework-examples.yml</code> workflow: a matrix read from <code>matrix.json</code>, run on every change to the examples and every Monday to catch a release that would break them'},
         ]},
