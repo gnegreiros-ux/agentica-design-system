@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/get-started.html#webpage","url":"https://agentica.design/get-started.html","mainEntityOfPage":"https://agentica.design/get-started.html","headline":"Get started with Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-14","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/get-started.html#webpage","url":"https://agentica.design/get-started.html","mainEntityOfPage":"https://agentica.design/get-started.html","headline":"Get started with Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-16","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -312,11 +312,26 @@ import '@agentica-ds/components/agtc-button.js';</code></pre>
         <div class="framework-panel-head"><img class="vendor-logo" src="integrations/angular.svg" alt="" width="24" height="24" loading="lazy"><strong>Angular</strong></div>
         <p><span class="lang-fr"><strong>Configuration requise :</strong> ajoutez <code>CUSTOM_ELEMENTS_SCHEMA</code> au module (ou aux <code>schemas</code> d'un composant standalone). Le binding de propriétés et d'événements est ensuite natif.</span>
         <span class="lang-en"><strong>Required configuration:</strong> add <code>CUSTOM_ELEMENTS_SCHEMA</code> to the module (or to a standalone component's <code>schemas</code>). Property and event binding is then native.</span></p>
-        <pre class="code-block"><code class="lang-js">// app.module.ts (NgModule) — or on a standalone component
-@NgModule({
+        <pre class="code-block"><code class="lang-js">// angular.json → projects.&lt;app&gt;.architect.build.options.styles
+"styles": [
+  "node_modules/@agentica-ds/tokens/css/all.css",
+  "node_modules/@agentica-ds/tokens/css/dark.css",
+  "src/styles.css"
+]
+
+// main.ts — registers the agtc-* custom elements
+import '@agentica-ds/components';
+
+// any standalone component using them (NgModule: put it in the module's schemas)
+@Component({
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `&lt;agtc-button variant="primary" (agtc-click)="save()"&gt;Save&lt;/agtc-button&gt;`,
 })
-export class AppModule {}</code></pre>
+export class SaveBar {}</code></pre>
+        <p>
+          <span class="lang-fr">Une application Angular complète (standalone, sans zone, signals, sans Angular Material), testée en CI sur Angular 21 et 22, est dans <a href="https://github.com/gnegreiros-ux/agentica-design-system/tree/main/framework-examples/angular-app" target="_blank" rel="noopener noreferrer"><code>framework-examples/angular-app</code></a>. Son README mesure la friction réelle : <code>ngModel</code> ne fonctionne qu'avec <code>agtc-input</code>, les événements arrivent en <code>Event</code> brut, et l'import global pèse environ 570 ko de plus qu'un import composant par composant.</span>
+          <span class="lang-en">A complete Angular app (standalone, zoneless, signals, no Angular Material), tested in CI on Angular 21 and 22, lives in <a href="https://github.com/gnegreiros-ux/agentica-design-system/tree/main/framework-examples/angular-app" target="_blank" rel="noopener noreferrer"><code>framework-examples/angular-app</code></a>. Its README measures the real friction: <code>ngModel</code> only works with <code>agtc-input</code>, events arrive as a plain <code>Event</code>, and the global import costs about 570 kB more than importing components one by one.</span>
+        </p>
         <p>
           <span class="lang-fr">Le pipeline Style Dictionary génère aussi un thème Material Angular M3 à partir des mêmes tokens — clone-only, pas publié sur npm (voir le tableau des plateformes de sortie plus bas).</span>
           <span class="lang-en">The Style Dictionary pipeline also generates a Material Angular M3 theme from the same tokens — clone-only, not published to npm (see the output-platforms table below).</span>

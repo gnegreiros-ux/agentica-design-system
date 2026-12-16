@@ -1,0 +1,35 @@
+{
+  "name": "agentica-example-angular",
+  "version": "0.0.0",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "preview": "serve -s dist/angular-app/browser -l 4173",
+    "test": "playwright test"
+  },
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "dependencies": {
+    "@agentica-ds/components": "^1.0.1",
+    "@agentica-ds/tokens": "^1.1.0",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "lit": "^3.3.3",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.33",
+    "@angular/cli": "^21.2.33",
+    "@angular/compiler-cli": "^21.2.0",
+    "@playwright/test": "^1.61.1",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2",
+    "serve": "^14.2.0"
+  },
+  "description": "Example: Angular standalone app (no Angular Material) consuming @agentica-ds/tokens and @agentica-ds/components from the npm registry."
+}
