@@ -13,11 +13,22 @@ import { LitElement, html } from 'lit';
 // Details: guidelines/components/radio.md
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Group of `agtc-radio` elements with exclusive selection and arrow-key navigation. Not form-associated: read the value from `agtc-change`.
+ *
+ * @summary Group of radios.
+ * @slot - `agtc-radio` elements.
+ * @fires {CustomEvent<{ value: string; name: string }>} agtc-change - Fired when the selected radio changes.
+ */
 class AgtcRadioGroup extends LitElement {
   static properties = {
+    /** Name echoed in the `agtc-change` detail. */
     name:     { type: String },
+    /** Value of the selected radio. */
     value:    { type: String, reflect: true },
+    /** Accessible name of the group. */
     label:    { type: String },
+    /** Disables every radio. */
     disabled: { type: Boolean, reflect: true },
   };
 

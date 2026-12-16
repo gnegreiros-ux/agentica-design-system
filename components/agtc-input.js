@@ -42,23 +42,48 @@ import { live } from 'lit/directives/live.js';
 
 let _uid = 0;
 
+/**
+ * Text field with a required visible label, helper and error text, and optional icons. Not form-associated: read the value from `agtc-input` and `agtc-change`.
+ *
+ * @summary Text input.
+ * @slot prefix - Free content before the text (overrides `icon`).
+ * @slot suffix - Free content after the text (overrides `icon-suffix`).
+ * @fires {CustomEvent<{ value: string; name: string }>} agtc-input - Fired on every keystroke.
+ * @fires {CustomEvent<{ value: string; name: string }>} agtc-change - Fired when the field loses focus.
+ */
 class AgtcInput extends LitElement {
   static properties = {
+    /** `text`, `email`, `password`, `number`, `search`, `tel` or `url`. */
     type:         { type: String },
+    /** Name echoed in the event detail. */
     name:         { type: String },
+    /** Current value. */
     value:        { type: String },
+    /** Visible label (required). */
     label:        { type: String },
+    /** Hides the label visually but keeps it in the DOM; requires `icon`. */
     hideLabel:    { type: Boolean, attribute: 'hide-label' },
+    /** Placeholder, never a substitute for the label. */
     placeholder:  { type: String },
+    /** Persistent help text. */
     helperText:   { type: String,  attribute: 'helper-text' },
+    /** Error text shown when `invalid`. */
     errorMessage: { type: String,  attribute: 'error-message' },
+    /** Error state. */
     invalid:      { type: Boolean, reflect: true },
+    /** Blocks interaction. */
     disabled:     { type: Boolean, reflect: true },
+    /** Prevents editing. */
     readonly:     { type: Boolean, reflect: true },
+    /** Marks the field as required. */
     required:     { type: Boolean, reflect: true },
+    /** Lucide icon name shown before the text. */
     icon:         { type: String },
+    /** Lucide icon name shown after the text. */
     iconSuffix:   { type: String,  attribute: 'icon-suffix' },
+    /** Maximum number of characters. */
     maxlength:    { type: Number },
+    /** Native autocomplete hint. */
     autocomplete: { type: String },
     _showPassword:{ type: Boolean, state: true },
   };

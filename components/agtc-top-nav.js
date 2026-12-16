@@ -36,10 +36,21 @@ import { LitElement, html, css, nothing } from 'lit';
 
 const SECTIONS = ['tokens', 'components', 'foundations', 'decisions', 'agents', 'guidelines', 'pipelines'];
 
+/**
+ * Main navigation across pages (role `navigation`, `aria-current="page"` on the active link). Unlike `agtc-tabs`, it never controls a content panel.
+ *
+ * @summary Header navigation.
+ * @csspart nav - The `nav` element.
+ */
 class AgtcTopNav extends LitElement {
   static properties = {
+    /** Links: objects with `href`, a `label` (or `labelFr` and `labelEn`, chosen by `data-lang`) and an optional `cta` flag.
+     * @type {Array<{ href: string, label?: string, labelFr?: string, labelEn?: string, cta?: boolean }>}
+     */
     items:    { type: Array },
+    /** Active pathname (default: the current location). */
     current:  { type: String },
+    /** Accessible name of the navigation. */
     navLabel: { type: String, attribute: 'nav-label' },
     _lang:    { type: String, state: true },
   };

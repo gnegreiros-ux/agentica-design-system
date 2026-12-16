@@ -20,12 +20,23 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 //   Details: guidelines/components/badge.md § UX Patterns Reference
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Short status label, optionally with an icon. Non-interactive: use `agtc-button` when an action is needed. An icon-only badge needs `icon`, `icon-only` and `label` (WCAG 1.1.1).
+ *
+ * @summary Non-interactive status badge.
+ * @slot - Badge text.
+ */
 class AgtcBadge extends LitElement {
   static properties = {
+    /** Semantic colour: `neutral`, `brand`, `success`, `warning`, `danger` or `info`. */
     variant:  { type: String },
+    /** `sm` or `md`. */
     size:     { type: String },
+    /** Name of a Lucide icon shown before the text. */
     icon:     { type: String },
+    /** Shows the icon alone; `label` then becomes the accessible name. */
     iconOnly: { type: Boolean, attribute: 'icon-only' },
+    /** Accessible name of an icon-only badge. */
     label:    { type: String },
   };
 

@@ -27,11 +27,24 @@ import { LitElement, html, css } from 'lit';
 //   Details: guidelines/components/tabs.md § UX Patterns Reference
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Horizontal tabs (tablist, tab, tabpanel) with a content panel per tab. Each panel is a child with `slot` set to the tab's `value`.
+ *
+ * @summary In-page tabs.
+ * @slot tab-value - Panel content. The slot name is the `value` of the matching tab.
+ * @fires {CustomEvent<{ value: string }>} change - Fired when the selected tab changes.
+ */
 class AgtcTabs extends LitElement {
   static properties = {
+    /** Tabs: objects with `value`, `label` and optional `href` (navigation tab).
+     * @type {Array<{ value: string, label: string, href?: string }>}
+     */
     tabs:       { type: Array },
+    /** Value of the active tab (default: the first tab without `href`). */
     selected:   { type: String },
+    /** Accessible name of the tablist. */
     label:      { type: String },
+    /** `auto` (arrows activate, default) or `manual` (arrows move focus, Enter activates). */
     activation: { type: String },
   };
 

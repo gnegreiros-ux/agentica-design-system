@@ -26,16 +26,30 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 //   Details: guidelines/components/image.md § UX Patterns Reference
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Responsive image. `width` and `height` are required (they reserve the aspect ratio); `alt` is required unless `decorative`.
+ *
+ * @summary Image with reserved aspect ratio.
+ */
 class AgtcImage extends LitElement {
   static properties = {
+    /** Image URL. */
     src:        { type: String },
+    /** Optional WebP source. */
     srcWebp:    { type: String, attribute: 'src-webp' },
+    /** Alternative text, required unless `decorative`. */
     alt:        { type: String },
+    /** Marks the image as decorative (empty alt, hidden from assistive technology). */
     decorative: { type: Boolean },
+    /** Intrinsic width in px (required). */
     width:      { type: Number },
+    /** Intrinsic height in px (required). */
     height:     { type: Number },
+    /** `cover` (default), `contain` or `fill`. */
     fit:        { type: String },
+    /** Loads eagerly with high fetch priority instead of lazily. */
     priority:   { type: Boolean },
+    /** Shows a skeleton while loading. */
     skeleton:   { type: Boolean },
     _loaded:    { type: Boolean, state: true },
     _errored:   { type: Boolean, state: true },

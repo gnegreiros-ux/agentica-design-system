@@ -36,12 +36,33 @@ Registers every `agtc-*` custom element as a side effect.
 ### One component at a time (tree-shaking)
 
 ```js
-import '@agentica-ds/components/agtc-button.js';
+import '@agentica-ds/components/agtc-button';
 ```
 
 ```html
 <agtc-button variant="primary">Save</agtc-button>
 ```
+
+## TypeScript and tooling
+
+The package ships TypeScript declarations and a
+[Custom Elements Manifest](https://github.com/webcomponents/custom-elements-manifest)
+(`custom-elements.json`, referenced by the `customElements` field of `package.json` and
+exported as `@agentica-ds/components/custom-elements.json`). Both are generated at publish
+time from the component source and its JSDoc.
+
+```ts
+import '@agentica-ds/components';
+
+const input = document.createElement('agtc-input'); // typed as the agtc-input element
+input.addEventListener('agtc-change', (e) => e.detail.value); // detail: { value, name }
+```
+
+- Each element is declared in `HTMLElementTagNameMap`, with typed `addEventListener`
+  overloads for its events. The component classes themselves are not exported.
+- Array properties (`options`, `tabs`, `columns`, `rows`, `items`) are typed.
+- Frameworks that need type information for custom elements (Angular without
+  `CUSTOM_ELEMENTS_SCHEMA`, Vue, Lit-based tools, editors) can read the manifest.
 
 ## Components
 

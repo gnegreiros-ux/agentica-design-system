@@ -26,12 +26,24 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 let _uid = 0;
 
+/**
+ * Switch with a clickable label. Not form-associated: read the state from `agtc-change`.
+ *
+ * @summary Switch.
+ * @slot - Label content; falls back to the `label` property.
+ * @fires {CustomEvent<{ checked: boolean; name: string; value: string }>} agtc-change - Fired when the user flips the switch.
+ */
 class AgtcToggle extends LitElement {
   static properties = {
+    /** On state. */
     checked:  { type: Boolean, reflect: true },
+    /** Blocks interaction. */
     disabled: { type: Boolean, reflect: true },
+    /** Name echoed in the `agtc-change` detail. */
     name:     { type: String },
+    /** Value echoed in the `agtc-change` detail. */
     value:    { type: String },
+    /** Label text. */
     label:    { type: String },
   };
 

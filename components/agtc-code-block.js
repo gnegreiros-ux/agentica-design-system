@@ -24,11 +24,21 @@ import { LitElement, html, css } from 'lit';
 //   Details: guidelines/components/code-block.md § UX Patterns Reference
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Block of code with a language indicator and a copy button. The code is provided through the default slot as already escaped HTML.
+ *
+ * @summary Code block with copy button.
+ * @slot - The code, as escaped HTML.
+ */
 class AgtcCodeBlock extends LitElement {
   static properties = {
+    /** Language indicator, for example `html`, `json` or `css`. */
     language:    { type: String },
+    /** Optional header showing a file name. */
     filename:    { type: String },
+    /** Label of the copy button. */
     copyLabel:   { type: String, attribute: 'copy-label' },
+    /** Label announced after copying. */
     copiedLabel: { type: String, attribute: 'copied-label' },
     _copied:     { state: true },
   };

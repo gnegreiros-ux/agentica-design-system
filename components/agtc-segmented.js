@@ -22,11 +22,23 @@ import { LitElement, html, css } from 'lit';
 //   Details: guidelines/components/segmented.md § UX Patterns Reference
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Single-select segmented control with immediate effect, for two to five short options.
+ *
+ * @summary Segmented control.
+ * @fires {CustomEvent<{ value: string }>} change - Fired when the selected segment changes.
+ */
 class AgtcSegmented extends LitElement {
   static properties = {
+    /** Segments: objects with `value`, `label` and optional `icon`, or plain label strings.
+     * @type {Array<string | { value: string, label: string, icon?: string }>}
+     */
     options:    { type: Array },
+    /** Value of the selected segment. */
     value:      { type: String },
+    /** Accessible name of the control. */
     label:      { type: String },
+    /** Gives every segment the same width. */
     equalWidth: { type: Boolean, attribute: 'equal-width' },
   };
 

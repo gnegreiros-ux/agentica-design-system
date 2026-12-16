@@ -33,14 +33,28 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 let _uid = 0;
 
+/**
+ * Checkbox with a clickable label. Not form-associated: read the state from `agtc-change`.
+ *
+ * @summary Checkbox with a label.
+ * @slot - Label content; falls back to the `label` property.
+ * @fires {CustomEvent<{ checked: boolean; name: string; value: string }>} agtc-change - Fired when the user toggles the checkbox.
+ */
 class AgtcCheckbox extends LitElement {
   static properties = {
+    /** Checked state. */
     checked:       { type: Boolean, reflect: true },
+    /** Mixed state. */
     indeterminate: { type: Boolean, reflect: true },
+    /** Blocks interaction. */
     disabled:      { type: Boolean, reflect: true },
+    /** Marks the field as required. */
     required:      { type: Boolean, reflect: true },
+    /** Name echoed in the `agtc-change` detail. */
     name:          { type: String },
+    /** Value echoed in the `agtc-change` detail. */
     value:         { type: String },
+    /** Label text. */
     label:         { type: String },
   };
 

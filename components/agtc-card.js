@@ -22,9 +22,19 @@ import { LitElement, html, css } from 'lit';
 // For a clickable card, place an <a> or <agtc-button> inside.
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Surface that groups content. The `header` and `footer` slots add a separator automatically when they hold content.
+ *
+ * @summary Content card.
+ * @slot - Card body.
+ * @slot header - Header content; adds a bottom separator.
+ * @slot footer - Footer content; adds a top separator.
+ */
 class AgtcCard extends LitElement {
   static properties = {
+    /** `default` (border), `elevated` (shadow) or `flat` (subtle background). */
     variant:     { type: String },
+    /** `none`, `sm`, `md` or `lg`. */
     padding:     { type: String },
     _hasHeader:  { type: Boolean, state: true },
     _hasFooter:  { type: Boolean, state: true },

@@ -24,10 +24,19 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 const GENERIC_TEXT = ['cliquez ici', 'cliquer ici', 'ici', 'click here', 'here', 'lien', 'link', 'en savoir plus', 'read more'];
 
+/**
+ * Link with an underline by default (WCAG 1.4.1) and an optional external indicator.
+ *
+ * @summary Text link.
+ * @slot - Link text.
+ */
 class AgtcLink extends LitElement {
   static properties = {
+    /** Destination URL. */
     href:      { type: String },
+    /** Opens in a new tab and shows an external indicator. */
     external:  { type: Boolean, reflect: true },
+    /** `always` (default), `hover` or `none`. */
     underline: { type: String, reflect: true },
   };
 
