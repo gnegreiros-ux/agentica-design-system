@@ -64,5 +64,8 @@ jobs:
         uses: changesets/action@v1
         with:
           publish: npx changeset publish
+          # The Conventional Commits gate (commit-lint) rejects the action's
+          # default "Version Packages" commit message and so blocks the release PR.
+          commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
