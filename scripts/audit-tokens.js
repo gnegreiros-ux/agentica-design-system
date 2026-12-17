@@ -474,11 +474,16 @@ function main() {
   // shorter-lived (consumed and deleted on release) — a bare issue reference like
   // "#206" matches the hex-color regex (digits 0-9 are all valid hex), which isn't // audit-ignore: issue number, not a color
   // drift, just a token/changeset-id string colliding with the color pattern.
+  // packages/tokens/CHANGELOG.md is the generated output of those changesets (the
+  // Changesets action writes it on the "Version Packages" PR), so it carries the
+  // same issue references and fails the audit on that PR for the same reason.
+  // packages/components/CHANGELOG.md is already covered by GENERATED_PATHS.
   const DOCS_AND_PLUGIN_PATHS = [
     'decisions/',
     'scripts/figma/',
     'docs/',
     '.changeset/',
+    'packages/tokens/CHANGELOG.md',
   ];
   const EXCLUDED_PATHS = [...GENERATED_PATHS, ...DOCS_AND_PLUGIN_PATHS];
   // No substring test on 'dist' here: dist/ directories are already skipped by
