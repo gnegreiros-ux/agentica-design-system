@@ -29,14 +29,30 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 //   Details: guidelines/components/table.md § UX Patterns Reference
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Data table with a caption, optional striping and a sticky header.
+ *
+ * @summary Data table.
+ */
 class AgtcTable extends LitElement {
   static properties = {
+    /** Column definitions: objects with `label` and optional `align` and `width`, or plain label strings.
+     * @type {Array<string | { label: string, align?: string, width?: string }>}
+     */
     columns:       { type: Array },
+    /** Rows: arrays of cell values (positional) or objects keyed by column.
+     * @type {Array<Array<unknown> | Record<string, unknown>>}
+     */
     rows:          { type: Array },
+    /** Accessible caption. */
     caption:       { type: String },
+    /** Hides the caption visually but keeps it for assistive technology. */
     captionHidden: { type: Boolean, attribute: 'caption-hidden' },
+    /** Zebra striping. */
     striped:       { type: Boolean },
+    /** Pins the header row. */
     stickyHeader:  { type: Boolean, attribute: 'sticky-header' },
+    /** `compact` (default) or `comfortable`. */
     density:       { type: String },
   };
 

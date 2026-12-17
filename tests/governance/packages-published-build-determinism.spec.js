@@ -261,4 +261,105 @@ test.describe('C3-09 — published package fidelity (local determinism, no netwo
       rmSync(tmpRoot, { recursive: true, force: true });
     }
   });
+
+  // #314 — the package ships a Custom Elements Manifest and TypeScript declarations. Verified // audit-ignore: issue number, not a color
+  // on the real tarball (`npm pack`), installed in an empty project, with `tsc --strict`.
+  // Lives in this serial describe because it reads packages/components/ right after a rebuild.
+  test('the components tarball ships a manifest and declarations that compile under tsc --strict', () => {
+    rebuildPackages();
+
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'components-types-'));
+    try {
+      const packOut = execFileSync('npm', ['pack', '--json', '--pack-destination', tmpRoot], {
+        cwd: join(ROOT, 'packages', 'components'),
+        encoding: 'utf8',
+      });
+      const [{ filename, files }] = JSON.parse(packOut);
+      const shipped = files.map((f) => f.path);
+
+      expect(shipped, 'custom-elements.json must be in the tarball').toContain('custom-elements.json');
+      expect(shipped).toContain('index.d.ts');
+      const tags = readdirSync(join(ROOT, 'components'))
+        .filter((f) => f.startsWith('agtc-') && f.endsWith('.js') && !f.endsWith('.stories.js'))
+        .map((f) => f.replace(/\.js$/, ''));
+      for (const tag of tags) expect(shipped, `${tag}.d.ts must be in the tarball`).toContain(`${tag}.d.ts`);
+      expect(shipped, 'generator files must not be published').not.toContain('build-metadata.mjs');
+
+      // Empty project: only the unpacked tarball, plus the repo's own `lit` (the peer dependency).
+      const project = join(tmpRoot, 'project');
+      const pkgDir = join(project, 'node_modules', '@agentica-ds', 'components');
+      mkdirSync(pkgDir, { recursive: true });
+      execFileSync('tar', ['-xzf', join(tmpRoot, filename), '-C', pkgDir, '--strip-components=1']);
+      execFileSync('ln', ['-s', join(ROOT, 'node_modules', 'lit'), join(project, 'node_modules', 'lit')]);
+      writeFileSync(join(project, 'package.json'), JSON.stringify({ type: 'module' }));
+
+      const manifest = JSON.parse(readFileSync(join(pkgDir, 'custom-elements.json'), 'utf8'));
+      const described = manifest.modules.flatMap((m) => m.declarations ?? []).filter((d) => d.tagName);
+      expect(described.map((d) => d.tagName).sort(), 'the manifest must describe every component').toEqual(
+        [...tags].sort()
+      );
+      // Every event a component dispatches must be in the manifest. The analyzer misses events built
+      // in a variable before `dispatchEvent` (agtc-banner's `dismiss` was one), so the source is scanned too.
+      for (const d of described) {
+        const source = readFileSync(join(ROOT, 'components', `${d.tagName}.js`), 'utf8');
+        const dispatched = [...source.matchAll(/new (?:Custom)?Event\(\s*'([^']+)'/g)].map((m) => m[1]);
+        const documented = (d.events ?? []).map((e) => e.name);
+        for (const name of dispatched) {
+          expect(documented, `${d.tagName} dispatches "${name}": add a @fires tag so the manifest lists it`).toContain(name);
+        }
+      }
+
+      for (const d of described) {
+        expect(d.description, `${d.tagName} needs a description in the manifest`).toBeTruthy();
+        expect(
+          (d.members ?? []).filter((m) => m.name.startsWith('_')),
+          `${d.tagName} must not expose internal members`
+        ).toEqual([]);
+      }
+
+      const tsc = join(ROOT, 'node_modules', '.bin', 'tsc');
+      const flags = ['--noEmit', '--strict', '--target', 'es2022', '--lib', 'es2022,dom', '--module', 'nodenext', '--moduleResolution', 'nodenext'];
+      function compile(name, source) {
+        const file = join(project, name);
+        writeFileSync(file, source);
+        try {
+          execFileSync(tsc, [...flags, file], { cwd: project, encoding: 'utf8', stdio: 'pipe' });
+          return { ok: true, output: '' };
+        } catch (error) {
+          return { ok: false, output: `${error.stdout ?? ''}${error.stderr ?? ''}` };
+        }
+      }
+
+      const good = compile('good.ts', `
+        import '@agentica-ds/components';
+        import '@agentica-ds/components/agtc-button';
+        const input = document.createElement('agtc-input');
+        input.label = 'Name';
+        input.value = 'Ada';
+        input.addEventListener('agtc-change', (e) => { const v: string = e.detail.value; void v; });
+        const checkbox = document.createElement('agtc-checkbox');
+        checkbox.addEventListener('agtc-change', (e) => { const on: boolean = e.detail.checked; void on; });
+        const segmented = document.createElement('agtc-segmented');
+        segmented.options = [{ value: 'fr', label: 'FR' }, 'EN'];
+        const table = document.createElement('agtc-table');
+        table.rows = [['a', 'b']];
+        table.columns = [{ label: 'A' }, 'B'];
+        const banner = document.createElement('agtc-banner');
+        banner.addEventListener('dismiss', (e) => { e.preventDefault(); });
+      `);
+      expect(good.ok, `valid usage must type-check under --strict:\n${good.output}`).toBe(true);
+
+      const bad = compile('bad.ts', `
+        import '@agentica-ds/components';
+        const input = document.createElement('agtc-input');
+        input.value = 3;
+        input.addEventListener('agtc-change', (e) => e.detail.nope);
+      `);
+      expect(bad.ok, 'wrong property types and unknown event details must be rejected').toBe(false);
+      expect(bad.output, 'value: number must not be assignable to string').toContain("Type 'number' is not assignable to type 'string'");
+      expect(bad.output, 'the event detail must be typed').toContain("Property 'nope' does not exist on type '{ value: string; name: string; }'");
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
 });

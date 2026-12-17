@@ -10,11 +10,20 @@ import { icons } from 'lucide';
 //   Details: guidelines/components/icon.md § UX Patterns Reference
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Lucide icon. Give it a `label` when it carries information, or `decorative` when it does not.
+ *
+ * @summary Lucide icon.
+ */
 class AgtcIcon extends LitElement {
   static properties = {
+    /** Lucide icon name. */
     name:      { type: String },
+    /** `inline`, `control` or `nav`. */
     size:      { type: String },  // 'inline' | 'control' | 'nav'
+    /** Accessible name when the icon carries information. */
     label:     { type: String },
+    /** Hides the icon from assistive technology. */
     decorative:{ type: Boolean }
   };
 

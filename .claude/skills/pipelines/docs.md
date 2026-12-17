@@ -33,6 +33,7 @@
 | `packages/tokens/README.md` / `packages/components/README.md` | Change to a published npm package's API, exports, or usage |
 | `framework-examples/README.md` | Change to the consumer-facing quickstart flow it demonstrates, or a new example app |
 | `components/agtc-*.stories.js` (`parameters.docs.description`) | Component behavior or UX pattern change |
+| `components/agtc-*.js` JSDoc (`@summary`, `@slot`, `@fires` with the `detail` type, a comment per `static properties` entry) | Any change to a component's properties, events, slots or parts — this JSDoc is the source of `custom-elements.json` and the `.d.ts` files published in `@agentica-ds/components` (EXEC-019); a dispatched event without `@fires` fails the governance suite |
 | `components/agtc-*.js` header comment (the "WHY" block) | A non-obvious constraint, workaround, or applied UX pattern changes |
 
 ---

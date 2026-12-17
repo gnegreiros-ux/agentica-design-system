@@ -45,13 +45,27 @@ const SEVERITY_PREFIX = {
   danger:  'Error: ',
 };
 
+/**
+ * Inline message with a semantic variant. Meaning is carried by an icon and a severity prefix announced to screen readers, never by colour alone.
+ *
+ * @summary Inline message banner.
+ * @slot - Message body.
+ * @slot actions - Action buttons or links shown with the message.
+ * @fires {CustomEvent<void>} dismiss - Fired, cancelable, when the close button is used. Calling `preventDefault()` keeps the banner visible; otherwise it is hidden.
+ */
 class AgtcBanner extends LitElement {
   static properties = {
+    /** `neutral`, `brand`, `info`, `success`, `warning` or `danger`. */
     variant:     { type: String },
+    /** Optional title. */
     heading:     { type: String },
+    /** Lucide icon name; overrides the default icon of the variant. */
     icon:        { type: String },
+    /** Hides the icon. */
     noIcon:      { type: Boolean, attribute: 'no-icon' },
+    /** Shows a close button that emits `dismiss`. */
     dismissible: { type: Boolean },
+    /** Live region behaviour for dynamic use: `off`, `polite` (role `status`) or `assertive` (role `alert`). */
     live:        { type: String },
   };
 

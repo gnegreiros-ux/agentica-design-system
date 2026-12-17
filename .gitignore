@@ -8,7 +8,10 @@ packages/tokens/js/
 packages/tokens/tailwind/
 packages/tokens/tokens/
 packages/components/agtc-*.js
+packages/components/agtc-*.d.ts
 packages/components/index.js
+packages/components/index.d.ts
+packages/components/custom-elements.json
 
 *storybook.log
 storybook-static

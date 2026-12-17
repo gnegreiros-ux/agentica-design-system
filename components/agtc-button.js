@@ -31,16 +31,36 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 // Width preserved during loading (.content visibility:hidden, icons included).
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Button with four variants, a loading state and a two-click confirmation for the `critical` variant. Icons come from the `icon` and `icon-suffix` properties or from the `prefix` and `suffix` slots (slots win). An icon-only button needs `label` (WCAG 1.1.1).
+ *
+ * @summary Action button.
+ * @slot - Button label.
+ * @slot prefix - Free content before the label (for example a custom SVG).
+ * @slot suffix - Free content after the label.
+ * @fires {CustomEvent<{ variant: string }>} agtc-click - Fired on every activation, including the confirming click of a `critical` button.
+ * @fires {CustomEvent<void>} agtc-confirm-request - Fired by a `critical` button on its first click, when it asks for confirmation.
+ * @fires {CustomEvent<void>} agtc-confirm - Fired by a `critical` button on its second click, just before `agtc-click`.
+ */
 class AgtcButton extends LitElement {
   static properties = {
+    /** `primary`, `secondary`, `ghost` or `critical`. */
     variant:      { type: String,  reflect: true },
+    /** Blocks interaction. */
     disabled:     { type: Boolean, reflect: true },
+    /** Shows a spinner and keeps the width; announces `loading-label`. */
     loading:      { type: Boolean, reflect: true },
+    /** Square button with an icon only; requires `label`. */
     iconOnly:     { type: Boolean, reflect: true, attribute: 'icon-only' },
+    /** Lucide icon name shown before the label. */
     icon:         { type: String },
+    /** Lucide icon name shown after the label. */
     iconSuffix:   { type: String,  attribute: 'icon-suffix' },
+    /** Native button type (default `button`). */
     type:         { type: String },
+    /** Accessible name, required for an icon-only button. */
     label:        { type: String },
+    /** Accessible text used while `loading` is set (default `Loading…`). */
     loadingLabel: { type: String,  attribute: 'loading-label' },
     _confirming:  { type: Boolean, state: true },
   };

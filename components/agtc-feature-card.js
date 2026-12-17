@@ -30,10 +30,20 @@ import { LitElement, html, css } from 'lit';
 //   card border      → --agtc-semantic-color-border-overlay-dark
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Card that pairs an icon with a short title and description.
+ *
+ * @summary Icon, title and description card.
+ * @slot - Short description.
+ * @slot icon - Icon, an SVG of about 20 by 20 px.
+ */
 class AgtcFeatureCard extends LitElement {
   static properties = {
+    /** Card title (2 to 3 words). */
     heading:      { type: String },
+    /** HTML heading level, 1 to 6 (default 3). */
     headingLevel: { type: Number, attribute: 'heading-level' },
+    /** `default` or `marketing`. */
     variant:      { type: String },
   };
 

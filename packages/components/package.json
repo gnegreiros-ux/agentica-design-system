@@ -1,7 +1,7 @@
 {
   "name": "@agentica-ds/components",
   "version": "1.0.1",
-  "description": "Agentica Lit Web Components — agtc-* elements, one ESM entry point per component plus a barrel export.",
+  "description": "Agentica Lit Web Components — agtc-* elements, one ESM entry point per component plus a barrel export, with TypeScript declarations and a Custom Elements Manifest.",
   "keywords": [
     "web-components",
     "lit",
@@ -28,11 +28,21 @@
     "LICENSE",
     "NOTICE",
     "agtc-*.js",
-    "index.js"
+    "agtc-*.d.ts",
+    "index.js",
+    "index.d.ts",
+    "custom-elements.json"
   ],
   "exports": {
-    ".": "./index.js",
-    "./*": "./*.js",
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./custom-elements.json": "./custom-elements.json",
+    "./*": {
+      "types": "./*.d.ts",
+      "default": "./*.js"
+    },
     "./package.json": "./package.json"
   },
   "peerDependencies": {
@@ -43,5 +53,7 @@
   },
   "scripts": {
     "build": "node build.js"
-  }
+  },
+  "customElements": "custom-elements.json",
+  "types": "./index.d.ts"
 }

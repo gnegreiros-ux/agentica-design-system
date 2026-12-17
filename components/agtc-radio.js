@@ -22,11 +22,22 @@ import { LitElement, html, css } from 'lit';
 //   Details: guidelines/components/radio.md § UX Patterns Reference
 // ────────────────────────────────────────────────────────────────────────────
 
+/**
+ * One option of an `agtc-radio-group`.
+ *
+ * @summary Radio option.
+ * @slot - Label content; falls back to the `label` property.
+ * @fires {CustomEvent<{ value: string }>} agtc-radio-select - Internal event used by the group; prefer `agtc-change` on the group.
+ */
 class AgtcRadio extends LitElement {
   static properties = {
+    /** Selected state, managed by the group. */
     checked:  { type: Boolean, reflect: true },
+    /** Blocks interaction. */
     disabled: { type: Boolean, reflect: true },
+    /** Value of this option. */
     value:    { type: String },
+    /** Label text. */
     label:    { type: String },
   };
 
