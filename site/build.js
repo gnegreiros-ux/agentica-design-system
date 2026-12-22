@@ -8076,6 +8076,7 @@ function buildRobotsAndSitemap(adrs) {
     ['components/segmented.html', 'monthly', '0.7'],
     ['components/tabs.html',      'monthly', '0.7'],
     ['components/icon.html',      'monthly', '0.7'],
+    ['components/image.html',     'monthly', '0.7'],
     ['components/feature-card.html', 'monthly', '0.7'],
     ['components/top-nav.html',   'monthly', '0.7'],
     ['tokens/index.html',         'monthly', '0.8'],
@@ -8621,6 +8622,7 @@ function buildChangelog() {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
         { fr:'Dates de modification du site', en:'Site modification dates', items:[
+          {fr:'La page du composant <code>agtc-image</code>, absente du sitemap, y figure désormais',en:'The <code>agtc-image</code> component page, missing from the sitemap, is now listed'},
           {fr:'Le <code>lastmod</code> du sitemap et le <code>dateModified</code> JSON-LD d\'une page ne changent plus que si son contenu change : auparavant, chaque commit touchant les sources du site datait toutes les pages du jour',en:'A page\'s sitemap <code>lastmod</code> and JSON-LD <code>dateModified</code> now change only when its content changes: before, any commit touching the site sources dated every page that day'},
         ]},
         { fr:'Documentation pour les équipes consommatrices', en:'Consumer documentation', items:[
