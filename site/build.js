@@ -49,11 +49,17 @@ function canonicalUrlFor(fp) {
   if (rel.endsWith('/index.html')) return `${SITE_URL}/${rel.slice(0, -'index.html'.length)}`;
   return `${SITE_URL}/${rel}`;
 }
+// dateModified is stamped after all pages are written (stampDateModified): the
+// content hash behind sitemap lastmod must not depend on the date it decides.
+const DATE_MODIFIED_PLACEHOLDER = '"dateModified":"__DATE_MODIFIED__"';
+const pendingDatePages = new Set();
+const stampDate = (html, date) => html.split(DATE_MODIFIED_PLACEHOLDER).join(`"dateModified":"${date}"`);
 const write = (fp, c) => {
   ensureDir(path.dirname(fp));
   if (fp.endsWith('.html') && c.includes('__CANONICAL_URL__')) {
     c = c.split('__CANONICAL_URL__').join(canonicalUrlFor(fp));
   }
+  if (fp.endsWith('.html') && c.includes(DATE_MODIFIED_PLACEHOLDER)) pendingDatePages.add(fp);
   fs.writeFileSync(fp, c, 'utf8');
 };
 const read  = (fp) => { try { return fs.readFileSync(fp, 'utf8'); } catch { return ''; } };
@@ -3383,7 +3389,7 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
   mainEntityOfPage: '__CANONICAL_URL__',
   headline: stripCodeSpans(pageTitle || `${title} — Agentica`),
   description: 'Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.',
-  dateModified: pageLastmod(BASE_SITEMAP_SOURCES),
+  dateModified: '__DATE_MODIFIED__',
   isPartOf: { '@type': 'WebSite', name: 'Agentica', url: SITE_URL },
   author: {
     '@type': 'Person',
@@ -8090,33 +8096,39 @@ function buildRobotsAndSitemap(adrs) {
   // lastmod = date the page's *rendered content* last changed, tracked in a
   // committed manifest (page → content hash + date). A new date is only
   // written when the hash differs, so rebuilds stay bit-identical (CI
-  // site-freshness) and a change to one page no longer moves all of them —
-  // unlike the old max(git date of build.js, tokens…), shared by every page.
+  // site-freshness) and a change to one page no longer moves all of them.
+  // The hash is taken before dateModified is stamped, then the same date goes
+  // into the page's JSON-LD.
   const manifestPath = path.join(ROOT, 'site', 'sitemap-lastmod.json');
   const manifest = readJson(manifestPath);
   const nextManifest = {};
   const today = new Date().toISOString().split('T')[0];
-  const contentLastmod = (pagePath) => {
-    const rel = pagePath || 'index.html';
-    // audit.html embeds a locale-formatted date whose connector differs between
-    // Node/ICU builds (local vs CI) — hashing it would flip its lastmod on CI.
-    // It is already derived from git (see auditSourcesDate), so keep that.
-    if (rel === 'audit.html') {
-      const date = auditSourcesDate().toISOString().split('T')[0];
-      nextManifest[rel] = { lastmod: date };
-      return date;
-    }
-    const html = read(path.join(DIST, rel));
+  const stampPage = (rel) => {
+    if (nextManifest[rel]) return;
+    const fp = path.join(DIST, rel);
+    const html = read(fp);
     if (!html) throw new Error(`sitemap: ${rel} missing from dist — cannot compute lastmod`);
     const hash = crypto.createHash('sha256').update(html).digest('hex').slice(0, 16);
     const prev = manifest[rel];
     // First time a page is tracked: seed with the git-derived date (no invented history).
     const date = prev && prev.hash === hash ? prev.lastmod
       : prev ? today
-      : pageLastmod(sitemapSources(pagePath, adrs));
+      : pageLastmod(sitemapSources(rel, adrs));
     nextManifest[rel] = { hash, lastmod: date };
-    return date;
+    fs.writeFileSync(fp, stampDate(html, date), 'utf8');
   };
+  const contentLastmod = (pagePath) => {
+    const rel = pagePath || 'index.html';
+    stampPage(rel);
+    return nextManifest[rel].lastmod;
+  };
+  // Sitemap pages first (stable manifest order), then pages outside the sitemap.
+  allPages.forEach(([pagePath]) => contentLastmod(pagePath));
+  [...pendingDatePages]
+    .map(fp => path.relative(DIST, fp).split(path.sep).join('/'))
+    .sort()
+    .forEach(stampPage);
+  pendingDatePages.clear();
 
   const urls = allPages.map(([pagePath, freq, prio]) => {
     const url = pagePath ? `${SITE_URL}/${pagePath}` : SITE_URL;
@@ -8608,6 +8620,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Dates de modification du site', en:'Site modification dates', items:[
+          {fr:'Le <code>lastmod</code> du sitemap et le <code>dateModified</code> JSON-LD d\'une page ne changent plus que si son contenu change : auparavant, chaque commit touchant les sources du site datait toutes les pages du jour',en:'A page\'s sitemap <code>lastmod</code> and JSON-LD <code>dateModified</code> now change only when its content changes: before, any commit touching the site sources dated every page that day'},
+        ]},
         { fr:'Documentation pour les équipes consommatrices', en:'Consumer documentation', items:[
           {fr:'Le chargement des polices Atkinson Hyperlegible, que les paquets ne livrent pas, est documenté sur la page Démarrer et dans les READMEs ; le README racine commence par l\'installation depuis npm',en:'Loading the Atkinson Hyperlegible fonts, which the packages do not ship, is now documented on the Get started page and in the READMEs; the root README starts with the npm install'},
         ]},
@@ -9160,6 +9175,9 @@ function buildAudit() {
     fullWidth: false,
     body,
   }));
+  // Not in the sitemap: its date is the audit date it already displays.
+  fs.writeFileSync(auditFile, stampDate(read(auditFile), auditDate.toISOString().split('T')[0]), 'utf8');
+  pendingDatePages.delete(auditFile);
 }
 
 // ─── MAIN BUILD ─────────────────────────────────────────────────────────────
