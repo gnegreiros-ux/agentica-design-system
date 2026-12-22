@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '26'
 
       - name: Check commit message format
         run: node scripts/check-commit-messages.js "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" --ci
