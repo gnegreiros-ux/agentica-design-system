@@ -1,5 +1,11 @@
 # @agentica-ds/components
 
+## 1.1.1
+
+### Patch Changes
+
+- d32ed84: Document that Atkinson Hyperlegible fonts are not shipped and how to load them.
+
 ## 1.1.0
 
 ### Minor Changes
