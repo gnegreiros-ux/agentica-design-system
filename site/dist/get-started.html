@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/get-started.html#webpage","url":"https://agentica.design/get-started.html","mainEntityOfPage":"https://agentica.design/get-started.html","headline":"Get started with Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-16","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/get-started.html#webpage","url":"https://agentica.design/get-started.html","mainEntityOfPage":"https://agentica.design/get-started.html","headline":"Get started with Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-22","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -127,8 +127,8 @@
       <p class="kicker"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></p>
       <h1><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></h1>
       <p>
-        <span class="lang-fr">Adopter Agentica, c'est consommer des décisions — pas des valeurs. Trois niveaux de tokens, 14 composants, six plateformes de sortie, le tout auditable WCAG 2.2.</span>
-        <span class="lang-en">Adopting Agentica means consuming decisions — not values. Three token levels, 14 components, six output platforms, all WCAG 2.2 auditable.</span>
+        <span class="lang-fr">Adopter Agentica, c'est consommer des décisions — pas des valeurs. Trois niveaux de tokens, 18 composants, six plateformes de sortie, le tout auditable WCAG 2.2.</span>
+        <span class="lang-en">Adopting Agentica means consuming decisions — not values. Three token levels, 18 components, six output platforms, all WCAG 2.2 auditable.</span>
       </p>
       <div class="hero-actions">
         <a href="#steps" class="cta-btn cta-btn-primary"><span class="lang-fr">Voir les 3 étapes ↓</span><span class="lang-en">See the 3 steps ↓</span></a>
@@ -142,16 +142,22 @@
   <div class="shell">
     <p class="kicker"><span class="lang-fr">Démarrage rapide</span><span class="lang-en">Quickstart</span></p>
     <agtc-banner variant="info">
-      <strong><span class="lang-fr">Disponible sur npm (v0.x)</span><span class="lang-en">Available on npm (v0.x)</span></strong>
+      <strong><span class="lang-fr">Disponible sur npm</span><span class="lang-en">Available on npm</span></strong>
       <span>
-        <span class="lang-fr"><code>@agentica-ds/tokens</code> et <code>@agentica-ds/components</code> sont publiés — API encore susceptible d'évoluer avant la 1.0.</span>
-        <span class="lang-en"><code>@agentica-ds/tokens</code> and <code>@agentica-ds/components</code> are published — API may still evolve before 1.0.</span>
+        <span class="lang-fr"><code>@agentica-ds/tokens</code> et <code>@agentica-ds/components</code> sont publiés sur le registre npm public.</span>
+        <span class="lang-en"><code>@agentica-ds/tokens</code> and <code>@agentica-ds/components</code> are published on the public npm registry.</span>
       </span>
     </agtc-banner>
     <div class="quickstart-block">
       <p class="code-label"><span class="lang-fr">Le code complet, sans explication (le détail de chaque étape suit plus bas)</span><span class="lang-en">The full code, no explanation (the detailed walkthrough follows below)</span></p>
-      <pre class="code-block"><code class="lang-bash">npm install @agentica-ds/tokens @agentica-ds/components lit</code></pre>
-      <pre class="code-block"><code class="lang-js">import '@agentica-ds/tokens/css';
+      <pre class="code-block"><code class="lang-bash">npm install @agentica-ds/tokens @agentica-ds/components lit
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono</code></pre>
+      <pre class="code-block"><code class="lang-js">import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';
+
+import '@agentica-ds/tokens/css';
 import '@agentica-ds/components';</code></pre>
       <pre class="code-block"><code class="lang-html">&lt;agtc-button variant="primary"&gt;Save&lt;/agtc-button&gt;</code></pre>
     </div>
@@ -170,7 +176,7 @@ import '@agentica-ds/components';</code></pre>
       </div>
       <div class="info-card">
         <div class="info-card-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg></div>
-        <div class="info-card-title"><span class="lang-fr">14 composants</span><span class="lang-en">14 components</span></div>
+        <div class="info-card-title"><span class="lang-fr">18 composants</span><span class="lang-en">18 components</span></div>
         <div class="info-card-body"><span class="lang-fr">Web Components framework-agnostic (Lit), ou classes CSS. Chaque composant est un contrat, pas une suggestion.</span><span class="lang-en">Framework-agnostic Web Components (Lit), or CSS classes. Each component is a contract, not a suggestion.</span></div>
       </div>
       <div class="info-card">
@@ -196,6 +202,7 @@ import '@agentica-ds/components';</code></pre>
         <span class="lang-en">The packages are published on the public npm registry. <code>lit</code> is a peer dependency of the components.</span>
       </p>
       <pre class="code-block"><code class="lang-bash">npm install @agentica-ds/tokens @agentica-ds/components lit
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
 
 # angular/ios/android outputs aren't published to npm yet — clone the repo
 # and use dist/tokens/{angular,ios,android}/ for those platforms:
@@ -227,6 +234,18 @@ import '@agentica-ds/tokens/css/dark'; /* dark mode support */</code></pre>
               var(--agtc-semantic-space-control-padding-x);
   border-radius: var(--agtc-semantic-radius-control);
 }</code></pre>
+
+      <div class="step-substep" id="fonts">
+        <strong><span class="lang-fr">Charger les polices</span><span class="lang-en">Load the fonts</span></strong>
+        <p>
+          <span class="lang-fr">Les tokens typographiques référencent <strong>Atkinson Hyperlegible</strong> et <strong>Atkinson Hyperlegible Mono</strong>. Les paquets ne livrent pas les fichiers de police : sans eux, le texte s'affiche avec la police système.</span>
+          <span class="lang-en">The typography tokens reference <strong>Atkinson Hyperlegible</strong> and <strong>Atkinson Hyperlegible Mono</strong>. The packages do not ship the font files: without them, text renders in the system font.</span>
+        </p>
+        <pre class="code-block"><code class="lang-js">import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';</code></pre>
+      </div>
 
       <div class="step-substep" id="dark-mode">
         <p class="step-substep-label"><span class="lang-fr">Optionnel</span><span class="lang-en">Optional</span></p>
