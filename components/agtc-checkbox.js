@@ -41,6 +41,8 @@ let _uid = 0;
  * @fires {CustomEvent<{ checked: boolean; name: string; value: string }>} agtc-change - Fired when the user toggles the checkbox.
  */
 class AgtcCheckbox extends LitElement {
+  static formAssociated = true;
+
   static properties = {
     /** Checked state. */
     checked:       { type: Boolean, reflect: true },
@@ -51,7 +53,7 @@ class AgtcCheckbox extends LitElement {
     /** Marks the field as required. */
     required:      { type: Boolean, reflect: true },
     /** Name echoed in the `agtc-change` detail. */
-    name:          { type: String },
+    name:          { type: String, reflect: true },
     /** Value echoed in the `agtc-change` detail. */
     value:         { type: String },
     /** Label text. */
@@ -66,9 +68,46 @@ class AgtcCheckbox extends LitElement {
     this.required      = false;
     this.value         = 'on';
     this._id           = `agtc-checkbox-${++_uid}`;
+    this._formDisabled = false;
+    // Absent in DOM emulations without ElementInternals: the control then works outside forms.
+    this._internals = this.attachInternals?.();
+  }
+
+  requestUpdate(name, ...rest) {
+    super.requestUpdate(name, ...rest);
+    if (name) this._syncForm();
+  }
+
+  firstUpdated() {
+    this._defaultChecked = this.checked;
+  }
+
+  _syncForm() {
+    if (!this._internals) return;
+    this._internals.setFormValue(this.checked ? this.value : null, this.checked ? 'checked' : 'unchecked');
+    const input = this.shadowRoot?.querySelector('input');
+    if (!input) return;
+    input.checked = this.checked;
+    input.required = this.required;
+    if (input.validity.valid) this._internals.setValidity({});
+    else this._internals.setValidity(input.validity, input.validationMessage, input);
+  }
+
+  formResetCallback() {
+    this.checked = this._defaultChecked ?? false;
+  }
+
+  formDisabledCallback(disabled) {
+    this._formDisabled = disabled;
+    this.requestUpdate();
+  }
+
+  formStateRestoreCallback(state) {
+    this.checked = state === 'checked';
   }
 
   updated() {
+    this._syncForm();
     // indeterminate is only expressed via the DOM property, never via an HTML attribute
     const input = this.shadowRoot?.querySelector('input');
     if (input) input.indeterminate = this.indeterminate;
@@ -90,7 +129,7 @@ class AgtcCheckbox extends LitElement {
 
   static styles = css`
     :host { display: inline-block; }
-    :host([disabled]) { pointer-events: none; }
+    :host(:is([disabled], :disabled)) { pointer-events: none; }
 
     .root {
       display: inline-flex;
@@ -100,7 +139,7 @@ class AgtcCheckbox extends LitElement {
       cursor: pointer;
       font-family: inherit;
     }
-    :host([disabled]) .root { cursor: not-allowed; }
+    :host(:is([disabled], :disabled)) .root { cursor: not-allowed; }
 
     /* Native input: accessible (keyboard, AT) but visually hidden */
     .native {
@@ -169,16 +208,16 @@ class AgtcCheckbox extends LitElement {
     .label-text:empty { display: none; }
 
     /* Disabled */
-    :host([disabled]) .box {
+    :host(:is([disabled], :disabled)) .box {
       background: var(--agtc-semantic-color-background-subtle);
       border-color: var(--agtc-semantic-color-border-default);
     }
-    :host([disabled][checked]) .box,
-    :host([disabled][indeterminate]) .box {
+    :host(:is([disabled], :disabled)[checked]) .box,
+    :host(:is([disabled], :disabled)[indeterminate]) .box {
       background: var(--agtc-semantic-color-action-primary-disabled);
       border-color: var(--agtc-semantic-color-action-primary-disabled);
     }
-    :host([disabled]) .label-text {
+    :host(:is([disabled], :disabled)) .label-text {
       color: var(--agtc-semantic-color-text-disabled);
     }
 
@@ -197,7 +236,7 @@ class AgtcCheckbox extends LitElement {
           name="${ifDefined(this.name)}"
           value="${ifDefined(this.value)}"
           .checked="${this.checked}"
-          ?disabled="${this.disabled}"
+          ?disabled="${this.disabled || this._formDisabled}"
           ?required="${this.required}"
           aria-required="${this.required ? 'true' : 'false'}"
           @change="${this._handleChange}"

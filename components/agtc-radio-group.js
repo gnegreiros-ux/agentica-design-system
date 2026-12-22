@@ -21,20 +21,28 @@ import { LitElement, html } from 'lit';
  * @fires {CustomEvent<{ value: string; name: string }>} agtc-change - Fired when the selected radio changes.
  */
 class AgtcRadioGroup extends LitElement {
+  static formAssociated = true;
+
   static properties = {
     /** Name echoed in the `agtc-change` detail. */
-    name:     { type: String },
+    name:     { type: String, reflect: true },
     /** Value of the selected radio. */
     value:    { type: String, reflect: true },
     /** Accessible name of the group. */
     label:    { type: String },
     /** Disables every radio. */
     disabled: { type: Boolean, reflect: true },
+    /** An option must be selected for the surrounding form to be valid. */
+    required: { type: Boolean, reflect: true },
   };
 
   constructor() {
     super();
     this.value = '';
+    this.required = false;
+    this._formDisabled = false;
+    // Absent in DOM emulations without ElementInternals: the control then works outside forms.
+    this._internals = this.attachInternals?.();
     this._onSelect  = this._onSelect.bind(this);
     this._onKeydown = this._onKeydown.bind(this);
   }
@@ -52,8 +60,48 @@ class AgtcRadioGroup extends LitElement {
     super.disconnectedCallback();
   }
 
-  firstUpdated() { this._sync(); }
-  updated() { this._sync(); }
+  requestUpdate(name, ...rest) {
+    super.requestUpdate(name, ...rest);
+    if (name) this._syncForm();
+  }
+
+  firstUpdated() {
+    this._defaultValue = this.value;
+    this._sync();
+  }
+
+  updated() {
+    this._sync();
+    this._syncForm();
+  }
+
+  get _isDisabled() {
+    return this.disabled || this._formDisabled;
+  }
+
+  _syncForm() {
+    if (!this._internals) return;
+    this._internals.setFormValue(this.value || null, this.value || '');
+    const first = this.querySelector('agtc-radio');
+    if (this.required && !this.value && first) {
+      this._internals.setValidity({ valueMissing: true }, 'Please select one of these options.', first);
+    } else {
+      this._internals.setValidity({});
+    }
+  }
+
+  formResetCallback() {
+    this.value = this._defaultValue ?? '';
+  }
+
+  formDisabledCallback(disabled) {
+    this._formDisabled = disabled;
+    this.requestUpdate();
+  }
+
+  formStateRestoreCallback(state) {
+    this.value = state ?? '';
+  }
 
   get _radios() {
     return [...this.querySelectorAll('agtc-radio')];
@@ -62,9 +110,18 @@ class AgtcRadioGroup extends LitElement {
   _sync() {
     const radios = this._radios;
     if (this.label) this.setAttribute('aria-label', this.label);
+    this.setAttribute('aria-required', this.required ? 'true' : 'false');
 
     let anyChecked = false;
     radios.forEach((r) => {
+      // A disabled group disables its options and gives each one back its own state.
+      if (this._isDisabled) {
+        r._ownDisabled ??= r.disabled;
+        r.disabled = true;
+      } else if (r._ownDisabled !== undefined) {
+        r.disabled = r._ownDisabled;
+        r._ownDisabled = undefined;
+      }
       const sel = r.value === this.value && this.value !== '';
       r.checked = sel;
       r.setAttribute('tabindex', sel ? '0' : '-1');
@@ -78,6 +135,7 @@ class AgtcRadioGroup extends LitElement {
   }
 
   _select(value, focus) {
+    if (this._isDisabled) return;
     if (value === this.value) {
       if (focus) this._radios.find((r) => r.value === value)?.focus();
       return;

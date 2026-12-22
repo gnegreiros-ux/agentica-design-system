@@ -31,6 +31,9 @@ control they stand for:
 | Constraint validation | `required`, and for text fields the native type, pattern and length checks, are reported to the form (`checkValidity`, `reportValidity`) |
 | Error display | Unchanged: `invalid` and `error-message` stay controlled by the consumer. Validation never turns a field red by itself |
 
+`agtc-button` is form-associated too, so that `type="submit"` and `type="reset"` act on the
+surrounding form (they had no effect). `preventDefault()` on `agtc-click` cancels it.
+
 `agtc-radio-group` gains a `required` property. `agtc-radio` is only supported inside a
 group. Existing events and properties do not change.
 
@@ -55,7 +58,8 @@ group. Existing events and properties do not change.
 ## Consequences
 
 - A product that already mirrors these values into hidden inputs would submit them twice:
-  the release note must say so.
+  the release note must say so. The same applies to a product that calls
+  `requestSubmit()` itself from an `agtc-click` on a `type="submit"` button.
 - Browser autofill and password managers remain limited by shadow DOM; this decision does
   not change that.
 - Each control needs tests in a real form on Chromium, Firefox and WebKit, an
