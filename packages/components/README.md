@@ -86,6 +86,10 @@ input.addEventListener('agtc-change', (e) => e.detail.value); // detail: { value
 Full component contracts (variants, states, accessibility rules) live in each
 component's guideline document in the source repository's `guidelines/components/`.
 
+## Versioning and support
+
+See the [versioning and support policy](https://github.com/gnegreiros-ux/agentica-design-system/blob/main/VERSIONING.md).
+
 ## License
 
 Apache License 2.0
