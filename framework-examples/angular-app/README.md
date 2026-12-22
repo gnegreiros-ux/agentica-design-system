@@ -7,7 +7,7 @@ same shared tests as every other example; see [`../README.md`](../README.md).
 ```bash
 npm install
 npm start          # ng serve
-npm test           # builds, serves the production build, runs the shared assertions + the forms spike
+npm test           # builds, serves the production build, runs the shared and forms tests
 ```
 
 Needs Node 20.19+ (Angular 21). The CI also runs Angular 22 on Node 24: see
@@ -43,6 +43,17 @@ So only the text input can use Angular's built-in forms as is. The `/forms` page
 `agtc-change` and writes back with `[value]` and `[checked]`: it works, but form validation,
 `dirty`/`touched` and `FormGroup` are not available. Fixing this is the decision tracked in the
 forms ticket (form-associated components, or a `ControlValueAccessor` per component).
+
+### Value accessors (`src/app/agentica-forms.ts`, `/forms-accessors`)
+
+Three small directives connect the controls to `ngModel`, `formControl` and `formControlName`:
+text field, checkbox and toggle, radio group. Import `AGENTICA_FORMS` next to `FormsModule` or
+`ReactiveFormsModule`; no `ngDefaultControl`, no manual binding. Validators, `dirty`, `touched`,
+reset and disabled state work (`tests/forms-accessors.spec.ts`).
+
+- They are not published: copy the file (and `detail.ts`) into the product.
+- With components 1.0.1, a disabled radio group still accepts clicks. Fixed with ADR-111.
+- Invalid state is not shown automatically: bind `[attr.invalid]` or `[invalid]` yourself.
 
 ### Template typing
 
