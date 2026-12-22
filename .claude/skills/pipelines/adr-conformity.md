@@ -45,6 +45,11 @@
 - ✅ Mono font via `var(--agtc-font-mono)`
 - ❌ `font-family: monospace` or `font-family: 'JetBrains Mono'` hardcoded
 
+### ADR-110 — Versioning and support policy (`VERSIONING.md`)
+- ❌ No public token, property, event, slot or part removed or renamed without a deprecation (at least 90 days and one minor release) and a major release
+- ✅ Every change to the public API carries a changeset with the matching bump (patch, minor, major)
+- ✅ A deprecation is marked (`$deprecated` or `@deprecated`) and its changeset names the replacement
+
 ---
 
 ## Partial report (example)
