@@ -1,5 +1,11 @@
 # @agentica-ds/components
 
+## 1.1.2
+
+### Patch Changes
+
+- af07493: Link the versioning and support policy from the package READMEs.
+
 ## 1.1.1
 
 ### Patch Changes
