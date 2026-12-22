@@ -34,13 +34,15 @@ let _uid = 0;
  * @fires {CustomEvent<{ checked: boolean; name: string; value: string }>} agtc-change - Fired when the user flips the switch.
  */
 class AgtcToggle extends LitElement {
+  static formAssociated = true;
+
   static properties = {
     /** On state. */
     checked:  { type: Boolean, reflect: true },
     /** Blocks interaction. */
     disabled: { type: Boolean, reflect: true },
     /** Name echoed in the `agtc-change` detail. */
-    name:     { type: String },
+    name:     { type: String, reflect: true },
     /** Value echoed in the `agtc-change` detail. */
     value:    { type: String },
     /** Label text. */
@@ -53,9 +55,40 @@ class AgtcToggle extends LitElement {
     this.disabled = false;
     this.value    = 'on';
     this._id      = `agtc-toggle-${++_uid}`;
+    this._formDisabled = false;
+    // Absent in DOM emulations without ElementInternals: the control then works outside forms.
+    this._internals = this.attachInternals?.();
+  }
+
+  requestUpdate(name, ...rest) {
+    super.requestUpdate(name, ...rest);
+    if (name) this._syncForm();
+  }
+
+  firstUpdated() {
+    this._defaultChecked = this.checked;
+  }
+
+  _syncForm() {
+    if (!this._internals) return;
+    this._internals.setFormValue(this.checked ? this.value : null, this.checked ? 'checked' : 'unchecked');
+  }
+
+  formResetCallback() {
+    this.checked = this._defaultChecked ?? false;
+  }
+
+  formDisabledCallback(disabled) {
+    this._formDisabled = disabled;
+    this.requestUpdate();
+  }
+
+  formStateRestoreCallback(state) {
+    this.checked = state === 'checked';
   }
 
   updated() {
+    this._syncForm();
     if (!this.label && !this.textContent.trim()) {
       console.warn('[agtc-toggle] missing label — provide label="…" or slotted text (WCAG 4.1.2).');
     }
@@ -72,7 +105,7 @@ class AgtcToggle extends LitElement {
 
   static styles = css`
     :host { display: inline-block; }
-    :host([disabled]) { pointer-events: none; }
+    :host(:is([disabled], :disabled)) { pointer-events: none; }
 
     .root {
       display: inline-flex;
@@ -82,7 +115,7 @@ class AgtcToggle extends LitElement {
       cursor: pointer;
       font-family: inherit;
     }
-    :host([disabled]) .root { cursor: not-allowed; }
+    :host(:is([disabled], :disabled)) .root { cursor: not-allowed; }
 
     .native {
       position: absolute;
@@ -139,8 +172,8 @@ class AgtcToggle extends LitElement {
        than opacity: opacity blends with whatever sits behind the track (page,
        card, modal), so its effective color — and contrast against the knob —
        drifts by context; a token stays fixed per theme. */
-    :host([disabled]) .track { background: var(--agtc-semantic-color-action-primary-disabled); }
-    :host([disabled]) .label-text { color: var(--agtc-semantic-color-text-disabled); }
+    :host(:is([disabled], :disabled)) .track { background: var(--agtc-semantic-color-action-primary-disabled); }
+    :host(:is([disabled], :disabled)) .label-text { color: var(--agtc-semantic-color-text-disabled); }
 
     @media (prefers-reduced-motion: reduce) {
       .track, .knob { transition: none; }
@@ -158,7 +191,7 @@ class AgtcToggle extends LitElement {
           name="${ifDefined(this.name)}"
           value="${ifDefined(this.value)}"
           .checked="${this.checked}"
-          ?disabled="${this.disabled}"
+          ?disabled="${this.disabled || this._formDisabled}"
           @change="${this._handleChange}"
         />
         <span class="track" aria-hidden="true"><span class="knob"></span></span>

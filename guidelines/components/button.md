@@ -95,6 +95,14 @@ fall back to generic semantic tokens — this is expected, not a bug.
 
 ---
 
+## Forms (ADR-111)
+
+- `type="submit"` submits the surrounding `<form>` and `type="reset"` resets it.
+- Calling `preventDefault()` on `agtc-click` cancels the submission or reset.
+- With `variant="critical"`, the form is only submitted on the confirming click.
+
+---
+
 ## Anti-patterns
 
 | Avoid | Reason |
