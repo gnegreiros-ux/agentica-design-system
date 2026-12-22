@@ -20,4 +20,10 @@ test.describe('Home — visual regressions', () => {
       clip: { x: 0, y: 0, width: 1440, height: 900 },
     });
   });
+
+  test('mobile 375px — dark', async ({ page }) => {
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await page.setViewportSize({ width: 375, height: 812 });
+    await expect(page).toHaveScreenshot('home-mobile-dark.png', { fullPage: true });
+  });
 });
