@@ -59,6 +59,25 @@ The raw DTCG JSON (`primitives.json`, `semantic.json`, `semantic.dark.json`,
 audit scripts). It is **not** the primary interface for consuming teams — use the
 compiled CSS/JS/Tailwind exports above instead.
 
+## Fonts
+
+The typography tokens reference **Atkinson Hyperlegible** and **Atkinson Hyperlegible
+Mono**. The package does not ship the font files: without them, text falls back to the
+system font. Install and import them in your app:
+
+```bash
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
+```
+
+```js
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';
+```
+
+Only the 400 and 700 weights exist.
+
 ## Token levels
 
 | Level | Role |

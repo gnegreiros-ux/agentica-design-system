@@ -22,112 +22,79 @@ Strategic decisions, exceptions, and values belong to the teams.
 
 ---
 
-## Kit structure
+## Use Agentica in your product
+
+Agentica is published on npm as two packages: design tokens and Lit Web Components
+(`agtc-*`) that work in any framework.
+
+```bash
+npm install @agentica-ds/tokens @agentica-ds/components lit
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
+```
+
+```js
+// Fonts: the tokens reference them, the packages do not ship them
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';
+
+import '@agentica-ds/tokens/css';
+import '@agentica-ds/tokens/css/dark'; // optional, enabled by [data-theme="dark"]
+import '@agentica-ds/components';
+```
+
+```html
+<agtc-button variant="primary">Save</agtc-button>
+```
+
+- Step-by-step guide: [Get started](https://agentica.design/get-started.html)
+- Ready-to-copy apps (Vite, Angular): [`framework-examples/`](framework-examples/README.md)
+- Package references: [tokens](packages/tokens/README.md) · [components](packages/components/README.md)
+
+**Known limitation:** the components are not form-associated yet. A native `<form>`
+(and Angular `ngModel` or reactive forms) does not see their values; read them from
+component events ([issue 315](https://github.com/gnegreiros-ux/agentica-design-system/issues/315)).
+
+---
+
+## Repository structure
 
 ```
 agentica-design-system/
-│
-├── README.md                          ← you are here
-├── DESIGN.md                          ← portable brand contract
-├── AGENTS.md                          ← AI agent router (single source of truth for governance)
-├── CLAUDE.md                          ← thin adapter — imports AGENTS.md, Claude Code specifics only
-├── GEMINI.md                          ← thin adapter — imports AGENTS.md, Gemini CLI specifics only
-├── How-to-designers.md                ← design system team guide (designers)
-├── How-to-devs.md                     ← design system team guide (developers)
-│
-├── tokens/
-│   ├── primitives.json                ← layer 1 — raw values
-│   ├── semantic.json                  ← layer 2 — UX intentions
-│   └── component.json                 ← layer 3 — UI contracts
-│
-├── style-dictionary/
-│   └── config.json                    ← CSS, JS, iOS, Android compilation
-│
-├── scripts/
-│   └── audit-tokens.js                ← drift audit: orphans, ghosts, hardcoded values
-│
-├── .eslintrc-ds.json                  ← anti-AI-drift lint (hex, arbitrary values)
-│
-├── governance/                        ← agent-agnostic — read natively by any AI tool
-│   ├── rules/                         ← project constraints and conventions
-│   │   ├── project-overview.md
-│   │   ├── tokens-system.md
-│   │   ├── development.md
-│   │   ├── code-style.md
-│   │   ├── git-workflow.md
-│   │   └── components/button.md
-│   ├── instructions/
-│   │   ├── codebase-context.md        ← full technical context
-│   │   └── session-spec.md            ← condensed spec reloaded every AI session
-│   ├── ai-skills-reference.md         ← what .claude/skills/ automates, ported vs. still to reproduce
-│   └── tool-parity/                   ← per-tool sign-off: what's replaced, what's accepted absent
-│
-├── .claude/
-│   └── skills/                        ← Claude Code-native implementation (source of truth)
-│       ├── ai-component-metadata/SKILL.md
-│       ├── ai-ds-composer/SKILL.md
-│       └── codebase-index/SKILL.md
-│
-├── .agents/
-│   └── skills/                        ← open Agent Skills format — Codex CLI + GitHub Copilot
-│       └── ai-component-metadata/SKILL.md   load these automatically, no setup
-│
-├── .gemini/
-│   ├── settings.json                  ← Gemini CLI hooks (real ADR/UX-pattern reminders)
-│   └── hooks/*.js
-│
-├── components/
-│   └── ds-icon.js                     ← icon Web Component (Lucide)
-│
-└── guidelines/
-    ├── overview.md
-    ├── foundations/
-    │   ├── color.md
-    │   ├── typography.md              ← Atkinson Hyperlegible (accessibility)
-    │   └── spacing.md                 ← 4px grid
-    └── components/
-        ├── overview.md
-        ├── button.md                  ← full contract (reference example)
-        └── icon.md                    ← ds-icon contract (Lucide)
+├── DESIGN.md              ← portable brand contract
+├── AGENTS.md              ← AI agent router (single source of truth for governance)
+├── CLAUDE.md, GEMINI.md   ← thin adapters that import AGENTS.md
+├── How-to-designers.md    ← design system team guide (designers)
+├── How-to-devs.md         ← design system team guide (developers)
+├── tokens/                ← primitive, semantic and component tokens (DTCG JSON)
+├── components/            ← Lit Web Components (source) and their stories
+├── packages/              ← what is published to npm
+├── framework-examples/    ← apps that consume the published packages
+├── guidelines/            ← foundations and component contracts
+├── decisions/             ← architectural decision records (ADR)
+├── governance/            ← rules and instructions, readable by any AI tool
+├── style-dictionary/      ← token compilation
+├── scripts/               ← audits and checks
+├── tests/                 ← Playwright and governance tests
+├── site/                  ← documentation site (agentica.design)
+├── .claude/skills/        ← Claude Code skills (source of truth)
+└── .agents/, .gemini/     ← ports for Codex, Copilot and Gemini CLI
 ```
 
 ---
 
-## Quick start
+## Work on the design system
 
-### 1. Customize
-Replace the placeholders in `DESIGN.md` and `governance/rules/project-overview.md`:
-- `[SYSTEM_NAME]`
-- `[ORGANIZATION_NAME]`
-- `[OWNER_NAME]`
-
-### 2. Install dependencies
 ```bash
-npm install style-dictionary
-npm install --save-dev eslint eslint-plugin-tailwindcss
+npm install
+npm run tokens         # compile the tokens (CSS, JS, Tailwind, Angular, iOS, Android)
+npm run storybook      # component workshop
+node site/build.js     # documentation site
+npm test               # smoke, language, contracts, tokens and accessibility checks
 ```
 
-### 3. Compile the tokens
-```bash
-npx style-dictionary build --config style-dictionary/config.json
-# → dist/css/   CSS variables
-# → dist/js/    ES6 modules
-# → dist/ios/   Swift
-# → dist/android/ XML
-```
-
-### 4. Enable linting
-```bash
-# Extend your existing ESLint config:
-# { "extends": ["./.eslintrc-ds.json"] }
-```
-
-### 5. Run the audit
-```bash
-node scripts/audit-tokens.js              # console report
-node scripts/audit-tokens.js --fix-report # + audit-report.json
-node scripts/audit-tokens.js --ci         # CI/CD mode — exit 1 on violations
-```
+The full workflow is in [How-to-devs.md](How-to-devs.md).
 
 ---
 
@@ -144,24 +111,9 @@ Always go through the semantic layer.
 
 ---
 
-## What this kit is not
-
-- ❌ A ready-to-use component library
-- ❌ A replacement for Figma or Storybook
-- ❌ A standalone tool — it requires a team that maintains the contracts
-
-## What this kit is
-
-- ✅ An architectural foundation for an agentic system
-- ✅ A template for formalized governance
-- ✅ A contract readable by both humans and AI agents
-- ✅ A starting point to adapt to your organization
-
----
-
 ## Credits
 
-This kit was designed and developed by **Guilherme Negreiros**, drawing on the work and teachings of the following people and resources:
+Agentica was designed and developed by **Guilherme Negreiros**, drawing on the work and teachings of the following people and resources:
 
 - *The Design System Guide* — Romina Kavcic
 - *Into Design Systems* — AI Design Systems Conference 2026

@@ -151,3 +151,14 @@ npm install @fontsource/atkinson-hyperlegible
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 ```
+
+Code and token values use the monospace companion:
+
+```bash
+npm install @fontsource/atkinson-hyperlegible-mono
+```
+
+```javascript
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';
+```
