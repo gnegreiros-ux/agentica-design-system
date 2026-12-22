@@ -119,6 +119,10 @@
     "hash": "a65b1315041e1f63",
     "lastmod": "2026-12-22"
   },
+  "components/image.html": {
+    "hash": "d3f6f5d57f8d6fed",
+    "lastmod": "2026-12-22"
+  },
   "components/feature-card.html": {
     "hash": "d98037f4d8917ff4",
     "lastmod": "2026-12-22"
@@ -144,7 +148,7 @@
     "lastmod": "2026-12-22"
   },
   "changelog.html": {
-    "hash": "8b7c3019fb5626c7",
+    "hash": "df9d7dec391b0c58",
     "lastmod": "2026-12-22"
   },
   "decisions/adr-001.html": {
@@ -637,10 +641,6 @@
   },
   "ai-brief.html": {
     "hash": "6a4290fd84d966a2",
-    "lastmod": "2026-12-22"
-  },
-  "components/image.html": {
-    "hash": "d3f6f5d57f8d6fed",
     "lastmod": "2026-12-22"
   }
 }
