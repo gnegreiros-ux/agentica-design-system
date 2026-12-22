@@ -8621,6 +8621,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Politique de version et de support', en:'Versioning and support policy', items:[
+          {fr:'<code>VERSIONING.md</code> définit l\'API publique des deux paquets, la dépréciation (au moins 90 jours) et ce qui est pris en charge (ADR-110)',en:'<code>VERSIONING.md</code> defines the public API of both packages, deprecation (at least 90 days) and what is supported (ADR-110)'},
+        ]},
         { fr:'Dates de modification du site', en:'Site modification dates', items:[
           {fr:'La page du composant <code>agtc-image</code>, absente du sitemap, y figure désormais',en:'The <code>agtc-image</code> component page, missing from the sitemap, is now listed'},
           {fr:'Le <code>lastmod</code> du sitemap et le <code>dateModified</code> JSON-LD d\'une page ne changent plus que si son contenu change : auparavant, chaque commit touchant les sources du site datait toutes les pages du jour',en:'A page\'s sitemap <code>lastmod</code> and JSON-LD <code>dateModified</code> now change only when its content changes: before, any commit touching the site sources dated every page that day'},

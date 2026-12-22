@@ -51,6 +51,7 @@ import '@agentica-ds/components';
 - Step-by-step guide: [Get started](https://agentica.design/get-started.html)
 - Ready-to-copy apps (Vite, Angular): [`framework-examples/`](framework-examples/README.md)
 - Package references: [tokens](packages/tokens/README.md) · [components](packages/components/README.md)
+- [Versioning and support policy](VERSIONING.md)
 
 **Known limitation:** the components are not form-associated yet. A native `<form>`
 (and Angular `ngModel` or reactive forms) does not see their values; read them from

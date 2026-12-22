@@ -90,6 +90,10 @@ Only the 400 and 700 weights exist.
 these CSS custom properties by DOM inheritance, not by JS import. Load
 `@agentica-ds/tokens/css` before mounting `agtc-*` components.
 
+## Versioning and support
+
+See the [versioning and support policy](https://github.com/gnegreiros-ux/agentica-design-system/blob/main/VERSIONING.md).
+
 ## License
 
 Apache License 2.0
