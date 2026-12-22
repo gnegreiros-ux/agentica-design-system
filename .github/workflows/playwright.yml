@@ -67,7 +67,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '26'
           cache: npm
 
       - name: Install dependencies
@@ -149,7 +149,7 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '26'
 
       - name: Install @playwright/test (for merge-reports)
         run: npm install --no-save @playwright/test
@@ -239,7 +239,7 @@ jobs:
       - uses: actions/setup-node@v5
         if: steps.changes.outputs.gate == 'true'
         with:
-          node-version: '20'
+          node-version: '26'
           cache: npm
 
       - name: Install dependencies
