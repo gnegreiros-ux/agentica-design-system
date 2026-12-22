@@ -72,6 +72,7 @@ governance/instructions/verification-standards.md ← how to verify and report y
 governance/instructions/session-spec.md      ← condensed spec for this session
 governance/ai-skills-reference.md            ← for non-Claude tools: what .claude/skills/ automates and how to reproduce it
 tokens/semantic.json                         ← source of truth for UX intentions
+VERSIONING.md                                ← public API, deprecation and support (ADR-110) — before changing a token name or a component contract
 decisions/                                   ← why decisions were made (ADRs)
 ```
 

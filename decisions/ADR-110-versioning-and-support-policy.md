@@ -1,7 +1,7 @@
 # ADR-110 — Versioning and support policy for the published packages
 
 > **Date:** 2026-12-22
-> **Status:** 🟡 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** governance
 > **Logical path:** decisions/ADR-110-versioning-and-support-policy.md
