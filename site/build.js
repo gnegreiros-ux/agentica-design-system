@@ -8621,6 +8621,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Formulaires', en:'Forms', items:[
+          {fr:'Décision proposée (ADR-111) : les champs de formulaire <code>agtc-*</code> participeront aux <code>&lt;form&gt;</code> natifs ; aucun composant n\'est encore modifié',en:'Proposed decision (ADR-111): the <code>agtc-*</code> form controls will take part in native <code>&lt;form&gt;</code> elements; no component has changed yet'},
+        ]},
         { fr:'Politique de version et de support', en:'Versioning and support policy', items:[
           {fr:'<code>VERSIONING.md</code> définit l\'API publique des deux paquets, la dépréciation (au moins 90 jours) et ce qui est pris en charge (ADR-110)',en:'<code>VERSIONING.md</code> defines the public API of both packages, deprecation (at least 90 days) and what is supported (ADR-110)'},
         ]},

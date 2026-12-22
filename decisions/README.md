@@ -172,6 +172,7 @@ decisions that were already settled.
 | [ADR-108](ADR-108-design-systems-benchmark-registry.md) | New `design-systems-benchmark.md` registry (NYSDS, Material, Web Awesome, USWDS, GOV.UK, Carbon, Atlassian, Spectrum, Polaris) for structural precedent (tokens, API, a11y); consulted inside the existing `ux-pattern-review` skill/`ux-patterns` pipeline via a new structural trigger matrix, not a parallel flow | 2026-12-11 | ✅ Active |
 | [ADR-109](ADR-109-agentica-owns-its-foundation.md) | Agentica owns its foundation: the 4 non-negotiable rules move from the builder's `GOVERNANCE.md` to `governance/rules/foundation.md`; the builder leaves this repository for `agentica-builder` | 2026-12-13 | ✅ Active |
 | [ADR-110](ADR-110-versioning-and-support-policy.md) | Versioning and support policy for the published packages (`VERSIONING.md`): SemVer, public API, 90-day deprecation, latest major only | 2026-12-22 | ✅ Active |
+| [ADR-111](ADR-111-form-associated-components.md) | `agtc-input`, `agtc-checkbox`, `agtc-toggle` and `agtc-radio-group` become form-associated custom elements; `agtc-segmented` excluded | 2026-12-22 | 🟡 Proposed |
 
 ---
 
