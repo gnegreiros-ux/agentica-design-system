@@ -8183,10 +8183,16 @@ function buildGetStarted() {
   const REPO = 'https://github.com/gnegreiros-ux/agentica-design-system';
 
   const installCode = esc(`npm install @agentica-ds/tokens @agentica-ds/components lit
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
 
 # angular/ios/android outputs aren't published to npm yet — clone the repo
 # and use dist/tokens/{angular,ios,android}/ for those platforms:
 # git clone ${REPO}.git`);
+
+  const fontCode = esc(`import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';`);
 
   const cssCode = esc(`/* Bundler (Vite, Webpack, esbuild…) */
 import '@agentica-ds/tokens/css';
@@ -8321,8 +8327,8 @@ useEffect(() => {
       <p class="kicker"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></p>
       <h1><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></h1>
       <p>
-        <span class="lang-fr">Adopter Agentica, c'est consommer des décisions — pas des valeurs. Trois niveaux de tokens, 14 composants, six plateformes de sortie, le tout auditable WCAG 2.2.</span>
-        <span class="lang-en">Adopting Agentica means consuming decisions — not values. Three token levels, 14 components, six output platforms, all WCAG 2.2 auditable.</span>
+        <span class="lang-fr">Adopter Agentica, c'est consommer des décisions — pas des valeurs. Trois niveaux de tokens, 18 composants, six plateformes de sortie, le tout auditable WCAG 2.2.</span>
+        <span class="lang-en">Adopting Agentica means consuming decisions — not values. Three token levels, 18 components, six output platforms, all WCAG 2.2 auditable.</span>
       </p>
       <div class="hero-actions">
         <a href="#steps" class="cta-btn cta-btn-primary"><span class="lang-fr">Voir les 3 étapes ↓</span><span class="lang-en">See the 3 steps ↓</span></a>
@@ -8336,16 +8342,18 @@ useEffect(() => {
   <div class="shell">
     <p class="kicker"><span class="lang-fr">Démarrage rapide</span><span class="lang-en">Quickstart</span></p>
     <agtc-banner variant="info">
-      <strong><span class="lang-fr">Disponible sur npm (v0.x)</span><span class="lang-en">Available on npm (v0.x)</span></strong>
+      <strong><span class="lang-fr">Disponible sur npm</span><span class="lang-en">Available on npm</span></strong>
       <span>
-        <span class="lang-fr"><code>@agentica-ds/tokens</code> et <code>@agentica-ds/components</code> sont publiés — API encore susceptible d'évoluer avant la 1.0.</span>
-        <span class="lang-en"><code>@agentica-ds/tokens</code> and <code>@agentica-ds/components</code> are published — API may still evolve before 1.0.</span>
+        <span class="lang-fr"><code>@agentica-ds/tokens</code> et <code>@agentica-ds/components</code> sont publiés sur le registre npm public.</span>
+        <span class="lang-en"><code>@agentica-ds/tokens</code> and <code>@agentica-ds/components</code> are published on the public npm registry.</span>
       </span>
     </agtc-banner>
     <div class="quickstart-block">
       <p class="code-label"><span class="lang-fr">Le code complet, sans explication (le détail de chaque étape suit plus bas)</span><span class="lang-en">The full code, no explanation (the detailed walkthrough follows below)</span></p>
-      <pre class="code-block"><code class="lang-bash">${esc('npm install @agentica-ds/tokens @agentica-ds/components lit')}</code></pre>
-      <pre class="code-block"><code class="lang-js">${esc(`import '@agentica-ds/tokens/css';
+      <pre class="code-block"><code class="lang-bash">${esc('npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono')}</code></pre>
+      <pre class="code-block"><code class="lang-js">${fontCode}
+${esc(`
+import '@agentica-ds/tokens/css';
 import '@agentica-ds/components';`)}</code></pre>
       <pre class="code-block"><code class="lang-html">${esc('<agtc-button variant="primary">Save</agtc-button>')}</code></pre>
     </div>
@@ -8364,7 +8372,7 @@ import '@agentica-ds/components';`)}</code></pre>
       </div>
       <div class="info-card">
         <div class="info-card-icon">${icon('component', 20)}</div>
-        <div class="info-card-title"><span class="lang-fr">14 composants</span><span class="lang-en">14 components</span></div>
+        <div class="info-card-title"><span class="lang-fr">18 composants</span><span class="lang-en">18 components</span></div>
         <div class="info-card-body"><span class="lang-fr">Web Components framework-agnostic (Lit), ou classes CSS. Chaque composant est un contrat, pas une suggestion.</span><span class="lang-en">Framework-agnostic Web Components (Lit), or CSS classes. Each component is a contract, not a suggestion.</span></div>
       </div>
       <div class="info-card">
@@ -8406,6 +8414,15 @@ import '@agentica-ds/components';`)}</code></pre>
       <pre class="code-block"><code class="lang-html">${cssHtmlCode}</code></pre>
       <p class="code-label"><span class="lang-fr">Puis, dans les deux cas — utilisation par intention</span><span class="lang-en">Then, either way — usage by intent</span></p>
       <pre class="code-block"><code class="lang-css">${cssUseCode}</code></pre>
+
+      <div class="step-substep" id="fonts">
+        <strong><span class="lang-fr">Charger les polices</span><span class="lang-en">Load the fonts</span></strong>
+        <p>
+          <span class="lang-fr">Les tokens typographiques référencent <strong>Atkinson Hyperlegible</strong> et <strong>Atkinson Hyperlegible Mono</strong>. Les paquets ne livrent pas les fichiers de police : sans eux, le texte s'affiche avec la police système.</span>
+          <span class="lang-en">The typography tokens reference <strong>Atkinson Hyperlegible</strong> and <strong>Atkinson Hyperlegible Mono</strong>. The packages do not ship the font files: without them, text renders in the system font.</span>
+        </p>
+        <pre class="code-block"><code class="lang-js">${fontCode}</code></pre>
+      </div>
 
       <div class="step-substep" id="dark-mode">
         <p class="step-substep-label"><span class="lang-fr">Optionnel</span><span class="lang-en">Optional</span></p>
@@ -8591,6 +8608,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Documentation pour les équipes consommatrices', en:'Consumer documentation', items:[
+          {fr:'Le chargement des polices Atkinson Hyperlegible, que les paquets ne livrent pas, est documenté sur la page Démarrer et dans les READMEs ; le README racine commence par l\'installation depuis npm',en:'Loading the Atkinson Hyperlegible fonts, which the packages do not ship, is now documented on the Get started page and in the READMEs; the root README starts with the npm install'},
+        ]},
         { fr:'Paquet components — manifeste et types', en:'Components package — manifest and types', items:[
           {fr:'<code>@agentica-ds/components</code> publie désormais <code>custom-elements.json</code> (Custom Elements Manifest : attributs, propriétés, événements avec le type de leur <code>detail</code>, slots, CSS parts) et des déclarations TypeScript : chaque élément <code>agtc-*</code> est typé dans <code>HTMLElementTagNameMap</code>, avec des surcharges <code>addEventListener</code> typées par élément. Le manifeste est généré à la publication par <code>@custom-elements-manifest/analyzer</code> à partir du JSDoc ajouté aux 18 composants (descriptions seulement, aucun changement de comportement), jamais committé ; les déclarations en sont dérivées, donc elles ne divergent pas. Un test de gouvernance installe le tarball dans un projet vide et le compile sous <code>tsc --strict</code>',en:'<code>@agentica-ds/components</code> now publishes <code>custom-elements.json</code> (Custom Elements Manifest: attributes, properties, events with their <code>detail</code> type, slots, CSS parts) and TypeScript declarations: every <code>agtc-*</code> element is typed in <code>HTMLElementTagNameMap</code>, with per-element typed <code>addEventListener</code> overloads. The manifest is generated at publish time by <code>@custom-elements-manifest/analyzer</code> from JSDoc added to the 18 components (descriptions only, no behaviour change) and never committed; the declarations are derived from it, so they cannot diverge. A governance test installs the tarball in an empty project and compiles it under <code>tsc --strict</code>'},
           {fr:'README du paquet corrigé : l\'import par composant s\'écrit sans extension (<code>@agentica-ds/components/agtc-button</code>) ; la forme <code>agtc-button.js</code> documentée ne se résolvait pas à travers les <code>exports</code>',en:'Package README fixed: per-component imports are extension-less (<code>@agentica-ds/components/agtc-button</code>); the documented <code>agtc-button.js</code> form did not resolve through the package <code>exports</code>'},

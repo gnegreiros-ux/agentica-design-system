@@ -23,6 +23,10 @@ Load [`@agentica-ds/tokens`](https://www.npmjs.com/package/@agentica-ds/tokens)'
 compiled CSS before mounting these components — they consume `--agtc-*` custom
 properties by DOM inheritance, not by JS import.
 
+The fonts are not shipped either: see
+[Fonts](https://github.com/gnegreiros-ux/agentica-design-system/blob/main/packages/tokens/README.md#fonts)
+in the tokens package.
+
 ## Usage
 
 ### Everything at once (barrel)
