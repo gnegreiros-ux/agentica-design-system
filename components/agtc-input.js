@@ -52,11 +52,13 @@ let _uid = 0;
  * @fires {CustomEvent<{ value: string; name: string }>} agtc-change - Fired when the field loses focus.
  */
 class AgtcInput extends LitElement {
+  static formAssociated = true;
+
   static properties = {
     /** `text`, `email`, `password`, `number`, `search`, `tel` or `url`. */
     type:         { type: String },
     /** Name echoed in the event detail. */
-    name:         { type: String },
+    name:         { type: String, reflect: true },
     /** Current value. */
     value:        { type: String },
     /** Visible label (required). */
@@ -101,9 +103,52 @@ class AgtcInput extends LitElement {
     this._id          = `agtc-input-${++_uid}`;
     this._helperId    = `${this._id}-helper`;
     this._errorId     = `${this._id}-error`;
+    this._formDisabled = false;
+    // Absent in DOM emulations without ElementInternals: the control then works outside forms.
+    this._internals = this.attachInternals?.();
+  }
+
+  requestUpdate(name, ...rest) {
+    super.requestUpdate(name, ...rest);
+    if (name) this._syncForm();
+  }
+
+  firstUpdated() {
+    this._defaultValue = this.value ?? '';
+  }
+
+  _syncForm() {
+    if (!this._internals) return;
+    this._internals.setFormValue(this.value ?? '');
+    const input = this.shadowRoot?.querySelector('input');
+    if (!input) return;
+    if (input.value !== (this.value ?? '')) input.value = this.value ?? '';
+    input.required = this.required;
+    if (input.validity.valid) this._internals.setValidity({});
+    else this._internals.setValidity(input.validity, input.validationMessage, input);
+  }
+
+  formResetCallback() {
+    this.value = this._defaultValue ?? '';
+  }
+
+  formDisabledCallback(disabled) {
+    this._formDisabled = disabled;
+    this.requestUpdate();
+  }
+
+  formStateRestoreCallback(state) {
+    this.value = state ?? '';
+  }
+
+  // Implicit submission: the native input is in shadow DOM and has no form owner.
+  _handleKeydown(e) {
+    if (e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
+    this._internals?.form?.requestSubmit();
   }
 
   updated() {
+    this._syncForm();
     if (!this.label) {
       console.warn('[agtc-input] missing label — inaccessible (WCAG 1.3.1). Always provide label="Field description".');
     }
@@ -145,7 +190,7 @@ class AgtcInput extends LitElement {
     :host {
       display: block;
     }
-    :host([disabled]) {
+    :host(:is([disabled], :disabled)) {
       pointer-events: none;
     }
 
@@ -206,7 +251,7 @@ class AgtcInput extends LitElement {
       outline-color: var(--agtc-component-input-default-border-error);
     }
 
-    :host([disabled]) .control {
+    :host(:is([disabled], :disabled)) .control {
       background: var(--agtc-semantic-color-background-subtle);
       border-color: var(--agtc-semantic-color-border-default);
     }
@@ -338,7 +383,7 @@ class AgtcInput extends LitElement {
             name="${ifDefined(this.name)}"
             .value="${live(this.value ?? '')}"
             placeholder="${ifDefined(this.placeholder)}"
-            ?disabled="${this.disabled}"
+            ?disabled="${this.disabled || this._formDisabled}"
             ?readonly="${this.readonly}"
             ?required="${this.required}"
             maxlength="${ifDefined(this.maxlength)}"
@@ -348,6 +393,7 @@ class AgtcInput extends LitElement {
             aria-describedby="${ifDefined(this._describedBy())}"
             @input="${this._handleInput}"
             @change="${this._handleChange}"
+            @keydown="${this._handleKeydown}"
           />
 
           <slot name="suffix">

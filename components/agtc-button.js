@@ -43,6 +43,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
  * @fires {CustomEvent<void>} agtc-confirm - Fired by a `critical` button on its second click, just before `agtc-click`.
  */
 class AgtcButton extends LitElement {
+  static formAssociated = true;
+
   static properties = {
     /** `primary`, `secondary`, `ghost` or `critical`. */
     variant:      { type: String,  reflect: true },
@@ -56,7 +58,7 @@ class AgtcButton extends LitElement {
     icon:         { type: String },
     /** Lucide icon name shown after the label. */
     iconSuffix:   { type: String,  attribute: 'icon-suffix' },
-    /** Native button type (default `button`). */
+    /** `button` (default), `submit` or `reset`; the last two act on the surrounding form. */
     type:         { type: String },
     /** Accessible name, required for an icon-only button. */
     label:        { type: String },
@@ -78,6 +80,14 @@ class AgtcButton extends LitElement {
     this.loadingLabel = 'Loading…';
     this._confirming  = false;
     this._confirmTimer = null;
+    this._formDisabled = false;
+    // Absent in DOM emulations without ElementInternals: the control then works outside forms.
+    this._internals = this.attachInternals?.();
+  }
+
+  formDisabledCallback(disabled) {
+    this._formDisabled = disabled;
+    this.requestUpdate();
   }
 
   updated() {
@@ -97,7 +107,7 @@ class AgtcButton extends LitElement {
   }
 
   _handleClick() {
-    if (this.disabled || this.loading) return;
+    if (this.disabled || this._formDisabled || this.loading) return;
 
     if (this.variant === 'critical') {
       if (!this._confirming) {
@@ -110,15 +120,20 @@ class AgtcButton extends LitElement {
       this._confirming = false;
     }
 
-    this.dispatchEvent(new CustomEvent('agtc-click', {
+    const proceed = this.dispatchEvent(new CustomEvent('agtc-click', {
       bubbles: true,
       composed: true,
+      cancelable: true,
       detail: { variant: this.variant },
     }));
 
     if (this.variant === 'critical') {
       this.dispatchEvent(new CustomEvent('agtc-confirm', { bubbles: true, composed: true }));
     }
+
+    // The inner button is in shadow DOM and has no form owner.
+    if (proceed && this.type === 'submit') this._internals?.form?.requestSubmit();
+    if (proceed && this.type === 'reset') this._internals?.form?.reset();
   }
 
   _resetConfirm() {
@@ -307,7 +322,7 @@ class AgtcButton extends LitElement {
 
   render() {
     const busy = this.loading;
-    const off  = this.disabled || busy;
+    const off  = this.disabled || this._formDisabled || busy;
     const cls  = [
       this.variant || 'primary',
       busy             ? 'loading'    : '',

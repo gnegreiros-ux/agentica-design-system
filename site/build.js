@@ -8621,6 +8621,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Formulaires', en:'Forms', items:[
+          {fr:'Les champs <code>agtc-*</code> participent aux <code>&lt;form&gt;</code> natifs : envoi, réinitialisation, validation, <code>&lt;fieldset&gt;</code> désactivé ; <code>agtc-button type="submit"</code> envoie le formulaire ; <code>required</code> ajouté au groupe radio (ADR-111)',en:'The <code>agtc-*</code> form controls take part in native <code>&lt;form&gt;</code> elements: submission, reset, validation, disabled <code>&lt;fieldset&gt;</code>; <code>agtc-button type="submit"</code> submits the form; <code>required</code> added to the radio group (ADR-111)'},
+        ]},
         { fr:'Politique de version et de support', en:'Versioning and support policy', items:[
           {fr:'<code>VERSIONING.md</code> définit l\'API publique des deux paquets, la dépréciation (au moins 90 jours) et ce qui est pris en charge (ADR-110)',en:'<code>VERSIONING.md</code> defines the public API of both packages, deprecation (at least 90 days) and what is supported (ADR-110)'},
         ]},

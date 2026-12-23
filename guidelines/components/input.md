@@ -110,6 +110,15 @@ Allow the user to enter textual or structured data in a form.
 
 ---
 
+## Forms (ADR-111)
+
+- Submits `name=value` with the surrounding `<form>`; Enter submits the form.
+- `required` and the native type checks (`email`, `number`...) block submission.
+  They never turn the field red: `invalid` and `error-message` stay yours to set.
+- A form reset restores the initial value. A disabled field or `<fieldset>` submits nothing.
+
+---
+
 ## Accessibility — non-negotiable
 
 | Rule | Value |

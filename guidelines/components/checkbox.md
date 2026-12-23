@@ -73,6 +73,14 @@ convention. See ADR-037.
 
 ---
 
+## Forms (ADR-111)
+
+- Submits `name=value` (default `on`) only when checked, like a native checkbox.
+- `required` blocks submission while unchecked; the box does not turn red by itself.
+- A form reset restores the initial state. A disabled box or `<fieldset>` submits nothing.
+
+---
+
 ## Accessibility — non-negotiable
 
 | Rule | Value |

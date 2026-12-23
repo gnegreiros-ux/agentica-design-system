@@ -74,6 +74,13 @@ instantly, with no "Save" button.
 
 ---
 
+## Forms (ADR-111)
+
+- Submits `name=value` (default `on`) only when on.
+- A form reset restores the initial state. A disabled toggle or `<fieldset>` submits nothing.
+
+---
+
 ## Accessibility — non-negotiable
 
 | Rule | Value |

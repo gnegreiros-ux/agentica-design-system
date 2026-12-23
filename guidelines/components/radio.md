@@ -96,6 +96,15 @@ Allow choosing **exactly one** option in a mutually exclusive set.
 
 ---
 
+## Forms (ADR-111)
+
+- The group, not each radio, submits `name=value`, and only once an option is selected.
+  `agtc-radio` is only supported inside `agtc-radio-group`.
+- `required` on the group blocks submission while nothing is selected.
+- A form reset restores the initial value. A disabled group or `<fieldset>` submits nothing.
+
+---
+
 ## Accessibility — non-negotiable
 
 | Rule | Value |
