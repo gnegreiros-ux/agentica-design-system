@@ -1,24 +1,18 @@
 import './shell.js';
 
-// The components are not form-associated yet: their values are read from the
-// `agtc-change` events (detail: { name, value } or { name, checked }).
-const values = {};
+// The controls are form-associated (components 1.2.0, ADR-111): the native form submits and
+// resets them, and FormData holds their values. A checked box or switch submits "on".
+const form = document.getElementById('account');
 const out = document.querySelector('[data-testid="submitted-values"]');
 
-document.querySelector('main').addEventListener('agtc-change', (event) => {
-  const { name, value, checked } = event.detail;
-  if (!name) return;
-  values[name] = checked !== undefined ? checked : value;
-});
-
-document.getElementById('submit').addEventListener('agtc-click', () => {
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const values = Object.fromEntries(
+    [...new FormData(form)].map(([name, value]) => [name, value === 'on' ? true : value]),
+  );
   out.textContent = JSON.stringify(values, null, 2);
 });
 
-document.getElementById('reset').addEventListener('agtc-click', () => {
-  for (const key of Object.keys(values)) delete values[key];
-  for (const el of document.querySelectorAll('main agtc-input')) el.value = '';
-  for (const el of document.querySelectorAll('main agtc-checkbox, main agtc-toggle')) el.checked = false;
-  for (const el of document.querySelectorAll('main agtc-radio-group')) el.value = '';
+form.addEventListener('reset', () => {
   out.textContent = '{}';
 });

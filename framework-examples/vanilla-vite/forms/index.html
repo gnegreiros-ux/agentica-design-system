@@ -13,6 +13,7 @@
     <h1>Forms</h1>
     <agtc-card variant="elevated">
       <h2>Create an account</h2>
+      <form id="account">
       <agtc-input label="Full name" name="fullname"></agtc-input>
       <agtc-input label="Email" name="email" type="email"></agtc-input>
       <agtc-radio-group label="Billing" name="plan">
@@ -23,9 +24,10 @@
       <agtc-checkbox label="I accept the terms" name="terms"></agtc-checkbox>
       <agtc-checkbox label="Locked option" name="locked" disabled></agtc-checkbox>
       <div class="row">
-        <agtc-button id="submit" variant="primary">Submit</agtc-button>
-        <agtc-button id="reset" variant="secondary">Reset</agtc-button>
+        <agtc-button type="submit" variant="primary">Submit</agtc-button>
+        <agtc-button type="reset" variant="secondary">Reset</agtc-button>
       </div>
+      </form>
     </agtc-card>
     <h2>Submitted values</h2>
     <pre data-testid="submitted-values" aria-live="polite">{}</pre>
