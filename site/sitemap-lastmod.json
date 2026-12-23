@@ -104,7 +104,7 @@
     "lastmod": "2026-12-23"
   },
   "components/link.html": {
-    "hash": "cf79d258e73a1862",
+    "hash": "392357e52bec551f",
     "lastmod": "2026-12-23"
   },
   "components/segmented.html": {
@@ -596,11 +596,11 @@
     "lastmod": "2026-12-23"
   },
   "decisions/adr-112.html": {
-    "hash": "4e645db79be28db8",
+    "hash": "c12b2273b9e2d1d4",
     "lastmod": "2026-12-23"
   },
   "decisions/adr-113.html": {
-    "hash": "e2f08e6deafe43b4",
+    "hash": "5414dbf4afbdba0a",
     "lastmod": "2026-12-23"
   },
   "decisions/adr-114.html": {
