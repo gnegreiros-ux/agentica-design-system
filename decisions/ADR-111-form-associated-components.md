@@ -1,7 +1,7 @@
 # ADR-111 — Form controls are form-associated custom elements
 
 > **Date:** 2026-12-22
-> **Status:** 🟡 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** component
 > **Logical path:** decisions/ADR-111-form-associated-components.md

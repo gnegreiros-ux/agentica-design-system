@@ -50,6 +50,12 @@
 - ✅ Every change to the public API carries a changeset with the matching bump (patch, minor, major)
 - ✅ A deprecation is marked (`$deprecated` or `@deprecated`) and its changeset names the replacement
 
+### ADR-111 — Form controls are form-associated custom elements
+- ✅ A form control submits, resets and validates like the native control it stands for (`static formAssociated`, `ElementInternals`)
+- ✅ A change to that behaviour is tested in a real `<form>` (`tests/functional/components/forms.spec.js`)
+- ❌ A component setting `invalid` or showing an error by itself: error display stays with the consumer
+- ❌ `agtc-segmented` turned into a form field without a new decision
+
 ---
 
 ## Partial report (example)
