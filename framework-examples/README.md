@@ -7,7 +7,7 @@ imports the same Playwright assertions, so the frameworks stay comparable.
 | Page | What it exercises |
 |---|---|
 | `/kitchen-sink` | Every `agtc-*` component rendered once; each custom element must be defined and upgraded |
-| `/forms` | A realistic form: values read from component events, validation-free submit, reset, a disabled control |
+| `/forms` | A realistic native `<form>`: submit, reset, `FormData`, a disabled control |
 | `/events` | Component events (`agtc-input`, `agtc-change`, `agtc-click`, `change`) logged as they fire |
 
 ## Apps
@@ -17,7 +17,7 @@ imports the same Playwright assertions, so the frameworks stay comparable.
 | [`vanilla-vite/`](vanilla-vite) | Plain HTML, JavaScript and Vite 8 | Available |
 | [`angular-app/`](angular-app) | Angular standalone, zoneless, strict templates, signals, no Angular Material. Also holds the measured friction notes | Available (Angular 21 and 22 in CI) |
 
-Each app depends on the **published** packages (`^1.0.1` and `^1.1.0`), not on workspace
+Each app depends on the **published** packages (`^1.2.0` and `^1.1.3`), not on workspace
 links: what works here is what works for a product team. Copy an app folder as a
 starting point; it needs nothing else from this repository.
 
@@ -49,9 +49,8 @@ package means adding its tag there: every example then fails until it renders it
 
 ## Notes from building the first example
 
-- The components are **not form-associated yet**: values are read from their events, not
-  from a native `<form>`. Whether and how this changes is tracked in the "formulaires"
-  decision ticket.
+- Since components 1.2.0 the controls are form-associated (ADR-111): a native `<form>` submits
+  and resets them, and `FormData` holds their values.
 - Checkbox, radio and toggle draw their own box, dot or track on top of a visually hidden
   native input; Playwright's actionability check reports the visible part as
   "intercepting pointer events", so the shared tests use `check({ force: true })`.

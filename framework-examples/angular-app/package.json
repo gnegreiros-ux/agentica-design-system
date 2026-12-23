@@ -10,8 +10,8 @@
   "private": true,
   "packageManager": "npm@10.8.2",
   "dependencies": {
-    "@agentica-ds/components": "^1.0.1",
-    "@agentica-ds/tokens": "^1.1.0",
+    "@agentica-ds/components": "^1.2.0",
+    "@agentica-ds/tokens": "^1.1.3",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",
