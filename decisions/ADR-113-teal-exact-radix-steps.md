@@ -80,10 +80,10 @@ Required for a new token by `governance/rules/design-systems-benchmark.md`.
 
 | Source | Convention observed | Decision |
 |--------|---------------------|----------|
-| [Carbon](https://carbondesignsystem.com/elements/color/tokens/) | Separate tokens for the fill (`$button-primary`) and the link text (`$link-primary`), usage first | 🔶 To confirm: diverge |
-| [Atlassian](https://atlassian.design/components/tokens/all-tokens) | Usage first, then intent, then emphasis: `color.background.brand.bold` | 🔶 To confirm: diverge |
+| [Carbon](https://carbondesignsystem.com/elements/color/tokens/) | Separate tokens for the fill (`$button-primary`) and the link text (`$link-primary`), usage first | ✅ Diverge (approved 2026-12-23) |
+| [Atlassian](https://atlassian.design/components/tokens/all-tokens) | Usage first, then intent, then emphasis: `color.background.brand.bold` | ✅ Diverge (approved 2026-12-23) |
 
-Proposed divergence: Agentica names the role first and the usage last. `action.primary-text` follows
+Reason: Agentica names the role first and the usage last. `action.primary-text` follows
 `feedback.info-text`, `feedback.warning-text` and `brand.primary-text`, which already exist.
 
 ---

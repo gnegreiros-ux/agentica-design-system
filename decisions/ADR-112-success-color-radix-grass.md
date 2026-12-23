@@ -145,10 +145,10 @@ Required for a new token by `governance/rules/design-systems-benchmark.md`.
 
 | Source | Convention observed | Decision |
 |--------|---------------------|----------|
-| [Carbon](https://carbondesignsystem.com/elements/color/tokens/) | One success color for icons and marks (`$support-success`), no success text token | 🔶 To confirm: diverge |
-| [Atlassian](https://atlassian.design/components/tokens/all-tokens) | Usage first, then intent: `color.background.success` | 🔶 To confirm: diverge |
+| [Carbon](https://carbondesignsystem.com/elements/color/tokens/) | One success color for icons and marks (`$support-success`), no success text token | ✅ Diverge (approved 2026-12-23) |
+| [Atlassian](https://atlassian.design/components/tokens/all-tokens) | Usage first, then intent: `color.background.success` | ✅ Diverge (approved 2026-12-23) |
 
-Proposed divergence: Agentica names the role first and the usage last. `feedback.success-solid`
+Reason: Agentica names the role first and the usage last. `feedback.success-solid`
 follows `feedback.success-subtle` and `feedback.success-border`, which already exist.
 
 ---

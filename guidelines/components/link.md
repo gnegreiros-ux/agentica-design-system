@@ -92,7 +92,7 @@ Text via the **slot**.
 | Descriptive link text | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | Console warning if generic |
 | Link = navigation, button = action | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | `<a href>` required |
 | Distinct visited state | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ❌ | Out of v1 — not very relevant in docs/apps; possible later addition |
-| Thicker underline on hover | [GOV.UK Frontend](https://design-system.service.gov.uk/styles/links/) | 🔶 To confirm | Replaces the color change, no longer visible in light mode (ADR-113) |
+| Thicker underline on hover | [GOV.UK Frontend](https://design-system.service.gov.uk/styles/links/) | ✅ | Replaces the color change, no longer visible in light mode (ADR-113) |
 | Hover cue even without permanent underline | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | `hover`/`none` underline on hover |
 
 ---
