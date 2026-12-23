@@ -56,6 +56,21 @@
 - ❌ A component setting `invalid` or showing an error by itself: error display stays with the consumer
 - ❌ `agtc-segmented` turned into a form field without a new decision
 
+### ADR-112 — Success color is Radix Grass
+- ✅ `feedback.success` for text and marks on a light surface, `feedback.success-solid` for filled icons and status dots
+- ❌ `feedback.success-solid` used for text
+- ❌ Success text on `background.subtle` in light mode (4.44:1)
+
+### ADR-113 — Teal uses the exact Radix steps
+- ✅ Text in the brand teal (links, secondary buttons, active tabs) via `action.primary-text`
+- ❌ `action.primary` used as a text color: it is for fills, borders, focus rings and icons
+
+### ADR-114 — Every color comes from Radix, unmodified
+- ✅ Every color primitive equals its Radix step (`tests/governance/tokens-radix-exact-values.spec.js`); only `neutral.0`, `brand.black` and `brand.gray` are exempt
+- ✅ A semantic color, light or dark, cites a primitive by name (`scripts/audit-tokens.js`, check 7)
+- ❌ A new color scale or a hand-adjusted step without a new decision
+- ❌ `feedback.warning` used for text on `feedback.warning-subtle` (4.24:1): use `feedback.warning-text`
+
 ---
 
 ## Partial report (example)

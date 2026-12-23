@@ -173,9 +173,9 @@ decisions that were already settled.
 | [ADR-109](ADR-109-agentica-owns-its-foundation.md) | Agentica owns its foundation: the 4 non-negotiable rules move from the builder's `GOVERNANCE.md` to `governance/rules/foundation.md`; the builder leaves this repository for `agentica-builder` | 2026-12-13 | ✅ Active |
 | [ADR-110](ADR-110-versioning-and-support-policy.md) | Versioning and support policy for the published packages (`VERSIONING.md`): SemVer, public API, 90-day deprecation, latest major only | 2026-12-22 | ✅ Active |
 | [ADR-111](ADR-111-form-associated-components.md) | `agtc-input`, `agtc-checkbox`, `agtc-toggle` and `agtc-radio-group` become form-associated custom elements; `agtc-segmented` excluded | 2026-12-22 | ✅ Active |
-| [ADR-112](ADR-112-success-color-radix-grass.md) | The success color moves from Radix Green to Radix Grass, away from the brand teal; new token `feedback.success-solid` | 2026-12-23 | 🔶 Proposed |
-| [ADR-113](ADR-113-teal-exact-radix-steps.md) | Teal uses the exact Radix steps in light and dark: `teal.11` for fills and borders, new token `action.primary-text` (`teal.12`) for text | 2026-12-23 | 🔶 Proposed |
-| [ADR-114](ADR-114-all-colors-from-radix.md) | Every color comes from Radix, unmodified; one family per role in light and dark (Crimson accent, Bronze secondary, Amber warning, Slate grays); dark values cited by name | 2026-12-23 | 🔶 Proposed |
+| [ADR-112](ADR-112-success-color-radix-grass.md) | The success color moves from Radix Green to Radix Grass, away from the brand teal; new token `feedback.success-solid` | 2026-12-23 | ✅ Active |
+| [ADR-113](ADR-113-teal-exact-radix-steps.md) | Teal uses the exact Radix steps in light and dark: `teal.11` for fills and borders, new token `action.primary-text` (`teal.12`) for text | 2026-12-23 | ✅ Active |
+| [ADR-114](ADR-114-all-colors-from-radix.md) | Every color comes from Radix, unmodified; one family per role in light and dark (Crimson accent, Bronze secondary, Amber warning, Slate grays); dark values cited by name | 2026-12-23 | ✅ Active |
 
 ---
 
