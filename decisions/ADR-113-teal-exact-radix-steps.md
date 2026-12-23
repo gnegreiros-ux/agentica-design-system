@@ -1,7 +1,7 @@
 # ADR-113 — Teal uses the exact Radix steps
 
 > **Date:** 2026-12-23
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-113-teal-exact-radix-steps.md
@@ -9,8 +9,8 @@
 > **Relations:** ADR-008-radix-colors.md, ADR-048-action-teal-wcag-contrast.md, ADR-050-action-teal-contrast-real-surface.md (its `teal.11` value is replaced by Part B), ADR-089-audit-tokens-debt-zero-and-dark-mode-primitives.md, ADR-112-success-color-radix-grass.md, tokens/primitives.json, tokens/semantic.json, tokens/semantic.dark.json, tokens/component.json
 
 This ADR is also the Token Change Request (DESIGN.md section 5). Guilherme Negreiros asked for
-the exact Radix teal in the current code and approved Part B on 2026-12-23. The status stays
-Proposed until the change is on `main`.
+the exact Radix teal in the current code and approved Part B on 2026-12-23. In force on
+`main` since #354.
 
 ---
 
