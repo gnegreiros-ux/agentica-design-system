@@ -8621,6 +8621,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Bouton critique', en:'Critical button', items:[
+          {fr:'Un double-clic, une rafale de touchers ou la touche Entrée maintenue demandent la confirmation, mais ne confirment plus l\'action',en:'A double-click, a burst of taps or a held Enter key asks for confirmation but no longer confirms the action'},
+        ]},
         { fr:'Formulaires', en:'Forms', items:[
           {fr:'Les champs <code>agtc-*</code> participent aux <code>&lt;form&gt;</code> natifs : envoi, réinitialisation, validation, <code>&lt;fieldset&gt;</code> désactivé ; <code>agtc-button type="submit"</code> envoie le formulaire ; <code>required</code> ajouté au groupe radio (ADR-111)',en:'The <code>agtc-*</code> form controls take part in native <code>&lt;form&gt;</code> elements: submission, reset, validation, disabled <code>&lt;fieldset&gt;</code>; <code>agtc-button type="submit"</code> submits the form; <code>required</code> added to the radio group (ADR-111)'},
         ]},
