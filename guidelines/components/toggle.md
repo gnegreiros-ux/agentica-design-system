@@ -68,9 +68,9 @@ instantly, with no "Save" button.
 | Focus border | `component.toggle.default.border-focus` |
 | Label | `component.toggle.default.label` |
 
-> `track-off` is a proxy to `primitive.color.gray.9` (#8d8d8d): no medium-neutral gray <!-- audit-ignore: resolved primitive value cited for reference -->
-> semantic token exists yet. Chosen for a ≥ 3:1 contrast of the white knob against the
-> track (WCAG 1.4.11). See ADR-039.
+> `track-off` resolves to Radix slate 9 through `semantic.color.control.track-off`. Chosen
+> for a ≥ 3:1 contrast of the white knob against the track (3.30:1, WCAG 1.4.11).
+> See ADR-039 and ADR-114.
 
 ---
 
@@ -128,7 +128,7 @@ instantly, with no "Save" button.
 | `role="switch"` + `aria-checked` | [NN/g — toggle switch](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | Native `<input type="checkbox" role="switch">` |
 | **Immediate effect** (no submit) | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | `agtc-change` emitted on toggle |
 | **State by knob position** (not color alone) | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | Knob slides left/right (WCAG 1.4.1) |
-| Delimited knob (contrast ≥ 3:1) | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | White + shadow, gray.9 track (WCAG 1.4.11) |
+| Delimited knob (contrast ≥ 3:1) | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | White + shadow, slate.9 track (WCAG 1.4.11) |
 | Concise label describing the "on" state, frontloaded | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | `label` writing rule |
 | Clickable label + target ≥ 24px | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) · [IxDF](https://ixdf.org/literature/topics/ui-design-patterns) | ✅ | Enclosing `<label>`, `min-height: 24px` |
 | Binary only | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | Otherwise radio/checkbox |

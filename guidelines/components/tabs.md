@@ -75,7 +75,7 @@ Emits **`change`** (`detail: { value }`) on in-page tab change.
 |------|-------------|
 | Default | Inactive tab — `color.text.secondary` |
 | Hover | `color.text.primary` |
-| Active (selected) | `color.action.primary` · 2px bottom indicator · `font-weight: 700` |
+| Active (selected) | `color.action.primary-text` · 2px bottom indicator · `font-weight: 700` |
 | Focus | 2px offset `border.focus` ring |
 | Visited | Identical to Default — ADR-047 (no-visited-nav) |
 
@@ -102,7 +102,7 @@ Emits **`change`** (`detail: { value }`) on in-page tab change.
 - Roving tabindex: active tab `tabindex="0"`, others `tabindex="-1"`
 - Tokenized `:focus-visible` (`border-focus`)
 - `:visited` neutralized (ADR-047)
-- Active text contrast (teal on white): 5.14:1 ✅ WCAG AA
+- Active text contrast (teal 12 on the page background): 11.75:1 ✅ WCAG AA
 
 ---
 
@@ -126,7 +126,7 @@ Emits **`change`** (`detail: { value }`) on in-page tab change.
 |-----------|---------------------|
 | `--agtc-component-tabs-default-tab-text` | `semantic.color.text.secondary` |
 | `--agtc-component-tabs-default-tab-text-hover` | `semantic.color.text.primary` |
-| `--agtc-component-tabs-default-tab-text-active` | `semantic.color.action.primary` |
+| `--agtc-component-tabs-default-tab-text-active` | `semantic.color.action.primary-text` |
 | `--agtc-component-tabs-default-indicator` | `semantic.color.action.primary` |
 | `--agtc-component-tabs-default-border` | `semantic.color.border.default` |
 | `--agtc-component-tabs-default-border-focus` | `semantic.color.border.focus` |

@@ -40,7 +40,7 @@ Text via the **slot**.
 | Role | Token |
 |------|-------|
 | Link color | `component.link.default.text` |
-| Hover color | `component.link.default.text-hover` |
+| Hover color | `component.link.default.text-hover` — same as the resting color in light mode (ADR-113) |
 | Focus ring | `component.link.default.border-focus` |
 
 ---
@@ -62,6 +62,7 @@ Text via the **slot**.
 - `underline="always"` (default): always underlined — recommended in **body text**.
 - `underline="hover"`: underlined on hover only — for **nav** (where context already distinguishes the link).
 - `underline="none"`: never underlined — contexts where the link is clearly identified otherwise.
+- **Hover**: the underline gets thicker (2px). With `underline="none"` there is no visible hover cue in light mode.
 - **External**: opens in a new tab, secured (`noopener`), announced to AT.
 
 ---
@@ -91,6 +92,7 @@ Text via the **slot**.
 | Descriptive link text | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | Console warning if generic |
 | Link = navigation, button = action | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | `<a href>` required |
 | Distinct visited state | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ❌ | Out of v1 — not very relevant in docs/apps; possible later addition |
+| Thicker underline on hover | [GOV.UK Frontend](https://design-system.service.gov.uk/styles/links/) | 🔶 To confirm | Replaces the color change, no longer visible in light mode (ADR-113) |
 | Hover cue even without permanent underline | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | `hover`/`none` underline on hover |
 
 ---

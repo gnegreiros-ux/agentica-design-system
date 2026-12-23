@@ -15,13 +15,13 @@ $agtc-primary-palette: (
   95: #f3fbf9,
   90: #e0f8f3,
   80: #ccf3ea,
-  70: #b8ecdf,
-  60: #a1e0d2,
-  50: #83cfc4,
+  70: #b8eae0,
+  60: #a1ded2,
+  50: #83cdc1,
   40: #53b9ab,
   30: #12a594,
   20: #0d9b8a,
-  10: #007a68,
+  10: #008573,
   0: #0d3d38,
 );
 
@@ -41,40 +41,41 @@ $agtc-error-palette: (
   0: #641723,
 );
 
-// gray → M3 neutral
+// slate → M3 neutral
 $agtc-neutral-palette: (
-  99: #fcfcfc,
-  95: #f9f9f9,
-  90: #f0f0f0,
-  80: #e8e8e8,
-  70: #e0e0e0,
-  60: #d9d9d9,
-  50: #cecece,
-  40: #bbbbbb,
-  30: #8d8d8d,
-  20: #838383,
-  10: #646464,
-  0: #202020,
+  99: #fcfcfd,
+  95: #f9f9fb,
+  90: #f0f0f3,
+  80: #e8e8ec,
+  70: #e0e1e6,
+  60: #d9d9e0,
+  50: #cdced6,
+  40: #b9bbc6,
+  30: #8b8d98,
+  20: #80838d,
+  10: #60646c,
+  0: #1c2024,
 );
 
-// accent → M3 secondary
+// crimson → M3 secondary
 $agtc-secondary-palette: (
-  99: #f0eded,
-  95: #eee8e8,
-  90: #ebdadc,
-  80: #ecccd0,
-  70: #e7bdc3,
-  60: #dfadb4,
-  50: #d49aa2,
-  40: #c8818c,
-  30: #ed6b86,
-  20: #e05f7b,
-  10: #a6294c,
-  0: #5d1f2e,
+  99: #fffcfd,
+  95: #fef7f9,
+  90: #ffe9f0,
+  80: #fedce7,
+  70: #facedd,
+  60: #f3bed1,
+  50: #eaacc3,
+  40: #e093b2,
+  30: #e93d82,
+  20: #df3478,
+  10: #cb1d63,
+  0: #621639,
 );
 
 // Semantic aliases — reference CSS vars for component-level overrides
 $agtc-color-action-primary: var(--agtc-semantic-color-action-primary);
+$agtc-color-action-primary-text: var(--agtc-semantic-color-action-primary-text);
 $agtc-color-action-primary-hover: var(--agtc-semantic-color-action-primary-hover);
 $agtc-color-action-primary-disabled: var(--agtc-semantic-color-action-primary-disabled);
 $agtc-color-feedback-danger: var(--agtc-semantic-color-feedback-danger);
@@ -83,6 +84,7 @@ $agtc-color-feedback-danger-border: var(--agtc-semantic-color-feedback-danger-bo
 $agtc-color-feedback-success: var(--agtc-semantic-color-feedback-success);
 $agtc-color-feedback-success-subtle: var(--agtc-semantic-color-feedback-success-subtle);
 $agtc-color-feedback-success-border: var(--agtc-semantic-color-feedback-success-border);
+$agtc-color-feedback-success-solid: var(--agtc-semantic-color-feedback-success-solid);
 $agtc-color-feedback-warning: var(--agtc-semantic-color-feedback-warning);
 $agtc-color-feedback-warning-subtle: var(--agtc-semantic-color-feedback-warning-subtle);
 $agtc-color-feedback-warning-border: var(--agtc-semantic-color-feedback-warning-border);

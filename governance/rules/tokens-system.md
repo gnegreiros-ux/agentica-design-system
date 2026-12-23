@@ -5,7 +5,7 @@
 > **Type:** rule
 > **Logical path:** governance/rules/tokens-system.md
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/project-overview.md
-> **Relations:** tokens/primitives.json, tokens/semantic.json, tokens/component.json, DESIGN.md
+> **Relations:** tokens/primitives.json, tokens/primitives.dark.json, tokens/semantic.json, tokens/component.json, DESIGN.md
 
 ---
 
@@ -31,6 +31,13 @@ This system follows the **DTCG format** as the token interoperability standard:
 > nav) pair `background.surface-raised` with `shadow.raised`. Generalisation to every
 > theme-sensitive token: issue #212.
 
+> **Every color comes from Radix, unmodified (ADR-114):** a color primitive is an exact Radix
+> Colors step. Exceptions: `neutral.0` (white), `brand.black` and `brand.gray` (logo). In
+> `semantic.json` and `semantic.dark.json`, a color cites a primitive by name, never a literal
+> value; dark mode cites `{primitive.color-dark.*}` (`tokens/primitives.dark.json`). Each role
+> uses the same Radix family in both modes. Blocking in CI: `scripts/audit-tokens.js` check 7
+> and `tests/governance/tokens-radix-exact-values.spec.js`.
+
 > Any evolution of the `tokens/*.json` file format must remain **DTCG-compliant**.
 > In case of divergence between a local habit and the standard, the
 > designtokens.org standard prevails. Decision: **ADR-052**.
@@ -44,14 +51,14 @@ Primitive tokens   →   Semantic tokens   →   Component tokens
 (raw values)             (UX intent)            (institutional contracts)
 ```
 
-### Level 1 — Primitives (`tokens/primitives.json`)
+### Level 1 — Primitives (`tokens/primitives.json`, `tokens/primitives.dark.json`)
 - Physical values: colors, spacing, radii, font sizes.
 - **Very stable.** Rarely changed.
 - **Never used directly in components.** Always through a semantic token.
 
 ### Level 2 — Semantic (`tokens/semantic.json`)
 - Translate primitives into business language.
-- Example: `color.action.primary` = `primitive.color.blue.700`
+- Example: `color.action.primary` = `primitive.color.teal.11`
 - **What agents should use** to understand intent.
 - Named to express **function**, not value.
 

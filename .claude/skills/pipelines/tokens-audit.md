@@ -45,6 +45,14 @@ grep -rn 'padding:\s*[0-9]' components/
 
 Verify that every token referenced in `semantic.json` exists in `primitives.json`:
 - Every `{primitive.X.Y}` → matching entry in `primitives.json`
+- Every `{primitive.color-dark.X.Y}` → matching entry in `primitives.dark.json`
+
+Verify that every color comes from Radix (ADR-114):
+- Every color of `semantic.json` and `semantic.dark.json` cites a primitive by name, never
+  a literal value (`scripts/audit-tokens.js` check 7, blocking in `--ci`)
+- Every color primitive equals its step in `@radix-ui/colors`
+  (`tests/governance/tokens-radix-exact-values.spec.js`, blocking in the PR gate).
+  Exceptions listed in that spec: `neutral.0` (white), `brand.black` and `brand.gray` (logo)
 
 Verify that every token referenced in `component.json` exists in `semantic.json`:
 - Every `var(--agtc-semantic-X)` → token in `semantic.json`

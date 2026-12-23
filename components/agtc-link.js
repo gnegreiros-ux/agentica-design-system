@@ -76,7 +76,12 @@ class AgtcLink extends LitElement {
     :host([underline="none"]) a { text-decoration: none; }
     :host([underline="hover"]) a:hover { text-decoration: underline; }
 
-    a:hover { color: var(--agtc-component-link-default-text-hover); }
+    /* The hover color equals the resting color in light mode (ADR-113): the thicker
+       underline carries the hover cue, as in GOV.UK Frontend. */
+    a:hover {
+      color: var(--agtc-component-link-default-text-hover);
+      text-decoration-thickness: 2px;
+    }
 
     a:focus-visible {
       outline: 2px solid var(--agtc-component-link-default-border-focus);

@@ -2,247 +2,262 @@
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "$metadata": {
     "level": "semantic",
-    "description": "Dark mode overrides — tokens whose value changes under [data-theme='dark']. Contains ONLY the deltas vs. semantic.json (light mode). Reference source: site/build.js :root[data-theme='dark']. See ADR-065."
+    "description": "Dark mode overrides — tokens whose value changes under [data-theme='dark']. Contains ONLY the deltas vs. semantic.json (light mode). Every color cites a Radix dark step by name ({primitive.color-dark.*}) — never a literal value (ADR-114). See ADR-065."
   },
   "semantic": {
     "color": {
       "action": {
         "primary": {
-          "$value": "#34d3bb",
+          "$value": "{primitive.color-dark.teal.11}",
           "$type": "color",
           "$intent": "Primary action dark — accessible light teal on dark background (≥4.5:1)"
         },
         "primary-hover": {
-          "$value": "#5fe0cd",
+          "$value": "{primitive.color-dark.teal.12}",
           "$type": "color",
           "$intent": "Survol action principale dark"
         },
+        "primary-text": {
+          "$value": "{primitive.color-dark.teal.11}",
+          "$type": "color",
+          "$description": "Radix tealDark 11 — same value as action.primary in dark mode, where it passes as text on every surface."
+        },
         "primary-disabled": {
-          "$value": "#33373d",
+          "$value": "{primitive.color-dark.slate.6}",
           "$type": "color",
           "$intent": "Disabled action, dark — WCAG 1.4.3 exempts inactive states"
         }
       },
       "feedback": {
         "danger": {
-          "$value": "#ff9592",
+          "$value": "{primitive.color-dark.red.11}",
           "$type": "color",
           "$intent": "Danger dark — accessible light red on dark background"
         },
         "danger-subtle": {
-          "$value": "#291415",
+          "$value": "{primitive.color-dark.red.3}",
           "$type": "color",
           "$intent": "Fond subtil danger dark"
         },
+        "danger-border": {
+          "$value": "{primitive.color-dark.red.6}",
+          "$type": "color",
+          "$description": "Danger border, dark — before ADR-114, dark mode inherited the light border."
+        },
         "success": {
-          "$value": "#3dd68c",
+          "$value": "{primitive.color-dark.grass.11}",
           "$type": "color",
           "$intent": "Success, dark — accessible light green"
         },
         "success-subtle": {
-          "$value": "#132d21",
+          "$value": "{primitive.color-dark.grass.3}",
           "$type": "color",
           "$intent": "Subtle success background, dark"
         },
-        "info": {
-          "$value": "#34d3bb",
+        "success-border": {
+          "$value": "{primitive.color-dark.grass.6}",
           "$type": "color",
-          "$intent": "Info, dark — light teal (same hue as action.primary dark)"
+          "$description": "Radix grassDark 6 — replaces the light border that dark mode inherited before ADR-112."
+        },
+        "success-solid": {
+          "$value": "{primitive.color-dark.grass.9}",
+          "$type": "color",
+          "$description": "Radix grassDark 9 — 6.45:1 on background.page, 4.96:1 on success-subtle."
+        },
+        "info": {
+          "$value": "{primitive.color-dark.blue.11}",
+          "$type": "color",
+          "$description": "Neutral information, dark — same Radix family (blue) as light mode, so it no longer looks like the brand teal (ADR-114)."
         },
         "info-subtle": {
-          "$value": "#0f2925",
+          "$value": "{primitive.color-dark.blue.3}",
           "$type": "color",
           "$intent": "Fond subtil info dark"
         },
         "info-border": {
-          "$value": "#1e5e57",
+          "$value": "{primitive.color-dark.blue.6}",
           "$type": "color",
           "$intent": "Bordure info dark"
         },
         "info-text": {
-          "$value": "#34d3bb",
+          "$value": "{primitive.color-dark.blue.11}",
           "$type": "color",
-          "$intent": "Info text dark — readable on info-subtle background"
+          "$description": "Info text, dark — readable on info-subtle (7.07:1)."
         },
         "warning": {
-          "$value": "#ffca16",
+          "$value": "{primitive.color-dark.amber.11}",
           "$type": "color",
           "$intent": "Warning dark — accessible bright yellow on dark background"
         },
         "warning-subtle": {
-          "$value": "#241800",
+          "$value": "{primitive.color-dark.amber.3}",
           "$type": "color",
           "$intent": "Fond subtil avertissement dark"
         },
+        "warning-border": {
+          "$value": "{primitive.color-dark.amber.6}",
+          "$type": "color",
+          "$description": "Warning border, dark — before ADR-114, dark mode inherited the light border."
+        },
         "warning-text": {
-          "$value": "#ffca16",
+          "$value": "{primitive.color-dark.amber.11}",
           "$type": "color",
           "$intent": "Warning text dark — readable on warning-subtle background"
         }
       },
       "brand": {
         "primary": {
-          "$value": "#34d3bb",
+          "$value": "{primitive.color-dark.teal.11}",
           "$type": "color",
           "$intent": "Primary brand, dark — light teal identity"
         },
         "primary-subtle": {
-          "$value": "#0d2924",
+          "$value": "{primitive.color-dark.teal.3}",
           "$type": "color",
           "$intent": "Fond subtil marque primaire dark"
         },
         "primary-text": {
-          "$value": "#34d3bb",
+          "$value": "{primitive.color-dark.teal.11}",
           "$type": "color",
           "$intent": "Primary brand text dark — on subtle background"
         },
         "accent": {
-          "$value": "#ff8aa1",
+          "$value": "{primitive.color-dark.crimson.11}",
           "$type": "color",
-          "$intent": "Accent brand color, dark — lighter/more saturated pink than the light-mode value for dark-background contrast (ADR-085)"
+          "$description": "Accent brand color, dark — a light step, for contrast on dark surfaces (ADR-114)."
         },
         "accent-subtle": {
-          "$value": "#2a1520",
+          "$value": "{primitive.color-dark.crimson.3}",
           "$type": "color",
           "$intent": "Fond subtil accent dark"
         },
         "accent-text": {
-          "$value": "#ed6b86",
+          "$value": "{primitive.color-dark.crimson.11}",
           "$type": "color",
           "$intent": "Texte accent dark"
         },
         "secondary": {
-          "$value": "#6b4b56",
+          "$value": "{primitive.color-dark.bronze.7}",
           "$type": "color",
           "$intent": "Secondary brand color, dark"
         },
         "secondary-text": {
-          "$value": "#edd9df",
+          "$value": "{primitive.color-dark.bronze.12}",
           "$type": "color",
           "$intent": "Secondary brand text, dark"
         },
         "tertiary": {
-          "$value": "#6b7280",
+          "$value": "{primitive.color-dark.slate.9}",
           "$type": "color",
           "$intent": "Tertiary brand color, dark (ADR-085 — completes the accent/secondary/tertiary trio added in ADR-085)"
         }
       },
       "background": {
         "page": {
-          "$value": "#0a0c11",
+          "$value": "{primitive.color-dark.slate.1}",
           "$type": "color",
           "$intent": "Page background, dark — the darkest base"
         },
         "surface": {
-          "$value": "#13161d",
+          "$value": "{primitive.color-dark.slate.2}",
           "$type": "color",
           "$intent": "Raised surface, dark — cards, panels"
         },
         "surface-raised": {
-          "$value": "#1b1f27",
+          "$value": "{primitive.color-dark.slate.3}",
           "$type": "color",
-          "$description": "Raised surface dark — one step lighter than surface (#13161d) so menus and popovers read as elevated; a shadow alone barely shows on a dark background (issue #210)."
+          "$description": "Raised surface dark — one step lighter than surface (slateDark 3 on 2) so menus and popovers read as elevated; a shadow alone barely shows on a dark background (issue #210)."
         },
         "subtle": {
-          "$value": "#1b1f27",
+          "$value": "{primitive.color-dark.slate.3}",
           "$type": "color",
           "$intent": "Subtle background, dark — recessed sections, table zebra striping"
         },
         "hover": {
-          "$value": "#232833",
+          "$value": "{primitive.color-dark.slate.4}",
           "$type": "color",
           "$intent": "Fond survol dark — retour interactif"
-        },
-        "inverse": {
-          "$value": "#120c0f",
-          "$type": "color",
-          "$intent": "Inverse surface, dark — footer, accent sections"
         }
       },
       "text": {
         "primary": {
-          "$value": "#edeef0",
+          "$value": "{primitive.color-dark.slate.12}",
           "$type": "color",
           "$intent": "Primary text dark — near-white, high contrast on page background (≥12:1)"
         },
         "secondary": {
-          "$value": "#a4abb8",
+          "$value": "{primitive.color-dark.slate.11}",
           "$type": "color",
           "$intent": "Secondary text dark — medium gray, ≥4.5:1 on page background"
         },
         "disabled": {
-          "$value": "#6b7280",
+          "$value": "{primitive.color-dark.slate.10}",
           "$type": "color",
           "$intent": "Disabled text, dark — WCAG 1.4.3 exempt"
         },
         "on-action": {
-          "$value": "#04201c",
+          "$value": "{primitive.color-dark.teal.1}",
           "$type": "color",
           "$intent": "Text on primary button, dark — very dark green for maximum contrast on light teal"
         },
         "on-dark": {
-          "$value": "rgba(255,255,255,0.92)",
+          "$value": "{primitive.color.white.11}",
           "$type": "color",
-          "$intent": "Strong text on a dark surface, dark mode — slightly transparent (0.92 vs. 1.00 in light)"
-        },
-        "on-dark-muted": {
-          "$value": "rgba(255,255,255,0.62)",
-          "$type": "color",
-          "$intent": "Muted text on a dark surface, dark mode"
+          "$description": "Strong text on a dark surface, dark mode — slightly transparent (0.90 vs. pure white in light mode)."
         },
         "on-danger": {
-          "$value": "#3d0f0f",
+          "$value": "{primitive.color-dark.red.1}",
           "$type": "color",
-          "$intent": "Text on danger background, dark — the danger background is light pink (#ff9592), text must be dark"
+          "$description": "Text on danger background, dark — the danger background is a light red, so its text must be dark."
         }
       },
       "icon": {
         "inline": {
-          "$value": "#edeef0",
+          "$value": "{primitive.color-dark.slate.12}",
           "$type": "color",
           "$intent": "Icon inline with body text, dark — matches text.primary dark (ADR-091)"
         },
         "control": {
-          "$value": "#a4abb8",
+          "$value": "{primitive.color-dark.slate.11}",
           "$type": "color",
           "$intent": "Icon inside an interactive control, dark — matches text.secondary dark (ADR-091)"
         },
         "nav": {
-          "$value": "#a4abb8",
+          "$value": "{primitive.color-dark.slate.11}",
           "$type": "color",
           "$intent": "Navigation icon, dark — matches text.secondary dark (ADR-091)"
         }
       },
       "border": {
         "default": {
-          "$value": "#272c36",
+          "$value": "{primitive.color-dark.slate.4}",
           "$type": "color",
           "$intent": "Standard border, dark — separators, field outlines"
         },
         "control": {
-          "$value": "#6b7280",
+          "$value": "{primitive.color-dark.slate.9}",
           "$type": "color",
-          "$intent": "Resting control boundary, dark (checkbox/radio/input) — 4.04:1 on background.page #0a0c11, 3.75:1 on background.surface #13161d (≥3:1 required, WCAG 1.4.11). Matches semantic.json's border.control."
+          "$description": "Resting control boundary, dark (checkbox/radio/input) — 3.68:1 on background.page, 3.43:1 on background.surface, 3.10:1 on background.surface-raised (≥3:1 required, WCAG 1.4.11). Matches semantic.json's border.control."
         },
         "strong": {
-          "$value": "#363c48",
+          "$value": "{primitive.color-dark.slate.6}",
           "$type": "color",
           "$intent": "Emphasized non-text border, dark (ADR-085 — matches semantic.json's border.strong)"
         },
         "focus": {
-          "$value": "#34d3bb",
+          "$value": "{primitive.color-dark.teal.11}",
           "$type": "color",
           "$intent": "Focus border, dark — light teal for keyboard accessibility"
         },
         "danger": {
-          "$value": "#ff9592",
+          "$value": "{primitive.color-dark.red.11}",
           "$type": "color",
           "$intent": "Bordure erreur dark"
         }
       },
       "illustration": {
         "ink": {
-          "$value": "#14121a",
+          "$value": "{primitive.color-dark.mauve.1}",
           "$type": "color",
           "$intent": "Dark masses of dark-mode illustrations — contrast anchor"
         }

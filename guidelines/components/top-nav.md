@@ -124,7 +124,7 @@ document.querySelector('agtc-top-nav').classList.toggle('open');
 | `--agtc-component-top-nav-tab-color` | `semantic.color.text.secondary` | Link at rest |
 | `--agtc-component-top-nav-tab-color-hover` | `semantic.color.text.primary` | Link on hover |
 | `--agtc-component-top-nav-tab-background-hover` | `semantic.color.background.subtle` | Background on hover |
-| `--agtc-component-top-nav-tab-color-active` | `semantic.color.action.primary` | Active page link |
+| `--agtc-component-top-nav-tab-color-active` | `semantic.color.action.primary-text` | Active page link |
 | `--agtc-component-top-nav-tab-indicator-color` | `semantic.color.action.primary` | Indicator color |
 | `--agtc-component-top-nav-tab-indicator-width` | `2px` | Indicator thickness |
 | `--agtc-component-top-nav-tab-padding-x` | `14px` | Horizontal tab spacing |
@@ -150,7 +150,7 @@ document.querySelector('agtc-top-nav').classList.toggle('open');
 | Hover | `a:hover` | `background-subtle` background, `text-primary` text — flat, no border-radius |
 | Click | `a:active` | Same as hover — no press effect (link, not a button) |
 | Keyboard focus | `a:focus-visible` | `outline:2px solid border-focus; outline-offset:2px` |
-| Active page | `a[aria-current="page"]` | `action-primary` text, bold, `border-bottom-color:action-primary` |
+| Active page | `a[aria-current="page"]` | `action-primary-text` text, bold, `border-bottom-color:action-primary` |
 | Visited | `a:visited` | Same as rest — navigation does not show the read state (ADR-047) |
 
 ---

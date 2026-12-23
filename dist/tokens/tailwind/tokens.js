@@ -8,6 +8,7 @@
 export default {
   "colors": {
     "agtc-color-action-primary": "var(--agtc-semantic-color-action-primary)",
+    "agtc-color-action-primary-text": "var(--agtc-semantic-color-action-primary-text)",
     "agtc-color-action-primary-hover": "var(--agtc-semantic-color-action-primary-hover)",
     "agtc-color-action-primary-disabled": "var(--agtc-semantic-color-action-primary-disabled)",
     "agtc-color-feedback-danger": "var(--agtc-semantic-color-feedback-danger)",
@@ -16,6 +17,7 @@ export default {
     "agtc-color-feedback-success": "var(--agtc-semantic-color-feedback-success)",
     "agtc-color-feedback-success-subtle": "var(--agtc-semantic-color-feedback-success-subtle)",
     "agtc-color-feedback-success-border": "var(--agtc-semantic-color-feedback-success-border)",
+    "agtc-color-feedback-success-solid": "var(--agtc-semantic-color-feedback-success-solid)",
     "agtc-color-feedback-warning": "var(--agtc-semantic-color-feedback-warning)",
     "agtc-color-feedback-warning-subtle": "var(--agtc-semantic-color-feedback-warning-subtle)",
     "agtc-color-feedback-warning-border": "var(--agtc-semantic-color-feedback-warning-border)",

@@ -44,7 +44,7 @@ Primitive tokens   →  Semantic tokens  →  Component tokens
 
 | Level | Source file | Example |
 |--------|---------------|---------|
-| Primitive | `tokens/primitives.json` | `blue-700`, `space-4` |
+| Primitive | `tokens/primitives.json` | `teal.11`, `space.4` |
 | Semantic | `tokens/semantic.json` | `color.action.primary` |
 | Component | `tokens/component.json` | `button.critical.requiresConfirmation` |
 

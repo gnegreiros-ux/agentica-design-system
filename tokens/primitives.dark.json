@@ -10,7 +10,7 @@
       "_readme": {
         "$value": "Radix UI Color System — Dark mode primitives (stock @radix-ui/colors v3.0.0, unmodified)",
         "$type": "other",
-        "$description": "Dark-theme counterpart to primitives.json's color.* scales, for the Radix palettes actually referenced in semantic.json (gray, mauve, slate, blue, crimson, green, orange, red, teal). These are the OFFICIAL Radix dark values, taken as-is from the @radix-ui/colors package (ADR-085) — not yet wired into any build target. Deliberately namespaced as color-dark (not color) to avoid a silent token-path collision with primitives.json's light scales if ever added to the same Style Dictionary source list. semantic.dark.json independently carries its own already-calibrated dark values (some deliberately adjusted from stock Radix for WCAG contrast, e.g. action.primary/teal — see ADR-048, ADR-050) and does not consume this file. Custom brand scales (accent, secondary) have no Radix dark equivalent by definition — they stay hand-tuned in semantic.dark.json."
+        "$description": "Dark-theme counterpart to primitives.json's color.* scales, for the Radix palettes referenced by semantic.dark.json and by the inverse surfaces of semantic.json. These are the OFFICIAL Radix dark values, taken as-is from the @radix-ui/colors package (ADR-085, ADR-114); tests/governance/tokens-radix-exact-values.spec.js fails if one differs. Namespaced as color-dark (not color) to avoid a token-path collision with the light scales. The build resolves these references: only the dark steps that semantic.json uses are written to the CSS as primitives."
       },
       "gray": {
         "1": {
@@ -198,64 +198,64 @@
           "$description": "High-contrast text"
         }
       },
-      "blue": {
+      "red": {
         "1": {
-          "$value": "#0d1520",
+          "$value": "#191111",
           "$type": "color",
           "$description": "App background"
         },
         "2": {
-          "$value": "#111927",
+          "$value": "#201314",
           "$type": "color",
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#0d2847",
+          "$value": "#3b1219",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#003362",
+          "$value": "#500f1c",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#004074",
+          "$value": "#611623",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#104d87",
+          "$value": "#72232d",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#205d9e",
+          "$value": "#8c333a",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#2870bd",
+          "$value": "#b54548",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
         "9": {
-          "$value": "#0090ff",
+          "$value": "#e5484d",
           "$type": "color",
           "$description": "Solid background (non-interactive)"
         },
         "10": {
-          "$value": "#3b9eff",
+          "$value": "#ec5d5e",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#70b8ff",
+          "$value": "#ff9592",
           "$type": "color",
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#c2e6ff",
+          "$value": "#ffd1d9",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -322,188 +322,64 @@
           "$description": "High-contrast text"
         }
       },
-      "green": {
+      "blue": {
         "1": {
-          "$value": "#0e1512",
+          "$value": "#0d1520",
           "$type": "color",
           "$description": "App background"
         },
         "2": {
-          "$value": "#121b17",
+          "$value": "#111927",
           "$type": "color",
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#132d21",
+          "$value": "#0d2847",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#113b29",
+          "$value": "#003362",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#174933",
+          "$value": "#004074",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#20573e",
+          "$value": "#104d87",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#28684a",
+          "$value": "#205d9e",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#2f7c57",
+          "$value": "#2870bd",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
         "9": {
-          "$value": "#30a46c",
+          "$value": "#0090ff",
           "$type": "color",
           "$description": "Solid background (non-interactive)"
         },
         "10": {
-          "$value": "#33b074",
+          "$value": "#3b9eff",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#3dd68c",
+          "$value": "#70b8ff",
           "$type": "color",
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#b1f1cb",
-          "$type": "color",
-          "$description": "High-contrast text"
-        }
-      },
-      "orange": {
-        "1": {
-          "$value": "#17120e",
-          "$type": "color",
-          "$description": "App background"
-        },
-        "2": {
-          "$value": "#1e160f",
-          "$type": "color",
-          "$description": "Subtle background"
-        },
-        "3": {
-          "$value": "#331e0b",
-          "$type": "color",
-          "$description": "UI element background"
-        },
-        "4": {
-          "$value": "#462100",
-          "$type": "color",
-          "$description": "Hovered UI element background"
-        },
-        "5": {
-          "$value": "#562800",
-          "$type": "color",
-          "$description": "Active / selected UI element background"
-        },
-        "6": {
-          "$value": "#66350c",
-          "$type": "color",
-          "$description": "Subtle border and separator"
-        },
-        "7": {
-          "$value": "#7e451d",
-          "$type": "color",
-          "$description": "UI element border and focus ring"
-        },
-        "8": {
-          "$value": "#a35829",
-          "$type": "color",
-          "$description": "Hovered UI element border"
-        },
-        "9": {
-          "$value": "#f76b15",
-          "$type": "color",
-          "$description": "Solid background (non-interactive)"
-        },
-        "10": {
-          "$value": "#ff801f",
-          "$type": "color",
-          "$description": "Hovered solid background"
-        },
-        "11": {
-          "$value": "#ffa057",
-          "$type": "color",
-          "$description": "Low-contrast text"
-        },
-        "12": {
-          "$value": "#ffe0c2",
-          "$type": "color",
-          "$description": "High-contrast text"
-        }
-      },
-      "red": {
-        "1": {
-          "$value": "#191111",
-          "$type": "color",
-          "$description": "App background"
-        },
-        "2": {
-          "$value": "#201314",
-          "$type": "color",
-          "$description": "Subtle background"
-        },
-        "3": {
-          "$value": "#3b1219",
-          "$type": "color",
-          "$description": "UI element background"
-        },
-        "4": {
-          "$value": "#500f1c",
-          "$type": "color",
-          "$description": "Hovered UI element background"
-        },
-        "5": {
-          "$value": "#611623",
-          "$type": "color",
-          "$description": "Active / selected UI element background"
-        },
-        "6": {
-          "$value": "#72232d",
-          "$type": "color",
-          "$description": "Subtle border and separator"
-        },
-        "7": {
-          "$value": "#8c333a",
-          "$type": "color",
-          "$description": "UI element border and focus ring"
-        },
-        "8": {
-          "$value": "#b54548",
-          "$type": "color",
-          "$description": "Hovered UI element border"
-        },
-        "9": {
-          "$value": "#e5484d",
-          "$type": "color",
-          "$description": "Solid background (non-interactive)"
-        },
-        "10": {
-          "$value": "#ec5d5e",
-          "$type": "color",
-          "$description": "Hovered solid background"
-        },
-        "11": {
-          "$value": "#ff9592",
-          "$type": "color",
-          "$description": "Low-contrast text"
-        },
-        "12": {
-          "$value": "#ffd1d9",
+          "$value": "#c2e6ff",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -566,6 +442,316 @@
         },
         "12": {
           "$value": "#adf0dd",
+          "$type": "color",
+          "$description": "High-contrast text"
+        }
+      },
+      "green": {
+        "1": {
+          "$value": "#0e1512",
+          "$type": "color",
+          "$description": "App background"
+        },
+        "2": {
+          "$value": "#121b17",
+          "$type": "color",
+          "$description": "Subtle background"
+        },
+        "3": {
+          "$value": "#132d21",
+          "$type": "color",
+          "$description": "UI element background"
+        },
+        "4": {
+          "$value": "#113b29",
+          "$type": "color",
+          "$description": "Hovered UI element background"
+        },
+        "5": {
+          "$value": "#174933",
+          "$type": "color",
+          "$description": "Active / selected UI element background"
+        },
+        "6": {
+          "$value": "#20573e",
+          "$type": "color",
+          "$description": "Subtle border and separator"
+        },
+        "7": {
+          "$value": "#28684a",
+          "$type": "color",
+          "$description": "UI element border and focus ring"
+        },
+        "8": {
+          "$value": "#2f7c57",
+          "$type": "color",
+          "$description": "Hovered UI element border"
+        },
+        "9": {
+          "$value": "#30a46c",
+          "$type": "color",
+          "$description": "Solid background (non-interactive)"
+        },
+        "10": {
+          "$value": "#33b074",
+          "$type": "color",
+          "$description": "Hovered solid background"
+        },
+        "11": {
+          "$value": "#3dd68c",
+          "$type": "color",
+          "$description": "Low-contrast text"
+        },
+        "12": {
+          "$value": "#b1f1cb",
+          "$type": "color",
+          "$description": "High-contrast text"
+        }
+      },
+      "grass": {
+        "1": {
+          "$value": "#0e1511",
+          "$type": "color",
+          "$description": "App background"
+        },
+        "2": {
+          "$value": "#141a15",
+          "$type": "color",
+          "$description": "Subtle background"
+        },
+        "3": {
+          "$value": "#1b2a1e",
+          "$type": "color",
+          "$description": "UI element background"
+        },
+        "4": {
+          "$value": "#1d3a24",
+          "$type": "color",
+          "$description": "Hovered UI element background"
+        },
+        "5": {
+          "$value": "#25482d",
+          "$type": "color",
+          "$description": "Active / selected UI element background"
+        },
+        "6": {
+          "$value": "#2d5736",
+          "$type": "color",
+          "$description": "Subtle border and separator"
+        },
+        "7": {
+          "$value": "#366740",
+          "$type": "color",
+          "$description": "UI element border and focus ring"
+        },
+        "8": {
+          "$value": "#3e7949",
+          "$type": "color",
+          "$description": "Hovered UI element border"
+        },
+        "9": {
+          "$value": "#46a758",
+          "$type": "color",
+          "$description": "Solid background (non-interactive)"
+        },
+        "10": {
+          "$value": "#53b365",
+          "$type": "color",
+          "$description": "Hovered solid background"
+        },
+        "11": {
+          "$value": "#71d083",
+          "$type": "color",
+          "$description": "Low-contrast text"
+        },
+        "12": {
+          "$value": "#c2f0c2",
+          "$type": "color",
+          "$description": "High-contrast text"
+        }
+      },
+      "bronze": {
+        "1": {
+          "$value": "#141110",
+          "$type": "color",
+          "$description": "App background"
+        },
+        "2": {
+          "$value": "#1c1917",
+          "$type": "color",
+          "$description": "Subtle background"
+        },
+        "3": {
+          "$value": "#262220",
+          "$type": "color",
+          "$description": "UI element background"
+        },
+        "4": {
+          "$value": "#302a27",
+          "$type": "color",
+          "$description": "Hovered UI element background"
+        },
+        "5": {
+          "$value": "#3b3330",
+          "$type": "color",
+          "$description": "Active / selected UI element background"
+        },
+        "6": {
+          "$value": "#493e3a",
+          "$type": "color",
+          "$description": "Subtle border and separator"
+        },
+        "7": {
+          "$value": "#5a4c47",
+          "$type": "color",
+          "$description": "UI element border and focus ring"
+        },
+        "8": {
+          "$value": "#6f5f58",
+          "$type": "color",
+          "$description": "Hovered UI element border"
+        },
+        "9": {
+          "$value": "#a18072",
+          "$type": "color",
+          "$description": "Solid background (non-interactive)"
+        },
+        "10": {
+          "$value": "#ae8c7e",
+          "$type": "color",
+          "$description": "Hovered solid background"
+        },
+        "11": {
+          "$value": "#d4b3a5",
+          "$type": "color",
+          "$description": "Low-contrast text"
+        },
+        "12": {
+          "$value": "#ede0d9",
+          "$type": "color",
+          "$description": "High-contrast text"
+        }
+      },
+      "amber": {
+        "1": {
+          "$value": "#16120c",
+          "$type": "color",
+          "$description": "App background"
+        },
+        "2": {
+          "$value": "#1d180f",
+          "$type": "color",
+          "$description": "Subtle background"
+        },
+        "3": {
+          "$value": "#302008",
+          "$type": "color",
+          "$description": "UI element background"
+        },
+        "4": {
+          "$value": "#3f2700",
+          "$type": "color",
+          "$description": "Hovered UI element background"
+        },
+        "5": {
+          "$value": "#4d3000",
+          "$type": "color",
+          "$description": "Active / selected UI element background"
+        },
+        "6": {
+          "$value": "#5c3d05",
+          "$type": "color",
+          "$description": "Subtle border and separator"
+        },
+        "7": {
+          "$value": "#714f19",
+          "$type": "color",
+          "$description": "UI element border and focus ring"
+        },
+        "8": {
+          "$value": "#8f6424",
+          "$type": "color",
+          "$description": "Hovered UI element border"
+        },
+        "9": {
+          "$value": "#ffc53d",
+          "$type": "color",
+          "$description": "Solid background (non-interactive)"
+        },
+        "10": {
+          "$value": "#ffd60a",
+          "$type": "color",
+          "$description": "Hovered solid background"
+        },
+        "11": {
+          "$value": "#ffca16",
+          "$type": "color",
+          "$description": "Low-contrast text"
+        },
+        "12": {
+          "$value": "#ffe7b3",
+          "$type": "color",
+          "$description": "High-contrast text"
+        }
+      },
+      "orange": {
+        "1": {
+          "$value": "#17120e",
+          "$type": "color",
+          "$description": "App background"
+        },
+        "2": {
+          "$value": "#1e160f",
+          "$type": "color",
+          "$description": "Subtle background"
+        },
+        "3": {
+          "$value": "#331e0b",
+          "$type": "color",
+          "$description": "UI element background"
+        },
+        "4": {
+          "$value": "#462100",
+          "$type": "color",
+          "$description": "Hovered UI element background"
+        },
+        "5": {
+          "$value": "#562800",
+          "$type": "color",
+          "$description": "Active / selected UI element background"
+        },
+        "6": {
+          "$value": "#66350c",
+          "$type": "color",
+          "$description": "Subtle border and separator"
+        },
+        "7": {
+          "$value": "#7e451d",
+          "$type": "color",
+          "$description": "UI element border and focus ring"
+        },
+        "8": {
+          "$value": "#a35829",
+          "$type": "color",
+          "$description": "Hovered UI element border"
+        },
+        "9": {
+          "$value": "#f76b15",
+          "$type": "color",
+          "$description": "Solid background (non-interactive)"
+        },
+        "10": {
+          "$value": "#ff801f",
+          "$type": "color",
+          "$description": "Hovered solid background"
+        },
+        "11": {
+          "$value": "#ffa057",
+          "$type": "color",
+          "$description": "Low-contrast text"
+        },
+        "12": {
+          "$value": "#ffe0c2",
           "$type": "color",
           "$description": "High-contrast text"
         }

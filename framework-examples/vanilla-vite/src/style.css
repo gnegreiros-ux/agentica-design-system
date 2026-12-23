@@ -15,7 +15,8 @@ body {
 }
 
 .page-header ul { display: flex; gap: var(--agtc-semantic-space-comfortable-layout-component); margin: 0; padding: 0; list-style: none; }
-.page-header a { color: var(--agtc-semantic-color-action-primary); }
+/* Falls back to action-primary until the tokens release that adds action-primary-text (ADR-113). */
+.page-header a { color: var(--agtc-semantic-color-action-primary-text, var(--agtc-semantic-color-action-primary)); }
 
 .logo-dark { display: block; }
 .logo-light { display: none; }
