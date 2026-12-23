@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="author" content="Guilherme Negreiros">
+<title>Success color moves from Radix Green to Radix Grass — Agentica</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentica">
+<meta property="og:title" content="Success color moves from Radix Green to Radix Grass — Agentica">
+<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta property="og:image" content="https://agentica.design/social.png">
+<meta property="og:image:width" content="1076">
+<meta property="og:image:height" content="681">
+<meta property="og:url" content="https://agentica.design/decisions/adr-112.html">
+<link rel="canonical" href="https://agentica.design/decisions/adr-112.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="twitter:domain" content="agentica.design">
+<meta property="twitter:url" content="https://agentica.design/decisions/adr-112.html">
+<meta name="twitter:title" content="Success color moves from Radix Green to Radix Grass — Agentica">
+<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="twitter:image" content="https://agentica.design/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-112.html#webpage","url":"https://agentica.design/decisions/adr-112.html","mainEntityOfPage":"https://agentica.design/decisions/adr-112.html","headline":"Success color moves from Radix Green to Radix Grass — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-23","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site.css">
+<script src="../components/agtc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">
+  <span class="lang-fr">Aller au contenu</span>
+  <span class="lang-en">Skip to content</span>
+</a>
+<header class="site-header" role="banner" data-site-header>
+  <a class="brand" href="../index.html" aria-label="Agentica — Accueil">
+    <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="34" width="163" fetchpriority="high">
+    <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="34" width="163" fetchpriority="high">
+  </a>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Navigation">
+    <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
+      <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
+      <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
+    </svg>
+    <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <line x1="5" y1="5" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <line x1="17" y1="5" x2="5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <nav class="site-nav" id="main-nav" aria-label="Navigation principale" data-main-nav>
+    <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+    <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
+    <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
+    <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
+    <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
+    <div class="docs-menu">
+      <a href="../documentation.html" class="docs-trigger" data-docs-trigger aria-expanded="false" aria-controls="docs-panel">
+        <span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span>
+      </a>
+      <div class="docs-panel" id="docs-panel" data-docs-panel hidden>
+        <div>
+          <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
+          <a href="../pourquoi.html"><span class="lang-fr">Introduction</span><span class="lang-en">Introduction</span></a>
+          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+          <a href="../ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a>
+          <a href="../architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a>
+        </div>
+        <div>
+          <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
+          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+          <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+          <a href="../tokens/index.html">Tokens</a>
+          <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+          <a href="../agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a>
+          <a href="../pipelines/index.html">Pipelines</a>
+          <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
+        </div>
+        <div>
+          <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
+          <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
+          <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
+          <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="../audit.html">Audit</a>
+          <a href="../changelog.html">Changelog</a>
+        </div>
+      </div>
+    </div>
+    <a class="nav-cta" href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+  </nav>
+  <div class="site-header-tools" aria-label="Liens rapides">
+    <button class="theme-toggle" aria-label="Basculer thème sombre / Switch to dark theme" data-theme-toggle>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <div class="agtc-segmented lang-switch lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="fr" aria-current="false">FR</button>
+      <button type="button" data-lang="en" aria-current="true">EN</button>
+    </div>
+    <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer" class="storybook-btn" aria-label="Storybook — Catalogue interactif des composants">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>
+    </a>
+    <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub — Code source du projet">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+    </a>
+    <a href="https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system" target="_blank" rel="noopener noreferrer" class="figma-btn" aria-label="Figma — Librairie Agentica sur Figma Community">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
+    </a>
+  </div>
+</header>
+<div class="sidebar-overlay" aria-hidden="true"></div>
+<div class="layout" id="main-content">
+  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></span><a href="index.html"><span class="lang-fr">Index des ADRs</span><span class="lang-en">ADR index</span></a><a href="adr-001.html">ADR-001</a><a href="adr-002.html">ADR-002</a><a href="adr-003.html">ADR-003</a><a href="adr-004.html">ADR-004</a><a href="adr-005.html">ADR-005</a><a href="adr-006.html">ADR-006</a><a href="adr-007.html">ADR-007</a><a href="adr-008.html">ADR-008</a><a href="adr-009.html">ADR-009</a><a href="adr-010.html">ADR-010</a><a href="adr-011.html">ADR-011</a><a href="adr-012.html">ADR-012</a><a href="adr-013.html">ADR-013</a><a href="adr-014.html">ADR-014</a><a href="adr-015.html">ADR-015</a><a href="adr-016.html">ADR-016</a><a href="adr-017.html">ADR-017</a><a href="adr-018.html">ADR-018</a><a href="adr-019.html">ADR-019</a><a href="adr-020.html">ADR-020</a><a href="adr-021.html">ADR-021</a><a href="adr-022.html">ADR-022</a><a href="adr-023.html">ADR-023</a><a href="adr-024.html">ADR-024</a><a href="adr-025.html">ADR-025</a><a href="adr-026.html">ADR-026</a><a href="adr-027.html">ADR-027</a><a href="adr-028.html">ADR-028</a><a href="adr-029.html">ADR-029</a><a href="adr-030.html">ADR-030</a><a href="adr-031.html">ADR-031</a><a href="adr-032.html">ADR-032</a><a href="adr-033.html">ADR-033</a><a href="adr-034.html">ADR-034</a><a href="adr-035.html">ADR-035</a><a href="adr-036.html">ADR-036</a><a href="adr-037.html">ADR-037</a><a href="adr-038.html">ADR-038</a><a href="adr-039.html">ADR-039</a><a href="adr-040.html">ADR-040</a><a href="adr-041.html">ADR-041</a><a href="adr-042.html">ADR-042</a><a href="adr-043.html">ADR-043</a><a href="adr-044.html">ADR-044</a><a href="adr-045.html">ADR-045</a><a href="adr-046.html">ADR-046</a><a href="adr-047.html">ADR-047</a><a href="adr-048.html">ADR-048</a><a href="adr-049.html">ADR-049</a><a href="adr-050.html">ADR-050</a><a href="adr-051.html">ADR-051</a><a href="adr-052.html">ADR-052</a><a href="adr-053.html">ADR-053</a><a href="adr-054.html">ADR-054</a><a href="adr-055.html">ADR-055</a><a href="adr-056.html">ADR-056</a><a href="adr-057.html">ADR-057</a><a href="adr-058.html">ADR-058</a><a href="adr-059.html">ADR-059</a><a href="adr-060.html">ADR-060</a><a href="adr-061.html">ADR-061</a><a href="adr-062.html">ADR-062</a><a href="adr-063.html">ADR-063</a><a href="adr-064.html">ADR-064</a><a href="adr-065.html">ADR-065</a><a href="adr-066.html">ADR-066</a><a href="adr-067.html">ADR-067</a><a href="adr-068.html">ADR-068</a><a href="adr-069.html">ADR-069</a><a href="adr-070.html">ADR-070</a><a href="adr-071.html">ADR-071</a><a href="adr-072.html">ADR-072</a><a href="adr-073.html">ADR-073</a><a href="adr-074.html">ADR-074</a><a href="adr-075.html">ADR-075</a><a href="adr-076.html">ADR-076</a><a href="adr-077.html">ADR-077</a><a href="adr-078.html">ADR-078</a><a href="adr-079.html">ADR-079</a><a href="adr-080.html">ADR-080</a><a href="adr-081.html">ADR-081</a><a href="adr-082.html">ADR-082</a><a href="adr-083.html">ADR-083</a><a href="adr-084.html">ADR-084</a><a href="adr-085.html">ADR-085</a><a href="adr-086.html">ADR-086</a><a href="adr-087.html">ADR-087</a><a href="adr-088.html">ADR-088</a><a href="adr-089.html">ADR-089</a><a href="adr-090.html">ADR-090</a><a href="adr-091.html">ADR-091</a><a href="adr-092.html">ADR-092</a><a href="adr-093.html">ADR-093</a><a href="adr-094.html">ADR-094</a><a href="adr-095.html">ADR-095</a><a href="adr-096.html">ADR-096</a><a href="adr-097.html">ADR-097</a><a href="adr-098.html">ADR-098</a><a href="adr-099.html">ADR-099</a><a href="adr-100.html">ADR-100</a><a href="adr-101.html">ADR-101</a><a href="adr-102.html">ADR-102</a><a href="adr-103.html">ADR-103</a><a href="adr-104.html">ADR-104</a><a href="adr-105.html">ADR-105</a><a href="adr-106.html">ADR-106</a><a href="adr-107.html">ADR-107</a><a href="adr-108.html">ADR-108</a><a href="adr-109.html">ADR-109</a><a href="adr-110.html">ADR-110</a><a href="adr-111.html">ADR-111</a><a href="adr-112.html">ADR-112</a><a href="adr-113.html">ADR-113</a><a href="adr-114.html">ADR-114</a></div></aside>
+  <main class="content" role="main"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
+<div class="adr-header">
+  <div class="adr-header-eyebrow">
+    <code class="adr-number">ADR-112</code>
+    <agtc-badge variant="warning" size="sm"><span class="lang-fr">Proposé</span><span class="lang-en">Proposed</span></agtc-badge>
+    <span class="adr-type">contract</span>
+  </div>
+  <h1 class="adr-page-title">Success color moves from Radix Green to Radix Grass</h1>
+  <dl class="adr-meta">
+    <div class="adr-meta-item">
+      <dt><span class="lang-fr">Date</span><span class="lang-en">Date</span></dt>
+      <dd>2026-12-23</dd>
+    </div>
+    <div class="adr-meta-item">
+      <dt><span class="lang-fr">Décideurs</span><span class="lang-en">Decision makers</span></dt>
+      <dd>Guilherme Negreiros — Design System Lead</dd>
+    </div>
+  </dl>
+</div><p>This ADR is also the Token Change Request (DESIGN.md section 5). Parts A and B were approved by Guilherme Negreiros on 2026-12-23. The status stays Proposed until the change is on <code>main</code>.</p>
+<hr>
+<h2>Approval</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Part</th><th>Change</th><th>Approval level</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>Point the three existing <code>feedback.success*</code> tokens to Grass, light and dark</td><td>Design System Lead</td></tr><tr><td><strong>A</strong></td><td>Align the <code>grass</code> primitives with Radix Colors 3.0.0</td><td>Principal Designer</td></tr><tr><td><strong>B</strong></td><td>Add one semantic token, <code>feedback.success-solid</code>, for filled marks</td><td>Design System Lead</td></tr></tbody></table></div>
+<p>A and B ship together. Without B, icons would keep the darker text green and stay closer to the brand teal.</p>
+<hr>
+<h2>Context</h2>
+<p>Teal is the brand color and the primary action color. The success green sits right next to it, so "this worked" and "this is Agentica" look alike.</p>
+<p>The table gives the perceived distance between the success color and <code>action.primary</code> (OKLab distance x 100; around 2, two colors are barely distinguishable).</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Theme</th><th><code>action.primary</code></th><th>Success today</th><th>Distance today</th><th>Distance with Grass</th></tr></thead><tbody><tr><td>Light</td><td><code>#007a68</code></td><td><code>#18794e</code></td><td>3.8</td><td>6.8 as text, 12.4 as a filled mark</td></tr><tr><td>Dark</td><td><code>#34d3bb</code></td><td><code>#3dd68c</code></td><td>6.7</td><td>7.5 as text, 15.3 as a filled mark</td></tr></tbody></table></div>
+<p>With the exact Radix teal of ADR-113 in dark mode (<code>#0bd8b6</code>), the Grass distances are 6.9 as text and 15.5 as a filled mark. The former green would be at 5.4.</p>
+<p>Two more facts from the audit of the current values:</p>
+<ul><li><code>green.11</code> is <code>#18794e</code> in this repository, while Radix Colors 3.0.0 gives <code>#218358</code>. The</li></ul>
+<p>  current success color is therefore not a Radix step.</p>
+<ul><li><code>feedback.success-border</code> has no dark value. In dark mode it falls back to the light border,</li></ul>
+<p>  <code>#addfc0</code>, which draws a bright outline around success badges on the site.</p>
+<hr>
+<h2>Decision</h2>
+<h3>Part A — Move the three existing roles to Grass</h3>
+<p>The role-to-step mapping of ADR-045 does not change: step 11 for text, 3 for the subtle background, 6 for the border. Only the family changes.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Token</th><th>Light today</th><th>Light proposed</th><th>Dark today</th><th>Dark proposed</th></tr></thead><tbody><tr><td><code>feedback.success</code></td><td><code>green.11</code> <code>#18794e</code></td><td><code>grass.11</code> <code>#2a7e3b</code></td><td><code>#3dd68c</code></td><td><code>#71d083</code> (grassDark 11)</td></tr><tr><td><code>feedback.success-subtle</code></td><td><code>green.3</code> <code>#e6f6eb</code></td><td><code>grass.3</code> <code>#e9f6e9</code></td><td><code>#132d21</code></td><td><code>#1b2a1e</code> (grassDark 3)</td></tr><tr><td><code>feedback.success-border</code></td><td><code>green.6</code> <code>#addfc0</code></td><td><code>grass.6</code> <code>#b2ddb5</code></td><td>none</td><td><code>#2d5736</code> (grassDark 6)</td></tr></tbody></table></div>
+<p>Eight <code>grass</code> primitives differ from Radix Colors 3.0.0 and are aligned first. No token uses them today, so this step changes nothing on screen.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Step</th><th>Today</th><th>Radix 3.0.0</th></tr></thead><tbody><tr><td>4</td><td><code>#d7eed8</code></td><td><code>#daf1db</code></td></tr><tr><td>5</td><td><code>#c2e3c4</code></td><td><code>#c9e8ca</code></td></tr><tr><td>6</td><td><code>#a9d6ab</code></td><td><code>#b2ddb5</code></td></tr><tr><td>7</td><td><code>#87c58b</code></td><td><code>#94ce9a</code></td></tr><tr><td>8</td><td><code>#5bae63</code></td><td><code>#65ba74</code></td></tr><tr><td>10</td><td><code>#3e9b50</code></td><td><code>#3e9b4f</code></td></tr><tr><td>11</td><td><code>#297c3b</code></td><td><code>#2a7e3b</code></td></tr><tr><td>12</td><td><code>#1b311e</code></td><td><code>#203c25</code></td></tr></tbody></table></div>
+<p><code>tokens/primitives.dark.json</code> lists the dark scale of every Radix family used in <code>semantic.json</code>, so the 12 grassDark steps are added there. The <code>green</code> primitives stay.</p>
+<h3>Part B — Add <code>feedback.success-solid</code></h3>
+<p>For filled marks only: a check inside a disc, a status dot, a "do" marker. Never for text.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Theme</th><th>Value</th><th>On page</th><th>On <code>success-subtle</code></th><th>Lowest surface</th></tr></thead><tbody><tr><td>Light</td><td><code>grass.10</code> <code>#3e9b4f</code></td><td>3.40:1</td><td>3.13:1</td><td>3.06:1 on <code>background.subtle</code></td></tr><tr><td>Dark</td><td><code>#46a758</code> (grassDark 9)</td><td>6.45:1</td><td>4.96:1</td><td>4.96:1 on <code>success-subtle</code></td></tr></tbody></table></div>
+<p>All pairs meet the 3:1 minimum for graphics (WCAG 1.4.11).</p>
+<p>ADR-045 keeps the four severities symmetric. This part departs from that rule on purpose: only success is close to the brand color, so only success needs a separate solid step.</p>
+<hr>
+<h2>Accessibility</h2>
+<p>Measured with axe-core on the 164 pages of the site, rebuilt with the Part A values in a separate copy: <strong>0 contrast violations in light and in dark</strong>, as before the change.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Success text on</th><th>Light today</th><th>Light proposed</th><th>Dark today</th><th>Dark proposed</th></tr></thead><tbody><tr><td><code>success-subtle</code> (badges)</td><td>4.82:1</td><td><strong>4.54:1</strong></td><td>7.85:1</td><td>7.91:1</td></tr><tr><td><code>background.page</code></td><td>5.27:1</td><td>4.93:1</td><td>10.42:1</td><td>10.29:1</td></tr><tr><td><code>background.surface</code></td><td>5.40:1</td><td>5.06:1</td><td>9.64:1</td><td>9.52:1</td></tr><tr><td><code>background.subtle</code></td><td>4.74:1</td><td><strong>4.44:1, fails</strong></td><td>8.80:1 (raised)</td><td>8.68:1 (raised)</td></tr></tbody></table></div>
+<p>Two limits to accept knowingly:</p>
+<p>1. <strong>Success text must not sit on <code>background.subtle</code> in light mode.</strong> No page does this today.    The rule goes into the token's <code>doNotUse</code>. 2. <strong>Color alone does not separate success from critical.</strong> With simulated deuteranopia, the    distance to the critical red drops from 9.0 to 5.8 in light mode, and is 1.1 in dark mode    both before and after. Every success state keeps a word, and an icon where space allows    (WCAG 1.4.1).</p>
+<hr>
+<h2>Impact</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Surface</th><th>Effect</th></tr></thead><tbody><tr><td><code>agtc-badge</code>, <code>agtc-banner</code></td><td>New green through existing tokens. No component code or component token changes</td></tr><tr><td>Site</td><td>"Do" columns, check icons and audit pages follow. The color page lists the new token. <code>site/dist</code> must be rebuilt</td></tr><tr><td><code>site/audit-lib.js</code></td><td>One hard-coded success pair to update by hand; its background is already outdated</td></tr><tr><td>Figma</td><td>Variables <code>color/feedback/success</code>, <code>-subtle</code> and <code>-border</code>, light and dark. Fallback table in <code>governance/instructions/figma-components.md</code></td></tr><tr><td>Visual tests</td><td>22 badge, banner and card snapshots, plus the color foundation page. Regenerate in CI</td></tr><tr><td>iOS, Angular, Tailwind</td><td>Regenerated by <code>npm run tokens</code></td></tr><tr><td>Android</td><td>Nothing to update: <code>tokens.colors.xml</code> contains no colors today</td></tr><tr><td>npm consumers</td><td>No name changes. One new token, so a <strong>minor</strong> of <code>@agentica-ds/tokens</code> (VERSIONING.md)</td></tr></tbody></table></div>
+<p>Checked in the separate copy with Part A applied: <code>npm run tokens</code>, <code>tokens-audit</code> and <code>validate:contracts</code> pass. Apart from the <code>grass</code> primitives, the three <code>feedback.success*</code> variables are the only compiled CSS values that change.</p>
+<hr>
+<h2>Token naming benchmark</h2>
+<p>Required for a new token by <code>governance/rules/design-systems-benchmark.md</code>.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Source</th><th>Convention observed</th><th>Decision</th></tr></thead><tbody><tr><td><a href="https://carbondesignsystem.com/elements/color/tokens/">Carbon</a></td><td>One success color for icons and marks (<code>$support-success</code>), no success text token</td><td>🔶 To confirm: diverge</td></tr><tr><td><a href="https://atlassian.design/components/tokens/all-tokens">Atlassian</a></td><td>Usage first, then intent: <code>color.background.success</code></td><td>🔶 To confirm: diverge</td></tr></tbody></table></div>
+<p>Proposed divergence: Agentica names the role first and the usage last. <code>feedback.success-solid</code> follows <code>feedback.success-subtle</code> and <code>feedback.success-border</code>, which already exist.</p>
+<hr>
+<h2>Rejected alternatives</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason</th></tr></thead><tbody><tr><td>Keep Green and restore its Radix values</td><td>Closest to teal of the three families compared, on both backgrounds</td></tr><tr><td>Lime</td><td>Very distinct in dark mode, but turns khaki on white and nearly matches the critical red with deuteranopia</td></tr><tr><td>Jade</td><td>Closer to teal than Green</td></tr><tr><td>Darken <code>grass.11</code> for more contrast</td><td>Creates a house shade, against the choice to use exact Radix steps</td></tr><tr><td>Use Grass 12 for badge text</td><td>Reads as near-black, so the green signal is lost</td></tr></tbody></table></div>
+<p>References: Radix lists teal and green among its success scales, so the separation has to come from our own rules (<a href="https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette">Radix Colors</a>). Cypress makes the same split, teal for the brand and a separate green for passing states (<a href="https://design.cypress.io/colors">Cypress Design System</a>).</p>
+<hr>
+<h2>Rollout</h2>
+<p>1. Align the <code>grass</code> primitives and add the grassDark scale. 2. Change the three semantic tokens, add the dark border, and add <code>success-solid</code>.    Use <code>$description</code>, not <code>$intent</code> (ADR-102). 3. Update <code>doNotUse</code> and <code>site/audit-lib.js</code>. 4. Run <code>npm run tokens</code>, the audits and the full axe suite. Regenerate the snapshots in CI. 5. Later, once the code is settled: update the Figma variables and the fallback table, then    review badges and banners in light and dark. 6. Add the changeset, run the quality gate, and get human approval before the commit. 7. Rebuild <code>site/dist</code> after the commit. Set this ADR to Active once the change is on <code>main</code>.</p>
+<p>To roll back, revert the token commit: no name is removed and no component changes.</p>
+<hr>
+<h2>Out of scope</h2>
+<ul><li><strong>Teal.</strong> <code>action.primary</code> differs from Radix in light mode (ADR-050) and in dark mode. With the</li></ul>
+<p>  exact Radix teals, Grass text would sit at 7.3 (light) and 6.9 (dark), so this proposal holds   either way.</p>
+<ul><li><strong>Info in dark mode</strong> uses the brand teal (<code>#34d3bb</code>), which raises the same confusion. Decided in ADR-114.</li><li><strong><code>danger-border</code> and <code>warning-border</code></strong> also have no dark value.</li><li><strong>Native outputs.</strong> The Android color file is empty and the iOS file writes colors as bare hex</li></ul>
+<p>  values, which is not valid Swift. Both predate this change.</p>
+<ul><li><strong>Badge border.</strong> The site draws one around success badges; the published component token is</li></ul>
+<p>  <code>transparent</code>.</p><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+    <a href="adr-111.html" class="agtc-button secondary">← ADR-111</a>
+    <a href="adr-113.html" class="agtc-button secondary">ADR-113 →</a>
+  </div></main>
+  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+</div>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <a class="brand" href="../index.html" aria-label="Agentica — Accueil" style="margin-bottom:.5rem">
+        <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="40" width="192" loading="lazy">
+        <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="40" width="192" loading="lazy">
+      </a>
+      <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s" class="footer-linkedin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        Guilherme Negreiros
+      </a>
+      <a href="mailto:guilherme@gnegreiros.com" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s;margin-top:4px" class="footer-contact">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Contact
+      </a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-heading">Navigation</span>
+      <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+      <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
+      <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
+      <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
+      <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-heading">Documentation</span>
+      <a href="../pourquoi.html"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></a>
+      <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+      <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+      <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+      <a href="../tokens/index.html">Tokens</a>
+      <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+      <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-heading">Explorer</span>
+      <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
+      <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
+      <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="../audit.html">Audit</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <span><span class="lang-fr">Construit avec Claude Code.</span><span class="lang-en">Built with Claude Code.</span></span>
+  </div>
+</footer>
+<button class="back-to-top" aria-label="Retour en haut" data-back-to-top tabindex="-1">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
+</button>
+<script src="../site.js"></script>
+</body>
+
+</html>

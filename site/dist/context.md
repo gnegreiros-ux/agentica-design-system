@@ -33,7 +33,7 @@ Primitives → Semantic → Component
 
 | Level | Source file | Example |
 |--------|---------------|---------|
-| Primitive | tokens/primitives.json | color.teal.9 = #34d3bb |
+| Primitive | tokens/primitives.json | color.teal.9 = #12a594 |
 | Semantic | tokens/semantic.json | color.action.primary → teal.9 |
 | Component | tokens/component.json | button.critical.requiresConfirmation = true |
 
@@ -47,7 +47,7 @@ Primitives → Semantic → Component
 ```
 --agtc-[level]-[category]-[component]-[variant]-[property]
 
---agtc-primitive-color-teal-9: #34d3bb
+--agtc-primitive-color-teal-9: #12a594
 --agtc-semantic-color-action-primary: var(--agtc-primitive-color-teal-9)
 --agtc-component-button-primary-background: var(--agtc-semantic-color-action-primary)
 ```
