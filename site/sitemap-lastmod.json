@@ -136,7 +136,7 @@
     "lastmod": "2026-12-23"
   },
   "decisions/index.html": {
-    "hash": "352f22651c27a58e",
+    "hash": "8dc7e9146f6002e6",
     "lastmod": "2026-12-23"
   },
   "agents/index.html": {
@@ -596,15 +596,15 @@
     "lastmod": "2026-12-23"
   },
   "decisions/adr-112.html": {
-    "hash": "c12b2273b9e2d1d4",
+    "hash": "dce4c25001870bdb",
     "lastmod": "2026-12-23"
   },
   "decisions/adr-113.html": {
-    "hash": "5414dbf4afbdba0a",
+    "hash": "b59301cde2aaab3b",
     "lastmod": "2026-12-23"
   },
   "decisions/adr-114.html": {
-    "hash": "94d2dcaf509f80c1",
+    "hash": "1c806066f6b9f7fa",
     "lastmod": "2026-12-23"
   },
   "pipelines/quality-gate.html": {

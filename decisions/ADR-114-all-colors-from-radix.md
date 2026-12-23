@@ -1,7 +1,7 @@
 # ADR-114 — Every color comes from Radix, unmodified
 
 > **Date:** 2026-12-23
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-114-all-colors-from-radix.md
@@ -9,8 +9,7 @@
 > **Relations:** ADR-008-radix-colors.md, ADR-017-correction-contraste-text-disabled.md (its `text.disabled` value is replaced), ADR-024-brand-palette-teal-accent-secondary.md (its custom accent and secondary scales are replaced), ADR-045-feedback-color-family-completion.md (warning moves from Orange to Amber), ADR-046-inverse-surfaces-shadows-tokens.md (its inverse surfaces and white scale are replaced), ADR-085-audit-tokens-debt-triage.md and ADR-089-audit-tokens-debt-zero-and-dark-mode-primitives.md (dark values are now references), ADR-112-success-color-radix-grass.md, ADR-113-teal-exact-radix-steps.md, tokens/primitives.json, tokens/primitives.dark.json, tokens/semantic.json, tokens/semantic.dark.json, style-dictionary/build.cjs, scripts/audit-tokens.js
 
 This ADR is also the Token Change Request (DESIGN.md section 5). Guilherme Negreiros approved
-the whole proposal on 2026-12-23, with Crimson as the accent. The status stays Proposed until
-the change is on `main`.
+the whole proposal on 2026-12-23, with Crimson as the accent. In force on `main` since #354.
 
 ---
 

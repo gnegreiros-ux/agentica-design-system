@@ -1,7 +1,7 @@
 # ADR-112 — Success color moves from Radix Green to Radix Grass
 
 > **Date:** 2026-12-23
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-112-success-color-radix-grass.md
@@ -9,7 +9,7 @@
 > **Relations:** ADR-008-radix-colors.md, ADR-024-brand-palette-teal-accent-secondary.md, ADR-045-feedback-color-family-completion.md (amended for `success` only), ADR-050-action-teal-contrast-real-surface.md, ADR-089-audit-tokens-debt-zero-and-dark-mode-primitives.md, ADR-102-token-annotation-schema.md, tokens/primitives.json, tokens/primitives.dark.json, tokens/semantic.json, tokens/semantic.dark.json
 
 This ADR is also the Token Change Request (DESIGN.md section 5). Parts A and B were approved by
-Guilherme Negreiros on 2026-12-23. The status stays Proposed until the change is on `main`.
+Guilherme Negreiros on 2026-12-23. In force on `main` since #354.
 
 ---
 
