@@ -1,4 +1,4 @@
-// /forms: a realistic form. The page keeps its values from the components' events and
+// /forms: a realistic form. The page reads its values from the native form on submit and
 // shows them in [data-testid="submitted-values"] after "Submit"; "Reset" clears them.
 export function formsTests(test, expect) {
   test.describe('forms', () => {

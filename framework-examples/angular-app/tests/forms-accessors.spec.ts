@@ -48,10 +48,7 @@ test.describe('forms: Agentica value accessors', () => {
     await expect(page.getByRole('switch', { name: 'Alerts' })).toBeDisabled();
   });
 
-  // Known gap of the published components 1.0.1: a disabled agtc-radio-group does not disable
-  // its options. Fixed with ADR-111; this expectation flips when the lockfile moves past it.
   test('a disabled form ignores clicks on the radio options', async ({ page }) => {
-    test.fail();
     await page.getByRole('button', { name: 'Disable' }).click();
     await page.getByRole('radio', { name: 'Yearly' }).click({ force: true });
     await expect(page.getByRole('radio', { name: 'Yearly' })).not.toBeChecked({ timeout: 1000 });

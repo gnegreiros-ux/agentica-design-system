@@ -24,7 +24,8 @@ Needs Node 20.19+ (Angular 21). The CI also runs Angular 22 on Node 24: see
 
 ## Measured friction
 
-Measured on this app with the published packages (components 1.0.1, tokens 1.1.0). These
+Measured on this app with components 1.0.1 and tokens 1.1.0; the forms section reflects
+components 1.2.0, the bundle sizes have not been measured again. These
 numbers feed the forms decision and the question of whether Angular wrappers are worth it.
 
 ### Forms (`/forms-spike`, `tests/forms-spike.spec.ts`)
@@ -39,10 +40,10 @@ fails with "No value accessor". With `ngDefaultControl`, Angular attaches its
 | `agtc-radio-group` | **no** (emits `agtc-change`, not `input`) | works (`value` property) |
 | `agtc-checkbox`, `agtc-toggle` | **no** | **no** (they use `checked`, not `value`) |
 
-So only the text input can use Angular's built-in forms as is. The `/forms` page therefore reads
-`agtc-change` and writes back with `[value]` and `[checked]`: it works, but form validation,
-`dirty`/`touched` and `FormGroup` are not available. Fixing this is the decision tracked in the
-forms ticket (form-associated components, or a `ControlValueAccessor` per component).
+So only the text input can use Angular's built-in forms as is. Form association (components
+1.2.0) does not change this: it serves native `<form>` elements, not `ngModel`. The `/forms`
+page uses it, with a native form and `FormData`, without `@angular/forms`; for `ngModel` or
+reactive forms, use the value accessors below.
 
 ### Value accessors (`src/app/agentica-forms.ts`, `/forms-accessors`)
 
@@ -52,7 +53,6 @@ text field, checkbox and toggle, radio group. Import `AGENTICA_FORMS` next to `F
 reset and disabled state work (`tests/forms-accessors.spec.ts`).
 
 - They are not published: copy the file (and `detail.ts`) into the product.
-- With components 1.0.1, a disabled radio group still accepts clicks. Fixed with ADR-111.
 - Invalid state is not shown automatically: bind `[attr.invalid]` or `[invalid]` yourself.
 
 ### Template typing
@@ -61,8 +61,8 @@ reset and disabled state work (`tests/forms-accessors.spec.ts`).
   component: a typo such as `[valeu]` compiles silently.
 - Custom events reach the template as a plain `Event`; the payload is read with a cast
   (`src/app/detail.ts`). `$event.detail` does not type-check otherwise.
-- The packages ship no `.d.ts` and no `custom-elements.json`, so there is nothing to generate
-  typed bindings from (tracked in the manifest and types ticket).
+- The package ships `.d.ts` files and `custom-elements.json`, but Angular templates do not use
+  them to type custom elements.
 - Array-valued properties (`options`, `tabs`, `columns`, `rows`, `items`) are bound with
   `[prop]="..."`; they cannot be HTML attributes.
 
