@@ -1,0 +1,193 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: functional/components/forms.spec.js >> required controls block submission until filled, without turning red
+- Location: tests/functional/components/forms.spec.js:52:1
+
+# Error details
+
+```
+Error: locator.check: Clicking the checkbox did not change its state
+Call log:
+  - waiting for getByRole('checkbox', { name: 'Terms' })
+    - locator resolved to <input value="on" required="" name="terms" class="native" type="checkbox" id="agtc-checkbox-1" aria-required="true"/>
+  - attempting click action
+    - scrolling into view if needed
+    - done scrolling
+    - forcing action
+    - performing click action
+    - click action done
+    - waiting for scheduled navigations to finish
+    - navigations have finished
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - text: Full name
+      - generic [ref=e6]: "*"
+    - textbox "Full name" [ref=e8]: Ada
+  - generic [ref=e10] [cursor=pointer]:
+    - checkbox "Terms"
+    - generic [ref=e11]:
+      - generic:
+        - img
+      - generic:
+        - img
+    - generic [ref=e13]: Terms
+  - generic [ref=e15] [cursor=pointer]:
+    - switch "Alerts"
+    - generic [ref=e19]: Alerts
+  - radiogroup "Plan" [ref=e20]:
+    - generic:
+      - radio "Monthly" [ref=e21] [cursor=pointer]:
+        - generic [ref=e24]: Monthly
+      - radio "Yearly" [ref=e25] [cursor=pointer]:
+        - generic [ref=e28]: Yearly
+  - group [ref=e29]:
+    - generic [ref=e31]:
+      - generic [ref=e32]: City
+      - textbox "City" [ref=e34]: Quebec
+    - generic [ref=e36] [cursor=pointer]:
+      - checkbox "News" [checked]
+      - generic [ref=e37]:
+        - generic:
+          - img
+        - generic:
+          - img
+      - generic [ref=e39]: News
+  - button "Send" [ref=e41] [cursor=pointer]:
+    - generic:
+      - generic:
+        - generic: Send
+  - button "Reset" [ref=e43] [cursor=pointer]:
+    - generic:
+      - generic:
+        - generic: Reset
+```
+
+# Test source
+
+```ts
+  1   | // ADR-111 — form-associated controls, exercised in a real <form>.
+  2   | import { test, expect } from '@playwright/test';
+  3   | 
+  4   | test.beforeEach(async ({ page }) => {
+  5   |   await page.goto('/components/toggle.html');
+  6   |   await page.waitForLoadState('networkidle');
+  7   |   await page.evaluate(async () => {
+  8   |     document.body.innerHTML = `
+  9   |       <form id="f">
+  10  |         <agtc-input label="Full name" name="fullname" value="Ada" required></agtc-input>
+  11  |         <agtc-checkbox label="Terms" name="terms" required></agtc-checkbox>
+  12  |         <agtc-toggle label="Alerts" name="alerts"></agtc-toggle>
+  13  |         <agtc-radio-group label="Plan" name="plan" required>
+  14  |           <agtc-radio value="monthly" label="Monthly"></agtc-radio>
+  15  |           <agtc-radio value="yearly" label="Yearly"></agtc-radio>
+  16  |         </agtc-radio-group>
+  17  |         <fieldset id="set">
+  18  |           <agtc-input label="City" name="city" value="Quebec"></agtc-input>
+  19  |           <agtc-checkbox label="News" name="news" checked></agtc-checkbox>
+  20  |         </fieldset>
+  21  |         <agtc-button type="submit">Send</agtc-button>
+  22  |         <agtc-button type="reset" variant="secondary">Reset</agtc-button>
+  23  |       </form>`;
+  24  |     window.submits = [];
+  25  |     document.querySelector('#f').addEventListener('submit', (e) => {
+  26  |       e.preventDefault();
+  27  |       window.submits.push([...new FormData(e.target)]);
+  28  |     });
+  29  |     await Promise.all([...document.querySelectorAll('#f *')].map((el) => el.updateComplete));
+  30  |   });
+  31  | });
+  32  | 
+  33  | const data = (page) => page.evaluate(() => Object.fromEntries(new FormData(document.querySelector('#f'))));
+  34  | const valid = (page) => page.evaluate(() => document.querySelector('#f').checkValidity());
+  35  | 
+  36  | test('values are submitted like native controls', async ({ page }) => {
+  37  |   expect(await data(page)).toEqual({ fullname: 'Ada', city: 'Quebec', news: 'on' });
+  38  |   await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  39  |   await page.getByRole('switch', { name: 'Alerts' }).check({ force: true });
+  40  |   await page.getByRole('radio', { name: 'Yearly' }).click();
+  41  |   expect(await data(page)).toEqual({ fullname: 'Ada', terms: 'on', alerts: 'on', plan: 'yearly', city: 'Quebec', news: 'on' });
+  42  | });
+  43  | 
+  44  | test('a value set from code is submitted in the same task', async ({ page }) => {
+  45  |   const value = await page.evaluate(() => {
+  46  |     document.querySelector('agtc-input[name="fullname"]').value = 'Grace';
+  47  |     return new FormData(document.querySelector('#f')).get('fullname');
+  48  |   });
+  49  |   expect(value).toBe('Grace');
+  50  | });
+  51  | 
+  52  | test('required controls block submission until filled, without turning red', async ({ page }) => {
+  53  |   expect(await valid(page)).toBe(false);
+  54  |   await page.getByRole('button', { name: 'Send' }).click();
+  55  |   expect(await page.evaluate(() => window.submits.length)).toBe(0);
+  56  |   await expect(page.locator('agtc-input[invalid]')).toHaveCount(0);
+  57  | 
+> 58  |   await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+      |                                                       ^ Error: locator.check: Clicking the checkbox did not change its state
+  59  |   await page.getByRole('radio', { name: 'Monthly' }).click();
+  60  |   expect(await valid(page)).toBe(true);
+  61  |   await page.getByRole('button', { name: 'Send' }).click();
+  62  |   expect(await page.evaluate(() => window.submits.length)).toBe(1);
+  63  | 
+  64  |   await page.getByLabel('Full name').fill('');
+  65  |   expect(await valid(page)).toBe(false);
+  66  | });
+  67  | 
+  68  | test('Enter in a text field submits the form', async ({ page }) => {
+  69  |   await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  70  |   await page.getByRole('radio', { name: 'Monthly' }).click();
+  71  |   await page.getByLabel('Full name').press('Enter');
+  72  |   expect(await page.evaluate(() => window.submits.length)).toBe(1);
+  73  | });
+  74  | 
+  75  | test('reset restores the initial values', async ({ page }) => {
+  76  |   await page.getByLabel('Full name').fill('Grace');
+  77  |   await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  78  |   await page.getByRole('switch', { name: 'Alerts' }).check({ force: true });
+  79  |   await page.getByRole('radio', { name: 'Yearly' }).click();
+  80  |   await page.getByRole('button', { name: 'Reset' }).click();
+  81  |   await expect(page.getByLabel('Full name')).toHaveValue('Ada');
+  82  |   await expect(page.getByRole('checkbox', { name: 'Terms' })).not.toBeChecked();
+  83  |   await expect(page.getByRole('switch', { name: 'Alerts' })).not.toBeChecked();
+  84  |   expect(await data(page)).toEqual({ fullname: 'Ada', city: 'Quebec', news: 'on' });
+  85  | });
+  86  | 
+  87  | test('a disabled fieldset disables the controls and submits nothing for them', async ({ page }) => {
+  88  |   await page.evaluate(() => { document.querySelector('#set').disabled = true; });
+  89  |   await expect(page.getByLabel('City')).toBeDisabled();
+  90  |   await expect(page.getByRole('checkbox', { name: 'News' })).toBeDisabled();
+  91  |   expect(await data(page)).toEqual({ fullname: 'Ada' });
+  92  | });
+  93  | 
+  94  | test('a disabled radio group ignores clicks and gets its options back when enabled', async ({ page }) => {
+  95  |   const group = page.locator('agtc-radio-group');
+  96  |   await group.evaluate((g) => { g.disabled = true; });
+  97  |   await expect(page.getByRole('radio', { name: 'Yearly' })).toHaveAttribute('aria-disabled', 'true');
+  98  |   await page.getByRole('radio', { name: 'Yearly' }).click({ force: true });
+  99  |   expect(await group.evaluate((g) => g.value)).toBe('');
+  100 |   await group.evaluate((g) => { g.disabled = false; });
+  101 |   await expect(page.getByRole('radio', { name: 'Yearly' })).toHaveAttribute('aria-disabled', 'false');
+  102 | });
+  103 | 
+  104 | test('a cancelled agtc-click does not submit', async ({ page }) => {
+  105 |   await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  106 |   await page.getByRole('radio', { name: 'Monthly' }).click();
+  107 |   await page.evaluate(() => document.querySelector('#f').addEventListener('agtc-click', (e) => e.preventDefault()));
+  108 |   await page.getByRole('button', { name: 'Send' }).click();
+  109 |   expect(await page.evaluate(() => window.submits.length)).toBe(0);
+  110 | });
+  111 | 
+```
