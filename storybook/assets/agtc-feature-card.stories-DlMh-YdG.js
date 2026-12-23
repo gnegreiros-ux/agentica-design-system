@@ -1,12 +1,12 @@
-import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q as i}from"./iframe-CbOLXSBX.js";var a,o=e((()=>{t(),a=class extends i{static properties={heading:{type:String},headingLevel:{type:Number,attribute:`heading-level`},variant:{type:String}};constructor(){super(),this.heading=``,this.headingLevel=3,this.variant=`default`}static styles=r`
+import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q as i}from"./iframe-WCpSNgrO.js";var a,o=e((()=>{t(),a=class extends i{static properties={heading:{type:String},headingLevel:{type:Number,attribute:`heading-level`},variant:{type:String}};constructor(){super(),this.heading=``,this.headingLevel=3,this.variant=`default`}static styles=r`
     :host {
       display: flex;
       flex-direction: column;
       position: relative;
       padding: 1.5rem;
-      background: var(--agtc-semantic-color-background-overlay-dark, rgba(12, 15, 25, .78));
+      background: var(--agtc-semantic-color-background-overlay-dark);
       backdrop-filter: blur(18px);
-      border: 1px solid var(--agtc-semantic-color-border-overlay-dark, rgba(255,255,255,.06));
+      border: 1px solid var(--agtc-semantic-color-border-overlay-dark);
       overflow: hidden;
       min-height: 200px;
     }
@@ -16,7 +16,7 @@ import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q a
       position: absolute;
       inset: auto 0 0;
       height: 3px;
-      background: var(--agtc-semantic-color-action-primary, #12a594);
+      background: var(--agtc-semantic-color-action-primary);
       transform: scaleX(0.16);
       transform-origin: left;
       transition: transform .28s ease;
@@ -25,8 +25,8 @@ import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q a
     :host([variant="marketing"])::after {
       background: linear-gradient(
         90deg,
-        var(--agtc-semantic-color-action-primary, #12a594),
-        var(--agtc-semantic-color-brand-accent, #e35d6a)
+        var(--agtc-semantic-color-action-primary),
+        var(--agtc-semantic-color-brand-accent)
       );
     }
 
@@ -49,7 +49,7 @@ import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q a
       justify-content: center;
       width: 2.25rem;
       height: 2.25rem;
-      color: var(--agtc-semantic-color-action-primary, #12a594);
+      color: var(--agtc-semantic-color-action-primary);
       margin-bottom: var(--agtc-semantic-space-component-padding-lg, 16px);
       flex-shrink: 0;
     }
@@ -62,14 +62,14 @@ import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q a
     .heading {
       font-size: .95rem;
       font-weight: 700;
-      color: var(--agtc-semantic-color-text-on-dark, rgba(255,255,255,1.00));
+      color: var(--agtc-semantic-color-text-on-dark);
       margin: 0 0 .5rem;
       line-height: 1.3;
     }
 
     .body {
       font-size: .875rem;
-      color: var(--agtc-semantic-color-text-on-dark-secondary, rgba(255,255,255,0.75));
+      color: var(--agtc-semantic-color-text-on-dark-secondary);
       line-height: 1.6;
       flex: 1;
     }
