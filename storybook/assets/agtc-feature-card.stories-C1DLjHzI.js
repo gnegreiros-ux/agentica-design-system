@@ -1,4 +1,4 @@
-import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q as i}from"./iframe-DvqPncJ3.js";var a,o=e((()=>{t(),a=class extends i{static properties={heading:{type:String},headingLevel:{type:Number,attribute:`heading-level`},variant:{type:String}};constructor(){super(),this.heading=``,this.headingLevel=3,this.variant=`default`}static styles=r`
+import{i as e}from"./preload-helper-xPQekRTU.js";import{K as t,Y as n,Z as r,q as i}from"./iframe-CbOLXSBX.js";var a,o=e((()=>{t(),a=class extends i{static properties={heading:{type:String},headingLevel:{type:Number,attribute:`heading-level`},variant:{type:String}};constructor(){super(),this.heading=``,this.headingLevel=3,this.variant=`default`}static styles=r`
     :host {
       display: flex;
       flex-direction: column;
