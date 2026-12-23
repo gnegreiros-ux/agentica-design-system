@@ -141,52 +141,52 @@
       },
       "slate": {
         "1": {
-          "$value": "#fbfcfd",
+          "$value": "#fcfcfd",
           "$type": "color",
           "$description": "App background"
         },
         "2": {
-          "$value": "#f8f9fa",
+          "$value": "#f9f9fb",
           "$type": "color",
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#eff1f3",
+          "$value": "#f0f0f3",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#e7e9ec",
+          "$value": "#e8e8ec",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#dfe3e6",
+          "$value": "#e0e1e6",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#d7dbdf",
+          "$value": "#d9d9e0",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#c9cdd2",
+          "$value": "#cdced6",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#b9bfc9",
+          "$value": "#b9bbc6",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
         "9": {
-          "$value": "#8b9098",
+          "$value": "#8b8d98",
           "$type": "color",
           "$description": "Solid background (non-interactive)"
         },
         "10": {
-          "$value": "#80868e",
+          "$value": "#80838d",
           "$type": "color",
           "$description": "Hovered solid background"
         },
@@ -233,32 +233,32 @@
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#c9cdcb",
+          "$value": "#cbcfcd",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#b5bcba",
+          "$value": "#b8bcba",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
         "9": {
-          "$value": "#869e9a",
+          "$value": "#868e8b",
           "$type": "color",
           "$description": "Solid background (non-interactive)"
         },
         "10": {
-          "$value": "#7c9490",
+          "$value": "#7c8481",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#5c7672",
+          "$value": "#5f6563",
           "$type": "color",
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#1a2421",
+          "$value": "#1a211e",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -275,52 +275,52 @@
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#eff1ee",
+          "$value": "#eff1ef",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#e7e9e6",
+          "$value": "#e7e9e7",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#dfe2de",
+          "$value": "#dfe2df",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#d7dad6",
+          "$value": "#d7dad7",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#c8cdc7",
+          "$value": "#cccfcc",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#b4bab3",
+          "$value": "#b9bcb8",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
         "9": {
-          "$value": "#8b9389",
+          "$value": "#898e87",
           "$type": "color",
           "$description": "Solid background (non-interactive)"
         },
         "10": {
-          "$value": "#818a7f",
+          "$value": "#7f847d",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#606b5e",
+          "$value": "#60655f",
           "$type": "color",
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#1d201c",
+          "$value": "#1d211c",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -357,27 +357,27 @@
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#cdceca",
+          "$value": "#cfceca",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#b9bbb5",
+          "$value": "#bcbbb5",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
         "9": {
-          "$value": "#8d8e86",
+          "$value": "#8d8d86",
           "$type": "color",
           "$description": "Solid background (non-interactive)"
         },
         "10": {
-          "$value": "#83847c",
+          "$value": "#82827c",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#63645b",
+          "$value": "#63635e",
           "$type": "color",
           "$description": "Low-contrast text"
         },
@@ -528,27 +528,27 @@
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#ffdbe1",
+          "$value": "#ffdce1",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#ffccd6",
+          "$value": "#ffced6",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#fabcc7",
+          "$value": "#f8bfc8",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#f2a7b6",
+          "$value": "#efacb8",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#e88098",
+          "$value": "#e592a3",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -580,37 +580,37 @@
           "$description": "App background"
         },
         "2": {
-          "$value": "#fff7fb",
+          "$value": "#fef7f9",
           "$type": "color",
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#feecf4",
+          "$value": "#ffe9f0",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#ffdcea",
+          "$value": "#fedce7",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#ffcedf",
+          "$value": "#facedd",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#f8bdd0",
+          "$value": "#f3bed1",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#eda9c0",
+          "$value": "#eaacc3",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#e087a9",
+          "$value": "#e093b2",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -642,37 +642,37 @@
           "$description": "App background"
         },
         "2": {
-          "$value": "#fff7fc",
+          "$value": "#fef7fb",
           "$type": "color",
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#feeef8",
+          "$value": "#fee9f5",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#fce0f3",
+          "$value": "#fbdcef",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#f9d2eb",
+          "$value": "#f6cee7",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#f3c0e0",
+          "$value": "#efbfdd",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#ebacce",
+          "$value": "#e7acd0",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#de85b5",
+          "$value": "#dd93c2",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -704,37 +704,37 @@
           "$description": "App background"
         },
         "2": {
-          "$value": "#fdf7ff",
+          "$value": "#fdf7fd",
           "$type": "color",
           "$description": "Subtle background"
         },
         "3": {
-          "$value": "#fbf0fe",
+          "$value": "#fbebfb",
           "$type": "color",
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#f7e2fb",
+          "$value": "#f7def8",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#f3d4f7",
+          "$value": "#f2d1f3",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#ecc4ee",
+          "$value": "#e9c2ec",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#e0afe3",
+          "$value": "#deade3",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#ce91d3",
+          "$value": "#cf91d8",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -744,7 +744,7 @@
           "$description": "Solid background — brand / CTA"
         },
         "10": {
-          "$value": "#a144ae",
+          "$value": "#a144af",
           "$type": "color",
           "$description": "Hovered solid background"
         },
@@ -806,12 +806,12 @@
           "$description": "Solid background — brand / CTA"
         },
         "10": {
-          "$value": "#8445bc",
+          "$value": "#8347b9",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#793aaf",
+          "$value": "#8145b5",
           "$type": "color",
           "$description": "Low-contrast text"
         },
@@ -910,17 +910,17 @@
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#cbceff",
+          "$value": "#cbcdff",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#b8bcf8",
+          "$value": "#b8baf8",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#9da0f0",
+          "$value": "#9b9ef0",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -930,12 +930,12 @@
           "$description": "Solid background — brand / CTA"
         },
         "10": {
-          "$value": "#5252cd",
+          "$value": "#5151cd",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#5151cd",
+          "$value": "#5753c6",
           "$type": "color",
           "$description": "Low-contrast text"
         },
@@ -972,7 +972,7 @@
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#c1d0fb",
+          "$value": "#c1d0ff",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
@@ -1034,7 +1034,7 @@
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#acd8fa",
+          "$value": "#acd8fc",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
@@ -1153,17 +1153,17 @@
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#b8ecdf",
+          "$value": "#b8eae0",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#a1e0d2",
+          "$value": "#a1ded2",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#83cfc4",
+          "$value": "#83cdc1",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
@@ -1183,9 +1183,9 @@
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#007a68",
+          "$value": "#008573",
           "$type": "color",
-          "$description": "Accessible text/action — interactive teal. 5.14:1 on gray.1 #fcfcfc, WCAG AA. See ADR-050 (corrects #008573 = 4.45:1 on the real background)."
+          "$description": "Low-contrast text in Radix. In Agentica: fills, borders, focus rings and icons — white text on it is 4.56:1. As small text it only passes on pure white; use teal.12 (ADR-113)."
         },
         "12": {
           "$value": "#0d3d38",
@@ -1220,17 +1220,17 @@
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#acdfc8",
+          "$value": "#acdec8",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#8ed1b4",
+          "$value": "#8bceb6",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#5eba94",
+          "$value": "#56ba9f",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -1272,7 +1272,7 @@
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#d6efdf",
+          "$value": "#d6f1df",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
@@ -1282,17 +1282,17 @@
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#addfc0",
+          "$value": "#adddc0",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#8fd1aa",
+          "$value": "#8eceaa",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#5eba87",
+          "$value": "#5bb98b",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -1302,17 +1302,17 @@
           "$description": "Solid background — brand / CTA / success"
         },
         "10": {
-          "$value": "#299764",
+          "$value": "#2b9a66",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#18794e",
+          "$value": "#218358",
           "$type": "color",
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#153226",
+          "$value": "#193b2d",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -1334,27 +1334,27 @@
           "$description": "UI element background"
         },
         "4": {
-          "$value": "#d7eed8",
+          "$value": "#daf1db",
           "$type": "color",
           "$description": "Hovered UI element background"
         },
         "5": {
-          "$value": "#c2e3c4",
+          "$value": "#c9e8ca",
           "$type": "color",
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#a9d6ab",
+          "$value": "#b2ddb5",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#87c58b",
+          "$value": "#94ce9a",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#5bae63",
+          "$value": "#65ba74",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -1364,17 +1364,17 @@
           "$description": "Solid background — brand / CTA / success"
         },
         "10": {
-          "$value": "#3e9b50",
+          "$value": "#3e9b4f",
           "$type": "color",
           "$description": "Hovered solid background"
         },
         "11": {
-          "$value": "#297c3b",
+          "$value": "#2a7e3b",
           "$type": "color",
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#1b311e",
+          "$value": "#203c25",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -1426,7 +1426,7 @@
           "$description": "Solid background — brand / CTA"
         },
         "10": {
-          "$value": "#a07653",
+          "$value": "#a07553",
           "$type": "color",
           "$description": "Hovered solid background"
         },
@@ -1436,7 +1436,7 @@
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#3e2a1e",
+          "$value": "#3e332e",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -1550,7 +1550,7 @@
           "$description": "Solid background — brand / CTA"
         },
         "10": {
-          "$value": "#8c795c",
+          "$value": "#8c7a5e",
           "$type": "color",
           "$description": "Hovered solid background"
         },
@@ -1560,7 +1560,7 @@
           "$description": "Low-contrast text"
         },
         "12": {
-          "$value": "#3b3427",
+          "$value": "#3b352b",
           "$type": "color",
           "$description": "High-contrast text"
         }
@@ -1654,17 +1654,17 @@
           "$description": "Active / selected UI element background"
         },
         "6": {
-          "$value": "#9ae0d0",
+          "$value": "#9ce0d0",
           "$type": "color",
           "$description": "Subtle border and separator"
         },
         "7": {
-          "$value": "#76d2be",
+          "$value": "#7ecfbd",
           "$type": "color",
           "$description": "UI element border and focus ring"
         },
         "8": {
-          "$value": "#4fc4a7",
+          "$value": "#4cbba5",
           "$type": "color",
           "$description": "Hovered UI element border"
         },
@@ -1937,140 +1937,6 @@
           "$description": "High-contrast text"
         }
       },
-      "accent": {
-        "1": {
-          "$value": "#f0eded",
-          "$type": "color",
-          "$description": "App background"
-        },
-        "2": {
-          "$value": "#eee8e8",
-          "$type": "color",
-          "$description": "Subtle background"
-        },
-        "3": {
-          "$value": "#ebdadc",
-          "$type": "color",
-          "$description": "UI element background"
-        },
-        "4": {
-          "$value": "#ecccd0",
-          "$type": "color",
-          "$description": "Hovered UI element background"
-        },
-        "5": {
-          "$value": "#e7bdc3",
-          "$type": "color",
-          "$description": "Active / selected UI element background"
-        },
-        "6": {
-          "$value": "#dfadb4",
-          "$type": "color",
-          "$description": "Subtle border and separator"
-        },
-        "7": {
-          "$value": "#d49aa2",
-          "$type": "color",
-          "$description": "UI element border and focus ring"
-        },
-        "8": {
-          "$value": "#c8818c",
-          "$type": "color",
-          "$description": "Hovered UI element border"
-        },
-        "9": {
-          "$value": "#ed6b86",
-          "$type": "color",
-          "$description": "Solid background — brand accent / CTA secondaire"
-        },
-        "10": {
-          "$value": "#e05f7b",
-          "$type": "color",
-          "$description": "Hovered solid background"
-        },
-        "11": {
-          "$value": "#a6294c",
-          "$type": "color",
-          "$description": "Accent text — 7.1:1 on white (WCAG AA+AAA)"
-        },
-        "12": {
-          "$value": "#5d1f2e",
-          "$type": "color",
-          "$description": "High-contrast text"
-        },
-        "_readme": {
-          "$value": "Brand Accent — custom rose-coral palette. See ADR-024.",
-          "$type": "other",
-          "$description": "Accent brand palette. Step 9 = solid CTA. Step 11 = text on light background (7.1:1 WCAG AA). Steps 1-2 = subtle backgrounds."
-        }
-      },
-      "secondary": {
-        "1": {
-          "$value": "#f0edee",
-          "$type": "color",
-          "$description": "App background"
-        },
-        "2": {
-          "$value": "#f0e7ea",
-          "$type": "color",
-          "$description": "Subtle background"
-        },
-        "3": {
-          "$value": "#edd9df",
-          "$type": "color",
-          "$description": "UI element background"
-        },
-        "4": {
-          "$value": "#ebcbd5",
-          "$type": "color",
-          "$description": "Hovered UI element background"
-        },
-        "5": {
-          "$value": "#e4becb",
-          "$type": "color",
-          "$description": "Active / selected UI element background"
-        },
-        "6": {
-          "$value": "#d8b2bf",
-          "$type": "color",
-          "$description": "Subtle border and separator"
-        },
-        "7": {
-          "$value": "#c8a3af",
-          "$type": "color",
-          "$description": "UI element border and focus ring"
-        },
-        "8": {
-          "$value": "#b18d99",
-          "$type": "color",
-          "$description": "Hovered UI element border"
-        },
-        "9": {
-          "$value": "#463239",
-          "$type": "color",
-          "$description": "Solid dark background — 12.2:1 with white text"
-        },
-        "10": {
-          "$value": "#5f404b",
-          "$type": "color",
-          "$description": "Hovered solid background"
-        },
-        "11": {
-          "$value": "#6b4b56",
-          "$type": "color",
-          "$description": "Medium text on light background"
-        },
-        "12": {
-          "$value": "#432f36",
-          "$type": "color",
-          "$description": "High-contrast text — 13.8:1 on white (WCAG AAA)"
-        },
-        "_readme": {
-          "$value": "Brand Secondary — custom burgundy palette. See ADR-024.",
-          "$type": "other",
-          "$description": "Secondary brand palette. Step 9 (#463239) is very dark (L≈20) — solid background with white text (12:1). Step 12 = high-readability text on a light background (13.8:1 WCAG AAA)."
-        }
-      },
       "brand": {
         "_readme": {
           "$value": "Agentica logo colors — fixed brand values, do not modify without Design approval.",
@@ -2092,151 +1958,131 @@
         "0": {
           "$value": "#ffffff",
           "$type": "color",
-          "$description": "Pure white — surface background, text on action/danger"
-        },
-        "50": {
-          "$value": "#fafafa",
-          "$type": "color",
-          "$description": "Hover background — Tailwind neutral.50 (Radix gray.2 = #f9f9f9)"
-        },
-        "500": {
-          "$value": "#767676",
-          "$type": "color",
-          "$description": "Accessible disabled text — 4.54:1 on white (WCAG AA). Not present in Radix gray. See ADR-017."
-        },
-        "900": {
-          "$value": "#1a1e24",
-          "$type": "color",
-          "$description": "Raised dark surface — tooltips, popovers on an inverse background. Tailwind neutral.900-ish. See ADR-046."
-        },
-        "950": {
-          "$value": "#0f1117",
-          "$type": "color",
-          "$description": "Deepest dark surface — inverse banners/footer. Tailwind neutral.950-ish. See ADR-046."
+          "$description": "Pure white — surface background, text on action/danger. The only neutral outside the Radix scales: Radix Colors has no white step (ADR-114)."
         }
       },
       "white": {
         "1": {
-          "$value": "rgba(255,255,255,1.00)",
+          "$value": "rgba(255,255,255,0.05)",
           "$type": "color",
-          "$description": "Pure white"
+          "$description": "White alpha 5% — Radix whiteA 1"
         },
         "2": {
-          "$value": "rgba(255,255,255,0.97)",
+          "$value": "rgba(255,255,255,0.10)",
           "$type": "color",
-          "$description": "White alpha 97%"
+          "$description": "White alpha 10% — Radix whiteA 2"
         },
         "3": {
-          "$value": "rgba(255,255,255,0.93)",
+          "$value": "rgba(255,255,255,0.15)",
           "$type": "color",
-          "$description": "White alpha 93%"
+          "$description": "White alpha 15% — Radix whiteA 3"
         },
         "4": {
-          "$value": "rgba(255,255,255,0.90)",
+          "$value": "rgba(255,255,255,0.20)",
           "$type": "color",
-          "$description": "White alpha 90%"
+          "$description": "White alpha 20% — Radix whiteA 4"
         },
         "5": {
-          "$value": "rgba(255,255,255,0.88)",
+          "$value": "rgba(255,255,255,0.30)",
           "$type": "color",
-          "$description": "White alpha 88%"
+          "$description": "White alpha 30% — Radix whiteA 5"
         },
         "6": {
-          "$value": "rgba(255,255,255,0.85)",
+          "$value": "rgba(255,255,255,0.40)",
           "$type": "color",
-          "$description": "White alpha 85%"
+          "$description": "White alpha 40% — Radix whiteA 6"
         },
         "7": {
-          "$value": "rgba(255,255,255,0.80)",
+          "$value": "rgba(255,255,255,0.50)",
           "$type": "color",
-          "$description": "White alpha 80%"
+          "$description": "White alpha 50% — Radix whiteA 7"
         },
         "8": {
-          "$value": "rgba(255,255,255,0.75)",
-          "$type": "color",
-          "$description": "White alpha 75%"
-        },
-        "9": {
           "$value": "rgba(255,255,255,0.60)",
           "$type": "color",
-          "$description": "White alpha 60%"
+          "$description": "White alpha 60% — Radix whiteA 8"
+        },
+        "9": {
+          "$value": "rgba(255,255,255,0.70)",
+          "$type": "color",
+          "$description": "White alpha 70% — Radix whiteA 9"
         },
         "10": {
-          "$value": "rgba(255,255,255,0.52)",
+          "$value": "rgba(255,255,255,0.80)",
           "$type": "color",
-          "$description": "White alpha 52%"
+          "$description": "White alpha 80% — Radix whiteA 10"
         },
         "11": {
-          "$value": "rgba(255,255,255,0.39)",
+          "$value": "rgba(255,255,255,0.90)",
           "$type": "color",
-          "$description": "White alpha 39%"
+          "$description": "White alpha 90% — Radix whiteA 11"
         },
         "12": {
-          "$value": "rgba(255,255,255,0.18)",
+          "$value": "rgba(255,255,255,0.95)",
           "$type": "color",
-          "$description": "White alpha 18%"
+          "$description": "White alpha 95% — Radix whiteA 12"
         }
       },
       "black": {
         "1": {
           "$value": "rgba(0,0,0,0.05)",
           "$type": "color",
-          "$description": "Black alpha 5%"
+          "$description": "Black alpha 5% — Radix blackA 1"
         },
         "2": {
           "$value": "rgba(0,0,0,0.10)",
           "$type": "color",
-          "$description": "Black alpha 10%"
+          "$description": "Black alpha 10% — Radix blackA 2"
         },
         "3": {
           "$value": "rgba(0,0,0,0.15)",
           "$type": "color",
-          "$description": "Black alpha 15%"
+          "$description": "Black alpha 15% — Radix blackA 3"
         },
         "4": {
           "$value": "rgba(0,0,0,0.20)",
           "$type": "color",
-          "$description": "Black alpha 20%"
+          "$description": "Black alpha 20% — Radix blackA 4"
         },
         "5": {
           "$value": "rgba(0,0,0,0.30)",
           "$type": "color",
-          "$description": "Black alpha 30%"
+          "$description": "Black alpha 30% — Radix blackA 5"
         },
         "6": {
           "$value": "rgba(0,0,0,0.40)",
           "$type": "color",
-          "$description": "Black alpha 40%"
+          "$description": "Black alpha 40% — Radix blackA 6"
         },
         "7": {
           "$value": "rgba(0,0,0,0.50)",
           "$type": "color",
-          "$description": "Black alpha 50%"
+          "$description": "Black alpha 50% — Radix blackA 7"
         },
         "8": {
           "$value": "rgba(0,0,0,0.60)",
           "$type": "color",
-          "$description": "Black alpha 60%"
+          "$description": "Black alpha 60% — Radix blackA 8"
         },
         "9": {
           "$value": "rgba(0,0,0,0.70)",
           "$type": "color",
-          "$description": "Black alpha 70%"
+          "$description": "Black alpha 70% — Radix blackA 9"
         },
         "10": {
-          "$value": "rgba(0,0,0,0.75)",
-          "$type": "color",
-          "$description": "Black alpha 75%"
-        },
-        "11": {
           "$value": "rgba(0,0,0,0.80)",
           "$type": "color",
-          "$description": "Black alpha 80%"
+          "$description": "Black alpha 80% — Radix blackA 10"
         },
-        "12": {
+        "11": {
           "$value": "rgba(0,0,0,0.90)",
           "$type": "color",
-          "$description": "Black alpha 90%"
+          "$description": "Black alpha 90% — Radix blackA 11"
+        },
+        "12": {
+          "$value": "rgba(0,0,0,0.95)",
+          "$type": "color",
+          "$description": "Black alpha 95% — Radix blackA 12"
         }
       }
     },

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 
+const fs = require('fs');
+
 // ─── SETUP ─────────────────────────────────────────────────────────────────
 const StyleDictionary = require('style-dictionary');
 
@@ -44,6 +46,14 @@ StyleDictionary.registerTransform({
 
 // Tokens whose last path segment starts with '_' are documentation stubs, not tokens.
 const isReadme = t => t.path.some(p => String(p).startsWith('_'));
+
+// Radix dark scales (tokens/primitives.dark.json) are loaded so that references to them
+// resolve. Only the steps semantic.json cites — the inverse surfaces, dark in both
+// themes — are written out: they are the only ones a generated var() points to. The
+// values of semantic.dark.json are resolved in dark.css instead (ADR-114).
+const semanticSource = fs.readFileSync('tokens/semantic.json', 'utf8');
+const isUnusedDark = t => t.path[1] === 'color-dark' && !semanticSource.includes(`{${t.path.join('.')}}`);
+const isOutput = t => !isReadme(t) && !isUnusedDark(t);
 
 // ─── TRANSFORM: component-level tokens get --agtc-component-* prefix ───────
 // Standard name/cti/kebab generates --agtc-button-primary-background but components
@@ -148,7 +158,7 @@ StyleDictionary.registerFormat({
     // Build palette maps from primitive color tokens
     const palettes = {};
     dictionary.allTokens
-      .filter(t => t.attributes?.level === 'primitive' && t.type === 'color' && !isReadme(t))
+      .filter(t => t.attributes?.level === 'primitive' && t.path[1] === 'color' && t.type === 'color' && !isReadme(t))
       .forEach(t => {
         const [, , palette, step] = t.path;
         if (!palette || !step || step === '_readme') return;
@@ -156,12 +166,12 @@ StyleDictionary.registerFormat({
         palettes[palette][step] = t.value;
       });
 
-    // M3 role → Radix palette mapping (teal=primary, red=error, gray=neutral)
+    // M3 role → Radix palette mapping (teal=primary, red=error, slate=neutral, crimson=secondary)
     const roleMap = [
       ['primary',  'teal'],
       ['error',    'red'],
-      ['neutral',  'gray'],
-      ['secondary','accent'],
+      ['neutral',  'slate'],
+      ['secondary','crimson'],
     ];
 
     for (const [m3Role, radixPalette] of roleMap) {
@@ -200,6 +210,7 @@ StyleDictionary.registerFormat({
 const stableHeader = defaultHeader => defaultHeader.filter(line => !line.startsWith('Generated on'));
 
 const sd = StyleDictionary.extend({
+  include: ['tokens/primitives.dark.json'],
   source: ['tokens/primitives.json', 'tokens/semantic.json', 'tokens/component.json'],
 
   platforms: {
@@ -213,7 +224,7 @@ const sd = StyleDictionary.extend({
           destination: 'primitives.css',
           format: 'css/variables',
           options: { fileHeader: stableHeader },
-          filter: t => t.attributes?.level === 'primitive' && !isReadme(t),
+          filter: t => t.attributes?.level === 'primitive' && isOutput(t),
         },
         {
           destination: 'semantic.css',
@@ -231,7 +242,7 @@ const sd = StyleDictionary.extend({
           destination: 'all.css',
           format: 'css/variables',
           options: { outputReferences: true, fileHeader: stableHeader },
-          filter: t => !isReadme(t),
+          filter: isOutput,
         },
       ],
     },
@@ -245,7 +256,7 @@ const sd = StyleDictionary.extend({
           destination: 'tokens.js',
           format: 'javascript/es6',
           options: { fileHeader: stableHeader },
-          filter: t => !isReadme(t),
+          filter: isOutput,
         },
       ],
     },
@@ -286,7 +297,7 @@ const sd = StyleDictionary.extend({
           format: 'ios-swift/class.swift',
           options: { fileHeader: stableHeader },
           className: 'AgenticaTokens',
-          filter: t => !isReadme(t),
+          filter: isOutput,
         },
       ],
     },
@@ -300,13 +311,13 @@ const sd = StyleDictionary.extend({
           destination: 'tokens.colors.xml',
           format: 'android/colors',
           options: { fileHeader: stableHeader },
-          filter: t => !isReadme(t),
+          filter: isOutput,
         },
         {
           destination: 'tokens.dimens.xml',
           format: 'android/dimens',
           options: { fileHeader: stableHeader },
-          filter: t => !isReadme(t),
+          filter: isOutput,
         },
       ],
     },
@@ -316,11 +327,13 @@ const sd = StyleDictionary.extend({
 sd.buildAllPlatforms();
 
 // ─── BUILD 2: dark mode overrides ──────────────────────────────────────────
-// Source: tokens/semantic.dark.json only (deltas vs. light mode).
+// Source: tokens/semantic.dark.json (deltas vs. light mode); its references to the
+// Radix scales resolve to literal values in the output.
 // Output: dist/tokens/css/dark.css under [data-theme="dark"].
 // Loaded after all.css in Storybook and consumers — light variables are
 // redefined only for the dark selector.
 const sdDark = StyleDictionary.extend({
+  include: ['tokens/primitives.json', 'tokens/primitives.dark.json'],
   source: ['tokens/semantic.dark.json'],
   platforms: {
     'css-dark': {
@@ -331,7 +344,7 @@ const sdDark = StyleDictionary.extend({
         {
           destination: 'dark.css',
           format: 'css/dark-mode',
-          filter: t => !isReadme(t),
+          filter: t => t.attributes?.level === 'semantic' && !isReadme(t),
         },
       ],
     },

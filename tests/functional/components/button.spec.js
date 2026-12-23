@@ -47,6 +47,70 @@ test.describe('agtc-button — functional', () => {
     expect(isConfirming).toBe(false);
   });
 
+  // --- Critical variant: accidental double activation (ADR-005, prevents-double-click) ---
+
+  // Records every event the first critical button emits, in order.
+  async function trackCritical(page) {
+    const btn = page.locator('agtc-button[variant="critical"]').first();
+    await btn.evaluate((el) => {
+      window.criticalEvents = [];
+      for (const type of ['agtc-confirm-request', 'agtc-click', 'agtc-confirm']) {
+        el.addEventListener(type, () => window.criticalEvents.push(type));
+      }
+    });
+    return { btn, events: () => page.evaluate(() => window.criticalEvents) };
+  }
+
+  test('critical — a double-click asks for confirmation and does not confirm', async ({ page }) => {
+    const { btn, events } = await trackCritical(page);
+    await btn.dblclick();
+    expect(await events()).toEqual(['agtc-confirm-request']);
+    await expect(btn.locator('button')).toHaveClass(/confirming/);
+  });
+
+  test('critical — two quick separate clicks do not confirm', async ({ page }) => {
+    // Each click carries detail 1, as two quick taps on a touch screen can. Sent from the
+    // page, 100 ms apart by their timestamps, so that a slow machine cannot stretch the pause.
+    const { btn, events } = await trackCritical(page);
+    await btn.locator('button').evaluate((el) => {
+      const start = performance.now();
+      for (const delay of [0, 100]) {
+        const click = new MouseEvent('click', { bubbles: true, composed: true, cancelable: true, detail: 1 });
+        Object.defineProperty(click, 'timeStamp', { value: start + delay });
+        el.dispatchEvent(click);
+      }
+    });
+    expect(await events()).toEqual(['agtc-confirm-request']);
+  });
+
+  test('critical — holding Enter does not confirm', async ({ page }) => {
+    const { btn, events } = await trackCritical(page);
+    await btn.locator('button').focus();
+    await page.keyboard.down('Enter');
+    await page.waitForTimeout(700); // longer than the guard: only the key repeat is left to stop
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    expect(await events()).toEqual(['agtc-confirm-request']);
+  });
+
+  test('critical — a deliberate second click confirms once, even if double-clicked', async ({ page }) => {
+    const { btn, events } = await trackCritical(page);
+    await btn.click();
+    await page.waitForTimeout(700);
+    await btn.dblclick();
+    expect(await events()).toEqual(['agtc-confirm-request', 'agtc-click', 'agtc-confirm']);
+    await expect(btn.locator('button')).not.toHaveClass(/confirming/);
+  });
+
+  test('critical — Enter then Enter confirms from the keyboard', async ({ page }) => {
+    const { btn, events } = await trackCritical(page);
+    await btn.locator('button').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(700);
+    await page.keyboard.press('Enter');
+    expect(await events()).toEqual(['agtc-confirm-request', 'agtc-click', 'agtc-confirm']);
+  });
+
   // --- icon-only: accessible label mandatory ---
 
   test('icon-only — has an accessible label', async ({ page }) => {

@@ -216,7 +216,7 @@ test.describe('C3-09 — published package fidelity (local determinism, no netwo
 
     const srcDir = join(ROOT, 'tokens');
     const builtDir = join(ROOT, 'packages', 'tokens', 'tokens');
-    const files = ['primitives.json', 'semantic.json', 'semantic.dark.json', 'component.json'];
+    const files = ['primitives.json', 'primitives.dark.json', 'semantic.json', 'semantic.dark.json', 'component.json'];
 
     for (const file of files) {
       expect(readFileSync(join(builtDir, file), 'utf8'), `${file} must be byte-identical to tokens/${file}`).toBe(

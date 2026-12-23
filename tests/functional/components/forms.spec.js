@@ -143,6 +143,24 @@ test('preventDefault() on the native click cancels the submission', async ({ pag
   expect(await page.evaluate(() => window.submits.length)).toBe(0);
 });
 
+// The two guards of agtc-button work together: accidental double activation (ADR-005) and
+// single submission (ADR-111).
+test('a critical submit button sends the form once, and never on a double-click', async ({ page }) => {
+  await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  await page.getByRole('radio', { name: 'Monthly' }).click();
+  const button = page.locator('agtc-button[type="submit"]');
+  await button.evaluate(async (el) => { el.variant = 'critical'; await el.updateComplete; });
+
+  await button.dblclick();
+  await settle(page);
+  expect(await page.evaluate(() => window.submits.length)).toBe(0);
+
+  await page.waitForTimeout(700); // longer than the double-click guard
+  await button.dblclick();
+  await settle(page);
+  expect(await page.evaluate(() => window.submits.length)).toBe(1);
+});
+
 test('error-message replaces the browser wording only while the browser refuses the field', async ({ page }) => {
   const field = page.locator('agtc-input[name="fullname"]');
   const state = () => field.evaluate((el) => ({ message: el._internals.validationMessage, valid: el._internals.validity.valid }));

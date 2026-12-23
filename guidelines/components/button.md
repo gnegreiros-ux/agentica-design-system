@@ -87,7 +87,7 @@ fall back to generic semantic tokens — this is expected, not a bug.
 
 ### Special rules — `critical` variant
 - **Explicit confirmation required** before execution
-- **Double-click prevention** enabled automatically
+- **Double-click prevention** enabled automatically: a double-click, a burst of taps or a held Enter key asks for confirmation but never confirms. The second activation counts after a 500 ms pause
 - **Audit log**: every click is recorded
 - **Explicit label**: describe the consequence, not just the action
   - ✅ "Permanently delete the folder"

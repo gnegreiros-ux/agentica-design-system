@@ -30,6 +30,10 @@ reference snapshots. Flag it in the impact report:
 gh workflow run playwright.yml --ref <branch> -f update_snapshots=true
 ```
 
+This run rewrites every baseline (`--update-snapshots=all`), even when the change is under the
+pixel threshold. Compare the artifact with the repository before committing: only the images you
+expected to change should differ.
+
 - [ ] Download the `snapshots-updated-chromium` artifact, diff it against the committed
       snapshots, and commit only the files expected to change — human approval required
       (ADR-004, ADR-066).

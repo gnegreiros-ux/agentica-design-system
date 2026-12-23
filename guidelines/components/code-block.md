@@ -78,7 +78,7 @@ Code is provided via the default **slot** (HTML already escaped by the author).
 | Button label | Explicit `aria-label` (language included) |
 | Copy feedback | Announced to AT via `role="status"` + `aria-live="polite"` |
 | Long lines | Horizontal scroll (`overflow-x:auto`) — never a wrap that breaks the code |
-| Contrast | gray.4 text on gray.12 (≥ 13:1); button and language ≥ 4.5:1 |
+| Contrast | slate.4 text on slate.12 (≥ 13:1); button and language ≥ 4.5:1 |
 
 ---
 

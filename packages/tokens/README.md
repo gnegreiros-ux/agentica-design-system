@@ -54,8 +54,8 @@ references to resolve.
 
 ### Raw token source
 
-The raw DTCG JSON (`primitives.json`, `semantic.json`, `semantic.dark.json`,
-`component.json`) ships under `tokens/` for internal tooling (Tokens Studio sync,
+The raw DTCG JSON (`primitives.json`, `primitives.dark.json`, `semantic.json`,
+`semantic.dark.json`, `component.json`) ships under `tokens/` for internal tooling (Tokens Studio sync,
 audit scripts). It is **not** the primary interface for consuming teams — use the
 compiled CSS/JS/Tailwind exports above instead.
 

@@ -27,9 +27,14 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 // Critical rule: two clicks required (explicit confirmation).
 //   - 1st click → confirming state, agtc-confirm-request event
 //   - 2nd click → action confirmed, agtc-confirm + agtc-click events
-//   - blur or Escape → automatic reset
+//   - blur, Escape or 3 s without an answer → automatic reset
+//   - a double-click, a burst of taps or a held Enter key counts as one
+//     activation: it asks, it never confirms (ADR-005, prevents-double-click)
 // Width preserved during loading (.content visibility:hidden, icons included).
 // ────────────────────────────────────────────────────────────────────────────
+
+// Critical: minimum pause (ms) between two activations for the second to count.
+const CRITICAL_GUARD_MS = 500;
 
 /**
  * Button with four variants, a loading state and a two-click confirmation for the `critical` variant. Icons come from the `icon` and `icon-suffix` properties or from the `prefix` and `suffix` slots (slots win). An icon-only button needs `label` (WCAG 1.1.1).
@@ -80,6 +85,7 @@ class AgtcButton extends LitElement {
     this.loadingLabel = 'Loading…';
     this._confirming  = false;
     this._confirmTimer = null;
+    this._lastCriticalClick = -Infinity;
     this._formDisabled = false;
     // Absent in DOM emulations without ElementInternals: the control then works outside forms.
     this._internals = this.attachInternals?.();
@@ -106,10 +112,25 @@ class AgtcButton extends LitElement {
     this._confirmTimer = null;
   }
 
-  _handleClick(e) {
+  // `detail` follows the double-click speed set in the user's system; the pause
+  // covers touch screens, where each tap can arrive as a separate click.
+  _isRepeatedClick(event) {
+    const repeated = event.detail > 1 || event.timeStamp - this._lastCriticalClick < CRITICAL_GUARD_MS;
+    this._lastCriticalClick = event.timeStamp;
+    return repeated;
+  }
+
+  _handleKeydown(event) {
+    if (event.key === 'Escape') this._resetConfirm();
+    // A held Enter key clicks again on every repeat.
+    if (event.key === 'Enter' && event.repeat && this.variant === 'critical') event.preventDefault();
+  }
+
+  _handleClick(event) {
     if (this.disabled || this._formDisabled || this.loading) return;
 
     if (this.variant === 'critical') {
+      if (this._isRepeatedClick(event)) return;
       if (!this._confirming) {
         this._confirming = true;
         this._confirmTimer = setTimeout(() => { this._confirming = false; }, 3000);
@@ -144,7 +165,7 @@ class AgtcButton extends LitElement {
     const { type } = this;
     setTimeout(() => {
       form.removeEventListener('submit', markSubmitted, true);
-      if (!proceed || e.defaultPrevented) return;
+      if (!proceed || event.defaultPrevented) return;
       if (type === 'reset') form.reset();
       else if (!submitted) form.requestSubmit();
     });
@@ -360,7 +381,7 @@ class AgtcButton extends LitElement {
         aria-label="${ifDefined(ariaLabel)}"
         @click="${this._handleClick}"
         @blur="${this._resetConfirm}"
-        @keydown="${e => e.key === 'Escape' && this._resetConfirm()}"
+        @keydown="${this._handleKeydown}"
       >
         <span class="spinner" aria-hidden="true"></span>
 

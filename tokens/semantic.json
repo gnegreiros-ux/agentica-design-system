@@ -13,30 +13,47 @@
         "primary": {
           "$value": "{primitive.color.teal.11}",
           "$type": "color",
-          "$intent": "Primary action — CTA, primary button. Accessible interactive teal: as text on the gray.1 #fcfcfc page background = 5.14:1; white text on top = 5.27:1 (WCAG AA). Distinct from the brand.primary identity teal (teal.9). See ADR-050 (corrects ADR-048).",
-          "$description": "Primary action color — CTA, primary buttons, interactive links. Accessible teal (5.14:1 on page background, 5.27:1 white text). PITFALL: brand.primary = teal.9 (brand identity) ≠ action.primary = teal.11 (accessible interactive).",
+          "$intent": "Primary action — fills, borders and indicators. White text on it = 4.56:1 (WCAG AA). Distinct from the brand.primary identity teal (teal.9). See ADR-113 (replaces the value set by ADR-050).",
+          "$description": "Primary action color — button fills, checked controls, active indicators, outlines. Exact Radix teal 11. PITFALL: not for text; small text in this color fails WCAG AA on the page background (4.45:1). Use action.primary-text. PITFALL: brand.primary = teal.9 (brand identity) ≠ action.primary = teal.11 (interactive).",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
               "role": "action-primary",
               "use": [
                 "Button[variant=primary]",
-                "Link[default]",
                 "Tabs[active-indicator]",
                 "Checkbox[fill]",
                 "Radio[fill]",
                 "Toggle[track-on]"
               ],
-              "doNotUse": "Decorative elements, surface backgrounds, disabled states. Never on a dark background without checking contrast. Do not confuse with brand.primary (teal.9), which is brand identity, not interactive action.",
+              "doNotUse": "Text — use action.primary-text. Decorative elements, surface backgrounds, disabled states. Never on a dark background without checking contrast. Do not confuse with brand.primary (teal.9), which is brand identity, not interactive action.",
               "components": [
                 "Button[variant=primary]",
-                "Link[default]",
-                "Tabs[active]",
+                "Tabs[active-indicator]",
                 "Checkbox[checked]",
                 "Radio[checked]",
                 "Toggle[on]"
               ],
-              "decision": "ADR-050"
+              "decision": "ADR-113"
+            }
+          }
+        },
+        "primary-text": {
+          "$value": "{primitive.color.teal.12}",
+          "$type": "color",
+          "$description": "Text of an interactive element with no fill — links, secondary and ghost buttons, active tab. Exact Radix teal 12: at least 10:1 on every light surface. PITFALL: action.primary fills and outlines, action.primary-text writes.",
+          "$extensions": {
+            "com.agentica.usage": {
+              "role": "action-primary-text",
+              "use": [
+                "Link[default]",
+                "Button[variant=secondary]",
+                "Button[variant=ghost]",
+                "Tabs[active]",
+                "TopNav[aria-current=page]"
+              ],
+              "doNotUse": "Fills, borders, focus rings — use action.primary. Text on a teal fill — use text.on-action. Body text that is not interactive — use text.primary. In light mode it is close to body text: a link needs an underline (WCAG 1.4.1).",
+              "decision": "ADR-113"
             }
           }
         },
@@ -65,7 +82,7 @@
           }
         },
         "primary-disabled": {
-          "$value": "{primitive.color.gray.6}",
+          "$value": "{primitive.color.slate.6}",
           "$type": "color",
           "$intent": "Disabled primary action — inactive button background (WCAG 1.4.3 exempt)",
           "$description": "Primary action background in the disabled state. Intentionally grayed out — WCAG 1.4.3 exempts inactive components. Never on a clickable element.",
@@ -125,7 +142,7 @@
           "$intent": "Border for the danger state (ADR-045)"
         },
         "success": {
-          "$value": "{primitive.color.green.11}",
+          "$value": "{primitive.color.grass.11}",
           "$type": "color",
           "$intent": "Confirmation, success, validation",
           "$description": "System success color — confirmation, successful validation, positive state. Accessible green as text.",
@@ -139,38 +156,56 @@
                 "Input[valid-indicator]",
                 "Banner[variant=success]"
               ],
-              "doNotUse": "Primary action, CTA button. Never replace action.primary with feedback.success for a 'positive' action — color semantics don't substitute for functional role.",
+              "doNotUse": "Primary action, CTA button. Never replace action.primary with feedback.success for a 'positive' action — color semantics don't substitute for functional role. Never as text on background.subtle in light mode (4.45:1). For a filled mark, use feedback.success-solid.",
               "components": [
                 "Alert[type=success]",
                 "Badge[variant=success]",
                 "Banner[variant=success]"
               ],
-              "decision": "ADR-045"
+              "decision": "ADR-112"
             }
           }
         },
         "success-subtle": {
-          "$value": "{primitive.color.green.3}",
+          "$value": "{primitive.color.grass.3}",
           "$type": "color",
           "$intent": "Subtle background for the success state (ADR-045)"
         },
         "success-border": {
-          "$value": "{primitive.color.green.6}",
+          "$value": "{primitive.color.grass.6}",
           "$type": "color",
           "$intent": "Border for the success state (ADR-045)"
         },
-        "warning": {
-          "$value": "{primitive.color.orange.11}",
+        "success-solid": {
+          "$value": "{primitive.color.grass.10}",
           "$type": "color",
-          "$intent": "Avertissement, attention requise (ADR-045)"
+          "$description": "Solid success color for filled marks — a check inside a disc, a status dot, a do marker. Brighter than feedback.success so it stays clear of the brand teal. Graphics only: at least 3:1 on every page surface (WCAG 1.4.11), below the 4.5:1 that text needs.",
+          "$extensions": {
+            "com.agentica.usage": {
+              "role": "success",
+              "use": [
+                "Filled success icon",
+                "Status dot",
+                "Do marker in documentation"
+              ],
+              "doNotUse": "Text of any size — use feedback.success. Never the only sign of success: keep a word next to it (WCAG 1.4.1). Not for buttons or links — use action.primary.",
+              "decision": "ADR-112"
+            }
+          }
+        },
+        "warning": {
+          "$value": "{primitive.color.amber.11}",
+          "$type": "color",
+          "$intent": "Avertissement, attention requise (ADR-045)",
+          "$description": "Warning color for icons and accents — Radix Amber, the family of every warning token in both themes (ADR-114). PITFALL: for text, use warning-text; this color is only 4.24:1 on warning-subtle."
         },
         "warning-subtle": {
-          "$value": "{primitive.color.orange.3}",
+          "$value": "{primitive.color.amber.3}",
           "$type": "color",
           "$intent": "Subtle background for the warning state (ADR-045)"
         },
         "warning-border": {
-          "$value": "{primitive.color.orange.6}",
+          "$value": "{primitive.color.amber.6}",
           "$type": "color",
           "$intent": "Border for the warning state (ADR-045)"
         },
@@ -215,17 +250,17 @@
           "$intent": "Information text on light subtle background (badge info, banner info)"
         },
         "warning-text": {
-          "$value": "{primitive.color.orange.12}",
+          "$value": "{primitive.color.amber.12}",
           "$type": "color",
           "$intent": "Warning text on light subtle background (badge warning, banner warning)"
         }
       },
       "background": {
         "page": {
-          "$value": "{primitive.color.gray.1}",
+          "$value": "{primitive.color.slate.1}",
           "$type": "color",
           "$intent": "Main page background",
-          "$description": "Main page background — the lowest-level surface in the elevation hierarchy (gray.1 = #fcfcfc). Never for a nested component surface.",
+          "$description": "Main page background — the lowest-level surface in the elevation hierarchy (slate.1 = #fcfcfd). Never for a nested component surface.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -254,45 +289,45 @@
           "$description": "Raised surface — dropdown menus, popovers, mobile nav panel. Pairs with shadow.raised. Same white as surface in light mode; one step lighter than surface in dark mode, where a shadow alone barely shows (elevated surfaces get lighter — Atlassian, Apple HIG, Carbon). See issue #210."
         },
         "subtle": {
-          "$value": "{primitive.color.gray.3}",
+          "$value": "{primitive.color.slate.3}",
           "$type": "color",
           "$intent": "Fond secondaire, survol discret"
         },
         "hover": {
-          "$value": "{primitive.color.neutral.50}",
+          "$value": "{primitive.color.slate.2}",
           "$type": "color",
           "$intent": "Hover background (tables, lists)"
         },
         "inverse": {
-          "$value": "{primitive.color.neutral.950}",
+          "$value": "{primitive.color-dark.slate.1}",
           "$type": "color",
           "$intent": "Inverse dark surface — stats banner, footer (ADR-046)"
         },
         "inverse-raised": {
-          "$value": "{primitive.color.neutral.900}",
+          "$value": "{primitive.color-dark.slate.3}",
           "$type": "color",
           "$intent": "Raised dark surface on an inverse background — tooltips, popovers (ADR-046)"
         },
         "code": {
-          "$value": "{primitive.color.gray.12}",
+          "$value": "{primitive.color.slate.12}",
           "$type": "color",
           "$intent": "Code block background — dark surface dedicated to source code"
         },
         "code-raised": {
-          "$value": "{primitive.color.gray.11}",
+          "$value": "{primitive.color.slate.11}",
           "$type": "color",
           "$intent": "Raised background on the code surface — copy button at rest"
         },
         "code-raised-hover": {
-          "$value": "{primitive.color.gray.10}",
+          "$value": "{primitive.color.slate.10}",
           "$type": "color",
           "$intent": "Raised background on the code surface on hover — copy button hover"
         },
         "overlay-dark": {
-          "$value": "rgba(12, 15, 25, 0.78)",
+          "$value": "{primitive.color.black.10}",
           "$type": "color",
           "$intent": "Dark glassmorphism background — translucent card on marketing background (feature-card)",
-          "$description": "Semi-transparent dark background for frosted-glass cards (pair with backdrop-filter:blur()). A literal value not aliased to a primitive, like overlay.scrim/dark/medium/subtle — no existing primitive covers this hue + opacity. Token debt fixed (Figma audit of 2026-07-07): replaces a hardcoded value in agtc-feature-card.js.",
+          "$description": "Semi-transparent dark background for frosted-glass cards (pair with backdrop-filter:blur()). Radix blackA 10 (80%). Token debt fixed (Figma audit of 2026-07-07): replaces a hardcoded value in agtc-feature-card.js.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -310,10 +345,10 @@
       },
       "overlay": {
         "scrim": {
-          "$value": "rgba(15, 17, 23, 0.65)",
+          "$value": "{primitive.color.black.8}",
           "$type": "color",
-          "$intent": "Semi-transparent dark background — text container over an illustration (glassmorphism). The image stays 35% visible through the frosted glass.",
-          "$description": "Used as the background of the .rd-cinematic-body and .hero-content-w containers in the cinematic pattern. Base: background.inverse (#0f1117) at 65% opacity. Pair with backdrop-filter:blur(10px) for the frosted-glass effect. 65% ratio: image visible, white text readable (WCAG AA guaranteed by the blur, which evens out the background).",
+          "$intent": "Semi-transparent dark background — text container over an illustration (glassmorphism). The image stays 40% visible through the frosted glass.",
+          "$description": "Used as the background of the .rd-cinematic-body and .hero-content-w containers in the cinematic pattern. Radix blackA 8 (60%). Pair with backdrop-filter:blur(10px) for the frosted-glass effect. 60% ratio: image visible, white text readable (WCAG AA guaranteed by the blur, which evens out the background).",
           "$extensions": {
             "com.agentica.usage": {
               "role": "overlay-scrim",
@@ -326,7 +361,7 @@
           }
         },
         "dark": {
-          "$value": "rgba(15, 17, 23, 0.88)",
+          "$value": "{primitive.color.black.11}",
           "$type": "color",
           "$intent": "Strong scrim — cinematic gradient on the text side (0% to 28% zone).",
           "$description": "Initial value of the rd-bg-fade gradient. White text on this background reaches a ratio ≥ 7:1 (WCAG AAA).",
@@ -338,13 +373,13 @@
           }
         },
         "medium": {
-          "$value": "rgba(15, 17, 23, 0.50)",
+          "$value": "{primitive.color.black.7}",
           "$type": "color",
           "$intent": "Medium scrim — transition zone of the cinematic gradient (50%).",
           "$description": "Central value of the rd-bg-fade gradient — ensures visual continuity between the text zone and the illustration."
         },
         "subtle": {
-          "$value": "rgba(15, 17, 23, 0.18)",
+          "$value": "{primitive.color.black.4}",
           "$type": "color",
           "$intent": "Light scrim — edge of the cinematic gradient (68%), lets the illustration show through.",
           "$description": "Final value of the rd-bg-fade gradient before the fully transparent zone."
@@ -352,10 +387,10 @@
       },
       "text": {
         "primary": {
-          "$value": "{primitive.color.gray.12}",
+          "$value": "{primitive.color.slate.12}",
           "$type": "color",
           "$intent": "Primary text, high readability",
-          "$description": "High-readability primary text — body text, headings, important labels. Maximum contrast on the page background (gray.12 on gray.1 = 16:1).",
+          "$description": "High-readability primary text — body text, headings, important labels. Maximum contrast on the page background (slate.12 on slate.1 = 15.9:1).",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -375,7 +410,7 @@
           }
         },
         "secondary": {
-          "$value": "{primitive.color.gray.11}",
+          "$value": "{primitive.color.slate.11}",
           "$type": "color",
           "$intent": "Secondary text, labels, metadata",
           "$description": "Secondary text, labels, metadata — lighter than text.primary. WCAG AA on the page background. Never for critical content or error messages.",
@@ -402,9 +437,9 @@
           }
         },
         "disabled": {
-          "$value": "{primitive.color.neutral.500}",
+          "$value": "{primitive.color.slate.10}",
           "$type": "color",
-          "$intent": "Disabled text — 4.54:1 on white (WCAG 1.4.3 exempts inactive UI, kept accessible by convention)"
+          "$intent": "Disabled text — 3.78:1 on white. WCAG 1.4.3 exempts inactive UI; never use it on active text (ADR-114, amends ADR-017)"
         },
         "on-action": {
           "$value": "{primitive.color.neutral.0}",
@@ -417,39 +452,39 @@
           "$intent": "Text on danger background"
         },
         "on-dark": {
-          "$value": "{primitive.color.white.1}",
+          "$value": "{primitive.color.neutral.0}",
           "$type": "color",
           "$intent": "Strong text on an inverse surface — headings, hovered links (#fff, ADR-046)"
         },
         "on-dark-secondary": {
-          "$value": "{primitive.color.white.8}",
-          "$type": "color",
-          "$intent": "Secondary text on an inverse surface — links (10.8:1 on neutral.950, ADR-046)"
-        },
-        "on-dark-muted": {
           "$value": "{primitive.color.white.10}",
           "$type": "color",
-          "$intent": "Muted text on an inverse surface — AA floor (5.69:1 on neutral.950, ADR-046)"
+          "$intent": "Secondary text on an inverse surface — links (ADR-046)"
+        },
+        "on-dark-muted": {
+          "$value": "{primitive.color.white.8}",
+          "$type": "color",
+          "$intent": "Muted text on an inverse surface — AA floor (ADR-046)"
         },
         "on-code": {
-          "$value": "{primitive.color.gray.4}",
+          "$value": "{primitive.color.slate.4}",
           "$type": "color",
           "$intent": "Text on the dark code surface — source code body"
         },
         "on-code-muted": {
-          "$value": "{primitive.color.gray.8}",
+          "$value": "{primitive.color.slate.8}",
           "$type": "color",
           "$intent": "Secondary text on the code surface — metadata (language, line number)"
         },
         "on-code-strong": {
-          "$value": "{primitive.color.gray.1}",
+          "$value": "{primitive.color.slate.1}",
           "$type": "color",
           "$intent": "Strong text on code surface — copy button (maximum contrast)"
         }
       },
       "icon": {
         "inline": {
-          "$value": "{primitive.color.gray.12}",
+          "$value": "{primitive.color.slate.12}",
           "$type": "color",
           "$intent": "Icon inline with body text — matches text.primary",
           "$description": "Default color for an icon rendered inline with paragraph or label text (agtc-icon size=\"inline\"). Not consumed directly by the component — agtc-icon uses stroke:currentColor and inherits the surrounding text color at runtime, so it adapts automatically to any context (error text, dark mode, etc.). This token documents that default resolved color for the Figma Lucide Icons library (which has no currentColor equivalent) and for non-inheriting consumers (ADR-091).",
@@ -465,7 +500,7 @@
           }
         },
         "control": {
-          "$value": "{primitive.color.gray.11}",
+          "$value": "{primitive.color.slate.11}",
           "$type": "color",
           "$intent": "Icon inside an interactive control — matches text.secondary, reduced visual weight",
           "$description": "Default color for a utility icon inside an interactive control (agtc-icon size=\"control\") — e.g. an input adornment or a dropdown chevron. Same currentColor caveat as icon.inline: documents the typical resolved color, not a hardcoded override (ADR-091).",
@@ -481,7 +516,7 @@
           }
         },
         "nav": {
-          "$value": "{primitive.color.gray.11}",
+          "$value": "{primitive.color.slate.11}",
           "$type": "color",
           "$intent": "Navigation icon — matches the sidebar/nav link's default rest-state text color",
           "$description": "Default color for a navigation icon (agtc-icon size=\"nav\") — aligned with `.sidebar a`'s rest-state color (text.secondary), which turns text.primary/action.primary on hover/active via currentColor. Same currentColor caveat as icon.inline (ADR-091).",
@@ -499,15 +534,15 @@
       },
       "border": {
         "default": {
-          "$value": "{primitive.color.gray.4}",
+          "$value": "{primitive.color.slate.4}",
           "$type": "color",
-          "$intent": "Bordure standard — separator, card outline, non-essential structural boundary. Not for a resting interactive-control boundary (1.22:1 on white/gray.1 — fails WCAG 1.4.11's 3:1 non-text minimum) — use border.control instead."
+          "$intent": "Bordure standard — separator, card outline, non-essential structural boundary. Not for a resting interactive-control boundary (1.22:1 on white/slate.1 — fails WCAG 1.4.11's 3:1 non-text minimum) — use border.control instead."
         },
         "control": {
-          "$value": "{primitive.color.gray.9}",
+          "$value": "{primitive.color.slate.9}",
           "$type": "color",
-          "$intent": "Resting (unchecked/unfocused) boundary of an interactive control whose shape is the primary signifier of its presence — checkbox, radio, input. Accessible: 3.32:1 on gray.1/white (≥3:1 required, WCAG 1.4.11).",
-          "$description": "border.default (gray.4, 1.22:1) does not meet the WCAG 1.4.11 non-text contrast minimum for a control boundary that is the sole visual cue of the control's shape at rest — confirmed via axe-core on agtc-checkbox (2026-09-02). border.control exists for exactly that case; border.default remains correct for decorative/structural boundaries (card, table, tabs, badge) where the border is not the sole means of identifying the element.",
+          "$intent": "Resting (unchecked/unfocused) boundary of an interactive control whose shape is the primary signifier of its presence — checkbox, radio, input. Accessible: 3.30:1 on white, 3.21:1 on slate.1 (≥3:1 required, WCAG 1.4.11).",
+          "$description": "border.default (slate.4, 1.22:1) does not meet the WCAG 1.4.11 non-text contrast minimum for a control boundary that is the sole visual cue of the control's shape at rest — confirmed via axe-core on agtc-checkbox (2026-09-02). border.control exists for exactly that case; border.default remains correct for decorative/structural boundaries (card, table, tabs, badge) where the border is not the sole means of identifying the element.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -530,8 +565,8 @@
         "focus": {
           "$value": "{primitive.color.teal.11}",
           "$type": "color",
-          "$intent": "Focus border — keyboard accessibility. Accessible interactive teal, unified with action.primary (5.14:1 on gray.1 #fcfcfc; non-text, ≥3:1 required). See ADR-050 (corrects ADR-048).",
-          "$description": "Keyboard focus ring — accessibility for mouse-free navigation. Unified with action.primary (5.14:1 on gray.1, ≥3:1 required by WCAG 1.4.11). Reserved exclusively for :focus-visible.",
+          "$intent": "Focus border — keyboard accessibility. Exact Radix teal 11, unified with action.primary (4.45:1 on slate.1 #fcfcfd; non-text, ≥3:1 required). See ADR-113.",
+          "$description": "Keyboard focus ring — accessibility for mouse-free navigation. Unified with action.primary (4.45:1 on slate.1, ≥3:1 required by WCAG 1.4.11). Reserved exclusively for :focus-visible.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -554,7 +589,7 @@
           "$intent": "Error-state border"
         },
         "on-dark": {
-          "$value": "{primitive.color.white.12}",
+          "$value": "{primitive.color.white.4}",
           "$type": "color",
           "$intent": "Separator on an inverse surface — non-text (ADR-046)"
         },
@@ -564,10 +599,10 @@
           "$intent": "Outline of color swatches on a light background — non-text (ADR-046)"
         },
         "overlay-dark": {
-          "$value": "rgba(255, 255, 255, 0.06)",
+          "$value": "{primitive.color.white.1}",
           "$type": "color",
           "$intent": "Very subtle border — outlines a dark glassmorphism card (feature-card), non-text",
-          "$description": "Thin border (6% white opacity) to outline a translucent card on a dark marketing background, paired with background.overlay-dark. A literal value not aliased to a primitive — the white scale stops at white.12 (18% opacity), no step exists at 6%. Token debt fixed (Figma audit of 2026-07-07): replaces a hardcoded value in agtc-feature-card.js.",
+          "$description": "Thin border (Radix whiteA 1, 5% white) to outline a translucent card on a dark marketing background, paired with background.overlay-dark. Token debt fixed (Figma audit of 2026-07-07): replaces a hardcoded value in agtc-feature-card.js.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -583,7 +618,7 @@
           }
         },
         "strong": {
-          "$value": "{primitive.color.gray.6}",
+          "$value": "{primitive.color.slate.6}",
           "$type": "color",
           "$intent": "Emphasized non-text border — heavier than border.default, for decorative markers (e.g. changelog timeline dots) rather than standard control/card outlines"
         }
@@ -597,12 +632,12 @@
       },
       "control": {
         "track-off": {
-          "$value": "{primitive.color.gray.9}",
+          "$value": "{primitive.color.slate.9}",
           "$type": "color",
           "$intent": "Toggle track in the inactive (off) state"
         },
         "track-off-hover": {
-          "$value": "{primitive.color.gray.10}",
+          "$value": "{primitive.color.slate.10}",
           "$type": "color",
           "$intent": "Inactive toggle track on hover"
         }
@@ -662,12 +697,12 @@
           "$intent": "Subtle primary background — chips, tags, light badges"
         },
         "accent": {
-          "$value": "{primitive.color.accent.9}",
+          "$value": "{primitive.color.crimson.9}",
           "$type": "color",
           "$intent": "Couleur d'accentuation — highlights, badges, CTA secondaire"
         },
         "accent-hover": {
-          "$value": "{primitive.color.accent.10}",
+          "$value": "{primitive.color.crimson.10}",
           "$type": "color",
           "$intent": "Hover of the accent",
           "$deprecated": "Never consumed as a hover color in its own right — brand color is identity, not interaction (ADR-048/050). Use semantic.color.action.primary-hover. Decided in issue #206; removal only at a major version (issue #209).",
@@ -678,22 +713,22 @@
           }
         },
         "accent-subtle": {
-          "$value": "{primitive.color.accent.3}",
+          "$value": "{primitive.color.crimson.3}",
           "$type": "color",
           "$intent": "Fond subtil accent"
         },
         "accent-text": {
-          "$value": "{primitive.color.accent.11}",
+          "$value": "{primitive.color.crimson.11}",
           "$type": "color",
-          "$intent": "Accent text on light background — 7.1:1 WCAG AA+"
+          "$intent": "Accent text on light background — 5.39:1 on white, 4.66:1 on accent-subtle (WCAG AA)"
         },
         "secondary": {
-          "$value": "{primitive.color.secondary.9}",
+          "$value": "{primitive.color.bronze.12}",
           "$type": "color",
-          "$intent": "Secondary brand color — solid dark background (12.2:1 with white)"
+          "$intent": "Secondary brand color — solid dark background (12.37:1 with white)"
         },
         "secondary-hover": {
-          "$value": "{primitive.color.secondary.10}",
+          "$value": "{primitive.color.bronze.11}",
           "$type": "color",
           "$intent": "Hover of the secondary color",
           "$deprecated": "Never consumed as a hover color in its own right — brand color is identity, not interaction (ADR-048/050). Use semantic.color.action.primary-hover. Decided in issue #206; removal only at a major version (issue #209).",
@@ -704,9 +739,9 @@
           }
         },
         "secondary-text": {
-          "$value": "{primitive.color.secondary.12}",
+          "$value": "{primitive.color.bronze.12}",
           "$type": "color",
-          "$intent": "Secondary text on light background — 13.8:1 WCAG AAA"
+          "$intent": "Secondary text on light background — 12.37:1 on white, WCAG AAA"
         },
         "tertiary": {
           "$value": "{primitive.color.slate.9}",

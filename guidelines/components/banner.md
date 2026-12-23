@@ -74,7 +74,7 @@ Body via the default **slot** · actions via **`slot="actions"`**.
 | Static banner | **No** live region (does not announce itself on load) |
 | Dynamic banner | `live="polite"` (role=status) or `live="assertive"` (role=alert) — **sparingly** |
 | Close button | Real `<button>`, `aria-label="Close"`, `:focus-visible`; never captures focus |
-| Contrast | gray.12/gray.11 text on subtle background ≥ 4.5:1 |
+| Contrast | slate.12/slate.11 text on subtle background ≥ 4.5:1 |
 
 ---
 

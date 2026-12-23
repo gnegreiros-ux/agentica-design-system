@@ -77,7 +77,7 @@ export const WithActions = {
     <agtc-banner variant="brand" heading="Contribute to this project" dismissible
       @dismiss="${(e) => console.log('dismissed', e)}">
       This system is open to contributions.
-      <span slot="actions"><a href="#" style="color:var(--agtc-semantic-color-action-primary)">View on GitHub →</a></span>
+      <span slot="actions"><a href="#" style="color:var(--agtc-semantic-color-action-primary-text)">View on GitHub →</a></span>
     </agtc-banner>
   `,
 };

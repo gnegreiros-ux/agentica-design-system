@@ -63,7 +63,8 @@ At activation time: **76 violations** (`critical`/`serious`) across 73 pages. Al
   failing the 4.5:1 threshold by a hair, **uniformly** (secondary/ghost buttons, active nav links,
   inline code `td code`, prose links). No Radix teal step between teal.11 and teal.12 (near-black).
   **Resolved (ADR-050)**: teal.11 retuned `#008573` → `#007a68` = **5.14:1** on `#fcfcfc` (white
-  text on top = 5.27:1).
+  text on top = 5.27:1). **Replaced by ADR-113**: teal.11 is the exact Radix `#008573` again and no longer
+  writes small text; `action.primary-text` (teal.12, 11.75:1 on `#fcfcfc`) does.
 - **`aria-prohibited-attr`**: `aria-label` on decorative `<div>` elements (spacing bars,
   palette swatches) without a role that permits the attribute. **Resolved**: added `role="img"`.
 - **`label`** (×2): demo `<input>` without an associated label. **Resolved**: `for`/`id` association added.

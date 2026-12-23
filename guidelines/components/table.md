@@ -79,7 +79,7 @@ Two forms consuming **the same tokens** `component.table.*`:
 | Cell↔header association | `scope="col"` on every `<th>` |
 | Table description | `<caption>` (visible or hidden via `caption-hidden`) — WCAG 1.3.1 |
 | Numeric alignment | Value columns right-aligned (`align="end"`) — vertical scanning |
-| Text/background contrast | 4.5:1 minimum (WCAG AA) — gray.12 text on white/gray.3 |
+| Text/background contrast | 4.5:1 minimum (WCAG AA) — slate.12 text on white/slate.3 |
 | Horizontal scroll | Keyboard-focusable container, visible overflow indicator |
 
 ---
@@ -138,8 +138,8 @@ Two forms consuming **the same tokens** `component.table.*`:
     { label: 'Value',    align: 'end' },
   ];
   t.rows = [
-    ['--agtc-badge-neutral-background', 'semantic.color.background.subtle', '#f0f0f0'], // audit-ignore: resolved value shown as reference data
-    ['--agtc-badge-neutral-text',       'semantic.color.text.secondary',    '#646464'], // audit-ignore: resolved value shown as reference data
+    ['--agtc-badge-neutral-background', 'semantic.color.background.subtle', '#f0f0f3'], // audit-ignore: resolved value shown as reference data
+    ['--agtc-badge-neutral-text',       'semantic.color.text.secondary',    '#60646c'], // audit-ignore: resolved value shown as reference data
   ];
 </script>
 ```
@@ -152,7 +152,7 @@ Two forms consuming **the same tokens** `component.table.*`:
     <tr><th scope="col">CSS token</th><th scope="col">Reference</th><th scope="col" class="num">Value</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>--agtc-badge-neutral-background</code></td><td>semantic.color.background.subtle</td><td class="num">#f0f0f0</td></tr> <!-- audit-ignore: resolved value shown as reference data -->
+    <tr><td><code>--agtc-badge-neutral-background</code></td><td>semantic.color.background.subtle</td><td class="num">#f0f0f3</td></tr> <!-- audit-ignore: resolved value shown as reference data -->
   </tbody>
 </table>
 ```

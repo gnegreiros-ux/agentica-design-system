@@ -145,6 +145,8 @@ function storybookIcon(size = 18) {
 
 // ─── TOKEN DATA ────────────────────────────────────────────────────────────
 const primitives       = readJson(path.join(TOKENS_DIR, 'primitives.json'));
+// Radix dark scales: merged in so that {primitive.color-dark.*} references resolve (ADR-114).
+primitives.primitive['color-dark'] = readJson(path.join(TOKENS_DIR, 'primitives.dark.json')).primitive['color-dark'];
 const semanticData     = readJson(path.join(TOKENS_DIR, 'semantic.json'));
 const semanticDarkData = readJson(path.join(TOKENS_DIR, 'semantic.dark.json'));
 
@@ -235,10 +237,17 @@ function flattenTokens(obj, data, prefix = '') {
 
 // SEM is now resolved dynamically from semantic.json + primitives.json
 const SEM = flattenTokens(semanticData.semantic, primitives);
-// SEM_DARK: semantic.dark.json values are already literal (deltas vs. light,
-// some deliberately hand-tuned for WCAG contrast — ADR-048, ADR-050), no
-// primitive resolution needed, but flattenTokens handles that fine either way.
+// SEM_DARK: semantic.dark.json (deltas vs. light) cites the Radix dark scales by name
+// (ADR-114); flattenTokens resolves them the same way.
 const SEM_DARK = flattenTokens(semanticDarkData.semantic, primitives);
+
+// Decorative glows need transparency, which the opaque Radix steps do not carry: this
+// derives an rgba() from a primitive step, so no color is written by hand (ADR-114).
+function tint(ref, alpha) {
+  const hex = resolveRef(`primitive.${ref}`, primitives).$value;
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return `rgba(${r},${g},${b},${alpha})`;
+}
 
 const COMP = {
   'button-primary-background':          'var(--agtc-semantic-color-action-primary)',
@@ -254,11 +263,11 @@ const COMP = {
   'button-critical-border':             'var(--agtc-semantic-color-feedback-danger)',
   'button-secondary-background':        'transparent',
   'button-secondary-background-hover':  'var(--agtc-semantic-color-background-subtle)',
-  'button-secondary-text':              'var(--agtc-semantic-color-action-primary)',
+  'button-secondary-text':              'var(--agtc-semantic-color-action-primary-text)',
   'button-secondary-border':            'var(--agtc-semantic-color-action-primary)',
   'button-ghost-background':            'transparent',
   'button-ghost-background-hover':      'var(--agtc-semantic-color-background-subtle)',
-  'button-ghost-text':                  'var(--agtc-semantic-color-action-primary)',
+  'button-ghost-text':                  'var(--agtc-semantic-color-action-primary-text)',
   'button-ghost-border':                'transparent',
   'input-default-background':           'var(--agtc-semantic-color-background-surface)',
   'input-default-border':               'var(--agtc-semantic-color-border-default)',
@@ -363,7 +372,7 @@ const COMP = {
   'banner-radius':                      'var(--agtc-semantic-radius-card)',
   'banner-padding-x':                   'var(--agtc-semantic-space-component-padding-xl)',
   'banner-padding-y':                   'var(--agtc-semantic-space-component-padding-lg)',
-  'link-default-text':                  'var(--agtc-semantic-color-action-primary)',
+  'link-default-text':                  'var(--agtc-semantic-color-action-primary-text)',
   'link-default-text-hover':            'var(--agtc-semantic-color-action-primary-hover)',
   'link-default-border-focus':          'var(--agtc-semantic-color-border-focus)',
   'segmented-default-track-background':  'var(--agtc-semantic-color-background-subtle)',
@@ -375,7 +384,7 @@ const COMP = {
   'segmented-default-radius':            'var(--agtc-semantic-radius-control)',
   'tabs-default-tab-text':              'var(--agtc-semantic-color-text-secondary)',
   'tabs-default-tab-text-hover':        'var(--agtc-semantic-color-text-primary)',
-  'tabs-default-tab-text-active':       'var(--agtc-semantic-color-action-primary)',
+  'tabs-default-tab-text-active':       'var(--agtc-semantic-color-action-primary-text)',
   'tabs-default-indicator':             'var(--agtc-semantic-color-action-primary)',
   'tabs-default-border':                'var(--agtc-semantic-color-border-default)',
   'tabs-default-border-focus':          'var(--agtc-semantic-color-border-focus)',
@@ -384,7 +393,7 @@ const COMP = {
   'top-nav-tab-color':                  'var(--agtc-semantic-color-text-secondary)',
   'top-nav-tab-color-hover':            'var(--agtc-semantic-color-text-primary)',
   'top-nav-tab-background-hover':       'var(--agtc-semantic-color-background-subtle)',
-  'top-nav-tab-color-active':           'var(--agtc-semantic-color-action-primary)',
+  'top-nav-tab-color-active':           'var(--agtc-semantic-color-action-primary-text)',
   'top-nav-tab-indicator-color':        'var(--agtc-semantic-color-action-primary)',
   'top-nav-tab-indicator-width':        '2px',
   'top-nav-tab-padding-x':             '14px',
@@ -714,7 +723,7 @@ function tokensCSS() {
   --agtc-site-sidebar-width:236px;
   --agtc-site-toc-width:208px;
   --agtc-content-max:var(--agtc-semantic-layout-container-default, 1180px); /* alias — ADR-096 */
-  --agtc-shadow-glow:0 0 0 1px rgba(13,155,138,.20),0 12px 32px -8px rgba(13,155,138,.30);
+  --agtc-shadow-glow:0 0 0 1px ${tint('color.teal.10', '.20')},0 12px 32px -8px ${tint('color.teal.10', '.30')};
   --agtc-drop-shadow-sm:0 1px 2px rgba(0,0,0,.3);
   --agtc-font-size-detail:.75rem;   --agtc-font-size-label:.875rem;
   --agtc-font-size-body:1rem;       --agtc-font-size-h5:1.25rem;
@@ -722,21 +731,21 @@ function tokensCSS() {
   --agtc-font-size-h2:2rem;         --agtc-font-size-h1:2.5rem;
   --agtc-font-size-display:clamp(2.5rem,5vw,3.5rem);
   --agtc-line-height-text:1.6;      --agtc-line-height-heading:1.05;
-  /* Brand gradients (teal -> accent rose) — multi-stop blends across adjacent
-     primitive scale steps (teal-8/9/11, accent-8/9/10/11), not individual UI
+  /* Brand gradients (teal -> crimson) — multi-stop blends across adjacent
+     primitive scale steps (teal-8/9/11, crimson-8/9/10/11), not individual UI
      roles — no 1:1 semantic equivalent exists or is meaningful here. */
-  --agtc-gradient-brand:linear-gradient(115deg,var(--agtc-primitive-color-teal-11) 0%,var(--agtc-primitive-color-teal-9) 38%,var(--agtc-primitive-color-accent-9) 78%,var(--agtc-primitive-color-accent-10) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
-  --agtc-gradient-text:linear-gradient(100deg,var(--agtc-primitive-color-teal-8) 0%,var(--agtc-primitive-color-accent-8) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
-  --agtc-gradient-text-light:linear-gradient(100deg,var(--agtc-primitive-color-teal-11) 0%,var(--agtc-primitive-color-accent-11) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
-  --agtc-gradient-aurora:radial-gradient(60% 50% at 18% 8%,rgba(18,165,148,.26) 0%,transparent 60%),radial-gradient(55% 50% at 88% 22%,rgba(237,107,134,.20) 0%,transparent 62%),radial-gradient(70% 60% at 60% 100%,rgba(70,50,57,.40) 0%,transparent 60%);
-  --agtc-surface-grid:rgba(95,227,208,.10);
+  --agtc-gradient-brand:linear-gradient(115deg,var(--agtc-primitive-color-teal-11) 0%,var(--agtc-primitive-color-teal-9) 38%,var(--agtc-primitive-color-crimson-9) 78%,var(--agtc-primitive-color-crimson-10) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
+  --agtc-gradient-text:linear-gradient(100deg,var(--agtc-primitive-color-teal-8) 0%,var(--agtc-primitive-color-crimson-8) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
+  --agtc-gradient-text-light:linear-gradient(100deg,var(--agtc-primitive-color-teal-11) 0%,var(--agtc-primitive-color-crimson-11) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
+  --agtc-gradient-aurora:radial-gradient(60% 50% at 18% 8%,${tint('color.teal.9', '.26')} 0%,transparent 60%),radial-gradient(55% 50% at 88% 22%,${tint('color.crimson.9', '.20')} 0%,transparent 62%),radial-gradient(70% 60% at 60% 100%,${tint('color.bronze.12', '.40')} 0%,transparent 60%);
+  --agtc-surface-grid:${tint('color-dark.teal.11', '.10')};
   /* Surfaces semi-transparentes pour fonds sombres (home-section-ink) */
   --agtc-surface-glass:rgba(255,255,255,.06);
   --agtc-surface-glass-border:rgba(255,255,255,.10);
   --agtc-surface-glass-strong:rgba(255,255,255,.22);
   --agtc-surface-glass-hover:rgba(255,255,255,.12);
   --agtc-surface-glass-ghost-text:rgba(255,255,255,.85);
-  --agtc-surface-accent-border:rgba(237,107,134,.45);
+  --agtc-surface-accent-border:${tint('color.crimson.9', '.45')};
   --agtc-surface-overlay:rgba(0,0,0,.40);
   /* Tracking (letter-spacing) — échelle systémique, câblée sur semantic.typography.letter-spacing.* (ADR-068) */
   --agtc-tracking-tighter:var(--agtc-semantic-typography-letter-spacing-tighter);
@@ -754,7 +763,7 @@ function tokensCSS() {
 /* ── Dark mode — semantic overrides only (generated from tokens/semantic.dark.json, ADR-085) ── */
 :root[data-theme="dark"] {
 ${Object.entries(SEM_DARK).map(([k, v]) => `  --agtc-semantic-${k}:${v};`).join('\n')}
-  --agtc-shadow-glow:0 0 0 1px rgba(52,211,187,.28),0 14px 36px -8px rgba(52,211,187,.22);
+  --agtc-shadow-glow:0 0 0 1px ${tint('color-dark.teal.11', '.28')},0 14px 36px -8px ${tint('color-dark.teal.11', '.22')};
   color-scheme:dark;
 }`);
 
@@ -802,16 +811,16 @@ body{
 .nav-card:visited,
 .github-btn:visited,
 .storybook-btn:visited,
-.figma-btn:visited          {color:#646464;color:var(--agtc-semantic-color-text-secondary)}
-.footer-links a:visited    {color:rgba(255,255,255,.75);color:var(--agtc-semantic-color-text-on-dark-secondary)}
-.audit-footer-link:visited {color:rgba(255,255,255,.52);color:var(--agtc-semantic-color-text-on-dark-muted)}
+.figma-btn:visited          {color:${SEM['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
+.footer-links a:visited    {color:${SEM['color-text-on-dark-secondary']};color:var(--agtc-semantic-color-text-on-dark-secondary)}
+.audit-footer-link:visited {color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
 /* Dark mode — valeurs résolues pour Safari (var() ignoré dans :visited) */
 [data-theme="dark"] .sidebar a:visited,
 [data-theme="dark"] .toc a:visited,
 [data-theme="dark"] .nav-card:visited,
 [data-theme="dark"] .github-btn:visited,
 [data-theme="dark"] .storybook-btn:visited,
-[data-theme="dark"] .figma-btn:visited     {color:#a4abb8;color:var(--agtc-semantic-color-text-secondary)}
+[data-theme="dark"] .figma-btn:visited     {color:${SEM_DARK['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
 .github-btn,.storybook-btn,.figma-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--agtc-semantic-radius-control);color:var(--agtc-semantic-color-text-secondary);text-decoration:none;transition:color .12s,background .12s;flex-shrink:0}
 .github-btn:hover,.storybook-btn:hover,.figma-btn:hover{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
 .github-btn:active,.storybook-btn:active,.figma-btn:active{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
@@ -845,7 +854,7 @@ body{
 .sidebar a:focus-visible{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary);outline:none;box-shadow:inset 0 0 0 2px var(--agtc-semantic-color-border-focus)}
 .sidebar a:active{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
 .sidebar a.active{
-  background:var(--agtc-semantic-color-background-surface);color:var(--agtc-semantic-color-action-primary);
+  background:var(--agtc-semantic-color-background-surface);color:var(--agtc-semantic-color-action-primary-text);
   border-left-color:var(--agtc-semantic-color-action-primary);border-left-width:3px;font-weight:var(--agtc-semantic-typography-label-weight);
 }
 .content{flex:1;padding:52px 64px;max-width:var(--agtc-semantic-layout-container-docs)} /* audit-ignore: padding is the documented layout constant, governance/rules/layout-pattern.md — max-width now tokenized (ADR-096) */
@@ -902,31 +911,31 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 .pipeline-tag{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin-bottom:6px}
 .pipeline-title{font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:6px}
 .pipeline-desc{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.5}
-.pipeline-example{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-action-primary);margin-top:10px;background:var(--agtc-semantic-color-background-surface);padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-control-gap);border-radius:var(--agtc-semantic-radius-control);border:1px solid var(--agtc-semantic-color-border-default)}
+.pipeline-example{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-action-primary-text);margin-top:10px;background:var(--agtc-semantic-color-background-surface);padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-control-gap);border-radius:var(--agtc-semantic-radius-control);border:1px solid var(--agtc-semantic-color-border-default)}
 
 /* ── ILLUSTRATIONS ───────────────────────────────────────── */
 .illus-block{margin:var(--agtc-space-6) 0 24px;border-radius:var(--agtc-semantic-radius-card);overflow:hidden;line-height:0}
 .illus-block svg{display:block;width:100%;height:auto}
 .illus-lazy[data-svg]{aspect-ratio:800/420;width:100%;background:var(--agtc-semantic-color-background-subtle);display:block}
-.illus-dark-row{background:var(--agtc-semantic-color-brand-secondary,#463239);width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:var(--agtc-space-8,64px) 0;line-height:0}
+.illus-dark-row{background:var(--agtc-semantic-color-brand-secondary);width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:var(--agtc-space-8,64px) 0;line-height:0}
 .illus-dark-row .illus-block{margin:0;border-radius:0;max-width:var(--agtc-content-max,1180px);margin-left:auto;margin-right:auto}
 
-/* ── SECTION FOND SECONDAIRE (bordeaux) ───────────────────── */
-.section-secondary{background:var(--agtc-semantic-color-brand-secondary,#463239);padding:var(--agtc-space-9) var(--agtc-space-5);position:relative;overflow:hidden}
+/* ── SECTION FOND SECONDAIRE (bronze) ─────────────────────── */
+.section-secondary{background:var(--agtc-semantic-color-brand-secondary);padding:var(--agtc-space-9) var(--agtc-space-5);position:relative;overflow:hidden}
 .section-secondary .si-inner{max-width:var(--agtc-content-max,1180px);margin:0 auto;position:relative}
-.section-secondary h2{font-size:var(--agtc-semantic-typography-heading-3-size);color:var(--agtc-semantic-color-text-on-dark,rgba(255,255,255,.92));border-top:none;padding-top:0;margin-top:0}
+.section-secondary h2{font-size:var(--agtc-semantic-typography-heading-3-size);color:var(--agtc-semantic-color-text-on-dark);border-top:none;padding-top:0;margin-top:0}
 .section-secondary .eyebrow{color:rgba(255,255,255,.55)}
 .section-secondary .si-inner>p{color:rgba(255,255,255,.75)}
 .section-secondary .illus-block{border-radius:0;margin:var(--agtc-space-8,64px) calc(-1 * var(--agtc-space-5,24px));width:calc(100% + 2*var(--agtc-space-5,24px));max-width:none}
 .section-secondary .context-card{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.12)}
 .section-secondary .context-card-accent{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.22)}
-.section-secondary .context-title{color:var(--agtc-semantic-color-text-on-dark,rgba(255,255,255,.92))}
+.section-secondary .context-title{color:var(--agtc-semantic-color-text-on-dark)}
 .section-secondary .context-desc{color:rgba(255,255,255,.75)}
 .section-secondary .context-badge{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.7)}
 .section-secondary .context-badge-accent{color:rgba(255,255,255,.9)}
 .section-secondary .context-attr{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.7)}
 .section-secondary .context-attr em{color:rgba(255,255,255,.45)}
-.section-secondary .cta-btn{border-color:rgba(255,255,255,.3);color:var(--agtc-semantic-color-text-on-dark,rgba(255,255,255,.92))}
+.section-secondary .cta-btn{border-color:rgba(255,255,255,.3);color:var(--agtc-semantic-color-text-on-dark)}
 .section-secondary .cta-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
 .section-secondary .pipeline{border-color:rgba(255,255,255,.12)}
 .section-secondary .pipeline-step{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.1)}
@@ -939,7 +948,7 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 .section-secondary .pipeline-example{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.15);color:var(--agtc-semantic-color-brand-primary)}
 /* Stat-band & CTA sur fond secondaire */
 .section-secondary .stat-text{color:rgba(255,255,255,.72)}
-.section-secondary .cta-final h2{color:var(--agtc-semantic-color-text-on-dark,rgba(255,255,255,.92))}
+.section-secondary .cta-final h2{color:var(--agtc-semantic-color-text-on-dark)}
 .section-secondary .cta-final p{color:rgba(255,255,255,.75)}
 /* Stack — spécificité renforcée pour override les règles de base */
 .section-secondary .stack-flow .stack-node,.section-secondary .stack-flow .stack-node:last-child{background:rgba(0,0,0,.18)!important;border-right-color:rgba(255,255,255,.1)!important}
@@ -961,16 +970,16 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 .context-card-accent .context-attr{background:var(--agtc-semantic-color-background-default,var(--agtc-semantic-color-background-surface));border-color:var(--agtc-semantic-color-brand-accent);color:var(--agtc-semantic-color-brand-accent-text)}
 
 /* ── DARK ILLUSTRATION SECTIONS ──────────────────────────── */
-.home-section-ink{background:var(--agtc-semantic-color-illustration-ink,#211f26);overflow-x:hidden}
+.home-section-ink{background:var(--agtc-semantic-color-illustration-ink);overflow-x:hidden}
 .home-section-ink .home-section h2{
-  color:var(--agtc-semantic-color-text-on-dark,#eff1f3);
+  color:var(--agtc-semantic-color-text-on-dark);
   border-top:none;margin-top:0;padding-top:0;
 }
 .home-section-ink .home-section>p{color:var(--agtc-semantic-color-text-on-dark-secondary)}
 .home-section-ink .illus-block{border-radius:0;margin-left:-72px;margin-right:-72px;margin-top:64px;margin-bottom:0}
 /* Principle cards : verre sombre sur fond ink */
 .home-section-ink .principle-card{background:var(--agtc-surface-glass);border-color:var(--agtc-surface-glass-border)}
-.home-section-ink .principle-title{color:var(--agtc-semantic-color-text-on-dark,#eff1f3)}
+.home-section-ink .principle-title{color:var(--agtc-semantic-color-text-on-dark)}
 .home-section-ink .principle-desc{color:var(--agtc-semantic-color-text-on-dark-secondary)}
 
 /* ── THÈME LIGHT [data-theme="light"] ────────────────────── */
@@ -983,7 +992,7 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 /* ── PRINCIPLE CARDS ─────────────────────────────────────── */
 .principle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--agtc-space-4);margin:var(--agtc-space-5) 0}
 .principle-card{background:var(--agtc-component-card-default-background);border:1px solid var(--agtc-component-card-default-border);border-radius:var(--agtc-component-card-default-radius);padding:var(--agtc-component-card-default-padding)}
-.principle-num{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-action-primary);margin-bottom:8px}
+.principle-num{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:8px}
 .principle-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-text-primary);margin-bottom:6px}
 .principle-desc{font-size:var(--agtc-component-card-typography-body-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.55}
 
@@ -1023,7 +1032,7 @@ th{text-align:left;padding:var(--agtc-semantic-space-control-gap) 16px;backgroun
 td{padding:var(--agtc-space-3) 16px;border-bottom:1px solid var(--agtc-component-table-default-border);color:var(--agtc-component-table-default-cell-text);vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--agtc-component-table-default-row-hover)}
-td code{color:var(--agtc-semantic-color-action-primary);word-break:break-all}
+td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-all}
 
 /* ── COLOR SYSTEM ───────────────────────────────────────── */
 .semantic-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--agtc-space-3);margin:var(--agtc-space-5) 0}
@@ -1088,18 +1097,18 @@ td code{color:var(--agtc-semantic-color-action-primary);word-break:break-all}
   font-size:var(--agtc-semantic-typography-label-size);background:var(--agtc-semantic-color-background-surface);
   color:var(--agtc-semantic-color-text-primary);font-family:inherit;margin-bottom:20px;
 }
-.explorer-search:focus,.explorer-search:focus-visible{outline:none;border-color:var(--agtc-semantic-color-border-focus);box-shadow:0 0 0 3px var(--agtc-semantic-color-action-focus-ring,rgba(59,130,246,.25))}
+.explorer-search:focus,.explorer-search:focus-visible{outline:none;border-color:var(--agtc-semantic-color-border-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--agtc-semantic-color-border-focus) 25%,transparent)}
 .explorer-tabs{display:flex;gap:var(--agtc-semantic-space-component-padding-2xs);border-bottom:2px solid var(--agtc-semantic-color-border-default);margin-bottom:20px}
 .exp-tab{
   padding:var(--agtc-space-2) 20px;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);color:var(--agtc-semantic-color-text-secondary);
   border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;
   margin-bottom:-2px;font-family:inherit;transition:color .1s;
 }
-.exp-tab.active{color:var(--agtc-semantic-color-action-primary);border-bottom-color:var(--agtc-semantic-color-action-primary)}
+.exp-tab.active{color:var(--agtc-semantic-color-action-primary-text);border-bottom-color:var(--agtc-semantic-color-action-primary)}
 .exp-tab:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px;border-radius:var(--agtc-semantic-radius-control)}
 .exp-panel{display:none}
 .exp-panel.active{display:block}
-.token-row td:first-child code{color:var(--agtc-semantic-color-action-primary)}
+.token-row td:first-child code{color:var(--agtc-semantic-color-action-primary-text)}
 .token-table{table-layout:fixed}
 .token-table td{overflow-wrap:break-word;word-break:break-word}
 /* En-têtes : jamais de coupure au milieu d'un mot — retour à la ligne aux espaces seulement */
@@ -1177,7 +1186,7 @@ td code{color:var(--agtc-semantic-color-action-primary);word-break:break-all}
 
 /* ── DECISIONS ──────────────────────────────────────────── */
 .adr-num{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)}
-.adr-title a{color:var(--agtc-semantic-color-action-primary);text-decoration:none;font-weight:var(--agtc-semantic-typography-label-weight)}
+.adr-title a{color:var(--agtc-semantic-color-action-primary-text);text-decoration:none;font-weight:var(--agtc-semantic-typography-label-weight)}
 .adr-title a:hover{text-decoration:underline}
 .adr-title code{word-break:normal}
 /* ── agtc-badge (classe — moitié light DOM du mix, ADR-034 ; dogfooding cat. A) ── */
@@ -1192,7 +1201,7 @@ td code{color:var(--agtc-semantic-color-action-primary);word-break:break-all}
 /* ── ADR HEADER — redesign scannable (sans doublon) ───────── */
 .adr-header{margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid var(--agtc-semantic-color-border-default)}
 .adr-header-eyebrow{display:flex;align-items:center;gap:var(--agtc-space-2);margin-bottom:14px;flex-wrap:wrap}
-.adr-number{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary);background:var(--agtc-semantic-color-background-subtle);padding:var(--agtc-semantic-space-component-padding-xs) 10px;border-radius:var(--agtc-semantic-radius-pill);border:1px solid var(--agtc-semantic-color-border-default)}
+.adr-number{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary-text);background:var(--agtc-semantic-color-background-subtle);padding:var(--agtc-semantic-space-component-padding-xs) 10px;border-radius:var(--agtc-semantic-radius-pill);border:1px solid var(--agtc-semantic-color-border-default)}
 .adr-type{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-on-dark);background:var(--agtc-semantic-color-brand-secondary);padding:var(--agtc-semantic-space-component-padding-xs) 8px;border-radius:var(--agtc-semantic-radius-control)}
 .adr-page-title{font-size:var(--agtc-semantic-typography-heading-2-size);font-weight:var(--agtc-semantic-fontWeight-display);letter-spacing:var(--agtc-tracking-heading);margin:0 0 16px;line-height:1.15;color:var(--agtc-semantic-color-text-primary)}
 .adr-meta{display:flex;flex-wrap:wrap;gap:0 32px;margin:0;padding:0}
@@ -1258,7 +1267,7 @@ td code{color:var(--agtc-semantic-color-action-primary);word-break:break-all}
 *:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
 /* Liens de contenu : consomment le contrat du composant link (component.link.* — ADR-043). */
 a{color:var(--agtc-component-link-default-text)}
-a:hover{color:var(--agtc-component-link-default-text-hover)}
+a:hover{color:var(--agtc-component-link-default-text-hover);text-decoration-thickness:2px}
 .skip-link{position:absolute;top:-40px;left:8px;background:var(--agtc-semantic-color-action-primary);color:var(--agtc-semantic-color-text-on-action);padding:var(--agtc-space-2) 16px;border-radius:var(--agtc-semantic-radius-control);font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);text-decoration:none;z-index:1000}
 .skip-link:focus{top:8px}
 
@@ -1277,8 +1286,8 @@ html[data-lang="en"] .lang-fr{display:none}
 .toc:empty{display:none;width:0;padding:0;border:none}
 .toc-title{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin-bottom:10px;display:block}
 .toc a{display:block;font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);text-decoration:none;padding:var(--agtc-space-1) 0 4px 10px;border-left:2px solid transparent;margin-left:-2px;line-height:1.4;transition:color .1s,border-color .1s}
-.toc a:hover,.toc a.active,.toc a:focus-visible{color:var(--agtc-semantic-color-action-primary);border-left-color:var(--agtc-semantic-color-action-primary);outline:none}
-.toc a:active{color:var(--agtc-semantic-color-action-primary);border-left-color:var(--agtc-semantic-color-action-primary)}
+.toc a:hover,.toc a.active,.toc a:focus-visible{color:var(--agtc-semantic-color-action-primary-text);border-left-color:var(--agtc-semantic-color-action-primary);outline:none}
+.toc a:active{color:var(--agtc-semantic-color-action-primary-text);border-left-color:var(--agtc-semantic-color-action-primary)}
 .toc a:focus-visible{box-shadow:0 0 0 2px var(--agtc-semantic-color-border-focus)}
 
 /* ── DO / DON'T ──────────────────────────────────────────── */
@@ -1400,7 +1409,7 @@ html[data-lang="en"] .lang-fr{display:none}
 .density-card{flex:1;min-width:140px;padding:var(--agtc-space-4);background:var(--agtc-semantic-color-background-subtle);border-radius:var(--agtc-semantic-radius-control);border:1px solid var(--agtc-semantic-color-border-default)}
 .density-card.active{border-width:2px;border-color:var(--agtc-semantic-color-action-primary)}
 .density-card-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);color:var(--agtc-semantic-color-text-secondary);margin-bottom:6px}
-.density-card-label.active{color:var(--agtc-semantic-color-action-primary)}
+.density-card-label.active{color:var(--agtc-semantic-color-action-primary-text)}
 .density-card-desc{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-primary);margin-bottom:8px}
 .density-card-formula{display:flex;gap:var(--agtc-semantic-space-component-padding-xs);align-items:center}
 .density-card-bar{height:24px;background:var(--agtc-semantic-color-action-primary);border-radius:var(--agtc-semantic-radius-control-tight)}
@@ -1422,7 +1431,7 @@ html[data-lang="en"] .lang-fr{display:none}
 /* ── NUMBERED STEP LIST (visual hierarchy for sequential how-to content) ── */
 .step-list{list-style:none;margin:var(--agtc-space-5) 0;padding:0;display:flex;flex-direction:column;gap:var(--agtc-space-5)}
 .step{display:flex;align-items:flex-start;gap:var(--agtc-space-5);padding:var(--agtc-space-5);background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card)}
-.step-num{flex-shrink:0;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-action-primary);font-weight:var(--agtc-semantic-fontWeight-bold);font-size:1rem}
+.step-num{flex-shrink:0;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-action-primary-text);font-weight:var(--agtc-semantic-fontWeight-bold);font-size:1rem}
 .step-body{flex:1;min-width:0}
 .step-body>strong{display:block;font-size:var(--agtc-semantic-typography-heading-5-size);margin-bottom:var(--agtc-space-2);color:var(--agtc-semantic-color-text-primary)}
 .step-body .code-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-secondary);margin:var(--agtc-space-4) 0 var(--agtc-space-1)}
@@ -1432,7 +1441,7 @@ html[data-lang="en"] .lang-fr{display:none}
 
 /* ── FRAMEWORK TABS PANELS ──────────────────────────────── */
 .framework-panel{padding:var(--agtc-space-1) 0}
-.framework-panel-head{display:flex;align-items:center;gap:var(--agtc-space-2);margin-bottom:var(--agtc-space-3);color:var(--agtc-semantic-color-action-primary)}
+.framework-panel-head{display:flex;align-items:center;gap:var(--agtc-space-2);margin-bottom:var(--agtc-space-3);color:var(--agtc-semantic-color-action-primary-text)}
 .framework-panel-head strong{font-size:var(--agtc-semantic-typography-heading-5-size);color:var(--agtc-semantic-color-text-primary)}
 .framework-panel .code-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-secondary);margin:var(--agtc-space-4) 0 var(--agtc-space-1)}
 .framework-panel .code-label:first-of-type{margin-top:0}
@@ -1454,7 +1463,7 @@ html[data-lang="en"] .lang-fr{display:none}
 .kpi-num{font-size:var(--agtc-semantic-typography-heading-2-size);font-weight:var(--agtc-semantic-fontWeight-display);color:var(--agtc-semantic-color-action-primary);letter-spacing:var(--agtc-tracking-snug);display:block;margin-bottom:4px}
 .kpi-label{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-primary);font-weight:var(--agtc-semantic-typography-label-weight);margin-bottom:6px;display:block}
 .kpi-source{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)}
-.kpi-source a{color:var(--agtc-semantic-color-action-primary);font-size:var(--agtc-semantic-typography-detail-size)}
+.kpi-source a{color:var(--agtc-semantic-color-action-primary-text);font-size:var(--agtc-semantic-typography-detail-size)}
 
 /* ── TECH STACK PIPELINE ─────────────────────────────────── */
 .stack-flow{display:flex;align-items:stretch;gap:0;margin:var(--agtc-semantic-space-comfortable-layout-component) 0;overflow-x:auto;border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);overflow:hidden}
@@ -1482,8 +1491,8 @@ html[data-lang="en"] .lang-fr{display:none}
 .changelog-chevron{margin-left:auto;color:var(--agtc-semantic-color-text-secondary);transition:transform .2s}
 details[open] .changelog-chevron{transform:rotate(180deg)}
 .changelog-version{font-size:var(--agtc-semantic-typography-body-size);font-weight:var(--agtc-semantic-fontWeight-display);color:var(--agtc-semantic-color-text-primary);letter-spacing:var(--agtc-tracking-snug)}
-.changelog-item.latest .changelog-version{color:var(--agtc-semantic-color-action-primary)}
-.changelog-badge{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);padding:var(--agtc-semantic-space-component-padding-2xs) 8px;border-radius:var(--agtc-semantic-radius-pill);background:var(--agtc-semantic-color-feedback-warning-subtle,#ffefd6);color:var(--agtc-semantic-color-feedback-warning-text,#582d1d)}
+.changelog-item.latest .changelog-version{color:var(--agtc-semantic-color-action-primary-text)}
+.changelog-badge{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);padding:var(--agtc-semantic-space-component-padding-2xs) 8px;border-radius:var(--agtc-semantic-radius-pill);background:var(--agtc-semantic-color-feedback-warning-subtle);color:var(--agtc-semantic-color-feedback-warning-text)}
 .changelog-body{padding:0 20px 20px;border-top:1px solid var(--agtc-semantic-color-border-default)}
 .changelog-body h2{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);margin:var(--agtc-space-4) 0 6px;color:var(--agtc-semantic-color-text-secondary);text-transform:uppercase;letter-spacing:var(--agtc-tracking-wider)}
 .changelog-body ul{margin:0 0 10px;padding-left:18px}
@@ -1512,7 +1521,7 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
   font-size:var(--agtc-semantic-marketing-typography-eyebrow-size);
   font-weight:var(--agtc-semantic-marketing-typography-eyebrow-weight);
   letter-spacing:var(--agtc-tracking-eyebrow);text-transform:uppercase;
-  color:var(--agtc-semantic-color-action-primary);
+  color:var(--agtc-semantic-color-action-primary-text);
 }
 [data-context="marketing"] .hero-title{
   font-size:clamp(2.625rem,6.5vw,var(--agtc-semantic-marketing-typography-display-size));
@@ -1655,7 +1664,7 @@ html { scroll-padding-top:calc(var(--agtc-header-height,64px) + 12px); }
 .hero-eyebrow{
   font-size:var(--agtc-font-size-label,.875rem);font-weight:var(--agtc-semantic-typography-label-weight);
   letter-spacing:var(--agtc-tracking-eyebrow);text-transform:uppercase;
-  color:var(--agtc-semantic-color-action-primary);
+  color:var(--agtc-semantic-color-action-primary-text);
   margin-bottom:var(--agtc-space-3,12px);
 }
 .hero-title{
@@ -1776,7 +1785,7 @@ body{overflow-x:hidden}
 .section-dark .si-inner > p{color:var(--agtc-semantic-color-text-on-dark-muted)}
 
 /* ── Eyebrow label ───────────────────────────────────────── */
-.eyebrow{display:inline-block;font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-eyebrow);color:var(--agtc-semantic-color-action-primary);margin-bottom:var(--agtc-space-3)}
+.eyebrow{display:inline-block;font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-eyebrow);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:var(--agtc-space-3)}
 
 /* ── Audience section ────────────────────────────────────── */
 .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--agtc-space-4);margin:var(--agtc-space-6) 0}
@@ -1791,7 +1800,7 @@ body{overflow-x:hidden}
 .kpi-num{font-size:var(--agtc-font-size-display);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-tighter);display:block;margin-bottom:var(--agtc-space-1);color:var(--agtc-semantic-color-brand-accent);white-space:nowrap}
 .kpi-label{font-size:var(--agtc-font-size-body);color:var(--agtc-semantic-color-brand-secondary-text);font-weight:var(--agtc-semantic-fontWeight-bold);margin-bottom:var(--agtc-space-2);display:block}
 .kpi-source{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary);line-height:1.5}
-.kpi-source a{color:var(--agtc-semantic-color-action-primary)}
+.kpi-source a{color:var(--agtc-semantic-color-action-primary-text)}
 
 /* ── Principle card ──────────────────────────────────────── */
 .principle-icon{width:48px;height:48px;border-radius:var(--agtc-semantic-radius-card);display:flex;align-items:center;justify-content:center;color:var(--agtc-semantic-color-text-on-action);background:var(--agtc-semantic-color-action-primary);margin-bottom:var(--agtc-space-4);box-shadow:var(--agtc-semantic-shadow-raised)}
@@ -1812,13 +1821,13 @@ body{overflow-x:hidden}
 .pf-cell-human{background:var(--agtc-semantic-color-brand-primary)}
 .pf-cell-agent{background:var(--agtc-semantic-color-brand-accent)}
 .pf-cell-system{background:var(--agtc-semantic-color-brand-secondary)}
-/* Défaut : texte foncé (teal + rose) */
+/* Défaut : texte foncé (teal + crimson) */
 .pf-fi{line-height:1;color:var(--agtc-semantic-color-text-primary);margin-bottom:4px}.pf-fi svg{width:40px;height:40px}
 .pf-fr{font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--agtc-semantic-color-text-primary)}
 .pf-fv{font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;line-height:1.1}
 .pf-fv-white{color:var(--agtc-semantic-color-text-primary)}.pf-fv-teal{color:var(--agtc-semantic-color-text-primary)}.pf-fv-green{color:var(--agtc-semantic-color-text-primary)}
 .pf-fd{font-size:clamp(.95rem,1.1vw,1rem);line-height:1.55;max-width:21ch;color:var(--agtc-semantic-color-text-primary)}
-/* Override bordeaux : texte blanc (11.83:1) */
+/* Override bronze : texte blanc (12.37:1) */
 .pf-cell-system .pf-fi{color:var(--agtc-semantic-color-text-on-dark)}
 .pf-cell-system .pf-fr{color:var(--agtc-semantic-color-text-on-dark-secondary)}
 .pf-cell-system .pf-fv{color:var(--agtc-semantic-color-text-on-dark)}
@@ -1897,7 +1906,7 @@ body{overflow-x:hidden}
 .rd-grid-rev{direction:rtl}.rd-grid-rev > *{direction:ltr}
 @media(max-width:860px){.rd-grid,.rd-grid-rev{grid-template-columns:1fr;gap:3rem;direction:ltr}}
 
-.rd-eyebrow{display:block;font-size:var(--agtc-semantic-marketing-typography-eyebrow-size);font-weight:var(--agtc-semantic-marketing-typography-eyebrow-weight);text-transform:uppercase;letter-spacing:var(--agtc-tracking-eyebrow);color:var(--agtc-semantic-color-action-primary);margin-bottom:1rem}
+.rd-eyebrow{display:block;font-size:var(--agtc-semantic-marketing-typography-eyebrow-size);font-weight:var(--agtc-semantic-marketing-typography-eyebrow-weight);text-transform:uppercase;letter-spacing:var(--agtc-tracking-eyebrow);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:1rem}
 .rd-h2{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:var(--agtc-semantic-fontWeight-bold);line-height:1.05;letter-spacing:var(--agtc-tracking-tighter);margin:0 0 1.75rem;color:var(--agtc-semantic-color-text-primary)}
 .rd-lead{font-size:clamp(1.0625rem,1.8vw,1.25rem);line-height:1.7;color:var(--agtc-semantic-color-text-secondary);max-width:52ch;margin-bottom:2rem}
 
@@ -2020,7 +2029,7 @@ body{overflow-x:hidden}
 .rd-stack{display:grid;gap:1rem}
 .rd-stack-card{padding:1.25rem 1.5rem;border-radius:var(--agtc-semantic-radius-card);background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);display:grid;grid-template-columns:auto 1fr;gap:.75rem 1rem;align-items:start;transition:border-color .18s}
 .rd-stack-card:hover{border-color:var(--agtc-semantic-color-action-primary)}
-.rd-stack-num{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary);grid-row:1/3;padding-top:.15rem}
+.rd-stack-num{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary-text);grid-row:1/3;padding-top:.15rem}
 .rd-stack-title{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary)}
 .rd-stack-desc{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary)}
 
@@ -2039,8 +2048,8 @@ body{overflow-x:hidden}
 .rd-cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .rd-doc-nav{text-align:center;padding:var(--agtc-space-8,64px) clamp(1.5rem,5vw,5rem);border-top:1px solid var(--agtc-semantic-color-border-default)}
 .rd-doc-nav a{color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-font-size-detail)}
-.rd-doc-nav a:visited{color:#646464;color:var(--agtc-semantic-color-text-secondary)}
-.rd-doc-nav a:hover{color:var(--agtc-semantic-color-action-primary)}
+.rd-doc-nav a:visited{color:${SEM['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
+.rd-doc-nav a:hover{color:var(--agtc-semantic-color-action-primary-text)}
 
 @media(max-width:640px){.rd-dual{grid-template-columns:1fr}.rd-hero-stats{gap:1.25rem}}
 
@@ -2073,7 +2082,7 @@ body{overflow-x:hidden}
   color:var(--agtc-semantic-color-text-on-dark);
 }
 .rd-section-wow .rd-h2{color:var(--agtc-semantic-color-text-on-dark)}
-.rd-section-wow .rd-eyebrow{color:var(--agtc-semantic-color-action-primary)}
+.rd-section-wow .rd-eyebrow{color:var(--agtc-semantic-color-action-primary-text)}
 .rd-section-wow .rd-lead{color:var(--agtc-semantic-color-text-on-dark-muted)}
 .rd-section-wow .rd-narrative{color:var(--agtc-semantic-color-text-on-dark-muted)}
 .rd-section-wow .rd-dual-card{background:var(--agtc-surface-glass);border-color:var(--agtc-surface-glass-border)}
@@ -2107,10 +2116,10 @@ body{overflow-x:hidden}
 
 /* Halos de profondeur — rgba() uniquement, pas de token gradient de marque */
 .rd-halo{position:relative}
-.rd-halo::before{content:"";position:absolute;inset:-35%;background:radial-gradient(ellipse 82% 82% at 50% 50%,rgba(18,165,148,.30) 0%,transparent 70%);pointer-events:none;z-index:0}
+.rd-halo::before{content:"";position:absolute;inset:-35%;background:radial-gradient(ellipse 82% 82% at 50% 50%,${tint('color.teal.9', '.30')} 0%,transparent 70%);pointer-events:none;z-index:0}
 .rd-halo>*{position:relative;z-index:1}
-.rd-halo-pink::before{background:radial-gradient(ellipse 82% 82% at 50% 50%,rgba(237,107,134,.24) 0%,transparent 70%)}
-.rd-halo-violet::before{background:radial-gradient(ellipse 82% 82% at 50% 50%,rgba(120,80,200,.22) 0%,transparent 70%)}
+.rd-halo-pink::before{background:radial-gradient(ellipse 82% 82% at 50% 50%,${tint('color.crimson.9', '.24')} 0%,transparent 70%)}
+.rd-halo-violet::before{background:radial-gradient(ellipse 82% 82% at 50% 50%,${tint('color.violet.9', '.22')} 0%,transparent 70%)}
 
 /* Texte narratif — plus grand que body standard */
 .rd-narrative{font-size:clamp(1.125rem,2vw,1.375rem);line-height:1.8;color:var(--agtc-semantic-color-text-primary);max-width:60ch}
@@ -2150,7 +2159,7 @@ body{overflow-x:hidden}
 }
 .rd-cinematic-inner{position:relative;z-index:2;width:100%;max-width:var(--agtc-semantic-layout-container-wide);margin:0 auto;padding:0 clamp(1rem,3vw,3rem);display:flex}
 /* Container texte — glassmorphism : fond sombre semi-transparent + verre dépoli.
-   overlay.scrim = rgba(15,17,23,.65) → image visible à 35% à travers le verre.
+   overlay.scrim = noir à 60 % (Radix blackA 8) → image visible à 40 % à travers le verre.
    backdrop-filter:blur uniformise le fond derrière → contraste texte prévisible. */
 .rd-cinematic-body{
   width:46%;max-width:580px;
@@ -2225,7 +2234,7 @@ body{overflow-x:hidden}
 @media(max-width:500px){.rd-token-flow{grid-template-columns:1fr}}
 .rd-token-card{padding:1.5rem;background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);transition:border-color .18s}
 .rd-token-card:hover{border-color:var(--agtc-semantic-color-action-primary)}
-.rd-token-num{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary);margin-bottom:.5rem}
+.rd-token-num{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:.5rem}
 .rd-token-title{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:.375rem}
 .rd-token-desc{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary)}
 
@@ -2309,8 +2318,8 @@ body.page{
 
 /* Neutralisation :visited sur nav (ADR-047, rule no-visited-nav) */
 /* :not(.nav-cta) — le bouton CTA ne doit jamais hériter de la couleur :visited */
-.site-nav a:not(.nav-cta):visited{color:#a4abb8;color:var(--agtc-semantic-color-text-on-dark-muted)}
-.docs-panel a:visited{color:#a4abb8;color:var(--agtc-semantic-color-text-on-dark-muted)}
+.site-nav a:not(.nav-cta):visited{color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
+.docs-panel a:visited{color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
 
 .site-nav .nav-cta{
   margin-left:var(--agtc-component-top-nav-cta-gap,8px);
@@ -2480,7 +2489,7 @@ body.page{
 .final-grid > .copy{position:relative;z-index:1}
 .immersive{
   padding-block:var(--agtc-semantic-marketing-space-section-breathing,96px);
-  background:radial-gradient(circle at 78% 48%,rgba(214,64,159,.2),transparent 30rem),linear-gradient(135deg,rgba(255,255,255,.04),transparent);
+  background:radial-gradient(circle at 78% 48%,${tint('color.crimson.9', '.2')},transparent 30rem),linear-gradient(135deg,rgba(255,255,255,.04),transparent);
 }
 .illus-ambient{width:min(100%,720px);justify-self:end;animation:float-illus 8s ease-in-out infinite}
 .split{
@@ -2496,7 +2505,7 @@ body.page{
 }
 .role-card{
   position:relative;min-height:235px;padding:1.5rem;
-  background:rgba(12,15,25,.78);overflow:hidden;
+  background:${tint('color-dark.slate.1', '.78')};overflow:hidden;
 }
 .role-card::after{
   content:"";position:absolute;inset:auto 0 0;height:3px;
@@ -2529,8 +2538,8 @@ body.page{
 /* Section finale */
 .section-final{
   min-height:92svh;display:grid;align-items:center;
-  background:radial-gradient(circle at 18% 28%,rgba(0,162,199,.22),transparent 30rem),
-             radial-gradient(circle at 82% 62%,rgba(214,64,159,.2),transparent 30rem);
+  background:radial-gradient(circle at 18% 28%,${tint('color.cyan.9', '.22')},transparent 30rem),
+             radial-gradient(circle at 82% 62%,${tint('color.crimson.9', '.2')},transparent 30rem);
 }
 .illus-brand{width:min(100%,680px);justify-self:end}
 
@@ -2572,7 +2581,7 @@ body.page{
 /* Footer V2 */
 .site-footer{
   margin-top:0;border-top:1px solid var(--site-line);
-  background:radial-gradient(circle at 18% 0%,rgba(18,165,148,.12),transparent 28rem),
+  background:radial-gradient(circle at 18% 0%,${tint('color.teal.9', '.12')},transparent 28rem),
              var(--agtc-semantic-color-background-page);
 }
 .footer-inner{max-width:var(--site-shell);grid-template-columns:1.15fr .9fr 1fr .9fr}
@@ -2599,19 +2608,19 @@ body.page{
 /* Aurora light — dégradé doux sur fond clair (sans brun foncé du mode dark) */
 [data-theme="light"] body.page{
   background:
-    radial-gradient(60% 50% at 18% 8%,rgba(18,165,148,.07) 0%,transparent 60%),
-    radial-gradient(55% 50% at 88% 22%,rgba(237,107,134,.06) 0%,transparent 62%),
+    radial-gradient(60% 50% at 18% 8%,${tint('color.teal.9', '.07')} 0%,transparent 60%),
+    radial-gradient(55% 50% at 88% 22%,${tint('color.crimson.9', '.06')} 0%,transparent 62%),
     var(--agtc-semantic-color-background-page);
 }
 
 /* Kicker — action-primary direct pour lisibilité sur fond clair (contraste ≥ 4.5:1) */
-[data-theme="light"] .kicker{color:var(--agtc-semantic-color-action-primary)}
+[data-theme="light"] .kicker{color:var(--agtc-semantic-color-action-primary-text)}
 
 /* Navigation links — visited harmonisé light (ADR-047, ADR-059 : hex avant var()) */
 [data-theme="light"] .site-nav a:not(.nav-cta):visited,
 [data-theme="light"] .docs-panel a:visited,
 [data-theme="light"] .sidebar a:visited,
-[data-theme="light"] .footer-col a:visited{color:#646464;color:var(--agtc-semantic-color-text-secondary)}
+[data-theme="light"] .footer-col a:visited{color:${SEM['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
 /* CTA nav — forcer la couleur on-action même sur lien visité (bouton, pas un lien éditorial) */
 [data-theme="light"] .site-nav .nav-cta:visited{color:var(--agtc-component-top-nav-cta-color,var(--agtc-semantic-color-text-on-action))}
 
@@ -2634,7 +2643,7 @@ body.page{
   box-shadow:var(--agtc-semantic-shadow-card);
 }
 
-/* Doc/editorial blocks — contraste sur fond page light (#f0f0f0 sur #fcfcfc = ΔL minime) */ /* audit-ignore: resolved values cited in a design-rationale comment */
+/* Doc/editorial blocks — contraste sur fond page light (slate.3 sur slate.1 = ΔL minime) */
 [data-theme="light"] .doc-block,
 [data-theme="light"] .editorial-block{
   background:var(--agtc-semantic-color-background-surface);
@@ -2647,8 +2656,8 @@ body.page{
 /* Section immersive — dégradé light */
 [data-theme="light"] .immersive{
   background:
-    radial-gradient(circle at 78% 48%,rgba(18,165,148,.08),transparent 30rem),
-    radial-gradient(circle at 30% 20%,rgba(237,107,134,.06),transparent 20rem);
+    radial-gradient(circle at 78% 48%,${tint('color.teal.9', '.08')},transparent 30rem),
+    radial-gradient(circle at 30% 20%,${tint('color.crimson.9', '.06')},transparent 20rem);
 }
 
 /* Section finale — dégradé subtil */
@@ -2700,11 +2709,11 @@ body.page{
 .ai-qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .ai-qa{padding:1.25rem 1.5rem;background:var(--site-surface);border:1px solid var(--site-line);border-radius:var(--site-radius)}
 .ai-question{margin:0 0 .75rem;font-weight:600;color:var(--site-text);font-size:.9rem;line-height:1.45}
-.ai-question::before{content:"Q — ";color:var(--site-teal);font-weight:700}
+.ai-question::before{content:"Q — ";color:var(--agtc-semantic-color-action-primary-text);font-weight:700}
 .ai-answer{margin:0}
 .ai-answer p{margin:0 0 .5rem;color:var(--site-muted);font-size:.875rem;line-height:1.55}
 .ai-answer p:last-child{margin-bottom:0}
-.ai-answer code{background:rgba(52,211,187,.03);color:var(--site-teal);padding:.1em .35em;border-radius:var(--agtc-semantic-radius-control-tight);font-size:.8rem}
+.ai-answer code{background:${tint('color-dark.teal.11', '.03')};color:var(--agtc-semantic-color-action-primary-text);padding:.1em .35em;border-radius:var(--agtc-semantic-radius-control-tight);font-size:.8rem}
 .ai-brief-section{padding-block:2.5rem;border-top:1px solid var(--site-line)}
 .ai-brief-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:.75rem}
 .ai-brief-header h2{margin:0}
@@ -2730,13 +2739,13 @@ body.page{
 /* Border-bottom animation cards — couleur principale */
 .role-card::after{background:var(--agtc-semantic-color-action-primary)}
 body[data-context="marketing"] .role-card::after{
-  background:linear-gradient(90deg,var(--agtc-semantic-color-action-primary),var(--agtc-semantic-color-brand-accent,#e35d6a))
+  background:linear-gradient(90deg,var(--agtc-semantic-color-action-primary),var(--agtc-semantic-color-brand-accent))
 }
 
 /* Footer V2 — 4 colonnes */
 .site-footer{
   border-top:1px solid var(--site-line);
-  background:radial-gradient(circle at 18% 0%,rgba(18,165,148,.08),transparent 28rem),
+  background:radial-gradient(circle at 18% 0%,${tint('color.teal.9', '.08')},transparent 28rem),
              var(--agtc-semantic-color-background-page);
   padding:4rem var(--agtc-site-header-padding-x,24px);
 }
@@ -2745,7 +2754,7 @@ body[data-context="marketing"] .role-card::after{
 .footer-col a{color:var(--site-muted);text-decoration:none;font-size:.9rem;line-height:1.5}
 .footer-col a:hover,.footer-col a:focus-visible{color:var(--site-text)}
 .footer-linkedin:hover,.footer-linkedin:focus-visible{color:var(--site-text)!important}
-.footer-col a:visited{color:#a4abb8;color:var(--agtc-semantic-color-text-on-dark-muted)}
+.footer-col a:visited{color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
 .footer-col span{color:var(--site-muted);font-size:.85rem;line-height:1.5}
 .footer-heading{color:var(--site-text)!important;font-weight:700;font-size:.9rem!important;margin-bottom:.5rem}
 .footer-bottom{
@@ -2760,7 +2769,7 @@ body[data-context="marketing"] .role-card::after{
 .editorial-icon{
   display:flex;align-items:center;justify-content:center;
   width:2.5rem;height:2.5rem;border-radius:var(--agtc-semantic-radius-card);
-  background:rgba(18,165,148,.12);color:var(--site-teal);
+  background:${tint('color.teal.9', '.12')};color:var(--agtc-semantic-color-action-primary-text);
   margin-bottom:1rem;flex-shrink:0;
 }
 .editorial-block h2{font-size:1.1rem;font-weight:700;margin-bottom:.6rem;color:var(--site-text);border-top:none;padding-top:0;margin-top:0}
@@ -4630,6 +4639,7 @@ function buildColor() {
   const semanticColors = [
     ['color-action-primary',         'color.action.primary',         SEM['color-action-primary'],         '<span class="lang-fr">Action principale — CTA, bouton primaire</span><span class="lang-en">Primary action — CTA, primary button</span>'],
     ['color-action-primary-hover',   'color.action.primary-hover',   SEM['color-action-primary-hover'],   '<span class="lang-fr">État survol de l\'action principale</span><span class="lang-en">Primary action hover state</span>'],
+    ['color-action-primary-text',    'color.action.primary-text',    SEM['color-action-primary-text'],    '<span class="lang-fr">Texte des liens, boutons secondaires et onglet actif</span><span class="lang-en">Text of links, secondary buttons and the active tab</span>'],
     ['color-action-primary-disabled','color.action.primary-disabled',SEM['color-action-primary-disabled'],'<span class="lang-fr">Action principale désactivée</span><span class="lang-en">Disabled primary action</span>'],
     ['color-feedback-danger',        'color.feedback.danger',        SEM['color-feedback-danger'],        '<span class="lang-fr">Erreur, action destructrice, alerte critique</span><span class="lang-en">Error, destructive action, critical alert</span>'],
     ['color-feedback-danger-subtle', 'color.feedback.danger-subtle', SEM['color-feedback-danger-subtle'], '<span class="lang-fr">Fond subtil pour état danger</span><span class="lang-en">Subtle background for danger state</span>'],
@@ -4665,6 +4675,7 @@ function buildColor() {
     ['color-feedback-info-text',         'color.feedback.info-text',         SEM['color-feedback-info-text'],         '<span class="lang-fr">Texte info accessible</span><span class="lang-en">Accessible info text</span>'],
     ['color-feedback-success-subtle',    'color.feedback.success-subtle',    SEM['color-feedback-success-subtle'],    '<span class="lang-fr">Fond subtil succès</span><span class="lang-en">Subtle success background</span>'],
     ['color-feedback-success-border',    'color.feedback.success-border',    SEM['color-feedback-success-border'],    '<span class="lang-fr">Bordure état succès</span><span class="lang-en">Success state border</span>'],
+    ['color-feedback-success-solid',     'color.feedback.success-solid',     SEM['color-feedback-success-solid'],     '<span class="lang-fr">Coche ou pastille pleine — jamais pour du texte</span><span class="lang-en">Filled check or dot — never for text</span>'],
     ['color-feedback-danger-border',     'color.feedback.danger-border',     SEM['color-feedback-danger-border'],     '<span class="lang-fr">Bordure état danger</span><span class="lang-en">Danger state border</span>'],
     ['color-illustration-ink',           'color.illustration.ink',           SEM['color-illustration-ink'],           '<span class="lang-fr">Encre illustration — tracés et icons decoratifs</span><span class="lang-en">Illustration ink — decorative strokes and icons</span>'],
   ].filter(([, , v]) => v);
@@ -4674,13 +4685,13 @@ function buildColor() {
     ['color-brand-primary-hover',   'color.brand.primary-hover',   SEM['color-brand-primary-hover'],   '<span class="lang-fr">Survol de la couleur principale</span><span class="lang-en">Primary brand hover</span>'],
     ['color-brand-primary-subtle',  'color.brand.primary-subtle',  SEM['color-brand-primary-subtle'],  '<span class="lang-fr">Fond subtil teal — badges, chips</span><span class="lang-en">Subtle teal background — badges, chips</span>'],
     ['color-brand-primary-text',    'color.brand.primary-text',    SEM['color-brand-primary-text'],    '<span class="lang-fr">Texte teal sur fond clair — WCAG AA</span><span class="lang-en">Teal text on light background — WCAG AA</span>'],
-    ['color-brand-accent',          'color.brand.accent',          SEM['color-brand-accent'],          '<span class="lang-fr">Couleur accent — Rose-corail (CTA secondaire, highlights)</span><span class="lang-en">Accent color — Rose-coral (secondary CTA, highlights)</span>'],
+    ['color-brand-accent',          'color.brand.accent',          SEM['color-brand-accent'],          '<span class="lang-fr">Couleur accent — Crimson (CTA secondaire, highlights)</span><span class="lang-en">Accent color — Crimson (secondary CTA, highlights)</span>'],
     ['color-brand-accent-hover',    'color.brand.accent-hover',    SEM['color-brand-accent-hover'],    '<span class="lang-fr">Survol de l\'accent</span><span class="lang-en">Accent hover</span>'],
     ['color-brand-accent-subtle',   'color.brand.accent-subtle',   SEM['color-brand-accent-subtle'],   '<span class="lang-fr">Fond subtil accent — badges version</span><span class="lang-en">Subtle accent background — version badges</span>'],
-    ['color-brand-accent-text',     'color.brand.accent-text',     SEM['color-brand-accent-text'],     '<span class="lang-fr">Texte accent — 7.1:1 WCAG AA+</span><span class="lang-en">Accent text — 7.1:1 WCAG AA+</span>'],
-    ['color-brand-secondary',       'color.brand.secondary',       SEM['color-brand-secondary'],       '<span class="lang-fr">Couleur secondaire — Bordeaux (tags éditoriaux, type ADR)</span><span class="lang-en">Secondary brand color — Bordeaux (editorial tags, ADR type)</span>'],
+    ['color-brand-accent-text',     'color.brand.accent-text',     SEM['color-brand-accent-text'],     '<span class="lang-fr">Texte accent — 5.39:1 sur blanc, WCAG AA</span><span class="lang-en">Accent text — 5.39:1 on white, WCAG AA</span>'],
+    ['color-brand-secondary',       'color.brand.secondary',       SEM['color-brand-secondary'],       '<span class="lang-fr">Couleur secondaire — Bronze (tags éditoriaux, type ADR)</span><span class="lang-en">Secondary brand color — Bronze (editorial tags, ADR type)</span>'],
     ['color-brand-secondary-hover', 'color.brand.secondary-hover', SEM['color-brand-secondary-hover'], '<span class="lang-fr">Survol de la couleur secondaire</span><span class="lang-en">Secondary brand hover</span>'],
-    ['color-brand-secondary-text',  'color.brand.secondary-text',  SEM['color-brand-secondary-text'],  '<span class="lang-fr">Texte secondaire bordeaux — haute lisibilité</span><span class="lang-en">Bordeaux secondary text — high readability</span>'],
+    ['color-brand-secondary-text',  'color.brand.secondary-text',  SEM['color-brand-secondary-text'],  '<span class="lang-fr">Texte secondaire bronze — haute lisibilité</span><span class="lang-en">Bronze secondary text — high readability</span>'],
   ].filter(([, , v]) => v);
 
   const palette = Object.entries(COLOR_SCALES).map(([scale, steps]) => {
@@ -4707,8 +4718,8 @@ function buildColor() {
 
 <h2 class="first"><span class="lang-fr">Palette primitive — Radix UI</span><span class="lang-en">Primitive palette — Radix UI</span></h2>
 <p>
-  <span class="lang-fr">${Object.keys(COLOR_SCALES).length} échelles de couleur, chacune avec <strong>12 paliers numérotés</strong> selon un système perceptuellement uniforme, conçu pour l'accessibilité et le mode sombre.</span>
-  <span class="lang-en">${Object.keys(COLOR_SCALES).length} color scales, each with <strong>12 numbered steps</strong> following a perceptually uniform system designed for accessibility and dark mode.</span>
+  <span class="lang-fr">${Object.keys(COLOR_SCALES).length} échelles de couleur. Les palettes viennent de Radix Colors sans modification : <strong>12 paliers numérotés</strong> selon un système perceptuellement uniforme, conçu pour l'accessibilité et le mode sombre. Deux exceptions : le blanc pur et les deux couleurs du logo.</span>
+  <span class="lang-en">${Object.keys(COLOR_SCALES).length} color scales. The palettes come from Radix Colors, unmodified: <strong>12 numbered steps</strong> following a perceptually uniform system designed for accessibility and dark mode. Two exceptions: pure white and the two logo colors.</span>
 </p>
 
 <div class="radix-guide" style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--agtc-space-3);margin:var(--agtc-semantic-space-layout-component) 0 28px">
@@ -4743,8 +4754,8 @@ function buildColor() {
 
 <h2><span class="lang-fr">Couleurs de marque</span><span class="lang-en">Brand colors</span></h2>
 <p>
-  <span class="lang-fr">Trois palettes de marque — Teal (primaire), Rose-corail (accent), Bordeaux (secondaire). Toujours consommées via les tokens sémantiques <code>color.brand.*</code>, jamais en valeur brute.</span>
-  <span class="lang-en">Three brand palettes — Teal (primary), Rose-coral (accent), Bordeaux (secondary). Always consumed via <code>color.brand.*</code> semantic tokens, never as raw values.</span>
+  <span class="lang-fr">Trois palettes de marque — Teal (primaire), Crimson (accent), Bronze (secondaire), toutes issues de Radix. Toujours consommées via les tokens sémantiques <code>color.brand.*</code>, jamais en valeur brute.</span>
+  <span class="lang-en">Three brand palettes — Teal (primary), Crimson (accent), Bronze (secondary), all from Radix. Always consumed via <code>color.brand.*</code> semantic tokens, never as raw values.</span>
 </p>
 <div class="token-section">
 <table class="token-table"><colgroup><col style="width:8%"><col style="width:44%"><col style="width:16%"><col style="width:32%"></colgroup>
@@ -4973,9 +4984,9 @@ function buildTypography() {
     <span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:6px"><span class="lang-fr">Caractères ambigus — clé pour le code</span><span class="lang-en">Ambiguous characters — critical for code</span></span>
     l 1 I &nbsp;·&nbsp; O 0 &nbsp;·&nbsp; b d p q &nbsp;·&nbsp; n u m &nbsp;·&nbsp; rn m
   </div>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);line-height:1.7;color:var(--agtc-semantic-color-action-primary);margin-top:12px;border-top:1px solid var(--agtc-semantic-color-border-default);padding-top:12px;word-break:break-all">
+  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);line-height:1.7;color:var(--agtc-semantic-color-action-primary-text);margin-top:12px;border-top:1px solid var(--agtc-semantic-color-border-default);padding-top:12px;word-break:break-all">
     <span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:8px;color:var(--agtc-semantic-color-text-secondary)"><span class="lang-fr">Exemple — token CSS</span><span class="lang-en">Example — CSS token</span></span>
-    --agtc-semantic-color-action-primary: #007a68;<br> <!-- audit-ignore: resolved value shown as reference example text -->
+    --agtc-semantic-color-action-primary: #008573;<br> <!-- audit-ignore: resolved value shown as reference example text -->
     --agtc-component-button-primary-background: var(--agtc-semantic-color-action-primary);
   </div>
   <p style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-top:12px;margin-bottom:0">
@@ -5296,9 +5307,9 @@ function buildButton() {
     ['button-primary-padding-y',           'semantic.space.control.padding-y',      SEM['space-control-padding-y']],
     ['button-primary-radius',              'semantic.radius.control',               SEM['radius-control']],
     ['button-critical-background',         'semantic.color.feedback.danger',        SEM['color-feedback-danger']],
-    ['button-secondary-text',              'semantic.color.action.primary',         SEM['color-action-primary']],
+    ['button-secondary-text',              'semantic.color.action.primary-text',         SEM['color-action-primary-text']],
     ['button-secondary-border',            'semantic.color.action.primary',         SEM['color-action-primary']],
-    ['button-ghost-text',                  'semantic.color.action.primary',         SEM['color-action-primary']],
+    ['button-ghost-text',                  'semantic.color.action.primary-text',         SEM['color-action-primary-text']],
   ];
 
   const body = `
@@ -5813,12 +5824,12 @@ function buildBadge() {
     ['badge-neutral-text',       'semantic.color.text.secondary',         SEM['color-text-secondary']],
     ['badge-neutral-border',     'semantic.color.border.default',         SEM['color-border-default']],
     ['badge-brand-background',   'semantic.color.brand.primary-subtle',   SEM['color-brand-primary-subtle']],
-    ['badge-success-background', 'primitive.color.green.3',               ''],
+    ['badge-success-background', 'semantic.color.feedback.success-subtle', SEM['color-feedback-success-subtle']],
     ['badge-success-text',       'semantic.color.feedback.success',       SEM['color-feedback-success']],
-    ['badge-warning-background', 'primitive.color.orange.3',              ''],
+    ['badge-warning-background', 'semantic.color.feedback.warning-subtle', SEM['color-feedback-warning-subtle']],
     ['badge-danger-background',  'semantic.color.feedback.danger-subtle', SEM['color-feedback-danger-subtle']],
     ['badge-danger-text',        'semantic.color.feedback.danger',        SEM['color-feedback-danger']],
-    ['badge-info-background',    'primitive.color.blue.3',                ''],
+    ['badge-info-background',    'semantic.color.feedback.info-subtle', SEM['color-feedback-info-subtle']],
     ['badge-md-radius',          '—',                                     '9999px'],
     ['badge-md-font-size',       'semantic.typography.label.size',        SEM['typography-label-size']],
     ['badge-sm-font-size',       'semantic.typography.detail.size',       SEM['typography-detail-size']],
@@ -6192,7 +6203,7 @@ function buildFeatureCard() {
 </p>
 
 <h2 class="first"><span class="lang-fr">Variantes</span><span class="lang-en">Variants</span></h2>
-<div class="demo-box" style="background:var(--agtc-semantic-color-background-inverse,#0c0f19);padding:24px">
+<div class="demo-box" style="background:var(--agtc-semantic-color-background-inverse);padding:24px">
   <div class="demo-row" style="gap:16px;flex-wrap:wrap;align-items:flex-start">
     <agtc-feature-card heading="Accessibilité" heading-level="3" style="max-width:280px">
       ${iconShield}
@@ -6450,8 +6461,8 @@ function buildRadio() {
 // ─── PAGE: TOGGLE ────────────────────────────────────────────────────────────
 function buildToggle() {
   const tokenRows = [
-    ['toggle-default-track-off',       'primitive.color.gray.9',              '#8d8d8d'], // audit-ignore: resolved value shown as reference data
-    ['toggle-default-track-off-hover', 'primitive.color.gray.10',             '#838383'], // audit-ignore: resolved value shown as reference data
+    ['toggle-default-track-off',       'semantic.color.control.track-off', SEM['color-control-track-off']],
+    ['toggle-default-track-off-hover', 'semantic.color.control.track-off-hover', SEM['color-control-track-off-hover']],
     ['toggle-default-track-on',        'semantic.color.action.primary',       SEM['color-action-primary']],
     ['toggle-default-track-on-hover',  'semantic.color.action.primary-hover', SEM['color-action-primary-hover']],
     ['toggle-default-knob',            'semantic.color.background.surface',   SEM['color-background-surface']],
@@ -6588,7 +6599,7 @@ function buildTable() {
   <li><span class="lang-fr"><code>scope="col"</code> — association cellule↔en-tête</span><span class="lang-en"><code>scope="col"</code> — cell↔header association</span></li>
   <li><span class="lang-fr"><code>&lt;caption&gt;</code> décrit la table (WCAG 1.3.1) — masquable via <code>caption-hidden</code></span><span class="lang-en"><code>&lt;caption&gt;</code> describes the table (WCAG 1.3.1) — hideable via <code>caption-hidden</code></span></li>
   <li><span class="lang-fr">Conteneur de scroll focalisable au clavier, indicateur d'overflow visible</span><span class="lang-en">Keyboard-focusable scroll container, visible overflow indicator</span></li>
-  <li><span class="lang-fr">Contraste 4.5:1 vérifié (texte gris.12 sur blanc/gris.3)</span><span class="lang-en">4.5:1 contrast verified (gray.12 text on white/gray.3)</span></li>
+  <li><span class="lang-fr">Contraste 4.5:1 vérifié (texte slate.12 sur blanc/slate.3)</span><span class="lang-en">4.5:1 contrast verified (slate.12 text on white/slate.3)</span></li>
 </ul>
 
 <h2><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></h2>
@@ -6602,7 +6613,7 @@ function buildTable() {
     { label: 'Value',    align: 'end' },
   ];
   t.rows = [
-    ['--agtc-badge-neutral-background', 'semantic.color.background.subtle', '#f0f0f0'], // audit-ignore: resolved value shown as reference data
+    ['--agtc-badge-neutral-background', 'semantic.color.background.subtle', '${SEM['color-background-subtle']}'],
   ];
 &lt;/script&gt;
 
@@ -6610,7 +6621,7 @@ function buildTable() {
 &lt;table class="agtc-table striped"&gt;
   &lt;caption class="visually-hidden"&gt;Badge tokens&lt;/caption&gt;
   &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Token&lt;/th&gt;&lt;th scope="col" class="num"&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;--agtc-badge-neutral-text&lt;/code&gt;&lt;/td&gt;&lt;td class="num"&gt;#646464&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt; <!-- audit-ignore: resolved value shown as reference example text -->
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;code&gt;--agtc-badge-neutral-text&lt;/code&gt;&lt;/td&gt;&lt;td class="num"&gt;${SEM['color-text-secondary']}&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
 
 <h2><span class="lang-fr">DOs et DON'Ts</span><span class="lang-en">DOs and DON'Ts</span></h2>
@@ -6644,11 +6655,11 @@ function buildTable() {
 // ─── PAGE: CODE BLOCK ────────────────────────────────────────────────────────
 function buildCodeBlock() {
   const tokenRows = [
-    ['code-block-default-background',            'primitive.color.gray.12', '#202020'], // audit-ignore: resolved value shown as reference data
-    ['code-block-default-text',                  'primitive.color.gray.4',  '#e8e8e8'], // audit-ignore: resolved value shown as reference data
-    ['code-block-default-meta-text',             'primitive.color.gray.8',  '#bbbbbb'], // audit-ignore: resolved value shown as reference data
-    ['code-block-default-copy-background',       'primitive.color.gray.11', '#646464'], // audit-ignore: resolved value shown as reference data
-    ['code-block-default-copy-text',             'primitive.color.gray.1',  '#fcfcfc'], // audit-ignore: resolved value shown as reference data
+    ['code-block-default-background',            'semantic.color.background.code', SEM['color-background-code']],
+    ['code-block-default-text',                  'semantic.color.text.on-code', SEM['color-text-on-code']],
+    ['code-block-default-meta-text',             'semantic.color.text.on-code-muted', SEM['color-text-on-code-muted']],
+    ['code-block-default-copy-background',       'semantic.color.background.code-raised', SEM['color-background-code-raised']],
+    ['code-block-default-copy-text',             'semantic.color.text.on-code-strong', SEM['color-text-on-code-strong']],
     ['code-block-default-border-focus',          'semantic.color.border.focus', SEM['color-border-focus']],
     ['code-block-default-font-size',             'semantic.typography.label.size', SEM['typography-label-size']],
     ['code-block-default-padding-x',             'primitive.space.5',       '20px'],
@@ -6690,7 +6701,7 @@ function buildCodeBlock() {
   <li><span class="lang-fr"><code>&lt;pre&gt;&lt;code&gt;</code> sémantique, le code reste sélectionnable</span><span class="lang-en">Semantic <code>&lt;pre&gt;&lt;code&gt;</code>, code stays selectable</span></li>
   <li><span class="lang-fr">Bouton copier atteignable au clavier, <code>aria-label</code> (langue incluse), <code>:focus-visible</code></span><span class="lang-en">Copy button keyboard-reachable, <code>aria-label</code> (language included), <code>:focus-visible</code></span></li>
   <li><span class="lang-fr">Copie annoncée aux AT via <code>role="status"</code> + <code>aria-live="polite"</code></span><span class="lang-en">Copy announced to AT via <code>role="status"</code> + <code>aria-live="polite"</code></span></li>
-  <li><span class="lang-fr">Contraste texte gris.4 sur gris.12 ≥ 13:1 ; bouton et langue ≥ 4.5:1</span><span class="lang-en">Contrast gray.4 on gray.12 ≥ 13:1; button and language ≥ 4.5:1</span></li>
+  <li><span class="lang-fr">Contraste texte slate.4 sur slate.12 ≥ 13:1 ; bouton et langue ≥ 4.5:1</span><span class="lang-en">Contrast slate.4 on slate.12 ≥ 13:1; button and language ≥ 4.5:1</span></li>
 </ul>
 
 <h2><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></h2>
@@ -6735,7 +6746,7 @@ function buildBanner() {
   const tokenRows = [
     ['banner-info-accent',    'semantic.color.feedback.info',          SEM['color-feedback-info']],
     ['banner-success-accent', 'semantic.color.feedback.success',       SEM['color-feedback-success']],
-    ['banner-warning-accent', 'primitive.color.orange.11',             ''],
+    ['banner-warning-accent', 'semantic.color.feedback.warning', SEM['color-feedback-warning']],
     ['banner-danger-accent',  'semantic.color.feedback.danger',        SEM['color-feedback-danger']],
     ['banner-brand-accent',   'semantic.color.brand.primary',          SEM['color-brand-primary']],
     ['banner-heading-text',   'semantic.color.text.primary',           SEM['color-text-primary']],
@@ -6835,7 +6846,7 @@ function buildBanner() {
 // ─── PAGE: LINK ───────────────────────────────────────────────────────────────
 function buildLink() {
   const tokenRows = [
-    ['link-default-text',         'semantic.color.action.primary',       SEM['color-action-primary']],
+    ['link-default-text',         'semantic.color.action.primary-text',       SEM['color-action-primary-text']],
     ['link-default-text-hover',   'semantic.color.action.primary-hover', SEM['color-action-primary-hover']],
     ['link-default-border-focus', 'semantic.color.border.focus',         SEM['color-border-focus']],
   ];
@@ -7021,7 +7032,7 @@ function buildTabs() {
   const tokenRows = [
     ['tabs-default-tab-text',        'semantic.color.text.secondary',  SEM['color-text-secondary']],
     ['tabs-default-tab-text-hover',  'semantic.color.text.primary',    SEM['color-text-primary']],
-    ['tabs-default-tab-text-active', 'semantic.color.action.primary',  SEM['color-action-primary']],
+    ['tabs-default-tab-text-active', 'semantic.color.action.primary-text',  SEM['color-action-primary-text']],
     ['tabs-default-indicator',       'semantic.color.action.primary',  SEM['color-action-primary']],
     ['tabs-default-border',          'semantic.color.border.default',  SEM['color-border-default']],
     ['tabs-default-border-focus',    'semantic.color.border.focus',    SEM['color-border-focus']],
@@ -7098,7 +7109,7 @@ function buildTabs() {
   <li><span class="lang-fr"><code>role="tabpanel"</code> + <code>aria-labelledby</code> sur chaque panneau</span><span class="lang-en"><code>role="tabpanel"</code> + <code>aria-labelledby</code> on each panel</span></li>
   <li><span class="lang-fr">Roving tabindex : onglet actif <code>tabindex="0"</code>, les autres <code>-1</code></span><span class="lang-en">Roving tabindex: active tab <code>tabindex="0"</code>, others <code>-1</code></span></li>
   <li><span class="lang-fr"><code>:focus-visible</code> tokenisé · <code>:visited</code> neutralisé (ADR-047)</span><span class="lang-en">Tokenized <code>:focus-visible</code> · neutralized <code>:visited</code> (ADR-047)</span></li>
-  <li><span class="lang-fr">Contraste texte actif (teal sur blanc) : 5.14:1 ✅ WCAG AA</span><span class="lang-en">Active text contrast (teal on white): 5.14:1 ✅ WCAG AA</span></li>
+  <li><span class="lang-fr">Contraste texte actif (teal 12 sur le fond de page) : 11.75:1 ✅ WCAG AA</span><span class="lang-en">Active text contrast (teal 12 on the page background): 11.75:1 ✅ WCAG AA</span></li>
 </ul>
 
 <h2><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></h2>
@@ -7148,7 +7159,7 @@ function buildTopNav() {
     ['top-nav-tab-color',                'semantic.color.text.secondary',        SEM['color-text-secondary']],
     ['top-nav-tab-color-hover',          'semantic.color.text.primary',          SEM['color-text-primary']],
     ['top-nav-tab-background-hover',     'semantic.color.background.subtle',     SEM['color-background-subtle']],
-    ['top-nav-tab-color-active',         'semantic.color.action.primary',        SEM['color-action-primary']],
+    ['top-nav-tab-color-active',         'semantic.color.action.primary-text',        SEM['color-action-primary-text']],
     ['top-nav-tab-indicator-color',      'semantic.color.action.primary',        SEM['color-action-primary']],
     ['top-nav-tab-font-weight-active',   'semantic.fontWeight.bold',             SEM['fontWeight-bold']],
     ['top-nav-tab-focus-ring',           'semantic.color.border.focus',          SEM['color-border-focus']],
@@ -8621,6 +8632,15 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Couleurs', en:'Colors', items:[
+          {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
+          {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},
+          {fr:'Le succès passe à Radix Grass, bien distinct du turquoise ; nouveau token <code>feedback.success-solid</code> pour les coches et pastilles pleines (ADR-112)',en:'Success moves to Radix Grass, clearly distinct from the teal; new token <code>feedback.success-solid</code> for filled marks and status dots (ADR-112)'},
+          {fr:'Le turquoise reprend les paliers exacts de Radix ; nouveau token <code>action.primary-text</code> pour les liens, boutons secondaires et onglets actifs (ADR-113)',en:'Teal uses the exact Radix steps again; new token <code>action.primary-text</code> for links, secondary buttons and active tabs (ADR-113)'},
+        ]},
+        { fr:'Bouton critique', en:'Critical button', items:[
+          {fr:'Un double-clic, une rafale de touchers ou la touche Entrée maintenue demandent la confirmation, mais ne confirment plus l\'action',en:'A double-click, a burst of taps or a held Enter key asks for confirmation but no longer confirms the action'},
+        ]},
         { fr:'Formulaires', en:'Forms', items:[
           {fr:'Les champs <code>agtc-*</code> participent aux <code>&lt;form&gt;</code> natifs : envoi, réinitialisation, validation, <code>&lt;fieldset&gt;</code> désactivé ; <code>agtc-button type="submit"</code> envoie le formulaire ; <code>required</code> ajouté au groupe radio (ADR-111)',en:'The <code>agtc-*</code> form controls take part in native <code>&lt;form&gt;</code> elements: submission, reset, validation, disabled <code>&lt;fieldset&gt;</code>; <code>agtc-button type="submit"</code> submits the form; <code>required</code> added to the radio group (ADR-111)'},
         ]},
@@ -9284,7 +9304,7 @@ Primitives → Semantic → Component
 
 | Level | Source file | Example |
 |--------|---------------|---------|
-| Primitive | tokens/primitives.json | color.teal.9 = #34d3bb |
+| Primitive | tokens/primitives.json | color.teal.9 = #12a594 |
 | Semantic | tokens/semantic.json | color.action.primary → teal.9 |
 | Component | tokens/component.json | button.critical.requiresConfirmation = true |
 
@@ -9298,7 +9318,7 @@ Primitives → Semantic → Component
 \`\`\`
 --agtc-[level]-[category]-[component]-[variant]-[property]
 
---agtc-primitive-color-teal-9: #34d3bb
+--agtc-primitive-color-teal-9: #12a594
 --agtc-semantic-color-action-primary: var(--agtc-primitive-color-teal-9)
 --agtc-component-button-primary-background: var(--agtc-semantic-color-action-primary)
 \`\`\`
@@ -9504,7 +9524,7 @@ function buildAiBrief() {
         <p class="ai-question"><span class="lang-fr">Quel token CSS utiliser pour la couleur d'un bouton primaire ?</span><span class="lang-en">Which CSS token should I use for a primary button color?</span></p>
         <div class="ai-answer">
           <p><code>--agtc-component-button-primary-background</code></p>
-          <p><span class="lang-fr">Ce token résout vers <code>--agtc-semantic-color-action-primary</code>, qui vaut <code>#007a68</code> en mode clair et <code>#34d3bb</code> en mode sombre. Ratio de contraste vérifié ≥ 4.5:1. Source : <code>tokens/component.json</code> + ADR-050.</span><span class="lang-en">This token resolves to <code>--agtc-semantic-color-action-primary</code>, which equals <code>#007a68</code> in light mode and <code>#34d3bb</code> in dark mode. Contrast ratio verified ≥ 4.5:1. Source: <code>tokens/component.json</code> + ADR-050.</span></p> <!-- audit-ignore: resolved values cited in Q&A prose -->
+          <p><span class="lang-fr">Ce token résout vers <code>--agtc-semantic-color-action-primary</code>, qui vaut <code>#008573</code> en mode clair et <code>#0bd8b6</code> en mode sombre. Ratio de contraste vérifié ≥ 4.5:1. Source : <code>tokens/component.json</code> + ADR-050.</span><span class="lang-en">This token resolves to <code>--agtc-semantic-color-action-primary</code>, which equals <code>#008573</code> in light mode and <code>#0bd8b6</code> in dark mode. Contrast ratio verified ≥ 4.5:1. Source: <code>tokens/component.json</code> + ADR-050.</span></p> <!-- audit-ignore: resolved values cited in Q&A prose -->
         </div>
       </div>
 

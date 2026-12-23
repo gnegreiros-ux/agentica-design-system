@@ -36,7 +36,7 @@
   --agtc-component-top-nav-tab-font-weight: var(--agtc-semantic-typography-label-weight);
   --agtc-component-top-nav-tab-font-size: var(--agtc-semantic-typography-label-size);
   --agtc-component-top-nav-tab-indicator-color: var(--agtc-semantic-color-action-primary);
-  --agtc-component-top-nav-tab-color-active: var(--agtc-semantic-color-action-primary);
+  --agtc-component-top-nav-tab-color-active: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-top-nav-tab-background-hover: var(--agtc-semantic-color-background-subtle);
   --agtc-component-top-nav-tab-color-hover: var(--agtc-semantic-color-text-primary);
   --agtc-component-top-nav-tab-color: var(--agtc-semantic-color-text-secondary);
@@ -45,7 +45,7 @@
   --agtc-component-tabs-default-border-focus: var(--agtc-semantic-color-border-focus);
   --agtc-component-tabs-default-border: var(--agtc-semantic-color-border-default);
   --agtc-component-tabs-default-indicator: var(--agtc-semantic-color-action-primary);
-  --agtc-component-tabs-default-tab-text-active: var(--agtc-semantic-color-action-primary);
+  --agtc-component-tabs-default-tab-text-active: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-tabs-default-tab-text-hover: var(--agtc-semantic-color-text-primary);
   --agtc-component-tabs-default-tab-text: var(--agtc-semantic-color-text-secondary);
   --agtc-component-code-block-default-padding-y: var(--agtc-semantic-space-component-padding-lg);
@@ -88,7 +88,7 @@
   --agtc-component-segmented-default-track-background: var(--agtc-semantic-color-background-subtle);
   --agtc-component-link-default-border-focus: var(--agtc-semantic-color-border-focus);
   --agtc-component-link-default-text-hover: var(--agtc-semantic-color-action-primary-hover);
-  --agtc-component-link-default-text: var(--agtc-semantic-color-action-primary);
+  --agtc-component-link-default-text: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-table-padding-y-comfortable: var(--agtc-semantic-space-component-padding-md);
   --agtc-component-table-padding-y-compact: var(--agtc-semantic-space-component-padding-sm);
   --agtc-component-table-padding-x: var(--agtc-semantic-space-component-padding-md);
@@ -174,10 +174,10 @@
   --agtc-component-input-default-border-focus: var(--agtc-semantic-color-border-focus);
   --agtc-component-input-default-border: var(--agtc-semantic-color-border-control);
   --agtc-component-input-default-background: var(--agtc-semantic-color-background-surface);
-  --agtc-component-button-ghost-text: var(--agtc-semantic-color-action-primary);
+  --agtc-component-button-ghost-text: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-button-ghost-background-hover: var(--agtc-semantic-color-background-subtle);
   --agtc-component-button-secondary-border: var(--agtc-semantic-color-action-primary);
-  --agtc-component-button-secondary-text: var(--agtc-semantic-color-action-primary);
+  --agtc-component-button-secondary-text: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-button-secondary-background-hover: var(--agtc-semantic-color-background-subtle);
   --agtc-component-button-critical-border: var(--agtc-semantic-color-feedback-danger);
   --agtc-component-button-critical-text: var(--agtc-semantic-color-text-on-danger);

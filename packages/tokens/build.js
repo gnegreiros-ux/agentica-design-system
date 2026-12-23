@@ -34,7 +34,7 @@ copyDir(path.join(DIST_TOKENS, 'tailwind'), path.join(OUT, 'tailwind'));
 // Raw three-layer DTCG source, retained for internal tooling consumers.
 // figma-text-styles.json / $metadata.json stay root-only (Tokens Studio internal bookkeeping).
 ensureDir(path.join(OUT, 'tokens'));
-['primitives.json', 'semantic.json', 'semantic.dark.json', 'component.json'].forEach((f) => {
+['primitives.json', 'primitives.dark.json', 'semantic.json', 'semantic.dark.json', 'component.json'].forEach((f) => {
   const src = path.join(SRC_TOKENS, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'tokens', f));
 });

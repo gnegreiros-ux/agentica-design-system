@@ -14,6 +14,11 @@
  *      has no fallback (issue 208)
  *   6. Dark-mode shadow parity — every non-deprecated semantic.shadow.* token has a
  *      variant in semantic.dark.json (issue 210)
+ *   7. Literal colors in the semantic layer — every color of semantic.json and
+ *      semantic.dark.json cites a primitive by name (ADR-114). That each primitive is
+ *      an exact Radix value is checked against @radix-ui/colors in
+ *      tests/governance/tokens-radix-exact-values.spec.js: this script runs in CI
+ *      without npm install, so it cannot read the package.
  *
  * Usage:
  *   node scripts/audit-tokens.js
@@ -266,6 +271,37 @@ function auditDarkShadowParity(semantic, semanticDark) {
   return missing;
 }
 
+// A literal color in the semantic layer is a color nobody can trace to the palette: that
+// is how hand-tuned values accumulated in dark mode. Every semantic color must cite a
+// primitive by name, in both themes (ADR-114). Shadows are not color tokens ($type
+// "shadow") and keep their literal alpha blacks.
+function auditSemanticColorLiterals(semantic, semanticDark) {
+  section('7. Literal colors in the semantic layer (every color cites a primitive)');
+  const literals = [];
+  let checked = 0;
+  function walk(node, file, pathParts) {
+    for (const [key, value] of Object.entries(node)) {
+      if (key.startsWith('$') || !value || typeof value !== 'object') continue;
+      const parts = [...pathParts, key];
+      if (value.$value === undefined) { walk(value, file, parts); continue; }
+      if (value.$type !== 'color') continue;
+      checked++;
+      if (!/^\{primitive\..+\}$/.test(value.$value)) {
+        literals.push({ file, token: parts.join('.'), value: value.$value });
+      }
+    }
+  }
+  walk(semantic, 'semantic.json', []);
+  walk(semanticDark, 'semantic.dark.json', []);
+
+  if (literals.length === 0) {
+    ok(`Every semantic color cites a primitive (${checked} checked, light and dark)`);
+  } else {
+    literals.forEach(l => error(`Literal color in ${l.file}: ${l.token}  →  "${l.value}"`));
+  }
+  return literals;
+}
+
 // Documented, human-approved fallback shapes where a literal color sits next to its
 // token reference on purpose — not drift. See governance/rules/no-visited-nav.md (ADR-047/059
 // Safari :visited exception), the var(--x, #fallback) CSS resilience pattern used
@@ -365,12 +401,12 @@ function auditHardcodedValues(sourceFiles) {
   return violations;
 }
 
-function auditTokenStructure(primitives, semantic, component) {
+function auditTokenStructure(primitives, primitivesDark, semantic, semanticDark, component) {
   section('4. Token structure (three-layer consistency)');
   const issues = [];
 
   // Verify that semantic tokens do reference existing primitives
-  const primitiveKeys = extractTokenKeys(primitives);
+  const primitiveKeys = [...extractTokenKeys(primitives), ...extractTokenKeys(primitivesDark)];
   const semanticEntries = extractTokenKeys(semantic);
 
   // Verify that component tokens reference existing semantics
@@ -401,6 +437,7 @@ function auditTokenStructure(primitives, semantic, component) {
   }
 
   checkRefs(semantic,   'semantic');
+  checkRefs(semanticDark, 'semantic');
   checkRefs(component,  'component');
 
   if (refErrors === 0) {
@@ -419,6 +456,7 @@ function generateReport(results) {
       phantomTokens:    results.phantoms.length,
       undefinedComponentVars: results.undefinedVars.length,
       darkShadowGaps:   results.darkShadowGaps.length,
+      semanticColorLiterals: results.semanticColorLiterals.length,
       hardcodedErrors:  results.violations.filter(v => v.severity === 'error').length,
       hardcodedWarnings:results.violations.filter(v => v.severity === 'warning').length,
       structureIssues:  results.structureIssues.length,
@@ -439,6 +477,7 @@ function main() {
 
   // Load the tokens
   const primitives = loadTokens('primitives.json');
+  const primitivesDark = loadTokens('primitives.dark.json');
   const semantic   = loadTokens('semantic.json');
   const component  = loadTokens('component.json');
   const semanticDark = loadTokens('semantic.dark.json');
@@ -511,12 +550,14 @@ function main() {
   const phantoms       = auditPhantomTokens(semantic, sourceFiles);
   const undefinedVars  = auditUndefinedComponentVars(primitives, semantic, component, sourceFiles);
   const darkShadowGaps = auditDarkShadowParity(semantic, semanticDark);
+  const semanticColorLiterals = auditSemanticColorLiterals(semantic, semanticDark);
   const violations     = auditHardcodedValues(sourceFiles);
-  const structureIssues = auditTokenStructure(primitives, semantic, component);
+  const structureIssues = auditTokenStructure(primitives, primitivesDark, semantic, semanticDark, component);
 
   // Summary
   section('Summary');
   const criticalCount = phantoms.length + undefinedVars.length + darkShadowGaps.length +
+    semanticColorLiterals.length +
     violations.filter(v => v.severity === 'error').length +
     structureIssues.length;
   const warnCount = orphaned.length +
@@ -532,7 +573,7 @@ function main() {
 
   // JSON report
   if (CONFIG.fixReport) {
-    generateReport({ orphaned, phantoms, undefinedVars, darkShadowGaps, violations, structureIssues });
+    generateReport({ orphaned, phantoms, undefinedVars, darkShadowGaps, semanticColorLiterals, violations, structureIssues });
   }
 
   // CI mode — exit 1 on critical violations. process.exitCode, not
