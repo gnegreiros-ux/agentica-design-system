@@ -68,8 +68,8 @@
     "lastmod": "2026-12-22"
   },
   "components/input.html": {
-    "hash": "4464806507f1dc0d",
-    "lastmod": "2026-12-22"
+    "hash": "9a53fd3ae417e84f",
+    "lastmod": "2026-12-23"
   },
   "components/badge.html": {
     "hash": "f2ffeaedbc1cffee",
@@ -148,8 +148,8 @@
     "lastmod": "2026-12-22"
   },
   "changelog.html": {
-    "hash": "5c213100d9187141",
-    "lastmod": "2026-12-22"
+    "hash": "6cb59a69d1aa2082",
+    "lastmod": "2026-12-23"
   },
   "decisions/adr-001.html": {
     "hash": "29a20dfffe97771e",
@@ -592,7 +592,7 @@
     "lastmod": "2026-12-22"
   },
   "decisions/adr-111.html": {
-    "hash": "3da7455896471c22",
+    "hash": "e7d14f4be6bb35d1",
     "lastmod": "2026-12-23"
   },
   "pipelines/quality-gate.html": {
