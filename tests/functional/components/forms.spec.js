@@ -55,7 +55,10 @@ test('required controls block submission until filled, without turning red', asy
   expect(await page.evaluate(() => window.submits.length)).toBe(0);
   await expect(page.locator('agtc-input[invalid]')).toHaveCount(0);
 
-  await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  // Keyboard, not pointer: in Firefox the native validation bubble opened by the blocked
+  // submission swallows the next click.
+  await page.getByRole('checkbox', { name: 'Terms' }).press('Space');
+  await expect(page.getByRole('checkbox', { name: 'Terms' })).toBeChecked();
   await page.getByRole('radio', { name: 'Monthly' }).click();
   expect(await valid(page)).toBe(true);
   await page.getByRole('button', { name: 'Send' }).click();
