@@ -69,6 +69,7 @@ governance/rules/design-systems-benchmark.md ← structural benchmark (tokens/AP
 governance/rules/figma-components.md         ← Figma rules (properties, auto-layout, naming, API)
 governance/instructions/codebase-context.md  ← technical context
 governance/instructions/verification-standards.md ← how to verify and report your own work
+governance/instructions/screen-reader-verification.md ← before changing a component's markup or ARIA
 governance/instructions/session-spec.md      ← condensed spec for this session
 governance/ai-skills-reference.md            ← for non-Claude tools: what .claude/skills/ automates and how to reproduce it
 tokens/semantic.json                         ← source of truth for UX intentions

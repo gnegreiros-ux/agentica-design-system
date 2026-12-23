@@ -98,7 +98,10 @@ fall back to generic semantic tokens — this is expected, not a bug.
 ## Forms (ADR-111)
 
 - `type="submit"` submits the surrounding `<form>` and `type="reset"` resets it.
-- Calling `preventDefault()` on `agtc-click` cancels the submission or reset.
+- Calling `preventDefault()` on `agtc-click` or `click` cancels the submission or reset.
+- As with a native button, the form is acted on after the click has finished propagating.
+- A click handler that already calls `requestSubmit()` does not send the form twice. A call
+  made later (after an `await`), or to `form.submit()`, cannot be detected: remove it.
 - With `variant="critical"`, the form is only submitted on the confirming click.
 
 ---

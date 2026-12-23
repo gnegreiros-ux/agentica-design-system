@@ -106,7 +106,7 @@ class AgtcButton extends LitElement {
     this._confirmTimer = null;
   }
 
-  _handleClick() {
+  _handleClick(e) {
     if (this.disabled || this._formDisabled || this.loading) return;
 
     if (this.variant === 'critical') {
@@ -120,6 +120,13 @@ class AgtcButton extends LitElement {
       this._confirming = false;
     }
 
+    // The inner button is in shadow DOM and has no form owner: the button acts on the
+    // form itself. A handler may already submit it by hand, so watch for that.
+    const form = this.type === 'submit' || this.type === 'reset' ? this._internals?.form : null;
+    let submitted = false;
+    const markSubmitted = () => { submitted = true; };
+    form?.addEventListener('submit', markSubmitted, true);
+
     const proceed = this.dispatchEvent(new CustomEvent('agtc-click', {
       bubbles: true,
       composed: true,
@@ -131,9 +138,16 @@ class AgtcButton extends LitElement {
       this.dispatchEvent(new CustomEvent('agtc-confirm', { bubbles: true, composed: true }));
     }
 
-    // The inner button is in shadow DOM and has no form owner.
-    if (proceed && this.type === 'submit') this._internals?.form?.requestSubmit();
-    if (proceed && this.type === 'reset') this._internals?.form?.reset();
+    if (!form) return;
+    // Like a native button, act once the click has finished propagating, unless a
+    // listener cancelled it.
+    const { type } = this;
+    setTimeout(() => {
+      form.removeEventListener('submit', markSubmitted, true);
+      if (!proceed || e.defaultPrevented) return;
+      if (type === 'reset') form.reset();
+      else if (!submitted) form.requestSubmit();
+    });
   }
 
   _resetConfirm() {

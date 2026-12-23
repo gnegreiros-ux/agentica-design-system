@@ -125,7 +125,11 @@ class AgtcInput extends LitElement {
     if (input.value !== (this.value ?? '')) input.value = this.value ?? '';
     input.required = this.required;
     if (input.validity.valid) this._internals.setValidity({});
-    else this._internals.setValidity(input.validity, input.validationMessage, input);
+    else {
+      // The browser announces its own wording on a blocked submission: give it ours.
+      const message = this.invalid && this.errorMessage ? this.errorMessage : input.validationMessage;
+      this._internals.setValidity(input.validity, message, input);
+    }
   }
 
   formResetCallback() {
@@ -348,6 +352,15 @@ class AgtcInput extends LitElement {
     .error-message:empty {
       display: none;
     }
+    /* The wrapper must not add a line box of its own around the message. */
+    .live {
+      display: flex;
+      flex-direction: column;
+    }
+    /* Stays in the accessibility tree without taking a flex gap. */
+    .live.is-empty {
+      position: absolute;
+    }
   `;
 
   render() {
@@ -422,11 +435,11 @@ class AgtcInput extends LitElement {
           <span id="${this._helperId}" class="helper">${this.helperText}</span>
         ` : ''}
 
-        <span
-          id="${this._errorId}"
-          class="error-message"
-          role="alert"
-        >${this.invalid && this.errorMessage ? this.errorMessage : ''}</span>
+        <!-- The live region wraps the message: with role="alert" on the described element
+             itself, Safari + VoiceOver do not read it as the field's description. -->
+        <span class="live ${this.invalid && this.errorMessage ? '' : 'is-empty'}" role="alert">
+          <span id="${this._errorId}" class="error-message">${this.invalid && this.errorMessage ? this.errorMessage : ''}</span>
+        </span>
 
       </div>
     `;

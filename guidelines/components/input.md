@@ -115,6 +115,8 @@ Allow the user to enter textual or structured data in a form.
 - Submits `name=value` with the surrounding `<form>`; Enter submits the form.
 - `required` and the native type checks (`email`, `number`...) block submission.
   They never turn the field red: `invalid` and `error-message` stay yours to set.
+- While the field is `invalid` and the browser also refuses it, the browser announces your
+  `error-message` instead of its own wording. It never blocks a value the browser accepts.
 - A form reset restores the initial value. A disabled field or `<fieldset>` submits nothing.
 
 ---
@@ -127,7 +129,7 @@ Allow the user to enter textual or structured data in a form.
 | Visually-hidden label | `hide-label` keeps a real `<label>` in the DOM (`.visually-hidden`, never `display:none`) — requires `icon` (W3C ARIA14 condition) |
 | Text contrast | 4.5:1 minimum (WCAG AA) |
 | Visible focus | `outline` on the `.control` wrapper |
-| Invalid state | `aria-invalid="true"` + `role="alert"` on the message |
+| Invalid state | `aria-invalid="true"`; the message sits inside a `role="alert"` region, not on it, so VoiceOver reads it with the field |
 | Required field | `aria-required="true"` + visual `*` marker |
 | Password toggle | Dynamic `aria-label` (show/hide) |
 | Linked descriptions | `aria-describedby` on helper-text and error-message |
