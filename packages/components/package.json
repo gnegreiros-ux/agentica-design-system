@@ -1,6 +1,6 @@
 {
   "name": "@agentica-ds/components",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Agentica Lit Web Components — agtc-* elements, one ESM entry point per component plus a barrel export, with TypeScript declarations and a Custom Elements Manifest.",
   "keywords": [
     "web-components",
