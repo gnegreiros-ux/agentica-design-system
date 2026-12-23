@@ -96,7 +96,9 @@ jobs:
         run: |
           if [ "${{ inputs.update_snapshots }}" = "true" ]; then
             echo "⚠️  Snapshot update mode — human approval required before committing"
-            npx playwright test --project=${{ matrix.browser }} --update-snapshots --reporter=blob,html
+            # "all", not the default "changed": a color shift under the pixel
+            # threshold passes the test, so "changed" would keep the old image.
+            npx playwright test --project=${{ matrix.browser }} --update-snapshots=all --reporter=blob,html
           else
             npx playwright test --project=${{ matrix.browser }} --reporter=blob,html
           fi
