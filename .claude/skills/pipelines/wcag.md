@@ -84,6 +84,11 @@ Any button whose `aria-label` contains visible text must include that text.
 Every interactive element must have a clickable area of at least 24×24px.
 The system's buttons (`ds-button`) must meet this rule via their padding.
 
+### Screen reader (component markup or ARIA changes)
+
+Automated checks do not hear: follow `governance/instructions/screen-reader-verification.md`
+with a human listening, or state in the report that no screen reader was tried.
+
 ### Motion and animation
 
 ```css

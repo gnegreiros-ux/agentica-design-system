@@ -5751,7 +5751,7 @@ function buildInput() {
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
 <ul>
   <li><span class="lang-fr"><code>label</code> lié via <code>for</code>/<code>id</code> — jamais <code>aria-label</code> seul sur l'input</span><span class="lang-en"><code>label</code> linked via <code>for</code>/<code>id</code> — never <code>aria-label</code> alone on input</span></li>
-  <li><span class="lang-fr"><code>aria-invalid="true"</code> + <code>role="alert"</code> sur l'error-message</span><span class="lang-en"><code>aria-invalid="true"</code> + <code>role="alert"</code> on error-message</span></li>
+  <li><span class="lang-fr"><code>aria-invalid="true"</code> + une région <code>role="alert"</code> autour de l'error-message</span><span class="lang-en"><code>aria-invalid="true"</code> + a <code>role="alert"</code> region around the error-message</span></li>
   <li><span class="lang-fr"><code>aria-describedby</code> lie helper-text et error-message à l'input</span><span class="lang-en"><code>aria-describedby</code> links helper-text and error-message to the input</span></li>
   <li><span class="lang-fr">Type <code>password</code> : <code>aria-label</code> du toggle change dynamiquement</span><span class="lang-en"><code>password</code> type: toggle <code>aria-label</code> changes dynamically</span></li>
   <li><span class="lang-fr">Champ requis : <code>aria-required="true"</code> + marqueur <code>*</code> visuel</span><span class="lang-en">Required field: <code>aria-required="true"</code> + visual <code>*</code> marker</span></li>
@@ -8623,6 +8623,10 @@ function buildChangelog() {
       sections: [
         { fr:'Formulaires', en:'Forms', items:[
           {fr:'Les champs <code>agtc-*</code> participent aux <code>&lt;form&gt;</code> natifs : envoi, réinitialisation, validation, <code>&lt;fieldset&gt;</code> désactivé ; <code>agtc-button type="submit"</code> envoie le formulaire ; <code>required</code> ajouté au groupe radio (ADR-111)',en:'The <code>agtc-*</code> form controls take part in native <code>&lt;form&gt;</code> elements: submission, reset, validation, disabled <code>&lt;fieldset&gt;</code>; <code>agtc-button type="submit"</code> submits the form; <code>required</code> added to the radio group (ADR-111)'},
+        ]},
+        { fr:'Corrections des formulaires', en:'Form fixes', items:[
+          {fr:'Un gestionnaire de clic qui appelle <code>requestSubmit()</code> n\'envoie plus le formulaire deux fois',en:'A click handler that calls <code>requestSubmit()</code> no longer submits the form twice'},
+          {fr:'<code>agtc-input</code> : Safari avec VoiceOver lit le message d\'erreur, et le navigateur l\'annonce quand il refuse l\'envoi',en:'<code>agtc-input</code>: Safari with VoiceOver reads the error message, and the browser announces it on a blocked submission'},
         ]},
         { fr:'Politique de version et de support', en:'Versioning and support policy', items:[
           {fr:'<code>VERSIONING.md</code> définit l\'API publique des deux paquets, la dépréciation (au moins 90 jours) et ce qui est pris en charge (ADR-110)',en:'<code>VERSIONING.md</code> defines the public API of both packages, deprecation (at least 90 days) and what is supported (ADR-110)'},

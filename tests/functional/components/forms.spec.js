@@ -31,6 +31,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 const data = (page) => page.evaluate(() => Object.fromEntries(new FormData(document.querySelector('#f'))));
+// agtc-button acts on the form once the click has finished propagating.
+const settle = (page) => page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 50)));
 const valid = (page) => page.evaluate(() => document.querySelector('#f').checkValidity());
 
 test('values are submitted like native controls', async ({ page }) => {
@@ -52,6 +54,7 @@ test('a value set from code is submitted in the same task', async ({ page }) => 
 test('required controls block submission until filled, without turning red', async ({ page }) => {
   expect(await valid(page)).toBe(false);
   await page.getByRole('button', { name: 'Send' }).click();
+  await settle(page);
   expect(await page.evaluate(() => window.submits.length)).toBe(0);
   await expect(page.locator('agtc-input[invalid]')).toHaveCount(0);
 
@@ -62,7 +65,7 @@ test('required controls block submission until filled, without turning red', asy
   await page.getByRole('radio', { name: 'Monthly' }).click();
   expect(await valid(page)).toBe(true);
   await page.getByRole('button', { name: 'Send' }).click();
-  expect(await page.evaluate(() => window.submits.length)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.submits.length)).toBe(1);
 
   await page.getByLabel('Full name').fill('');
   expect(await valid(page)).toBe(false);
@@ -109,5 +112,61 @@ test('a cancelled agtc-click does not submit', async ({ page }) => {
   await page.getByRole('radio', { name: 'Monthly' }).click();
   await page.evaluate(() => document.querySelector('#f').addEventListener('agtc-click', (e) => e.preventDefault()));
   await page.getByRole('button', { name: 'Send' }).click();
+  await settle(page);
   expect(await page.evaluate(() => window.submits.length)).toBe(0);
+});
+
+// A product that submitted the form by hand before agtc-button did it must not submit twice.
+for (const event of ['agtc-click', 'click']) {
+  test(`a ${event} handler calling requestSubmit() submits only once`, async ({ page }) => {
+    await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+    await page.getByRole('radio', { name: 'Monthly' }).click();
+    await page.evaluate((type) => {
+      document.querySelector('agtc-button[type="submit"]')
+        .addEventListener(type, () => document.querySelector('#f').requestSubmit());
+    }, event);
+    await page.getByRole('button', { name: 'Send' }).click();
+    await settle(page);
+    expect(await page.evaluate(() => window.submits.length)).toBe(1);
+    // The next click submits again: the guard only covers one click.
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect.poll(() => page.evaluate(() => window.submits.length)).toBe(2);
+  });
+}
+
+test('preventDefault() on the native click cancels the submission', async ({ page }) => {
+  await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
+  await page.getByRole('radio', { name: 'Monthly' }).click();
+  await page.evaluate(() => document.querySelector('#f').addEventListener('click', (e) => e.preventDefault()));
+  await page.getByRole('button', { name: 'Send' }).click();
+  await settle(page);
+  expect(await page.evaluate(() => window.submits.length)).toBe(0);
+});
+
+test('error-message replaces the browser wording only while the browser refuses the field', async ({ page }) => {
+  const field = page.locator('agtc-input[name="fullname"]');
+  const state = () => field.evaluate((el) => ({ message: el._internals.validationMessage, valid: el._internals.validity.valid }));
+  await field.evaluate((el) => { el.value = ''; el.errorMessage = 'Enter your name'; });
+  // Not marked invalid yet: the browser keeps its own message.
+  expect((await state()).message).not.toBe('Enter your name');
+  await field.evaluate((el) => { el.invalid = true; });
+  expect(await state()).toEqual({ message: 'Enter your name', valid: false });
+  // A value the browser accepts is never blocked, even while the field is still marked invalid.
+  await field.evaluate((el) => { el.value = 'Ada'; });
+  expect((await state()).valid).toBe(true);
+});
+
+// Safari + VoiceOver skip a field description that carries role="alert" itself, so the live
+// region wraps the message instead. Checked by hand with VoiceOver; this guards the markup.
+test('the error message describes its field and sits inside a live region', async ({ page }) => {
+  const result = await page.locator('agtc-input[name="fullname"]').evaluate(async (el) => {
+    el.errorMessage = 'Enter your name';
+    el.invalid = true;
+    await el.updateComplete;
+    const root = el.shadowRoot;
+    const ids = root.querySelector('input').getAttribute('aria-describedby').split(' ');
+    const target = root.getElementById(ids.at(-1));
+    return { text: target.textContent.trim(), role: target.getAttribute('role'), live: !!target.parentElement.closest('[role="alert"]') };
+  });
+  expect(result).toEqual({ text: 'Enter your name', role: null, live: true });
 });
