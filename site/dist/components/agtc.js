@@ -764,6 +764,11 @@
     .error-message:empty {
       display: none;
     }
+    /* The wrapper must not add a line box of its own around the message. */
+    .live {
+      display: flex;
+      flex-direction: column;
+    }
     /* Stays in the accessibility tree without taking a flex gap. */
     .live.is-empty {
       position: absolute;
