@@ -69,6 +69,8 @@ class AgtcButton extends LitElement {
     label:        { type: String },
     /** Accessible text used while `loading` is set (default `Loading…`). */
     loadingLabel: { type: String,  attribute: 'loading-label' },
+    /** Text shown while a `critical` button asks for confirmation (default `Confirm?`). */
+    confirmLabel: { type: String,  attribute: 'confirm-label' },
     _confirming:  { type: Boolean, state: true },
   };
 
@@ -83,6 +85,7 @@ class AgtcButton extends LitElement {
     this.type         = 'button';
     this.label        = undefined;
     this.loadingLabel = 'Loading…';
+    this.confirmLabel = 'Confirm?';
     this._confirming  = false;
     this._confirmTimer = null;
     this._lastCriticalClick = -Infinity;
@@ -390,7 +393,7 @@ class AgtcButton extends LitElement {
             ${this.icon ? html`<agtc-icon name="${this.icon}" size="control"></agtc-icon>` : ''}
           </slot>
           <span class="label">
-            ${this._confirming ? 'Confirm?' : html`<slot></slot>`}
+            ${this._confirming ? this.confirmLabel : html`<slot></slot>`}
           </span>
           <slot name="suffix">
             ${this.iconSuffix ? html`<agtc-icon name="${this.iconSuffix}" size="control"></agtc-icon>` : ''}

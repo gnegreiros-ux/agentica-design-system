@@ -85,6 +85,10 @@ class AgtcInput extends LitElement {
     iconSuffix:   { type: String,  attribute: 'icon-suffix' },
     /** Maximum number of characters. */
     maxlength:    { type: Number },
+    /** Accessible name of the button that reveals a password (default `Show password`). */
+    showPasswordLabel: { type: String, attribute: 'show-password-label' },
+    /** Accessible name of the button that hides a password (default `Hide password`). */
+    hidePasswordLabel: { type: String, attribute: 'hide-password-label' },
     /** Native autocomplete hint. */
     autocomplete: { type: String },
     _showPassword:{ type: Boolean, state: true },
@@ -99,6 +103,8 @@ class AgtcInput extends LitElement {
     this.disabled     = false;
     this.readonly     = false;
     this.required     = false;
+    this.showPasswordLabel = 'Show password';
+    this.hidePasswordLabel = 'Hide password';
     this._showPassword = false;
     this._id          = `agtc-input-${++_uid}`;
     this._helperId    = `${this._id}-helper`;
@@ -414,7 +420,7 @@ class AgtcInput extends LitElement {
               <button
                 type="button"
                 class="toggle-password"
-                aria-label="${this._showPassword ? 'Hide password' : 'Show password'}"
+                aria-label="${this._showPassword ? this.hidePasswordLabel : this.showPasswordLabel}"
                 @click="${this._togglePassword}"
               >
                 <agtc-icon

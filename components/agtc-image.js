@@ -51,6 +51,8 @@ class AgtcImage extends LitElement {
     priority:   { type: Boolean },
     /** Shows a skeleton while loading. */
     skeleton:   { type: Boolean },
+    /** Accessible name of the failed-image fallback when there is no `alt` (default `Image unavailable`). */
+    unavailableLabel: { type: String, attribute: 'unavailable-label' },
     _loaded:    { type: Boolean, state: true },
     _errored:   { type: Boolean, state: true },
   };
@@ -61,6 +63,7 @@ class AgtcImage extends LitElement {
     this.fit        = 'cover';
     this.priority   = false;
     this.skeleton   = false;
+    this.unavailableLabel = 'Image unavailable';
     this._loaded    = false;
     this._errored   = false;
   }
@@ -142,7 +145,7 @@ class AgtcImage extends LitElement {
 
   _renderFallback() {
     return html`
-      <div class="fallback" role="img" aria-label="${ifDefined(this.decorative ? undefined : (this.alt || 'Image unavailable'))}">
+      <div class="fallback" role="img" aria-label="${ifDefined(this.decorative ? undefined : (this.alt || this.unavailableLabel))}">
         <agtc-icon name="image-off" size="control" decorative></agtc-icon>
         ${!this.decorative && this.alt ? html`<span class="fallback-text">${this.alt}</span>` : ''}
       </div>

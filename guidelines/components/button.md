@@ -95,6 +95,15 @@ fall back to generic semantic tokens — this is expected, not a bug.
 
 ---
 
+## Translatable text (ADR-115)
+
+| Attribute | Default | Used for |
+|----------|---------|----------|
+| `loading-label` | `Loading…` | Text announced while `loading` |
+| `confirm-label` | `Confirm?` | Text shown when a `critical` button asks for confirmation |
+
+---
+
 ## Forms (ADR-111)
 
 - `type="submit"` submits the surrounding `<form>` and `type="reset"` resets it.

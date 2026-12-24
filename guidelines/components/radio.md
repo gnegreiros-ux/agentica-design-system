@@ -50,6 +50,8 @@ Allow choosing **exactly one** option in a mutually exclusive set.
 | `name` | String | — | Group name for forms |
 | `label` | String | — | Accessible label for the group (`aria-label`) |
 | `disabled` | Boolean | `false` | Disables the group |
+| `required` | Boolean | `false` | A selection is required for the form to be valid |
+| `required-message` | String | `Please select one of these options.` | Validation message announced on a blocked submission (ADR-115) |
 
 ### `<agtc-radio>`
 | Attribute | Type | Default | Description |

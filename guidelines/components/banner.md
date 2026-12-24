@@ -47,6 +47,8 @@ success, warning, or error. Generalizes the site's `contribution-banner`.
 | `no-icon` | Boolean | `false` | Hides the icon |
 | `dismissible` | Boolean | `false` | Shows a close button (emits `dismiss`) |
 | `live` | String | `off` | `off` / `polite` (role=status) / `assertive` (role=alert) — **dynamic usage** |
+| `close-label` | String | `Close` | Accessible name of the close button (ADR-115) |
+| `severity-label` | String | (per variant) | Severity read before the message, replacing `Information: `, `Success: `, `Warning: ` or `Error: ` (ADR-115). Match it to the variant; never leave it empty |
 
 Body via the default **slot** · actions via **`slot="actions"`**.
 
@@ -73,7 +75,7 @@ Body via the default **slot** · actions via **`slot="actions"`**.
 | Meaning never conveyed by color alone | Icon per variant **+** severity prefix hidden for AT ("Error: "…) |
 | Static banner | **No** live region (does not announce itself on load) |
 | Dynamic banner | `live="polite"` (role=status) or `live="assertive"` (role=alert) — **sparingly** |
-| Close button | Real `<button>`, `aria-label="Close"`, `:focus-visible`; never captures focus |
+| Close button | Real `<button>`, named by `close-label` (default "Close"), `:focus-visible`; never captures focus |
 | Contrast | slate.12/slate.11 text on subtle background ≥ 4.5:1 |
 
 ---
