@@ -64,6 +64,12 @@ Verify that every custom property a component consumes ships with the token pack
   for itself (e.g. `--agtc-shadow-md`) does not count: the component ships without the
   site's CSS.
 
+Verify that the site defines every token its components read
+(`tests/governance/site-component-tokens.spec.js`, blocking in the PR gate):
+- Every semantic or component token in `components/agtc-*.js` → defined in
+  `site/dist/tokens.css`, with the reference written in `tokens/component.json`.
+  `site/build.js` generates them: never add one there by hand.
+
 ### 3. Orphan tokens
 
 Verify that every token in `primitives.json` is referenced at least once by `semantic.json`.

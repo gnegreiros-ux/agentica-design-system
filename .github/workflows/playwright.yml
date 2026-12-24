@@ -236,6 +236,9 @@ jobs:
               # token files and what style-dictionary generates from them.
               - 'tokens/**'
               - 'style-dictionary/**'
+              # Site token guard (tests/governance/site-component-tokens.spec.js):
+              # site/build.js writes the tokens the components read on the site.
+              - 'site/build.js'
               # The gate's own definition: a change to this workflow must
               # prove it still runs.
               - '.github/workflows/playwright.yml'
