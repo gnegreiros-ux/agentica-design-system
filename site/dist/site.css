@@ -2095,6 +2095,29 @@ body[data-context="marketing"] .role-card::after{
     padding-bottom:var(--agtc-space-7,48px);
   }
 }
+
+/* ── CONSENT BAR (site/analytics/README.md) ──────────────────────────────────────────────────
+   --consent-bar-height is set by site.js while the bar is open: the page gets that
+   much room at the bottom, and focused elements scroll clear of it (WCAG 2.4.11). */
+html{scroll-padding-bottom:var(--consent-bar-height,0px)}
+body{padding-bottom:var(--consent-bar-height,0px)}
+.back-to-top{margin-bottom:var(--consent-bar-height,0px)}
+.consent-bar{
+  position:fixed;inset:auto 0 0;z-index:150;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-component-padding-xl);
+  padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-component-padding-lg);
+  background:var(--agtc-semantic-color-background-surface);
+  border-top:1px solid var(--agtc-semantic-color-border-default);
+  color:var(--agtc-semantic-color-text-primary);
+  font-size:var(--agtc-semantic-typography-label-size);
+}
+.consent-bar p{margin:0;max-width:75ch;line-height:var(--agtc-semantic-typography-label-line-height)}
+.consent-bar a{color:var(--agtc-semantic-color-action-primary-text);text-decoration:underline}
+.consent-actions{display:flex;flex-wrap:wrap;gap:var(--agtc-semantic-space-control-gap)}
+[data-consent-control]{margin-bottom:var(--agtc-semantic-space-layout-component)}
+@media print{.consent-bar{display:none}}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   [data-reveal]{opacity:1;transform:none}
