@@ -17,7 +17,7 @@ imports the same Playwright assertions, so the frameworks stay comparable.
 | [`vanilla-vite/`](vanilla-vite) | Plain HTML, JavaScript and Vite 8 | Available |
 | [`angular-app/`](angular-app) | Angular standalone, zoneless, strict templates, signals, no Angular Material. Also holds the measured friction notes | Available (Angular 21 and 22 in CI) |
 
-Each app depends on the **published** packages (`^1.2.0` and `^1.1.3`), not on workspace
+Each app depends on the **published** packages (components `^1.2.1`, tokens `^1.2.0`), not on workspace
 links: what works here is what works for a product team. Copy an app folder as a
 starting point; it needs nothing else from this repository.
 
