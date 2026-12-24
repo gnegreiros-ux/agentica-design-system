@@ -188,3 +188,53 @@ test('the error message describes its field and sits inside a live region', asyn
   });
   expect(result).toEqual({ text: 'Enter your name', role: null, live: true });
 });
+
+const CONTROLS = 'agtc-button, agtc-input, agtc-checkbox, agtc-toggle';
+// Which inner controls are really blocked, once every component has rendered.
+const blocked = (page, scope) => page.evaluate(async ([scope, controls]) => {
+  const hosts = [...document.querySelectorAll(scope)].flatMap((el) => [...el.querySelectorAll(controls)]);
+  await Promise.all(hosts.map((el) => el.updateComplete));
+  return [...new Set(hosts.map((el) => el.shadowRoot.querySelector('button, input').disabled))];
+}, [scope, CONTROLS]);
+const setDisabled = (page, disabled) => page.evaluate(async ([disabled, controls]) => {
+  const hosts = [...document.querySelectorAll(controls)];
+  hosts.forEach((el) => { el.disabled = disabled; });
+  await Promise.all(hosts.map((el) => el.updateComplete));
+}, [disabled, CONTROLS]);
+
+test('a control disabled then enabled from code works again', async ({ page }) => {
+  await setDisabled(page, true);
+  expect(await blocked(page, '#f')).toEqual([true]);
+  await setDisabled(page, false);
+  expect(await blocked(page, '#f')).toEqual([false]);
+
+  await page.getByRole('textbox', { name: 'Full name' }).fill('Grace');
+  expect((await data(page)).fullname).toBe('Grace');
+});
+
+test('a control enabled from code stays blocked while its fieldset is disabled', async ({ page }) => {
+  const fieldset = (disabled) => page.evaluate((disabled) => { document.querySelector('#set').disabled = disabled; }, disabled);
+  await fieldset(true);
+  await setDisabled(page, true);
+  await setDisabled(page, false);
+  expect(await blocked(page, '#set')).toEqual([true]);
+  await fieldset(false);
+  expect(await blocked(page, '#set')).toEqual([false]);
+});
+
+test('a disabled required control raises no error and does not block the form', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.evaluate(async () => {
+    const form = document.querySelector('#f');
+    form.innerHTML = `<agtc-input label="Name" name="n" required disabled></agtc-input>
+      <agtc-checkbox label="Terms" name="t" required disabled></agtc-checkbox>`;
+    await Promise.allSettled([...form.children].map((el) => el.updateComplete));
+  });
+  expect(await valid(page)).toBe(true);
+  expect(errors).toEqual([]);
+
+  await setDisabled(page, false);
+  expect(await valid(page)).toBe(false);
+  expect(errors).toEqual([]);
+});

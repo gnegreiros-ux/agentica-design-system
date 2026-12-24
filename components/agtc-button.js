@@ -95,6 +95,12 @@ class AgtcButton extends LitElement {
     this._internals = this.attachInternals?.();
   }
 
+  // Reflected before the render, not after: the browser then calls formDisabledCallback in
+  // time, and the inner control does not stay blocked once `disabled` is back to false.
+  willUpdate(changed) {
+    if (changed.has('disabled')) this.toggleAttribute('disabled', !!this.disabled);
+  }
+
   formDisabledCallback(disabled) {
     this._formDisabled = disabled;
     this.requestUpdate();

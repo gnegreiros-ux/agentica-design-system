@@ -130,7 +130,8 @@ class AgtcInput extends LitElement {
     if (!input) return;
     if (input.value !== (this.value ?? '')) input.value = this.value ?? '';
     input.required = this.required;
-    if (input.validity.valid) this._internals.setValidity({});
+    // A disabled field takes no part in validation: the browser then has no message to give.
+    if (!input.willValidate || input.validity.valid) this._internals.setValidity({});
     else {
       // The browser announces its own wording on a blocked submission: give it ours.
       const message = this.invalid && this.errorMessage ? this.errorMessage : input.validationMessage;
@@ -140,6 +141,12 @@ class AgtcInput extends LitElement {
 
   formResetCallback() {
     this.value = this._defaultValue ?? '';
+  }
+
+  // Reflected before the render, not after: the browser then calls formDisabledCallback in
+  // time, and the inner control does not stay blocked once `disabled` is back to false.
+  willUpdate(changed) {
+    if (changed.has('disabled')) this.toggleAttribute('disabled', !!this.disabled);
   }
 
   formDisabledCallback(disabled) {
