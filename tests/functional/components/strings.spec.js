@@ -78,3 +78,29 @@ test('a string changed after render is applied', async ({ page }) => {
   expect(await requiredMessage(page)).toBe('Choisissez une option.');
   await expect(page.getByRole('button', { name: 'Fermer', exact: true })).toBeVisible();
 });
+
+// The second click must be asked of screen reader users too, whatever names the button.
+const CRITICAL = [
+  { kind: 'named by its text', attrs: '', content: 'Delete', before: 'Delete', after: 'Confirmer ?' },
+  { kind: 'with a label', attrs: 'label="Delete the folder"', content: 'Delete', before: 'Delete the folder', after: 'Confirmer ? Delete the folder' },
+  { kind: 'icon only', attrs: 'icon-only icon="trash-2" label="Delete the file"', content: '', before: 'Delete the file', after: 'Confirmer ? Delete the file' },
+];
+
+for (const { kind, attrs, content, before, after } of CRITICAL) {
+  test(`a critical button ${kind} announces the confirmation request`, async ({ page }) => {
+    await mount(page, `<agtc-button variant="critical" confirm-label="Confirmer ?" ${attrs}>${content}</agtc-button>`);
+    const button = page.locator('agtc-button button');
+    const status = page.locator('agtc-button [role="status"]');
+
+    await expect(button).toHaveAccessibleName(before);
+    await expect(status).toHaveText('');
+
+    await button.click();
+    await expect(button).toHaveAccessibleName(after);
+    await expect(status).toHaveText('Confirmer ?');
+
+    await button.press('Escape');
+    await expect(button).toHaveAccessibleName(before);
+    await expect(status).toHaveText('');
+  });
+}

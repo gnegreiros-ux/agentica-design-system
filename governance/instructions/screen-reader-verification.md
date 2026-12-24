@@ -70,4 +70,8 @@ NVDA, JAWS and mobile screen readers were not tried.
 
 Every built-in string has an English default and an attribute that replaces it (ADR-115).
 On a test page in another language, set those attributes; otherwise the English default is
-read, which is expected. The translated strings have not been listened to yet.
+read, which is expected.
+
+The confirmation request of a `critical` button (`role="status"`, guarded by
+`tests/functional/components/strings.spec.js`) was confirmed by ear on 2026-12-23 with
+VoiceOver and a French page. The other translated strings have not been listened to.
