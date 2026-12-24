@@ -57,6 +57,8 @@ Allow the user to enter textual or structured data in a form.
 | `icon-suffix` | String | — | Lucide icon as suffix |
 | `maxlength` | Number | — | Maximum length |
 | `autocomplete` | String | — | HTML autocomplete hint |
+| `show-password-label` | String | `Show password` | Accessible name of the button that reveals the password (ADR-115) |
+| `hide-password-label` | String | `Hide password` | Accessible name of the button that hides the password (ADR-115) |
 
 ---
 

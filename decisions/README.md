@@ -176,6 +176,7 @@ decisions that were already settled.
 | [ADR-112](ADR-112-success-color-radix-grass.md) | The success color moves from Radix Green to Radix Grass, away from the brand teal; new token `feedback.success-solid` | 2026-12-23 | ✅ Active |
 | [ADR-113](ADR-113-teal-exact-radix-steps.md) | Teal uses the exact Radix steps in light and dark: `teal.11` for fills and borders, new token `action.primary-text` (`teal.12`) for text | 2026-12-23 | ✅ Active |
 | [ADR-114](ADR-114-all-colors-from-radix.md) | Every color comes from Radix, unmodified; one family per role in light and dark (Crimson accent, Bronze secondary, Amber warning, Slate grays); dark values cited by name | 2026-12-23 | ✅ Active |
+| [ADR-115](ADR-115-overridable-component-strings.md) | Every user-facing string a component writes itself has an attribute that replaces it (`<what>-label` / `<what>-message`), English defaults unchanged | 2026-12-23 | 🔶 Proposed |
 
 ---
 

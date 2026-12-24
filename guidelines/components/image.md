@@ -37,6 +37,7 @@ WebP support with a fallback format, and graceful loading/error states.
 | `height` | Number | — | **Required** — intrinsic pixel height, reserves aspect-ratio (anti-CLS) |
 | `fit` | String | `cover` | `cover` \| `contain` \| `fill` — cropping behavior within the reserved box |
 | `priority` | Boolean | `false` | LCP / above-the-fold image — sets `loading="eager"` + `fetchpriority="high"`. Use on at most one image per page |
+| `unavailable-label` | String | `Image unavailable` | Accessible name of the failed-image fallback when `alt` is missing (ADR-115) |
 | `skeleton` | Boolean | `false` | Opt-in pulse placeholder shown while loading. Reserved for heavy/hero images — unnecessary overhead for small inline images |
 
 ---
