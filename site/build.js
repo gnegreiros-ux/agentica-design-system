@@ -2709,6 +2709,29 @@ body[data-context="marketing"] .role-card::after{
     padding-bottom:var(--agtc-space-7,48px);
   }
 }
+
+/* ── CONSENT BAR (site/analytics/README.md) ──────────────────────────────────────────────────
+   --consent-bar-height is set by site.js while the bar is open: the page gets that
+   much room at the bottom, and focused elements scroll clear of it (WCAG 2.4.11). */
+html{scroll-padding-bottom:var(--consent-bar-height,0px)}
+body{padding-bottom:var(--consent-bar-height,0px)}
+.back-to-top{margin-bottom:var(--consent-bar-height,0px)}
+.consent-bar{
+  position:fixed;inset:auto 0 0;z-index:150;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-component-padding-xl);
+  padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-component-padding-lg);
+  background:var(--agtc-semantic-color-background-surface);
+  border-top:1px solid var(--agtc-semantic-color-border-default);
+  color:var(--agtc-semantic-color-text-primary);
+  font-size:var(--agtc-semantic-typography-label-size);
+}
+.consent-bar p{margin:0;max-width:75ch;line-height:var(--agtc-semantic-typography-label-line-height)}
+.consent-bar a{color:var(--agtc-semantic-color-action-primary-text);text-decoration:underline}
+.consent-actions{display:flex;flex-wrap:wrap;gap:var(--agtc-semantic-space-control-gap)}
+[data-consent-control]{margin-bottom:var(--agtc-semantic-space-layout-component)}
+@media print{.consent-bar{display:none}}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   [data-reveal]{opacity:1;transform:none}
@@ -2730,6 +2753,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('agtc-theme', next);
+      window.agtcTrack?.('theme_change');
       btn.setAttribute('aria-label', next === 'dark' ? 'Basculer en thème clair / Switch to light theme' : 'Basculer en thème sombre / Switch to dark theme');
       if (btn.classList.contains('theme-btn')) btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
     });
@@ -2799,6 +2823,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const url = new URL(window.location.href);
       url.searchParams.set('lang', lang);
       history.replaceState({}, '', url.toString());
+      window.agtcTrack?.('language_change');
       document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false'));
       // Update copy button labels when language switches
       document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = lang === 'en' ? 'Copy' : 'Copier'; });
@@ -2819,6 +2844,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const url = new URL(window.location.href);
       url.searchParams.set('lang', lang);
       history.replaceState({}, '', url.toString());
+      window.agtcTrack?.('language_change');
       document.querySelectorAll('.lang-btn').forEach(b => {
         const a = b.dataset.lang === lang;
         b.classList.toggle('active', a);
@@ -2929,6 +2955,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchStatus = document.getElementById('token-search-status');
   if (search) {
     let debounceTimer;
+    let trackTimer;
+    let lastTracked = '';
     const runFilter = () => {
       const q = search.value.trim().toLowerCase();
       let totalVisible = 0;
@@ -2951,6 +2979,15 @@ document.addEventListener('DOMContentLoaded', () => {
             ? totalVisible + ' token' + (totalVisible !== 1 ? 's' : '') + ' trouvé' + (totalVisible !== 1 ? 's' : '')
             : totalVisible + ' token' + (totalVisible !== 1 ? 's' : '') + ' found';
         }
+      }
+      // Measured once typing has settled, and only when it reads like a token
+      // search: anything else (an email, a pasted sentence) never leaves the page.
+      clearTimeout(trackTimer);
+      if (/^[\\p{L}\\d .\\/_-]{2,40}$/u.test(q) && q !== lastTracked) {
+        trackTimer = setTimeout(() => {
+          lastTracked = q;
+          window.agtcTrack?.('token_search', { search_term: q, results_count: totalVisible });
+        }, 1500);
       }
     };
     search.addEventListener('input', () => {
@@ -2998,6 +3035,8 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText((code?.textContent || '').replace(/^\\n+|\\n+$/g, '')); }
       catch { return; }
+      // Own event name for the install command: GA4 marks key events by name.
+      window.agtcTrack?.((code?.textContent || '').includes('npm install @agentica-ds') ? 'install_copy' : 'code_copy', { code_language: lang || 'none' });
       const copiedLabel = document.documentElement.getAttribute('data-lang') === 'en' ? 'Copied!' : 'Copié !';
       btn.textContent = copiedLabel;
       copyLive.textContent = copiedLabel;
@@ -3110,6 +3149,173 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 `; }
 
+// ─── AUDIENCE MEASUREMENT (site/analytics/README.md) ───────────────────────
+// Google Tag Manager, opt-in: no request reaches Google Tag Manager or Analytics,
+// and no event is kept, before the visitor accepts. The container's content (GA4 tag,
+// variables, triggers) is versioned in site/analytics/. Public ID, not a secret.
+const GTM_ID        = 'GTM-T2RJBQQ8';
+const GA4_ID        = 'G-0XMYHLFKJL';
+// Local builds, CI and previews are never measured.
+const MEASURED_HOST = 'agentica.design';
+
+function measurementJS() { return `
+// ── Audience measurement, opt-in ────────────────────────────────────────────
+(() => {
+  const KEY = 'agtc-consent-analytics'; // 'granted' | 'denied' | absent = not asked yet
+  const RESOURCES = ${JSON.stringify([
+    ['storybook', STORYBOOK_URL.replace(/\/$/, '')],
+    ['github',    'https://github.com/gnegreiros-ux'],
+    ['figma',     'https://www.figma.com/community/'],
+    ['context_md', `${SITE_URL}/context.md`],
+    ['linkedin',  'https://www.linkedin.com/in/gnegreiros'],
+    ['contact',   'mailto:'],
+  ])};
+  const root = document.documentElement;
+  const onMeasuredHost = window.location.hostname === '${MEASURED_HOST}';
+  let loaded = false;
+  let bar = null;
+  let barSize = null;
+
+  function gtag() { window.dataLayer.push(arguments); }
+
+  const stored = () => localStorage.getItem(KEY);
+  // Global Privacy Control is an answer already: don't ask, don't measure.
+  const choice = () => stored() || (navigator.globalPrivacyControl ? 'denied' : null);
+
+  // Canonical URL: '/' and '/index.html' count as one page, and the query string is
+  // dropped (?lang= is not a page) except utm_*, which GA4 reads for campaigns.
+  function page() {
+    const url = new URL(document.querySelector('link[rel="canonical"]')?.href || window.location.origin + window.location.pathname);
+    const section = url.pathname.split('/').filter(Boolean)[0] || 'home';
+    new URLSearchParams(window.location.search).forEach((value, key) => {
+      if (key.startsWith('utm_')) url.searchParams.set(key, value);
+    });
+    // The previous page of this site gets the same treatment; other sites only send their origin.
+    const { referrer } = document;
+    const previous = referrer.startsWith(window.location.origin + '/') ? referrer.split('?')[0] : referrer;
+    return { url: url.href, previous, section: section.replace('.html', '') };
+  }
+  const display = () => ({ user_properties: { site_language: root.dataset.lang, site_theme: root.dataset.theme } });
+
+  function load() {
+    if (loaded || !onMeasuredHost) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    // Only audience measurement was accepted: advertising stays denied.
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    });
+    const { url, previous, section } = page();
+    window.dataLayer.push({ page_section: section });
+    // Before 'js': Google's tag sends the page view as soon as it starts, with the raw URLs
+    // if these are not set yet, and ignores the settings of the GTM tag that loads it.
+    gtag('set', { page_location: url, page_referrer: previous, ...display() });
+    gtag('js', new Date());
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';
+    document.head.append(script);
+  }
+
+  window.agtcTrack = (event, params = {}) => {
+    if (!loaded) return;
+    // The data layer merges objects: clear the previous event's parameters first.
+    window.dataLayer.push({ event_params: null });
+    gtag('set', display());
+    window.dataLayer.push({ event, event_params: params });
+  };
+
+  function forgetCookies() {
+    document.cookie.split('; ').map(c => c.split('=')[0]).filter(name => name.startsWith('_ga')).forEach(name => {
+      ['', '; domain=' + window.location.hostname, '; domain=.' + window.location.hostname].forEach(domain => {
+        document.cookie = name + '=; Max-Age=0; path=/' + domain;
+      });
+    });
+  }
+
+  function choose(value) {
+    localStorage.setItem(KEY, value);
+    closeBar();
+    showStatus();
+    if (value === 'granted') { load(); return; }
+    // A loaded container cannot be unloaded: stop it, then start over without it.
+    // Google's own off switch goes first: denying consent alone still sends a last signal.
+    if (loaded) {
+      window['ga-disable-${GA4_ID}'] = true;
+      gtag('consent', 'update', { analytics_storage: 'denied' });
+    }
+    forgetCookies();
+    if (loaded) window.location.reload();
+  }
+
+  // ── Consent bar ──
+  // Non-modal, early in the DOM so keyboard users meet it right after the skip link.
+  // Same variant for both answers: neither one is pushed.
+  function openBar() {
+    bar = document.createElement('section');
+    bar.className = 'consent-bar';
+    bar.setAttribute('aria-labelledby', 'consent-bar-title');
+    bar.innerHTML = '<p><strong id="consent-bar-title"><span class="lang-fr">Mesure d’audience</span><span class="lang-en">Audience measurement</span></strong> '
+      + '<span class="lang-fr">Acceptez-vous les témoins de Google Analytics ?</span>'
+      + '<span class="lang-en">Do you accept Google Analytics cookies?</span> '
+      + '<a href="/privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a></p>'
+      + '<div class="consent-actions">'
+      + '<agtc-button variant="secondary" data-consent="denied"><span class="lang-fr">Refuser</span><span class="lang-en">Decline</span></agtc-button>'
+      + '<agtc-button variant="secondary" data-consent="granted"><span class="lang-fr">Accepter</span><span class="lang-en">Accept</span></agtc-button>'
+      + '</div>';
+    document.querySelector('.skip-link').after(bar);
+    // Its real height keeps the end of the page and the focused element clear of it.
+    barSize = new ResizeObserver(() => root.style.setProperty('--consent-bar-height', bar.offsetHeight + 'px'));
+    barSize.observe(bar);
+  }
+  function closeBar() {
+    if (!bar) return;
+    barSize.disconnect();
+    bar.remove();
+    bar = null;
+    root.style.removeProperty('--consent-bar-height');
+  }
+
+  // ── Choice on privacy.html ──
+  function showStatus() {
+    document.querySelectorAll('[data-consent-status]').forEach(el => { el.hidden = el.dataset.consentStatus !== (choice() || 'none'); });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', e => {
+      const button = e.target.closest('agtc-button[data-consent]');
+      if (button) choose(button.dataset.consent);
+    });
+
+    // composedPath(): links rendered inside a component's shadow DOM count too.
+    const onLink = e => {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      const path = e.composedPath();
+      const link = path.find(node => node.tagName === 'A' && node.href);
+      const resource = link && RESOURCES.find(([, prefix]) => link.href.startsWith(prefix));
+      if (!resource) return;
+      const zone = path.find(node => node.matches?.('.site-header, .site-footer'));
+      window.agtcTrack('resource_open', {
+        resource: resource[0],
+        link_location: !zone ? 'content' : zone.matches('.site-header') ? 'header' : 'footer',
+      });
+    };
+    document.addEventListener('click', onLink);
+    document.addEventListener('auxclick', onLink);
+
+    document.querySelectorAll('[data-consent-control]').forEach(el => { el.hidden = false; });
+    showStatus();
+
+    if (choice() === 'granted') load();
+    else {
+      forgetCookies();
+      if (!choice() && onMeasuredHost) openBar();
+    }
+  });
+})();
+`; }
+
 // ─── HTML LAYOUT ───────────────────────────────────────────────────────────
 // Storybook published by Chromatic (main branch, always the latest baseline).
 // appId = 6a1c1e665ec5fe8fc0540983; stable permalink verified (HTTP 200).
@@ -3185,6 +3391,7 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
       <a href="${base}audit.html">Audit</a>
       <a href="${base}changelog.html">Changelog</a>
       <a href="${base}ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
+      <a href="${base}privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -4269,6 +4476,62 @@ function buildResources() {
 }
 
 // ─── PAGE: CONTINUITÉ SANS AGENTS IA ────────────────────────────────────────
+// Privacy page: what is measured, by whom, and the control that changes the answer.
+// Keep it in step with site/analytics/README.md when an event changes.
+function buildPrivacy() {
+  const body = `
+<h1><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></h1>
+<p class="page-lead">
+  <span class="lang-fr">Ce site fonctionne sans compte, sans publicité et sans mesure d’audience tant que vous ne l’acceptez pas.</span><span class="lang-en">This site works without an account, without advertising, and without audience measurement unless you accept it.</span>
+</p>
+
+<h2 class="first"><span class="lang-fr">Votre choix</span><span class="lang-en">Your choice</span></h2>
+<div data-consent-control hidden>
+  <div role="status">
+    <p data-consent-status="none" hidden><span class="lang-fr">Vous n’avez pas encore répondu : rien n’est mesuré.</span><span class="lang-en">You have not answered yet: nothing is measured.</span></p>
+    <p data-consent-status="granted" hidden><span class="lang-fr">Vous avez <strong>accepté</strong> la mesure d’audience.</span><span class="lang-en">You <strong>accepted</strong> audience measurement.</span></p>
+    <p data-consent-status="denied" hidden><span class="lang-fr">La mesure d’audience est <strong>refusée</strong> : rien n’est mesuré.</span><span class="lang-en">Audience measurement is <strong>declined</strong>: nothing is measured.</span></p>
+  </div>
+  <div class="consent-actions">
+    <agtc-button variant="secondary" data-consent="denied"><span class="lang-fr">Refuser</span><span class="lang-en">Decline</span></agtc-button>
+    <agtc-button variant="secondary" data-consent="granted"><span class="lang-fr">Accepter</span><span class="lang-en">Accept</span></agtc-button>
+  </div>
+</div>
+<noscript><p><span class="lang-fr">Sans JavaScript, rien n’est mesuré.</span><span class="lang-en">Without JavaScript, nothing is measured.</span></p></noscript>
+<p><span class="lang-fr">Vous pouvez changer d’avis ici à tout moment. Un refus efface les témoins de Google Analytics de votre navigateur. Si votre navigateur envoie le signal Global Privacy Control, nous le traitons comme un refus.</span><span class="lang-en">You can change your mind here at any time. Declining deletes the Google Analytics cookies from your browser. If your browser sends the Global Privacy Control signal, we treat it as a refusal.</span></p>
+
+<h2><span class="lang-fr">Ce qui est mesuré si vous acceptez</span><span class="lang-en">What is measured if you accept</span></h2>
+<ul>
+  <li><span class="lang-fr">Les pages vues, le défilement, la durée de la visite et le site d’où vous venez</span><span class="lang-en">Pages viewed, scrolling, visit duration and the site you came from</span></li>
+  <li><span class="lang-fr">Le type d’appareil, le navigateur, sa langue et une position approximative (pays, région, ville)</span><span class="lang-en">Device type, browser, its language and an approximate location (country, region, city)</span></li>
+  <li><span class="lang-fr">La copie d’un exemple de code ou du brief IA, jamais le contenu de votre presse-papiers</span><span class="lang-en">Copying a code example or the AI brief, never the content of your clipboard</span></li>
+  <li><span class="lang-fr">Les recherches de tokens, si elles ressemblent à un nom de token, et le nombre de résultats</span><span class="lang-en">Token searches, when they look like a token name, and the number of results</span></li>
+  <li><span class="lang-fr">Les clics vers d’autres sites, Storybook ou le courriel de contact</span><span class="lang-en">Clicks to other sites, Storybook or the contact email</span></li>
+  <li><span class="lang-fr">La langue et le thème du site que vous utilisez, et leur changement</span><span class="lang-en">The site language and theme you use, and switching them</span></li>
+</ul>
+<p><span class="lang-fr">Ces données servent uniquement à améliorer le site et sa documentation. Les fonctions publicitaires de Google restent désactivées.</span><span class="lang-en">This data is only used to improve the site and its documentation. Google’s advertising features stay off.</span></p>
+
+<h2><span class="lang-fr">Qui traite ces données</span><span class="lang-en">Who processes this data</span></h2>
+<p><span class="lang-fr">Google Analytics, chargé par Google Tag Manager. Google peut traiter ces données hors du Québec et du Canada. Les témoins <code>_ga</code> distinguent un navigateur d’un autre ; ils ne contiennent ni votre nom ni votre courriel. Les données liées à un navigateur sont conservées 14 mois au maximum.</span><span class="lang-en">Google Analytics, loaded by Google Tag Manager. Google may process this data outside Quebec and Canada. The <code>_ga</code> cookies tell one browser from another; they hold neither your name nor your email. Data tied to a browser is kept for 14 months at most.</span> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Règles de confidentialité de Google</span><span class="lang-en">Google privacy policy</span></a></p>
+
+<h2><span class="lang-fr">Ce qui existe sans votre accord</span><span class="lang-en">What exists without your consent</span></h2>
+<ul>
+  <li><span class="lang-fr">Votre navigateur garde vos préférences de thème et de langue, et votre réponse sur la mesure d’audience. Ces informations ne quittent pas votre appareil.</span><span class="lang-en">Your browser stores your theme and language preferences, and your answer about audience measurement. This information does not leave your device.</span></li>
+  <li><span class="lang-fr">Le site est hébergé par GitHub Pages et ses polices viennent de Google Fonts : comme tout serveur, ils reçoivent votre adresse IP.</span><span class="lang-en">The site is hosted by GitHub Pages and its fonts come from Google Fonts: like any server, they receive your IP address.</span></li>
+</ul>
+
+<h2>Contact</h2>
+<p><span class="lang-fr">Responsable des renseignements personnels : Guilherme Negreiros,</span><span class="lang-en">Person in charge of personal information: Guilherme Negreiros,</span> <a href="mailto:guilherme@gnegreiros.com">guilherme@gnegreiros.com</a>. <span class="lang-fr">Écrivez-lui pour toute question, ou pour consulter ou faire effacer vos données.</span><span class="lang-en">Write with any question, or to access or delete your data.</span></p>
+`;
+
+  write(path.join(DIST, 'privacy.html'), layout({
+    title: 'Privacy',
+    pageTitle: 'Privacy and audience measurement — Agentica',
+    depth: 0,
+    body,
+  }));
+}
+
 function buildContinuite() {
   const REPO = 'https://github.com/gnegreiros-ux/agentica-design-system';
   const SCRIPTS = `${REPO}/blob/main/scripts/continuity`;
@@ -7937,6 +8200,7 @@ function buildRobotsAndSitemap(adrs) {
     ['agents/index.html',         'monthly', '0.8'],
     ['pipelines/index.html',      'monthly', '0.8'],
     ['changelog.html',            'monthly', '0.6'],
+    ['privacy.html',              'monthly', '0.3'],
   ];
 
   // Pages ADR
@@ -8474,6 +8738,9 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Mesure d\'audience', en:'Audience measurement', items:[
+          {fr:'Mesure d\'audience avec Google Analytics, seulement après accord ; nouvelle <a href="privacy.html">page de confidentialité</a>, où l\'on peut changer d\'avis',en:'Audience measurement with Google Analytics, only after consent; new <a href="privacy.html">privacy page</a>, where the answer can be changed'},
+        ]},
         { fr:'Couleurs', en:'Colors', items:[
           {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
           {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},
@@ -9437,6 +9704,7 @@ function buildAiBrief() {
         const btn = document.getElementById('copy-brief-btn');
         if(btn) btn.addEventListener('click', function(){
           navigator.clipboard.writeText(raw).then(function(){
+            window.agtcTrack?.('brief_copy');
             btn.textContent = '✓';
             setTimeout(function(){ btn.innerHTML = '<span class="lang-fr">Copier</span><span class="lang-en">Copy</span>'; }, 2000);
           }).catch(function(){
@@ -9470,7 +9738,7 @@ function build() {
 
   write(path.join(DIST, 'tokens.css'), tokensCSS());
   write(path.join(DIST, 'site.css'), siteCSS());
-  write(path.join(DIST, 'site.js'), siteJS());
+  write(path.join(DIST, 'site.js'), siteJS() + measurementJS());
   bundleComponents();
 
   // Copy the social image (OG image)
@@ -9552,6 +9820,7 @@ function build() {
   buildDocumentation();
   buildResources();
   buildContinuite();
+  buildPrivacy();
   buildGetStarted();
   buildChangelog();
   buildFoundationsIndex();
@@ -9590,7 +9859,7 @@ function build() {
 
   validateCssVars();  // garde-fou : aucune var(--agtc-…) orpheline dans la sortie
 
-  const total = 19 + adrs.length + 1 + PIPELINES.length;
+  const total = 20 + adrs.length + 1 + PIPELINES.length;
   console.log(`\n✓ ${total} fichiers générés dans site/dist/\n`);
 }
 
