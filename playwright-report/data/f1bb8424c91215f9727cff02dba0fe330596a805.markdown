@@ -1,0 +1,357 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: functional/audience-measurement.spec.js >> Audience measurement — accessibility of the bar >> keyboard: reached right after the skip link, operable, never covers the focus
+- Location: tests/functional/audience-measurement.spec.js:216:3
+
+# Error details
+
+```
+Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  locator('.consent-bar')
+Expected: 0
+Received: 1
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveCount" with timeout 5000ms
+  - waiting for locator('.consent-bar')
+    14 × locator resolved to 1 element
+       - unexpected value "1"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2]:
+    - /url: "#main-content"
+  - region "Audience measurement" [ref=e3]:
+    - paragraph [ref=e4]:
+      - strong [ref=e5]: Audience measurement
+      - text: Do you accept Google Analytics cookies?
+      - link "Privacy" [ref=e6]:
+        - /url: /privacy.html
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - button "Decline" [ref=e9] [cursor=pointer]:
+          - generic [ref=e10]: Decline
+        - status [ref=e11]
+      - generic [ref=e12]:
+        - button "Accept" [ref=e13] [cursor=pointer]:
+          - generic [ref=e14]: Accept
+        - status [ref=e15]
+  - banner [ref=e16]:
+    - link "Agentica — Accueil" [ref=e17]:
+      - /url: index.html
+      - img [ref=e18]
+    - navigation "Navigation principale" [ref=e19]:
+      - link "Home" [ref=e20] [cursor=pointer]:
+        - /url: index.html
+      - link "Why" [ref=e21] [cursor=pointer]:
+        - /url: pourquoi.html
+      - link "Architecture" [ref=e22] [cursor=pointer]:
+        - /url: architecture.html
+      - link "Quality" [ref=e23] [cursor=pointer]:
+        - /url: qualite.html
+      - link "AI" [ref=e24] [cursor=pointer]:
+        - /url: ia.html
+      - generic [ref=e25]:
+        - link "Documentation" [ref=e26] [cursor=pointer]:
+          - /url: documentation.html
+        - generic:
+          - generic:
+            - heading "Understand" [level=2]
+            - link "Introduction":
+              - /url: pourquoi.html
+            - link "Foundations":
+              - /url: foundations/index.html
+            - link "Human control":
+              - /url: ia.html
+            - link "Single source of truth":
+              - /url: architecture.html
+          - generic:
+            - heading "Reference" [level=2]
+            - link "Foundations":
+              - /url: foundations/index.html
+            - link "Components":
+              - /url: components/index.html
+            - link "Tokens":
+              - /url: tokens/index.html
+            - link "Decisions":
+              - /url: decisions/index.html
+            - link "Agents":
+              - /url: agents/index.html
+            - link "Pipelines":
+              - /url: pipelines/index.html
+            - link "Continuity":
+              - /url: continuite.html
+          - generic:
+            - heading "Explore" [level=2]
+            - link "Figma library":
+              - /url: resources.html
+            - link "Storybook":
+              - /url: https://agentica.design/storybook/
+            - link "GitHub":
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+            - link "Audit":
+              - /url: audit.html
+            - link "Changelog":
+              - /url: changelog.html
+      - link "Get started" [ref=e27] [cursor=pointer]:
+        - /url: get-started.html
+    - generic "Liens rapides" [ref=e28]:
+      - button "Basculer thème sombre / Switch to dark theme" [ref=e29] [cursor=pointer]:
+        - img [ref=e30]
+      - group "Language" [ref=e33]:
+        - button "FR" [ref=e34] [cursor=pointer]
+        - button "EN" [ref=e35] [cursor=pointer]
+      - link "Storybook — Catalogue interactif des composants" [ref=e36]:
+        - /url: https://agentica.design/storybook/
+        - img [ref=e37]
+      - link "GitHub — Code source du projet" [ref=e39]:
+        - /url: https://github.com/gnegreiros-ux/agentica-design-system
+        - img [ref=e40]
+      - link "Figma — Librairie Agentica sur Figma Community" [ref=e43]:
+        - /url: https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system
+        - img [ref=e44]
+  - generic [ref=e50]:
+    - main [ref=e51]:
+      - heading "Privacy" [level=1] [ref=e52]
+      - paragraph [ref=e53]: This site works without an account, without advertising, and without audience measurement unless you accept it.
+      - heading "Your choice" [level=2] [ref=e54]
+      - generic [ref=e55]:
+        - status [ref=e56]:
+          - paragraph [ref=e57]: "You have not answered yet: nothing is measured."
+        - generic [ref=e58]:
+          - generic [ref=e59]:
+            - button "Decline" [ref=e60] [cursor=pointer]:
+              - generic [ref=e61]: Decline
+            - status [ref=e62]
+          - generic [ref=e63]:
+            - button "Accept" [ref=e64] [cursor=pointer]:
+              - generic [ref=e65]: Accept
+            - status [ref=e66]
+      - paragraph [ref=e67]: You can change your mind here at any time. Declining deletes the Google Analytics cookies from your browser. If your browser sends the Global Privacy Control signal, we treat it as a refusal.
+      - heading "What is measured if you accept" [level=2] [ref=e68]
+      - list [ref=e69]:
+        - listitem [ref=e70]: Pages viewed, scrolling, visit duration and the site you came from
+        - listitem [ref=e71]: Device type, browser, its language and an approximate location (country, region, city)
+        - listitem [ref=e72]: Copying a code example or the AI brief, never the content of your clipboard
+        - listitem [ref=e73]: Token searches, when they look like a token name, and the number of results
+        - listitem [ref=e74]: Clicks to other sites, Storybook or the contact email
+        - listitem [ref=e75]: The site language and theme you use, and switching them
+      - paragraph [ref=e76]: This data is only used to improve the site and its documentation. Google’s advertising features stay off.
+      - heading "Who processes this data" [level=2] [ref=e77]
+      - paragraph [ref=e78]:
+        - generic [ref=e79]:
+          - text: Google Analytics, loaded by Google Tag Manager. Google may process this data outside Quebec and Canada. The
+          - code [ref=e80]: _ga
+          - text: cookies tell one browser from another; they hold neither your name nor your email. Data tied to a browser is kept for 14 months at most.
+        - link "Google privacy policy" [ref=e81]:
+          - /url: https://policies.google.com/privacy
+      - heading "What exists without your consent" [level=2] [ref=e82]
+      - list [ref=e83]:
+        - listitem [ref=e84]: Your browser stores your theme and language preferences, and your answer about audience measurement. This information does not leave your device.
+        - listitem [ref=e85]: "The site is hosted by GitHub Pages and its fonts come from Google Fonts: like any server, they receive your IP address."
+      - heading "Contact" [level=2] [ref=e86]
+      - paragraph [ref=e87]:
+        - text: "Person in charge of personal information: Guilherme Negreiros,"
+        - link "guilherme@gnegreiros.com" [ref=e88]:
+          - /url: mailto:guilherme@gnegreiros.com
+        - text: . Write with any question, or to access or delete your data.
+    - navigation "Table of contents / Table des matières" [ref=e89]:
+      - generic [ref=e90]: On this page
+      - link "Your choice" [ref=e91]:
+        - /url: "#votre-choix"
+      - link "What is measured if you accept" [ref=e92]:
+        - /url: "#ce-qui-est-mesure-si-vous-acceptez"
+      - link "Who processes this data" [ref=e93]:
+        - /url: "#qui-traite-ces-donnees"
+      - link "What exists without your consent" [ref=e94]:
+        - /url: "#ce-qui-existe-sans-votre-accord"
+      - link "Contact" [ref=e95]:
+        - /url: "#contact"
+  - contentinfo [ref=e96]:
+    - generic [ref=e97]:
+      - generic [ref=e98]:
+        - link "Agentica — Accueil" [ref=e99]:
+          - /url: index.html
+          - img [ref=e100]
+        - link "Guilherme Negreiros" [ref=e101]:
+          - /url: https://www.linkedin.com/in/gnegreiros/
+          - img [ref=e102]
+          - text: Guilherme Negreiros
+        - link "Contact" [ref=e106]:
+          - /url: mailto:guilherme@gnegreiros.com
+          - img [ref=e107]
+          - text: Contact
+      - generic [ref=e110]:
+        - generic [ref=e111]: Navigation
+        - link "Home" [ref=e112]:
+          - /url: index.html
+        - link "Why" [ref=e113]:
+          - /url: pourquoi.html
+        - link "Architecture" [ref=e114]:
+          - /url: architecture.html
+        - link "Quality" [ref=e115]:
+          - /url: qualite.html
+        - link "AI" [ref=e116]:
+          - /url: ia.html
+      - generic [ref=e117]:
+        - generic [ref=e118]: Documentation
+        - link "Understand" [ref=e119]:
+          - /url: pourquoi.html
+        - link "Get started" [ref=e120]:
+          - /url: get-started.html
+        - link "Foundations" [ref=e121]:
+          - /url: foundations/index.html
+        - link "Components" [ref=e122]:
+          - /url: components/index.html
+        - link "Tokens" [ref=e123]:
+          - /url: tokens/index.html
+        - link "Decisions" [ref=e124]:
+          - /url: decisions/index.html
+        - link "Continuity" [ref=e125]:
+          - /url: continuite.html
+      - generic [ref=e126]:
+        - generic [ref=e127]: Explorer
+        - link "Figma library" [ref=e128]:
+          - /url: resources.html
+        - link "Storybook" [ref=e129]:
+          - /url: https://agentica.design/storybook/
+        - link "GitHub" [ref=e130]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+        - link "Audit" [ref=e131]:
+          - /url: audit.html
+        - link "Changelog" [ref=e132]:
+          - /url: changelog.html
+        - link "AI Brief" [ref=e133]:
+          - /url: ai-brief.html
+        - link "Privacy" [ref=e134]:
+          - /url: privacy.html
+    - generic [ref=e135]:
+      - generic [ref=e136]: © 2026 Guilherme Negreiros
+      - generic [ref=e137]: Built with Claude Code.
+  - button "Retour en haut" [ref=e138] [cursor=pointer]:
+    - img [ref=e139]
+    - generic [ref=e141]: Top
+  - status [ref=e142]
+```
+
+# Test source
+
+```ts
+  130 | 
+  131 |   test('another host is never measured, even with a stored acceptance', async ({ page, context }) => {
+  132 |     const google = await serve(context);
+  133 |     await page.addInitScript(() => localStorage.setItem('agtc-consent-analytics', 'granted'));
+  134 |     await page.goto('/get-started.html');
+  135 |     await page.waitForLoadState('load');
+  136 |     await expect(bar(page)).toHaveCount(0);
+  137 |     expect(google).toEqual([]);
+  138 |   });
+  139 | });
+  140 | 
+  141 | test.describe('Audience measurement — events', () => {
+  142 |   test.beforeEach(async ({ page, context }) => {
+  143 |     await serve(context);
+  144 |     await page.addInitScript(() => {
+  145 |       localStorage.setItem('agtc-consent-analytics', 'granted');
+  146 |       Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } });
+  147 |       // Links must not leave the page under test.
+  148 |       document.addEventListener('click', e => { if (e.target.closest?.('a')) e.preventDefault(); }, true);
+  149 |     });
+  150 |   });
+  151 | 
+  152 |   test('copying the install command and another example are two events', async ({ page }) => {
+  153 |     await page.goto(`${SITE}/get-started.html`);
+  154 |     const block = text => page.locator('pre.code-block', { hasText: text }).first().locator('.code-copy');
+  155 |     await block('npm install @agentica-ds').click();
+  156 |     await block('--agtc-semantic-color-action-primary').click();
+  157 |     expect(await events(page)).toMatchObject([
+  158 |       { event: 'install_copy', event_params: { code_language: 'bash' } },
+  159 |       { event: 'code_copy', event_params: { code_language: 'css' } },
+  160 |     ]);
+  161 |   });
+  162 | 
+  163 |   test('a token search is sent once it settles; anything else never is', async ({ page }) => {
+  164 |     await page.goto(`${SITE}/tokens/index.html`);
+  165 |     const search = page.locator('#token-search');
+  166 |     await search.fill('someone@example.com');
+  167 |     await page.waitForTimeout(2000);
+  168 |     expect(await events(page)).toEqual([]);
+  169 |     await search.fill('zzzz');
+  170 |     await expect.poll(() => events(page), { timeout: 4000 }).toMatchObject([
+  171 |       { event: 'token_search', event_params: { search_term: 'zzzz', results_count: 0 } },
+  172 |     ]);
+  173 |   });
+  174 | 
+  175 |   test('language, theme, resources and the AI brief', async ({ page }) => {
+  176 |     await page.goto(`${SITE}/ai-brief.html`);
+  177 |     await page.locator('.lang-switch button[data-lang="fr"]').click();
+  178 |     await page.locator('.theme-toggle').click();
+  179 |     await page.locator('.storybook-btn').click();
+  180 |     await page.locator('.footer-contact').click();
+  181 |     await page.locator('#copy-brief-btn').click();
+  182 |     expect(await events(page)).toMatchObject([
+  183 |       { event: 'language_change' },
+  184 |       { event: 'theme_change' },
+  185 |       { event: 'resource_open', event_params: { resource: 'storybook', link_location: 'header' } },
+  186 |       { event: 'resource_open', event_params: { resource: 'contact', link_location: 'footer' } },
+  187 |       { event: 'brief_copy' },
+  188 |     ]);
+  189 |     const shown = (await commands(page)).filter(([name]) => name === 'set').map(([, value]) => value.user_properties);
+  190 |     expect(shown[1].site_language).toBe('fr');
+  191 |     expect(shown[2].site_theme).not.toBe(shown[1].site_theme);
+  192 |   });
+  193 | 
+  194 |   test('every event sent by the site is forwarded by the GTM container file', () => {
+  195 |     const source = readFileSync(join(ROOT, 'site', 'build.js'), 'utf8');
+  196 |     const calls = source.match(/agtcTrack(\?\.)?\([^\n]*/g).flatMap(call => call.match(/'[a-z]+_[a-z]+'/g) || []);
+  197 |     const sent = [...new Set(calls.map(name => name.slice(1, -1)))].sort();
+  198 |     const container = JSON.parse(readFileSync(join(ROOT, 'site', 'analytics', 'gtm-container.json'), 'utf8')).containerVersion;
+  199 |     const regex = container.trigger[0].customEventFilter[0].parameter.find(p => p.key === 'arg1').value;
+  200 |     expect(regex.slice(2, -2).split('|').sort()).toEqual(sent);
+  201 |   });
+  202 | });
+  203 | 
+  204 | test.describe('Audience measurement — accessibility of the bar', () => {
+  205 |   for (const theme of ['light', 'dark']) {
+  206 |     test(`no WCAG 2.2 AA violation, ${theme}`, async ({ page, context }) => {
+  207 |       await serve(context);
+  208 |       await page.addInitScript(value => localStorage.setItem('agtc-theme', value), theme);
+  209 |       await page.goto(`${SITE}/privacy.html`);
+  210 |       await expect(bar(page)).toBeVisible();
+  211 |       const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  212 |       expect(violations).toEqual([]);
+  213 |     });
+  214 |   }
+  215 | 
+  216 |   test('keyboard: reached right after the skip link, operable, never covers the focus', async ({ page, context }) => {
+  217 |     await serve(context);
+  218 |     await page.goto(`${SITE}/documentation.html`);
+  219 |     await expect(bar(page)).toBeVisible();
+  220 |     await page.keyboard.press('Tab');
+  221 |     await page.keyboard.press('Tab');
+  222 |     expect(await page.evaluate(() => !!document.activeElement.closest('.consent-bar'))).toBe(true);
+  223 | 
+  224 |     await page.locator('.footer-col a').last().focus();
+  225 |     // Polled: the page scrolls smoothly to the focused link.
+  226 |     await expect.poll(() => page.evaluate(() => document.activeElement.getBoundingClientRect().bottom
+  227 |       <= document.querySelector('.consent-bar').getBoundingClientRect().top)).toBe(true);
+  228 | 
+  229 |     await bar(page).locator('agtc-button[data-consent="denied"]').press('Enter');
+> 230 |     await expect(bar(page)).toHaveCount(0);
+      |                             ^ Error: expect(locator).toHaveCount(expected) failed
+  231 |   });
+  232 | });
+  233 | 
+```
