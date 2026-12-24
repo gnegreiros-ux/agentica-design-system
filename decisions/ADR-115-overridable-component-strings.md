@@ -1,7 +1,7 @@
 # ADR-115 — Built-in component text is overridable through attributes
 
 > **Date:** 2026-12-23
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** component
 > **Logical path:** decisions/ADR-115-overridable-component-strings.md
