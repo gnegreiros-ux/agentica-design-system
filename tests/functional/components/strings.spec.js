@@ -6,8 +6,8 @@ const markup = (fr) => {
   return `
     <form id="f">
       <agtc-input type="password" label="Secret" name="secret"
-        ${attr('show-password-label', 'Afficher le mot de passe')}
-        ${attr('hide-password-label', 'Masquer le mot de passe')}></agtc-input>
+        ${attr('show-password-label', 'Afficher le mot de passe') /* lang-audit-ignore: French test fixture */}
+        ${attr('hide-password-label', 'Masquer le mot de passe') /* lang-audit-ignore: French test fixture */}></agtc-input>
       <agtc-radio-group label="Plan" name="plan" required ${attr('required-message', 'Choisissez une option.')}>
         <agtc-radio value="monthly" label="Monthly"></agtc-radio>
       </agtc-radio-group>
@@ -40,7 +40,7 @@ const CASES = {
   },
   'attributes replace every string': {
     fr: true,
-    show: 'Afficher le mot de passe', hide: 'Masquer le mot de passe', required: 'Choisissez une option.',
+    show: 'Afficher le mot de passe', hide: 'Masquer le mot de passe', required: 'Choisissez une option.', // lang-audit-ignore: French test fixture
     close: 'Fermer', severity: 'Erreur :', confirm: 'Confirmer ?', newTab: '(nouvel onglet)',
     unavailable: 'Image non disponible',
   },
