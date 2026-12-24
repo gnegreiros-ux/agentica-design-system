@@ -1,5 +1,42 @@
 # @agentica-ds/tokens
 
+## 1.2.0
+
+### Minor Changes
+
+- 8ae09d6: Every color now comes from Radix Colors, unmodified, in light and dark (ADR-114). No semantic or component token is renamed
+  or removed; many values change:
+
+  - **Accent:** Radix Crimson (`brand.accent*`). **Secondary:** Radix Bronze (`brand.secondary*`).
+  - **Warning:** Radix Amber instead of Orange. For text, use `feedback.warning-text`, not `feedback.warning`.
+  - **Grays:** Radix Slate, in both themes. Dark surfaces are neutral, no longer tinted blue.
+  - **Info in dark mode:** blue, as in light mode, instead of the brand teal.
+  - **Danger and warning borders** now have their own dark value.
+  - **`text.disabled`** is lighter in light mode (3.78:1 on white). Use it only on disabled controls.
+
+  Primitives are not public API, but if you use them anyway: the `accent` and `secondary` scales and `neutral` 50, 500, 900 and
+  950 are gone, and `white.1` to `white.12` now go from the most transparent to the most opaque, like Radix `whiteA`.
+
+  `semantic.dark.json` now cites the Radix dark scales by name. They ship in the package as `tokens/primitives.dark.json`.
+
+  Check your visual tests.
+
+- 8ae09d6: The success color moves from Radix Green to Radix Grass, so that it no longer looks like the brand teal (ADR-112).
+  `semantic.color.feedback.success`, `success-subtle` and `success-border` keep their names and meaning; only their values
+  change, in light and dark. `success-border` now has its own dark value.
+
+  New token: `semantic.color.feedback.success-solid`, for filled icons and status dots. Do not use it for text.
+
+  Check your visual tests. In light mode, do not place success text on `background.subtle`: the contrast is 4.44:1.
+
+- 8ae09d6: Teal now uses the exact Radix Colors values, in light and dark (ADR-113). `action.primary` and `border.focus` move from
+  `#007a68` to `#008573` in light mode, and from `#34d3bb` to `#0bd8b6` in dark mode.
+
+  New token: `semantic.color.action.primary-text`, for links, secondary buttons and active tabs. **If you use
+  `action.primary` as a text color, switch to it**: in light mode, `action.primary` is 4.44:1 on the page background.
+
+  `agtc-link`: the underline gets thicker on hover. `agtc-feature-card`: no more hard-coded fallback colors.
+
 ## 1.1.3
 
 ### Patch Changes
