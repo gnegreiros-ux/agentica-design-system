@@ -15,13 +15,13 @@
 
 ```
 ❌ FORBIDDEN — primitive token in a fill or stroke
-   comp.fills = [{type:"SOLID", color:{r:0,g:0.478,b:0.408}}]
-   frame.fills = [hexRgb("#007A68")]
+   comp.fills = [{type:"SOLID", color:{r:0,g:0.522,b:0.451}}]
+   frame.fills = [hexRgb("#008573")]
    VARS["color/teal/500"]               ← primitive token
 
 ✅ REQUIRED — semantic token via vFill() with fallback
-   comp.fills = vFill("color/action/primary", "#007A68")
-   frame.fills = vFill("color/background/default", "#FFFFFF")
+   comp.fills = vFill("color/action/primary", "#008573")
+   frame.fills = vFill("color/background/surface", "#FFFFFF")
 ```
 
 ### Why
@@ -293,22 +293,24 @@ in the GitHub Projects history (ADR-069). Same fix applied to both: Button (4
 
 > Every color used in components AND in documentation pages must come from
 > this table. **Never a hex value outside this table.**
+> Light-mode values, exact Radix steps (ADR-112, ADR-113, ADR-114). The source of truth is
+> `tokens/semantic.json`: if the two disagree, the JSON file wins and this table is wrong.
 
 #### Action and brand colors
 
 | Semantic token | Hex fallback | Primitive → | Usage |
 |-----------------|-------------|------------|-------|
-| `color/action/primary` | `#007A68` | teal.11 | Main fill — button, link |
-| `color/action/primary-hover` | `#0d3d38` | teal.12 | Hover / pressed state |
-| `color/action/primary-subtle` | `#F0FAF8` | teal.2 | Description text on teal background (Header approach B) |
+| `color/action/primary` | `#008573` | teal.11 | Fill and outline — button, checked control, active indicator. Never text: 4.45:1 on the page (ADR-113) |
+| `color/action/primary-text` | `#0D3D38` | teal.12 | Teal text — link, secondary and ghost button, active tab |
+| `color/action/primary-hover` | `#0D3D38` | teal.12 | Hover / pressed state |
 
 #### Text
 
 | Semantic token | Hex fallback | Primitive → | Usage |
 |-----------------|-------------|------------|-------|
-| `color/text/primary` | `#202020` | gray.12 | Body text, headings |
-| `color/text/secondary` | `#646464` | gray.11 | Description, labels, helper text |
-| `color/text/disabled` | `#767676` | neutral.500 | Placeholder, Disabled text |
+| `color/text/primary` | `#1C2024` | slate.12 | Body text, headings |
+| `color/text/secondary` | `#60646C` | slate.11 | Description, labels, helper text |
+| `color/text/disabled` | `#80838D` | slate.10 | Disabled text only — a placeholder uses `color/text/secondary` |
 | `color/text/on-action` | `#FFFFFF` | neutral.0 | Text on an action/primary background |
 
 #### Backgrounds
@@ -316,24 +318,28 @@ in the GitHub Projects history (ADR-069). Same fix applied to both: Button (4
 | Semantic token | Hex fallback | Primitive → | Usage |
 |-----------------|-------------|------------|-------|
 | `color/background/surface` | `#FFFFFF` | neutral.0 | Field background (Input), cards, white sections |
-| `color/background/subtle` | `#f0f0f0` | gray.3 | Alternation, state cells, showcase background |
-| `color/background/page` | `#fcfcfc` | gray.1 | page-wrapper background |
-| `color/background/hover` | `#fafafa` | neutral.50 | Table row hover |
+| `color/background/surface-raised` | `#FFFFFF` | neutral.0 | Dropdown menu, popover, mobile nav panel |
+| `color/background/subtle` | `#F0F0F3` | slate.3 | Alternation, state cells, showcase background |
+| `color/background/page` | `#FCFCFD` | slate.1 | page-wrapper background |
+| `color/background/hover` | `#F9F9FB` | slate.2 | Table row hover |
 
 #### Feedback (DO / DON'T / error states)
 
 | Semantic token | Hex fallback | Primitive → | Usage |
 |-----------------|-------------|------------|-------|
-| `color/feedback/success` | `#18794e` | green.11 | DO badge, DO-column left border |
-| `color/feedback/danger` | `#ce2c31` | red.11 | DON'T badge, error message, Error border |
+| `color/feedback/success` | `#2A7E3B` | grass.11 | DO badge, DO-column left border |
+| `color/feedback/success-solid` | `#3E9B4F` | grass.10 | Solid mark — check in a disc, status dot. Never text |
+| `color/feedback/danger` | `#CE2C31` | red.11 | DON'T badge, error message, Error border |
 
 #### Borders
 
 | Semantic token | Hex fallback | Primitive → | Usage |
 |-----------------|-------------|------------|-------|
-| `color/border/default` | `#e8e8e8` | gray.4 | Card stroke, table, Default field |
-| `color/border/focus` | `#007A68` | teal.11 | 2px OUTSIDE focus ring — strokes |
-| `color/border/danger` | `#ce2c31` | red.11 | Error field border |
+| `color/border/default` | `#E8E8EC` | slate.4 | Card stroke, table |
+| `color/border/control` | `#8B8D98` | slate.9 | Form control at rest — input, checkbox, radio |
+| `color/border/strong` | `#D9D9E0` | slate.6 | Decorative marker, never a control outline |
+| `color/border/focus` | `#008573` | teal.11 | 2px OUTSIDE focus ring — strokes |
+| `color/border/danger` | `#CE2C31` | red.11 | Error field border |
 
 ---
 
@@ -341,20 +347,20 @@ in the GitHub Projects history (ADR-069). Same fix applied to both: Button (4
 
 ```javascript
 // ✅ CORRECT — semantic token + fallback (values from primitives.json)
-comp.fills  = vFill("color/action/primary",      "#007A68"); // teal.11
+comp.fills  = vFill("color/action/primary",      "#008573"); // teal.11
 frame.fills = vFill("color/background/surface",  "#FFFFFF"); // neutral.0
-text.fills  = vFill("color/text/secondary",      "#646464"); // gray.11
+text.fills  = vFill("color/text/secondary",      "#60646C"); // slate.11
 
 // Strokes via setBoundVariableForPaint
 comp.strokes = [figma.variables.setBoundVariableForPaint(
-  {type:"SOLID", color:hex("#006B5C")},
+  {type:"SOLID", color:hex("#008573")},
   "color",
   VARS["color/border/focus"]
 )];
 
 // ❌ FORBIDDEN
-comp.fills = [{type:"SOLID", color:{r:0,g:0.478,b:0.408}}]; // raw hex
-comp.fills = [{type:"SOLID", color:hexRgb("#007A68")}];      // raw hex
+comp.fills = [{type:"SOLID", color:{r:0,g:0.522,b:0.451}}]; // raw hex
+comp.fills = [{type:"SOLID", color:hexRgb("#008573")}];      // raw hex
 VARS["color/teal/500"]                                        // primitive token
 ```
 
@@ -374,7 +380,7 @@ t.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Regular")}; // 1. 
 t.fontSize = 14;                                 // 2. default size
 t.characters = "Label";                          // 3. content
 t.textStyleId = TX["typography/label"].id;       // 4. style (overrides font)
-t.fills = vFill("color/text/primary","#202020"); // 5. semantic token (gray.12)
+t.fills = vFill("color/text/primary","#1C2024"); // 5. semantic token (slate.12)
 ```
 
 ### Exception — gradientStops (binding not supported by the API)
@@ -386,8 +392,8 @@ t.fills = vFill("color/text/primary","#202020"); // 5. semantic token (gray.12)
   type: "GRADIENT_LINEAR",
   gradientTransform: [[1, 0, 0], [0, 1, 0.5]],
   gradientStops: [
-    {position: 0, color: {r:1,   g:1,    b:1,    a:0}},  // color/background/default transparent
-    {position: 1, color: {r:0,   g:0.478,b:0.408,a:0.14}}, // color/action/primary @ 14%
+    {position: 0, color: {r:1,   g:1,    b:1,    a:0}},  // color/background/surface transparent
+    {position: 1, color: {r:0,   g:0.522,b:0.451,a:0.14}}, // color/action/primary @ 14%
   ]
 }
 // ✅ The hex matches the semantic token's fallback — token referenced in a comment
@@ -487,7 +493,7 @@ Nodes created without explicit positioning all stack up at `x=0, y=0`.
 // All fills via vFill() — never hexRgb() directly (see section 0)
 const wrapper = figma.createFrame();
 wrapper.name = "page-wrapper";
-wrapper.fills = vFill("color/background/page", "#F4F4F5");
+wrapper.fills = vFill("color/background/page", "#FCFCFD");
 wrapper.layoutMode = "VERTICAL";
 wrapper.primaryAxisSizingMode = "AUTO";       // height = content
 wrapper.counterAxisSizingMode = "FIXED";
@@ -503,12 +509,12 @@ wrapper.clipsContent = false;
 
 | Section | Semantic token | Hex fallback | Main text ratio |
 |---------|-----------------|-------------|----------------------|
-| section-header | `color/background/default` | `#FFFFFF` | 16.4:1 ✅ |
-| section-showcase | `color/background/subtle` | `#F4F4F5` | 14.9:1 ✅ |
-| section-states | `color/background/default` | `#FFFFFF` | 16.4:1 ✅ |
-| section-tokens | `color/background/subtle` | `#F4F4F5` | 14.9:1 ✅ |
-| section-dos-donts | `color/background/default` | `#FFFFFF` | 16.4:1 ✅ |
-| section-links | `color/background/subtle` | `#F4F4F5` | 14.9:1 ✅ |
+| section-header | `color/background/surface` | `#FFFFFF` | 16.3:1 ✅ |
+| section-showcase | `color/background/subtle` | `#F0F0F3` | 14.4:1 ✅ |
+| section-states | `color/background/surface` | `#FFFFFF` | 16.3:1 ✅ |
+| section-tokens | `color/background/subtle` | `#F0F0F3` | 14.4:1 ✅ |
+| section-dos-donts | `color/background/surface` | `#FFFFFF` | 16.3:1 ✅ |
+| section-links | `color/background/subtle` | `#F0F0F3` | 14.4:1 ✅ |
 
 ```javascript
 // Helper — always vFill() for the section background
@@ -528,12 +534,12 @@ function mkSection(name, bgToken, bgFallback) {
 }
 
 // Standard calls
-const sHeader   = mkSection("section-header",    "color/background/default", "#FFFFFF");
-const sShowcase = mkSection("section-showcase",  "color/background/subtle",  "#F4F4F5");
-const sStates   = mkSection("section-states",    "color/background/default", "#FFFFFF");
-const sTokens   = mkSection("section-tokens",    "color/background/subtle",  "#F4F4F5");
-const sDos      = mkSection("section-dos-donts", "color/background/default", "#FFFFFF");
-const sLinks    = mkSection("section-links",     "color/background/subtle",  "#F4F4F5");
+const sHeader   = mkSection("section-header",    "color/background/surface", "#FFFFFF");
+const sShowcase = mkSection("section-showcase",  "color/background/subtle",  "#F0F0F3");
+const sStates   = mkSection("section-states",    "color/background/surface", "#FFFFFF");
+const sTokens   = mkSection("section-tokens",    "color/background/subtle",  "#F0F0F3");
+const sDos      = mkSection("section-dos-donts", "color/background/surface", "#FFFFFF");
+const sLinks    = mkSection("section-links",     "color/background/subtle",  "#F0F0F3");
 ```
 
 ### Wrapper positioning
@@ -553,18 +559,18 @@ wrapper.y = 0;
 The columns use a **white** background with a **colored left border** (4px) as the visual
 signal. This choice guarantees minimum contrast on secondary text (description), which was
 failing on a tinted background (4.48:1 < 4.5:1 required by WCAG AA). On a white background,
-every text passes ≥ 6.4:1.
+every text passes ≥ 5.0:1.
 
 ### Verified DO/DON'T palette
 
 | Role | Hex | Background | WCAG ratio |
 |------|-----|------|-----------|
-| DO — left border | `#1B6E1B` | — | — |
-| DO — badge text | `#1B6E1B` | `#FFFFFF` | **6.4:1** ✅ AA |
-| DON'T — left border | `#B91C1C` | — | — |
-| DON'T — badge text | `#B91C1C` | `#FFFFFF` | **6.5:1** ✅ AA |
-| Example text | `#1C2024` | `#FFFFFF` | **16.4:1** ✅ AAA |
-| Description text | `#4A5568` | `#FFFFFF` | **7.5:1** ✅ AA |
+| DO — left border | `#2A7E3B` | — | — |
+| DO — badge text | `#2A7E3B` | `#FFFFFF` | **5.0:1** ✅ AA |
+| DON'T — left border | `#CE2C31` | — | — |
+| DON'T — badge text | `#CE2C31` | `#FFFFFF` | **5.2:1** ✅ AA |
+| Example text | `#1C2024` | `#FFFFFF` | **16.3:1** ✅ AAA |
+| Description text | `#60646C` | `#FFFFFF` | **5.9:1** ✅ AA |
 
 ### Code pattern
 
@@ -590,15 +596,15 @@ function mkDosSection(doExample, dontExample) {
     col.paddingTop = 20; col.paddingBottom = 20;
     col.paddingLeft = 20; col.paddingRight = 20;
     col.cornerRadius = 8;
-    col.fills = vFill("color/background/default", "#FFFFFF"); // 16.4:1 ✅
+    col.fills = vFill("color/background/surface", "#FFFFFF"); // 16.3:1 ✅
 
     // Colored left border (4px) — semantic token depending on type
-    const borderToken = type === "do" ? "color/feedback/success" : "color/feedback/error";
-    const borderFallback = type === "do" ? "#1B6E1B" : "#B91C1C";
+    const borderToken = type === "do" ? "color/feedback/success" : "color/feedback/danger";
+    const borderFallback = type === "do" ? "#2A7E3B" : "#CE2C31";
     col.strokes = [figma.variables.setBoundVariableForPaint(
-      {type:"SOLID", color:{r:borderFallback==="#1B6E1B"?0.106:0.725,
-                            g:borderFallback==="#1B6E1B"?0.431:0.110,
-                            b:borderFallback==="#1B6E1B"?0.106:0.110}},
+      {type:"SOLID", color:{r:borderFallback==="#2A7E3B"?0.165:0.808,
+                            g:borderFallback==="#2A7E3B"?0.494:0.173,
+                            b:borderFallback==="#2A7E3B"?0.231:0.192}},
       "color", VARS[borderToken]
     )];
     col.strokeWeight = 4;
@@ -609,7 +615,7 @@ function mkDosSection(doExample, dontExample) {
     badge.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Semi Bold")};
     badge.fontSize = 12;
     badge.characters = type === "do" ? "✅  DO" : "❌  DON'T";
-    badge.fills = vFill(borderToken, borderFallback); // 6.4:1 on white ✅
+    badge.fills = vFill(borderToken, borderFallback); // 5.0:1 or more on white ✅
     col.appendChild(badge);
 
     // Example
@@ -617,7 +623,7 @@ function mkDosSection(doExample, dontExample) {
     example.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Regular")};
     example.fontSize = 14;
     example.characters = exampleText;
-    example.fills = vFill("color/text/primary", "#1C2024"); // 16.4:1 ✅
+    example.fills = vFill("color/text/primary", "#1C2024"); // 16.3:1 ✅
     example.textAutoResize = "HEIGHT";
     col.appendChild(example);
 
@@ -626,7 +632,7 @@ function mkDosSection(doExample, dontExample) {
     desc.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Regular")};
     desc.fontSize = 13;
     desc.characters = description;
-    desc.fills = vFill("color/text/secondary", "#4A5568"); // 7.5:1 ✅
+    desc.fills = vFill("color/text/secondary", "#60646C"); // 5.9:1 ✅
     desc.textAutoResize = "HEIGHT";
     col.appendChild(desc);
 
@@ -688,11 +694,11 @@ wrapper.appendChild(sectionDos);
 
 | Role | Text hex | Background hex | WCAG ratio |
 |------|-----------|----------|-----------|
-| Link text | `#006B5C` | `#FFFFFF` | **6.5:1** ✅ AA |
-| Link text | `#006B5C` | `#F4F4F5` | **5.9:1** ✅ AA |
-| Pill border | `#006B5C` 40% | — | (decorative) |
+| Link text | `#0D3D38` | `#FFFFFF` | **12.0:1** ✅ AAA |
+| Link text | `#0D3D38` | `#F0F0F3` | **10.6:1** ✅ AAA |
+| Pill border | `#008573` 40% | — | (decorative) |
 
-> `#007A6A` on a tinted pill background (#E0ECEC) = **4.35:1 — FAIL** — replaced by `#006B5C` on a transparent background.
+> `#007A6A` on a tinted pill background (#E0ECEC) = **4.35:1 — FAIL** — replaced by `color/action/primary-text` on a transparent background.
 
 ### Mandatory links
 
@@ -726,9 +732,9 @@ function mkLinksRow(links) {
     pill.paddingTop = 6; pill.paddingBottom = 6;
     pill.paddingLeft = 12; pill.paddingRight = 12;
     pill.cornerRadius = 100;
-    pill.fills = vFill("color/background/default", "#FFFFFF"); // 6.5:1 ✅ on white background
+    pill.fills = vFill("color/background/surface", "#FFFFFF"); // link text 12.0:1 ✅ on white
     pill.strokes = [figma.variables.setBoundVariableForPaint(
-      {type:"SOLID", color:{r:0, g:0.420, b:0.361}}, // #006B5C
+      {type:"SOLID", color:{r:0, g:0.522, b:0.451}}, // #008573
       "color", VARS["color/border/focus"]
     )];
     pill.strokeWeight = 1;
@@ -738,7 +744,7 @@ function mkLinksRow(links) {
     txt.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Medium")};
     txt.fontSize = 12;
     txt.characters = `↗  ${link.label}`;
-    txt.fills = vFill("color/border/focus", "#006B5C"); // 6.5:1 on white ✅
+    txt.fills = vFill("color/action/primary-text", "#0D3D38"); // 12.0:1 on white ✅
     txt.hyperlink = {type:"URL", value:link.url};
     pill.appendChild(txt);
     row.appendChild(pill);
@@ -763,7 +769,7 @@ const linksRow = mkLinksRow([
 
 ```
 ✅ White background on the pills (translucent tinted background = #007A6A on #E0ECEC = 4.35:1 — FAIL)
-✅ Text #006B5C — 6.5:1 on white, 5.9:1 on zinc ✅ (vs #007A6A which fails on a tinted pill)
+✅ Text #0D3D38 — 12.0:1 on white, 10.6:1 on subtle ✅ (vs #007A6A which fails on a tinted pill)
 ✅ Absolute URLs — never relative paths
 ✅ links-row only in section-links (bottom of page) — never also in section-header
 ❌ opacity on the whole pill — dilutes readability; put opacity on the pill frame, not the text
@@ -782,20 +788,20 @@ const linksRow = mkLinksRow([
 
 | Role | Text hex | Background hex | Ratio | WCAG |
 |------|-----------|----------|-------|------|
-| Heading (H1-H2) | `#1C2024` | `#FFFFFF` | 16.4:1 | ✅ AAA |
-| Heading (H1-H2) | `#1C2024` | `#F4F4F5` | 14.9:1 | ✅ AAA |
-| Body / label | `#1C2024` | `#FFFFFF` | 16.4:1 | ✅ AAA |
-| Secondary | `#4A5568` | `#FFFFFF` | 7.5:1 | ✅ AA |
-| Secondary | `#4A5568` | `#F4F4F5` | 6.9:1 | ✅ AA |
-| Teal link | `#006B5C` | `#FFFFFF` | 6.5:1 | ✅ AA |
-| Teal link | `#006B5C` | `#F4F4F5` | 5.9:1 | ✅ AA |
+| Heading (H1-H2) | `#1C2024` | `#FFFFFF` | 16.3:1 | ✅ AAA |
+| Heading (H1-H2) | `#1C2024` | `#F0F0F3` | 14.4:1 | ✅ AAA |
+| Body / label | `#1C2024` | `#FFFFFF` | 16.3:1 | ✅ AAA |
+| Secondary | `#60646C` | `#FFFFFF` | 5.9:1 | ✅ AA |
+| Secondary | `#60646C` | `#F0F0F3` | 5.2:1 | ✅ AA |
+| Teal link | `#0D3D38` | `#FFFFFF` | 12.0:1 | ✅ AAA |
+| Teal link | `#0D3D38` | `#F0F0F3` | 10.6:1 | ✅ AAA |
 
 ### DO / DON'T
 
 | Role | Text hex | Background hex | Ratio | WCAG |
 |------|-----------|----------|-------|------|
-| DO badge | `#1B6E1B` | `#FFFFFF` | 6.4:1 | ✅ AA |
-| DON'T badge | `#B91C1C` | `#FFFFFF` | 6.5:1 | ✅ AA |
+| DO badge | `#2A7E3B` | `#FFFFFF` | 5.0:1 | ✅ AA |
+| DON'T badge | `#CE2C31` | `#FFFFFF` | 5.2:1 | ✅ AA |
 | ~~DO badge (old)~~ | ~~`#228B22`~~ | ~~`#F0FCEF`~~ | ~~4.15:1~~ | ❌ FAIL |
 | ~~Description (old)~~ | ~~`#637180`~~ | ~~`#FFEFEF`~~ | ~~4.48:1~~ | ❌ FAIL |
 
@@ -834,7 +840,7 @@ overlay in the right half — **never underneath text**. All text stays on a whi
 function mkHeaderSection(title, description) {
   const section = figma.createFrame();
   section.name = "section-header";
-  section.fills = vFill("color/background/default", "#FFFFFF");
+  section.fills = vFill("color/background/surface", "#FFFFFF");
   section.layoutMode = "VERTICAL";
   section.counterAxisSizingMode = "FIXED";
   section.resize(1440, 40);
@@ -856,9 +862,9 @@ function mkHeaderSection(title, description) {
     type: "GRADIENT_LINEAR",
     gradientTransform: [[1,0,0],[0,1,0.5]], // left→right
     gradientStops: [
-      {position:0,   color:{r:1,  g:1,    b:1,    a:0   }}, // color/background/default transparent
-      {position:0.5, color:{r:0,  g:0.478,b:0.408,a:0.06}}, // color/action/primary 6%
-      {position:1,   color:{r:0,  g:0.478,b:0.408,a:0.14}}, // color/action/primary 14%
+      {position:0,   color:{r:1,  g:1,    b:1,    a:0   }}, // color/background/surface transparent
+      {position:0.5, color:{r:0,  g:0.522,b:0.451,a:0.06}}, // color/action/primary 6%
+      {position:1,   color:{r:0,  g:0.522,b:0.451,a:0.14}}, // color/action/primary 14%
     ]
   }];
   decoGrad.strokes = []; decoGrad.effects = [];
@@ -870,7 +876,7 @@ function mkHeaderSection(title, description) {
   const blob1 = figma.createEllipse();
   blob1.name = "_deco-blob-lg";
   blob1.resize(340, 340);
-  blob1.fills = vFill("color/action/primary", "#007A68");
+  blob1.fills = vFill("color/action/primary", "#008573");
   blob1.opacity = 0.07; // opacity on the node — section 0 exception
   blob1.layoutPositioning = "ABSOLUTE";
   blob1.x = 1160; blob1.y = -120;
@@ -880,7 +886,7 @@ function mkHeaderSection(title, description) {
   const blob2 = figma.createEllipse();
   blob2.name = "_deco-blob-sm";
   blob2.resize(180, 180);
-  blob2.fills = vFill("color/action/primary", "#007A68");
+  blob2.fills = vFill("color/action/primary", "#008573");
   blob2.opacity = 0.05;
   blob2.layoutPositioning = "ABSOLUTE";
   blob2.x = 1310; blob2.y = 100;
@@ -893,7 +899,7 @@ function mkHeaderSection(title, description) {
   titleNode.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Semi Bold")};
   titleNode.fontSize = 32;
   titleNode.characters = title;
-  titleNode.fills = vFill("color/text/primary", "#1C2024"); // 16.4:1 ✅
+  titleNode.fills = vFill("color/text/primary", "#1C2024"); // 16.3:1 ✅
   section.appendChild(titleNode);
 
   const descNode = figma.createText();
@@ -901,7 +907,7 @@ function mkHeaderSection(title, description) {
   descNode.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Regular")};
   descNode.fontSize = 16;
   descNode.characters = description;
-  descNode.fills = vFill("color/text/secondary", "#4A5568"); // 7.5:1 ✅
+  descNode.fills = vFill("color/text/secondary", "#60646C"); // 5.9:1 ✅
   descNode.textAutoResize = "HEIGHT";
   section.appendChild(descNode);
 
@@ -915,9 +921,9 @@ function mkHeaderSection(title, description) {
 
 | Text | Effective background | Ratio | WCAG |
 |-------|--------------|-------|------|
-| Title `#1C2024` | `#FFFFFF` | 16.4:1 | ✅ AAA |
-| Description `#4A5568` | `#FFFFFF` | 7.5:1 | ✅ AA |
-| Link `#006B5C` | `#FFFFFF` | 6.5:1 | ✅ AA |
+| Title `#1C2024` | `#FFFFFF` | 16.3:1 | ✅ AAA |
+| Description `#60646C` | `#FFFFFF` | 5.9:1 | ✅ AA |
+| Link `#0D3D38` | `#FFFFFF` | 12.0:1 | ✅ AAA |
 | Teal background 14% max | No text on top | — | decorative ✅ |
 
 ---
@@ -937,8 +943,8 @@ function mkHeaderSectionBold(title, description) {
     type: "GRADIENT_LINEAR",
     gradientTransform: [[1, 0, 0], [0, 1, 0]],
     gradientStops: [
-      {position:0, color:{r:0,  g:0.353,b:0.294,a:1}}, // color/action/primary-hover #005A4E
-      {position:1, color:{r:0,  g:0.478,b:0.408,a:1}}, // color/action/primary #007A68
+      {position:0, color:{r:0.051,g:0.239,b:0.220,a:1}}, // color/action/primary-hover #0D3D38
+      {position:1, color:{r:0,    g:0.522,b:0.451,a:1}}, // color/action/primary #008573
     ]
   }];
   section.layoutMode = "VERTICAL";
@@ -954,7 +960,7 @@ function mkHeaderSectionBold(title, description) {
   const blobW1 = figma.createEllipse();
   blobW1.name = "_deco-blob-white-lg";
   blobW1.resize(400, 400);
-  blobW1.fills = vFill("color/text/on-primary", "#FFFFFF"); // white
+  blobW1.fills = vFill("color/text/on-action", "#FFFFFF"); // white
   blobW1.opacity = 0.06;
   blobW1.layoutPositioning = "ABSOLUTE";
   blobW1.x = 1100; blobW1.y = -160;
@@ -963,28 +969,28 @@ function mkHeaderSectionBold(title, description) {
   const blobW2 = figma.createEllipse();
   blobW2.name = "_deco-blob-white-sm";
   blobW2.resize(200, 200);
-  blobW2.fills = vFill("color/text/on-primary", "#FFFFFF");
+  blobW2.fills = vFill("color/text/on-action", "#FFFFFF");
   blobW2.opacity = 0.04;
   blobW2.layoutPositioning = "ABSOLUTE";
   blobW2.x = 1280; blobW2.y = 80;
   section.appendChild(blobW2);
 
-  // White title — color/text/on-primary (5.27:1 min on #007A68 ✅)
+  // White title — color/text/on-action (4.56:1 min on #008573 ✅)
   const titleNode = figma.createText();
   titleNode.name = "component-title";
   titleNode.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Semi Bold")};
   titleNode.fontSize = 32;
   titleNode.characters = title;
-  titleNode.fills = vFill("color/text/on-primary", "#FFFFFF");
+  titleNode.fills = vFill("color/text/on-action", "#FFFFFF");
   section.appendChild(titleNode);
 
-  // Description — slightly tinted color for visual hierarchy (4.95:1 ✅)
+  // Description — white too: a tinted teal.3 falls to 4.10:1 on teal.11 (AA fail)
   const descNode = figma.createText();
   descNode.name = "description";
   descNode.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Regular")};
   descNode.fontSize = 16;
   descNode.characters = description;
-  descNode.fills = vFill("color/action/primary-subtle", "#F0FAF8");
+  descNode.fills = vFill("color/text/on-action", "#FFFFFF");
   descNode.textAutoResize = "HEIGHT";
   section.appendChild(descNode);
 
@@ -1012,12 +1018,12 @@ function mkLinksRowOnDark(links) {
     pill.paddingTop = 6; pill.paddingBottom = 6;
     pill.paddingLeft = 12; pill.paddingRight = 12;
     pill.cornerRadius = 100;
-    pill.fills = vFill("color/background/default", "#FFFFFF"); // white background — semantic token
+    pill.fills = vFill("color/background/surface", "#FFFFFF"); // white background — semantic token
     const txt = figma.createText();
     txt.fontName = {family:"Atkinson Hyperlegible", style: ahStyle("Medium")};
     txt.fontSize = 12;
     txt.characters = `↗  ${link.label}`;
-    txt.fills = vFill("color/border/focus", "#006B5C"); // 6.5:1 on white ✅
+    txt.fills = vFill("color/action/primary-text", "#0D3D38"); // 12.0:1 on white ✅
     txt.hyperlink = {type:"URL", value:link.url};
     pill.appendChild(txt);
     row.appendChild(pill);
@@ -1030,10 +1036,10 @@ function mkLinksRowOnDark(links) {
 
 | Text | Effective background | Ratio | WCAG |
 |-------|--------------|-------|------|
-| White title | `#005A4B` (dark) | 8.2:1 | ✅ AAA |
-| White title | `#007A68` (light) | 5.3:1 | ✅ AA |
-| Description `#F0FAF8` | `#007A68` | 5.0:1 | ✅ AA |
-| Teal link `#006B5C` | pill `#FFFFFF` | 6.5:1 | ✅ AA |
+| White title | `#0D3D38` (dark) | 12.0:1 | ✅ AAA |
+| White title | `#008573` (light) | 4.56:1 | ✅ AA |
+| Description `#FFFFFF` | `#008573` | 4.56:1 | ✅ AA |
+| Teal link `#0D3D38` | pill `#FFFFFF` | 12.0:1 | ✅ AAA |
 
 ---
 
@@ -1048,7 +1054,7 @@ function addDotGrid(section, cols, rows) {
       const dot = figma.createEllipse();
       dot.name = "_dot";
       dot.resize(dotSize, dotSize);
-      dot.fills = vFill("color/action/primary", "#007A68");
+      dot.fills = vFill("color/action/primary", "#008573");
       dot.opacity = 0.12; // opacity on the node — section 0 exception
       dot.layoutPositioning = "ABSOLUTE";
       dot.x = c * spacing; dot.y = r * spacing;
@@ -1057,7 +1063,7 @@ function addDotGrid(section, cols, rows) {
   }
 }
 // Call (20×8 = 160 dots over ~480×192px)
-const showcase = mkSection("section-showcase", "#F4F4F5");
+const showcase = mkSection("section-showcase", "#F0F0F3");
 showcase.clipsContent = true;
 addDotGrid(showcase, 20, 8);
 // Then add the ComponentSets into showcase (they render above)
@@ -1100,7 +1106,7 @@ figma.currentPage.backgrounds = [{type:"SOLID", color:BG_CANVAS}];
 
 ### Why `#535353`
 
-This neutral gray creates enough contrast against white and subtle frames (#FCFCFC, #F4F4F5)
+This neutral gray creates enough contrast against white and subtle frames (#FCFCFD, #F0F0F3)
 without "swallowing" dark components — it simulates the production environment (a neutral web page background).
 
 ### Exception
@@ -1154,7 +1160,7 @@ function mkT(chars, style, size, tok, fb) {
   const t = figma.createText();
   t.fontName = {family:"Atkinson Hyperlegible", style: ahStyle(style||"Regular")};
   t.fontSize = size||14; t.characters = String(chars);
-  t.fills = vFill(tok||"color/text/primary", fb||"#202020");
+  t.fills = vFill(tok||"color/text/primary", fb||"#1C2024");
   t.textAutoResize = "HEIGHT"; return t;
 }
 
@@ -1163,7 +1169,7 @@ function mkI(chars, style, size, tok, fb) {
   const t = figma.createText();
   t.fontName = {family:"Atkinson Hyperlegible", style: ahStyle(style||"Regular")};
   t.fontSize = size||14; t.characters = String(chars);
-  t.fills = vFill(tok||"color/text/primary", fb||"#202020");
+  t.fills = vFill(tok||"color/text/primary", fb||"#1C2024");
   t.textAutoResize = "WIDTH_AND_HEIGHT"; return t;
 }
 ```
@@ -1221,7 +1227,7 @@ compSets.forEach(cs => {
       wrap.appendChild(variant.createInstance());
       const lbl = mkI(
         variant.name.replace(/State=/,""), "Regular", 11,
-        "color/text/secondary", "#646464"
+        "color/text/secondary", "#60646C"
       );
       lbl.letterSpacing = {value:0.3, unit:"PIXELS"};
       wrap.appendChild(lbl);
@@ -1246,10 +1252,10 @@ instRow.layoutSizingHorizontal = "FILL"; // constrain to the section's width
 ```
 Frame "Main component"   x=1600, y=0
   VERTICAL auto-layout · padding 24px · gap 32px
-  background #FAFAFA · border #E8E8E8 1px · cornerRadius 8
+  background #F9F9FB · border #E8E8EC 1px · cornerRadius 8
   ├── section "button-/-primary"
-  │   ├── Title (Bold 12px, #202020)  "Button / Primary"
-  │   ├── Variants (Regular 10px, #646464)  "Default · Hover · Focus · Disabled · Loading"
+  │   ├── Title (Bold 12px, #1C2024)  "Button / Primary"
+  │   ├── Variants (Regular 10px, #60646C)  "Default · Hover · Focus · Disabled · Loading"
   │   └── ComponentSet  (FIXED sizing — keeps its native dimensions)
   ├── section "button-/-secondary"
   │   └── ...
@@ -1286,9 +1292,9 @@ async function mkMainComponent(sets) {
   frame.paddingTop = 24; frame.paddingBottom = 24;
   frame.paddingLeft = 24; frame.paddingRight = 24;
   frame.cornerRadius = 8;
-  frame.fills = vFill("color/background/hover", "#FAFAFA");
+  frame.fills = vFill("color/background/hover", "#F9F9FB");
   frame.strokes = [figma.variables.setBoundVariableForPaint(
-    {type:"SOLID", color:hex("#E8E8E8")},
+    {type:"SOLID", color:hex("#E8E8EC")},
     "color",
     VARS["color/border/default"]
   )];
@@ -1307,14 +1313,14 @@ async function mkMainComponent(sets) {
     const titleNode = figma.createText();
     titleNode.fontName = { family: "Atkinson Hyperlegible", style: ahStyle("Bold") };
     titleNode.fontSize = 12; titleNode.characters = label;
-    titleNode.fills = vFill("color/text/primary", "#202020");
+    titleNode.fills = vFill("color/text/primary", "#1C2024");
     titleNode.textAutoResize = "WIDTH_AND_HEIGHT";
     section.appendChild(titleNode);
 
     const varNode = figma.createText();
     varNode.fontName = { family: "Atkinson Hyperlegible", style: ahStyle("Regular") };
     varNode.fontSize = 10; varNode.characters = variants;
-    varNode.fills = vFill("color/text/secondary", "#646464");
+    varNode.fills = vFill("color/text/secondary", "#60646C");
     varNode.textAutoResize = "WIDTH_AND_HEIGHT";
     section.appendChild(varNode);
 
@@ -1693,7 +1699,7 @@ force it explicitly if needed (`effect.color = {r,g,b,a}` in addition to the bin
 ```javascript
 let ring = { type:'DROP_SHADOW', color:{r:0,g:0,b:0,a:1}, spread:6, /* ... */ };
 ring = figma.variables.setBoundVariableForEffect(ring, 'color', borderFocusVar);
-ring.color = { r:0, g:0.478, b:0.408, a:1 }; // force-sync if the render still shows the old color
+ring.color = { r:0, g:0.522, b:0.451, a:1 }; // force-sync if the render still shows the old color
 ```
 
 ### C. On-page display — measurable elegance, not just "it looks fine"
@@ -3644,7 +3650,7 @@ back as a genuine `INSTANCE` of the master.
 > — both superseded by this final, simpler rule.
 
 **Only the 3 top-level frames (`Main frame`, `Main-component frame`, `Spec frame`) carry a
-fill — `semantic/color/background/page` (`#FCFCFC`), each. Every section, `body`, `Spec
+fill — `semantic/color/background/page` (`#FCFCFD`), each. Every section, `body`, `Spec
 content (copy for display)` wrapper, and any other descendant frame inside carries `fills: []`
 (empty) and lets the top-level frame's fill show through.** `doc/frame-header` keeps its own
 `semantic/color/background/inverse` chrome — untouched, it's a distinct branded component, not
