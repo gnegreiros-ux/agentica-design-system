@@ -68,8 +68,8 @@
     "lastmod": "2026-12-23"
   },
   "components/input.html": {
-    "hash": "fa843cc4fedd63d8",
-    "lastmod": "2026-12-23"
+    "hash": "946e6ec3dffb1b72",
+    "lastmod": "2026-12-24"
   },
   "components/badge.html": {
     "hash": "61caa5164231a086",
@@ -80,12 +80,12 @@
     "lastmod": "2026-12-23"
   },
   "components/checkbox.html": {
-    "hash": "7086e13e8c231a3a",
-    "lastmod": "2026-12-23"
+    "hash": "8671be9047452f8b",
+    "lastmod": "2026-12-24"
   },
   "components/radio.html": {
-    "hash": "fa9f1c11a6fc2297",
-    "lastmod": "2026-12-23"
+    "hash": "f1bcaa0184a424dc",
+    "lastmod": "2026-12-24"
   },
   "components/toggle.html": {
     "hash": "d882d5d5e364714a",
@@ -132,8 +132,8 @@
     "lastmod": "2026-12-23"
   },
   "tokens/index.html": {
-    "hash": "c80b81acc56ebea3",
-    "lastmod": "2026-12-23"
+    "hash": "8d556c3f87f24fc7",
+    "lastmod": "2026-12-24"
   },
   "decisions/index.html": {
     "hash": "289513f26b92a387",
@@ -148,7 +148,7 @@
     "lastmod": "2026-12-22"
   },
   "changelog.html": {
-    "hash": "c2c7c50c3fe26a18",
+    "hash": "283938ded4b74f42",
     "lastmod": "2026-12-24"
   },
   "decisions/adr-001.html": {

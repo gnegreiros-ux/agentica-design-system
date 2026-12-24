@@ -149,6 +149,7 @@ const primitives       = readJson(path.join(TOKENS_DIR, 'primitives.json'));
 primitives.primitive['color-dark'] = readJson(path.join(TOKENS_DIR, 'primitives.dark.json')).primitive['color-dark'];
 const semanticData     = readJson(path.join(TOKENS_DIR, 'semantic.json'));
 const semanticDarkData = readJson(path.join(TOKENS_DIR, 'semantic.dark.json'));
+const componentData    = readJson(path.join(TOKENS_DIR, 'component.json'));
 
 function extractColorScales(prim) {
   const scales = {};
@@ -220,26 +221,28 @@ function resolveValue(val, data) {
   return node?.['$value'] ?? (typeof node === 'string' ? node : val);
 }
 
-// Flattens nested semantic tokens into 'category-subcategory-name' CSS keys
-function flattenTokens(obj, data, prefix = '') {
+// Flattens nested tokens into 'category-subcategory-name' CSS keys; `toValue` converts
+// each raw $value into what the CSS declaration holds.
+function flattenTokens(obj, toValue, prefix = '') {
   const result = {};
   for (const [key, node] of Object.entries(obj)) {
     if (key.startsWith('$') || key === '_readme') continue;
     const k = prefix ? `${prefix}-${key}` : key;
     if (node && typeof node === 'object' && ('$value' in node || 'value' in node)) {
-      result[k] = resolveValue(node.$value ?? node.value, data);
+      result[k] = toValue(node.$value ?? node.value);
     } else if (node && typeof node === 'object') {
-      Object.assign(result, flattenTokens(node, data, k));
+      Object.assign(result, flattenTokens(node, toValue, k));
     }
   }
   return result;
 }
 
 // SEM is now resolved dynamically from semantic.json + primitives.json
-const SEM = flattenTokens(semanticData.semantic, primitives);
+const toResolvedValue = val => resolveValue(val, primitives);
+const SEM = flattenTokens(semanticData.semantic, toResolvedValue);
 // SEM_DARK: semantic.dark.json (deltas vs. light) cites the Radix dark scales by name
 // (ADR-114); flattenTokens resolves them the same way.
-const SEM_DARK = flattenTokens(semanticDarkData.semantic, primitives);
+const SEM_DARK = flattenTokens(semanticDarkData.semantic, toResolvedValue);
 
 // Decorative glows need transparency, which the opaque Radix steps do not carry: this
 // derives an rgba() from a primitive step, so no color is written by hand (ADR-114).
@@ -249,173 +252,12 @@ function tint(ref, alpha) {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-const COMP = {
-  'button-primary-background':          'var(--agtc-semantic-color-action-primary)',
-  'button-primary-background-hover':    'var(--agtc-semantic-color-action-primary-hover)',
-  'button-primary-background-disabled': 'var(--agtc-semantic-color-action-primary-disabled)',
-  'button-primary-text':                'var(--agtc-semantic-color-text-on-action)',
-  'button-primary-padding-x':           'var(--agtc-semantic-space-control-padding-x)',
-  'button-primary-padding-y':           'var(--agtc-semantic-space-control-padding-y)',
-  'button-primary-radius':              'var(--agtc-semantic-radius-control)',
-  'button-critical-background':         'var(--agtc-semantic-color-feedback-danger)',
-  'button-critical-background-hover':   'var(--agtc-semantic-color-feedback-danger-subtle)',
-  'button-critical-text':               'var(--agtc-semantic-color-text-on-danger)',
-  'button-critical-border':             'var(--agtc-semantic-color-feedback-danger)',
-  'button-secondary-background':        'transparent',
-  'button-secondary-background-hover':  'var(--agtc-semantic-color-background-subtle)',
-  'button-secondary-text':              'var(--agtc-semantic-color-action-primary-text)',
-  'button-secondary-border':            'var(--agtc-semantic-color-action-primary)',
-  'button-ghost-background':            'transparent',
-  'button-ghost-background-hover':      'var(--agtc-semantic-color-background-subtle)',
-  'button-ghost-text':                  'var(--agtc-semantic-color-action-primary-text)',
-  'button-ghost-border':                'transparent',
-  'input-default-background':           'var(--agtc-semantic-color-background-surface)',
-  'input-default-border':               'var(--agtc-semantic-color-border-default)',
-  'input-default-border-focus':         'var(--agtc-semantic-color-border-focus)',
-  'input-default-border-error':         'var(--agtc-semantic-color-border-danger)',
-  'input-default-text':                 'var(--agtc-semantic-color-text-primary)',
-  'input-default-placeholder':          'var(--agtc-semantic-color-text-secondary)',
-  'input-default-radius':               'var(--agtc-semantic-radius-control)',
-  'input-default-padding-x':            'var(--agtc-semantic-space-control-padding-x)',
-  'input-default-padding-y':            'var(--agtc-semantic-space-control-padding-y)',
-  'card-default-background':            'var(--agtc-semantic-color-background-surface)',
-  'card-default-border':                'var(--agtc-semantic-color-border-default)',
-  'card-default-radius':                'var(--agtc-semantic-radius-card)',
-  'card-default-padding':               'var(--agtc-semantic-space-layout-component)',
-  'card-elevated-background':           'var(--agtc-semantic-color-background-surface)',
-  'card-elevated-border':               'transparent',
-  'card-elevated-shadow':               'var(--agtc-semantic-shadow-card)',
-  'card-flat-background':               'var(--agtc-semantic-color-background-subtle)',
-  'card-flat-border':                   'transparent',
-  'card-padding-none':                  '0px',
-  'card-padding-sm':                    'var(--agtc-semantic-space-component-padding-md)',
-  'card-padding-lg':                    'var(--agtc-semantic-space-component-padding-2xl)',
-  /* Typographie — contexte Produit SaaS (défaut) */
-  'card-typography-title-size':         'var(--agtc-semantic-typography-label-size)',
-  'card-typography-title-weight':       'var(--agtc-semantic-fontWeight-bold)',
-  'card-typography-body-size':          'var(--agtc-semantic-typography-label-size)',
-  'card-typography-body-weight':        'var(--agtc-semantic-typography-label-weight)',
-  'card-typography-meta-size':          'var(--agtc-semantic-typography-detail-size)',
-  /* Typographie — contexte Marketing (data-context="marketing") */
-  'card-typography-marketing-title-size':      'var(--agtc-semantic-typography-heading-5-size)',
-  'card-typography-marketing-title-weight':    'var(--agtc-semantic-fontWeight-bold)',
-  'card-typography-marketing-hero-title-size': 'var(--agtc-semantic-typography-heading-5-size)',
-  'card-typography-marketing-hero-title-weight':'var(--agtc-semantic-fontWeight-bold)',
-  'card-typography-marketing-body-size':       'var(--agtc-semantic-typography-body-size)',
-  'card-typography-marketing-meta-size':       'var(--agtc-semantic-typography-label-size)',
-  'badge-neutral-background':           'var(--agtc-semantic-color-background-subtle)',
-  'badge-neutral-text':                 'var(--agtc-semantic-color-text-secondary)',
-  'badge-neutral-border':               'var(--agtc-semantic-color-border-default)',
-  'badge-brand-background':             'var(--agtc-semantic-color-brand-primary-subtle)',
-  'badge-brand-text':                   'var(--agtc-semantic-color-brand-primary-text)',
-  'badge-brand-border':                 'transparent',
-  'badge-success-background':           'var(--agtc-semantic-color-feedback-success-subtle)',
-  'badge-success-text':                 'var(--agtc-semantic-color-feedback-success)',
-  'badge-success-border':               'var(--agtc-semantic-color-feedback-success-border)',
-  'badge-warning-background':           'var(--agtc-semantic-color-feedback-warning-subtle)',
-  'badge-warning-text':                 'var(--agtc-semantic-color-feedback-warning-text)',
-  'badge-warning-border':               'transparent',
-  'badge-danger-background':            'var(--agtc-semantic-color-feedback-danger-subtle)',
-  'badge-danger-text':                  'var(--agtc-semantic-color-feedback-danger)',
-  'badge-danger-border':                'transparent',
-  'badge-info-background':              'var(--agtc-semantic-color-feedback-info-subtle)',
-  'badge-info-text':                    'var(--agtc-semantic-color-feedback-info-text)',
-  'badge-info-border':                  'transparent',
-  'badge-md-radius':                    '9999px',
-  'badge-md-padding-x':                 'var(--agtc-semantic-space-component-padding-md)',
-  'badge-md-padding-y':                 'var(--agtc-semantic-space-component-padding-xs)',
-  'badge-md-font-size':                 'var(--agtc-semantic-typography-label-size)',
-  'badge-sm-radius':                    '9999px',
-  'badge-sm-padding-x':                 'var(--agtc-semantic-space-component-padding-sm)',
-  'badge-sm-padding-y':                 'var(--agtc-semantic-space-component-padding-2xs)',
-  'badge-sm-font-size':                 'var(--agtc-semantic-typography-detail-size)',
-  'table-default-header-background':    'var(--agtc-semantic-color-background-subtle)',
-  'table-default-header-text':          'var(--agtc-semantic-color-text-secondary)',
-  'table-default-cell-text':            'var(--agtc-semantic-color-text-primary)',
-  'table-default-border':               'var(--agtc-semantic-color-border-default)',
-  'table-default-row-hover':            'var(--agtc-semantic-color-background-hover)',
-  'table-default-stripe':               'var(--agtc-semantic-color-background-subtle)',
-  'table-default-caption-text':         'var(--agtc-semantic-color-text-secondary)',
-  'table-default-radius':               'var(--agtc-semantic-radius-card)',
-  'table-default-font-size':            'var(--agtc-semantic-typography-label-size)',
-  'table-padding-x':                    'var(--agtc-semantic-space-component-padding-md)',
-  'table-padding-y-compact':            'var(--agtc-semantic-space-component-padding-sm)',
-  'table-padding-y-comfortable':        'var(--agtc-semantic-space-component-padding-md)',
-  'code-block-default-background':            'var(--agtc-semantic-color-background-code)',
-  'code-block-default-text':                  'var(--agtc-semantic-color-text-on-code)',
-  'code-block-default-meta-text':             'var(--agtc-semantic-color-text-on-code-muted)',
-  'code-block-default-copy-background':       'var(--agtc-semantic-color-background-code-raised)',
-  'code-block-default-copy-background-hover': 'var(--agtc-semantic-color-background-code-raised-hover)',
-  'code-block-default-copy-text':             'var(--agtc-semantic-color-text-on-code-strong)',
-  'code-block-default-border-focus':          'var(--agtc-semantic-color-border-focus)',
-  'code-block-default-radius':                'var(--agtc-semantic-radius-card)',
-  'code-block-default-font-size':             'var(--agtc-semantic-typography-label-size)',
-  'code-block-default-padding-x':             'var(--agtc-semantic-space-component-padding-xl)',
-  'code-block-default-padding-y':             'var(--agtc-semantic-space-component-padding-lg)',
-  'banner-neutral-background':          'var(--agtc-semantic-color-background-subtle)',
-  'banner-neutral-accent':              'var(--agtc-semantic-color-text-secondary)',
-  'banner-brand-background':            'var(--agtc-semantic-color-brand-primary-subtle)',
-  'banner-brand-accent':                'var(--agtc-semantic-color-brand-primary)',
-  'banner-info-background':             'var(--agtc-semantic-color-feedback-info-subtle)',
-  'banner-info-accent':                 'var(--agtc-semantic-color-feedback-info)',
-  'banner-success-background':          'var(--agtc-semantic-color-feedback-success-subtle)',
-  'banner-success-accent':              'var(--agtc-semantic-color-feedback-success)',
-  'banner-warning-background':          'var(--agtc-semantic-color-feedback-warning-subtle)',
-  'banner-warning-accent':              'var(--agtc-semantic-color-feedback-warning)',
-  'banner-danger-background':           'var(--agtc-semantic-color-feedback-danger-subtle)',
-  'banner-danger-accent':               'var(--agtc-semantic-color-feedback-danger)',
-  'banner-heading-text':                'var(--agtc-semantic-color-text-primary)',
-  'banner-body-text':                   'var(--agtc-semantic-color-text-secondary)',
-  'banner-close-color':                 'var(--agtc-semantic-color-text-secondary)',
-  'banner-close-hover':                 'var(--agtc-semantic-color-text-primary)',
-  'banner-border-focus':                'var(--agtc-semantic-color-border-focus)',
-  'banner-radius':                      'var(--agtc-semantic-radius-card)',
-  'banner-padding-x':                   'var(--agtc-semantic-space-component-padding-xl)',
-  'banner-padding-y':                   'var(--agtc-semantic-space-component-padding-lg)',
-  'link-default-text':                  'var(--agtc-semantic-color-action-primary-text)',
-  'link-default-text-hover':            'var(--agtc-semantic-color-action-primary-hover)',
-  'link-default-border-focus':          'var(--agtc-semantic-color-border-focus)',
-  'segmented-default-track-background':  'var(--agtc-semantic-color-background-subtle)',
-  'segmented-default-text':              'var(--agtc-semantic-color-text-secondary)',
-  'segmented-default-text-hover':        'var(--agtc-semantic-color-text-primary)',
-  'segmented-default-selected-background':'var(--agtc-semantic-color-action-primary)',
-  'segmented-default-selected-text':     'var(--agtc-semantic-color-text-on-action)',
-  'segmented-default-border-focus':      'var(--agtc-semantic-color-border-focus)',
-  'segmented-default-radius':            'var(--agtc-semantic-radius-control)',
-  'tabs-default-tab-text':              'var(--agtc-semantic-color-text-secondary)',
-  'tabs-default-tab-text-hover':        'var(--agtc-semantic-color-text-primary)',
-  'tabs-default-tab-text-active':       'var(--agtc-semantic-color-action-primary-text)',
-  'tabs-default-indicator':             'var(--agtc-semantic-color-action-primary)',
-  'tabs-default-border':                'var(--agtc-semantic-color-border-default)',
-  'tabs-default-border-focus':          'var(--agtc-semantic-color-border-focus)',
-  'tabs-default-padding-x':            'var(--agtc-semantic-space-control-padding-x)',
-  'tabs-default-padding-y':            'var(--agtc-semantic-space-control-padding-y)',
-  'top-nav-tab-color':                  'var(--agtc-semantic-color-text-secondary)',
-  'top-nav-tab-color-hover':            'var(--agtc-semantic-color-text-primary)',
-  'top-nav-tab-background-hover':       'var(--agtc-semantic-color-background-subtle)',
-  'top-nav-tab-color-active':           'var(--agtc-semantic-color-action-primary-text)',
-  'top-nav-tab-indicator-color':        'var(--agtc-semantic-color-action-primary)',
-  'top-nav-tab-indicator-width':        '2px',
-  'top-nav-tab-padding-x':             '14px',
-  'top-nav-tab-font-size':             'var(--agtc-semantic-typography-label-size)',
-  'top-nav-tab-font-weight':           'var(--agtc-semantic-typography-label-weight)',
-  'top-nav-tab-font-weight-active':    'var(--agtc-semantic-fontWeight-bold)',
-  'top-nav-tab-focus-ring':            'var(--agtc-semantic-color-border-focus)',
-  'top-nav-cta-gap':                   '8px',
-  'top-nav-cta-background':            'var(--agtc-semantic-color-action-primary)',
-  'top-nav-cta-background-hover':      'var(--agtc-semantic-color-action-primary-hover)',
-  'top-nav-cta-color':                 'var(--agtc-semantic-color-text-on-action)',
-  'top-nav-cta-padding-x':             'var(--agtc-semantic-space-control-padding-x)',
-  'top-nav-cta-padding-y':             'var(--agtc-semantic-space-control-padding-y)',
-  'top-nav-cta-radius':                'var(--agtc-semantic-radius-control)',
-  'toggle-default-track-off':           'var(--agtc-semantic-color-control-track-off)',
-  'toggle-default-track-off-hover':     'var(--agtc-semantic-color-control-track-off-hover)',
-  'toggle-default-track-on':            'var(--agtc-semantic-color-action-primary)',
-  'toggle-default-track-on-hover':      'var(--agtc-semantic-color-action-primary-hover)',
-  'toggle-default-knob':                'var(--agtc-semantic-color-background-surface)',
-  'toggle-default-border-focus':        'var(--agtc-semantic-color-border-focus)',
-  'toggle-default-label':               'var(--agtc-semantic-color-text-primary)',
-};
+// COMP is generated from component.json, never copied by hand: a token missing here leaves
+// the published component without that style on the site, with no error. References stay
+// references — {semantic.color.border.control} → var(--agtc-semantic-color-border-control) —
+// because dark mode only redefines the semantic tokens.
+const toCssReference = val => String(val).replace(/\{([^}]+)\}/g, (_, ref) => `var(--agtc-${ref.split('.').join('-')})`);
+const COMP = flattenTokens(componentData, toCssReference);
 
 // ─── PIPELINES DATA ──────────────────────────────────────────────────────────
 const PIPELINES = [
@@ -5691,7 +5533,7 @@ npm install lucide
 function buildInput() {
   const tokenRows = [
     ['input-default-background',    'semantic.color.background.surface',  SEM['color-background-surface']],
-    ['input-default-border',        'semantic.color.border.default',       SEM['color-border-default']],
+    ['input-default-border',        'semantic.color.border.control',       SEM['color-border-control']],
     ['input-default-border-focus',  'semantic.color.border.focus',         SEM['color-border-focus']],
     ['input-default-border-error',  'semantic.color.border.danger',        SEM['color-border-danger']],
     ['input-default-text',          'semantic.color.text.primary',         SEM['color-text-primary']],
@@ -6286,7 +6128,7 @@ function buildFeatureCard() {
 function buildCheckbox() {
   const tokenRows = [
     ['checkbox-default-background',   'semantic.color.background.surface',   SEM['color-background-surface']],
-    ['checkbox-default-border',       'semantic.color.border.default',       SEM['color-border-default']],
+    ['checkbox-default-border',       'semantic.color.border.control',       SEM['color-border-control']],
     ['checkbox-default-border-hover', 'semantic.color.action.primary',       SEM['color-action-primary']],
     ['checkbox-default-border-focus', 'semantic.color.border.focus',         SEM['color-border-focus']],
     ['checkbox-default-fill',         'semantic.color.action.primary',       SEM['color-action-primary']],
@@ -6390,7 +6232,7 @@ function buildCheckbox() {
 function buildRadio() {
   const tokenRows = [
     ['radio-default-background',   'semantic.color.background.surface',   SEM['color-background-surface']],
-    ['radio-default-border',       'semantic.color.border.default',       SEM['color-border-default']],
+    ['radio-default-border',       'semantic.color.border.control',       SEM['color-border-control']],
     ['radio-default-border-hover', 'semantic.color.action.primary',       SEM['color-action-primary']],
     ['radio-default-border-focus', 'semantic.color.border.focus',         SEM['color-border-focus']],
     ['radio-default-fill',         'semantic.color.action.primary',       SEM['color-action-primary']],
@@ -8637,6 +8479,9 @@ function buildChangelog() {
           {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},
           {fr:'Le succès passe à Radix Grass, bien distinct du turquoise ; nouveau token <code>feedback.success-solid</code> pour les coches et pastilles pleines (ADR-112)',en:'Success moves to Radix Grass, clearly distinct from the teal; new token <code>feedback.success-solid</code> for filled marks and status dots (ADR-112)'},
           {fr:'Le turquoise reprend les paliers exacts de Radix ; nouveau token <code>action.primary-text</code> pour les liens, boutons secondaires et onglets actifs (ADR-113)',en:'Teal uses the exact Radix steps again; new token <code>action.primary-text</code> for links, secondary buttons and active tabs (ADR-113)'},
+        ]},
+        { fr:'Tokens de composant du site', en:'Component tokens on the site', items:[
+          {fr:'Le site reprend les 189 tokens de composant tels que les composants publiés les lisent ; 26 manquaient, dont ceux des cases à cocher et des boutons radio, affichés sans bordure ni fond',en:'The site takes all 189 component tokens as the published components read them; 26 were missing, including those of checkboxes and radio buttons, shown with no border or background'},
         ]},
         { fr:'Espacements de densité', en:'Density spacing', items:[
           {fr:'Les dix espacements <code>space.compact.*</code> et <code>space.comfortable.*</code> du paquet tokens ont leur valeur documentée ; ils étaient publiés sous forme de formules que les navigateurs ignorent, et valaient 0',en:'The ten <code>space.compact.*</code> and <code>space.comfortable.*</code> spacings of the tokens package have their documented value; they were published as formulas that browsers ignore, and resolved to 0'},
