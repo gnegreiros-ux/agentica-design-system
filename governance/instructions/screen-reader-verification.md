@@ -66,8 +66,12 @@ navigation and, after the fix, the error message being read. Other announcements
 checkbox, switch state, radio arrows, disabled fields) were not confirmed one by one.
 NVDA, JAWS and mobile screen readers were not tried.
 
-## Known gap
+## Component text
 
-Some component strings are hard-coded in English and are read as such on a French product:
-`agtc-input` (show/hide password), `agtc-radio-group` (required message), `agtc-banner`
-(close), `agtc-button` ("Confirm?").
+Every built-in string has an English default and an attribute that replaces it (ADR-115).
+On a test page in another language, set those attributes; otherwise the English default is
+read, which is expected.
+
+The confirmation request of a `critical` button (`role="status"`, guarded by
+`tests/functional/components/strings.spec.js`) was confirmed by ear on 2026-12-23 with
+VoiceOver and a French page. The other translated strings have not been listened to.

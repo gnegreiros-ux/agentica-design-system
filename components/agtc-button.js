@@ -25,7 +25,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 // Prerequisite: agtc-icon must be registered by the consumer.
 //
 // Critical rule: two clicks required (explicit confirmation).
-//   - 1st click → confirming state, agtc-confirm-request event
+//   - 1st click → confirming state, agtc-confirm-request event; announced in a
+//     role=status region and, with `label`, added to the accessible name
 //   - 2nd click → action confirmed, agtc-confirm + agtc-click events
 //   - blur, Escape or 3 s without an answer → automatic reset
 //   - a double-click, a burst of taps or a held Enter key counts as one
@@ -69,6 +70,8 @@ class AgtcButton extends LitElement {
     label:        { type: String },
     /** Accessible text used while `loading` is set (default `Loading…`). */
     loadingLabel: { type: String,  attribute: 'loading-label' },
+    /** Text shown while a `critical` button asks for confirmation (default `Confirm?`). */
+    confirmLabel: { type: String,  attribute: 'confirm-label' },
     _confirming:  { type: Boolean, state: true },
   };
 
@@ -83,6 +86,7 @@ class AgtcButton extends LitElement {
     this.type         = 'button';
     this.label        = undefined;
     this.loadingLabel = 'Loading…';
+    this.confirmLabel = 'Confirm?';
     this._confirming  = false;
     this._confirmTimer = null;
     this._lastCriticalClick = -Infinity;
@@ -365,10 +369,13 @@ class AgtcButton extends LitElement {
       this.iconOnly    ? 'icon-only'  : '',
     ].filter(Boolean).join(' ');
 
-    // For icon-only: aria-label switches to loadingLabel while loading.
-    // For the others: aria-label is not set (the button content is authoritative).
+    // With `label`, aria-label replaces the content: it has to follow the loading and
+    // confirming states, and contain the visible text (WCAG 2.5.3).
+    // Without it, aria-label is not set (the button content is authoritative).
     const ariaLabel = this.label
-      ? (busy ? this.loadingLabel : this.label)
+      ? (busy ? this.loadingLabel
+        : this._confirming ? `${this.confirmLabel} ${this.label}`
+        : this.label)
       : undefined;
 
     return html`
@@ -390,7 +397,7 @@ class AgtcButton extends LitElement {
             ${this.icon ? html`<agtc-icon name="${this.icon}" size="control"></agtc-icon>` : ''}
           </slot>
           <span class="label">
-            ${this._confirming ? 'Confirm?' : html`<slot></slot>`}
+            ${this._confirming ? this.confirmLabel : html`<slot></slot>`}
           </span>
           <slot name="suffix">
             ${this.iconSuffix ? html`<agtc-icon name="${this.iconSuffix}" size="control"></agtc-icon>` : ''}
@@ -399,6 +406,9 @@ class AgtcButton extends LitElement {
 
         ${busy && !this.label ? html`<span class="sr-only">${this.loadingLabel}</span>` : ''}
       </button>
+      <!-- A new name on a focused button is not reliably announced. The region is
+           always there so that screen readers watch it before it gets its text. -->
+      <span class="sr-only" role="status">${this._confirming ? this.confirmLabel : ''}</span>
     `;
   }
 }

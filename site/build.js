@@ -8640,6 +8640,10 @@ function buildChangelog() {
         ]},
         { fr:'Bouton critique', en:'Critical button', items:[
           {fr:'Un double-clic, une rafale de touchers ou la touche Entrée maintenue demandent la confirmation, mais ne confirment plus l\'action',en:'A double-click, a burst of taps or a held Enter key asks for confirmation but no longer confirms the action'},
+          {fr:'La demande de confirmation est annoncée aux lecteurs d\'écran et fait partie du nom d\'un bouton qui a l\'attribut <code>label</code>',en:'The confirmation request is announced to screen readers and is part of the name of a button that has <code>label</code>'},
+        ]},
+        { fr:'Textes des composants', en:'Component text', items:[
+          {fr:'Chaque texte écrit par un composant se remplace par un attribut, avec les mêmes valeurs par défaut en anglais : <code>agtc-input</code>, <code>agtc-radio-group</code>, <code>agtc-banner</code>, <code>agtc-button</code>, <code>agtc-link</code> et <code>agtc-image</code> (ADR-115)',en:'Every string a component writes itself can be replaced through an attribute, with the same English defaults: <code>agtc-input</code>, <code>agtc-radio-group</code>, <code>agtc-banner</code>, <code>agtc-button</code>, <code>agtc-link</code> and <code>agtc-image</code> (ADR-115)'},
         ]},
         { fr:'Formulaires', en:'Forms', items:[
           {fr:'Les champs <code>agtc-*</code> participent aux <code>&lt;form&gt;</code> natifs : envoi, réinitialisation, validation, <code>&lt;fieldset&gt;</code> désactivé ; <code>agtc-button type="submit"</code> envoie le formulaire ; <code>required</code> ajouté au groupe radio (ADR-111)',en:'The <code>agtc-*</code> form controls take part in native <code>&lt;form&gt;</code> elements: submission, reset, validation, disabled <code>&lt;fieldset&gt;</code>; <code>agtc-button type="submit"</code> submits the form; <code>required</code> added to the radio group (ADR-111)'},

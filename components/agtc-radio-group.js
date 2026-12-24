@@ -34,12 +34,15 @@ class AgtcRadioGroup extends LitElement {
     disabled: { type: Boolean, reflect: true },
     /** An option must be selected for the surrounding form to be valid. */
     required: { type: Boolean, reflect: true },
+    /** Validation message announced when a required group has no selection. */
+    requiredMessage: { type: String, attribute: 'required-message' },
   };
 
   constructor() {
     super();
     this.value = '';
     this.required = false;
+    this.requiredMessage = 'Please select one of these options.';
     this._formDisabled = false;
     // Absent in DOM emulations without ElementInternals: the control then works outside forms.
     this._internals = this.attachInternals?.();
@@ -84,7 +87,7 @@ class AgtcRadioGroup extends LitElement {
     this._internals.setFormValue(this.value || null, this.value || '');
     const first = this.querySelector('agtc-radio');
     if (this.required && !this.value && first) {
-      this._internals.setValidity({ valueMissing: true }, 'Please select one of these options.', first);
+      this._internals.setValidity({ valueMissing: true }, this.requiredMessage, first);
     } else {
       this._internals.setValidity({});
     }

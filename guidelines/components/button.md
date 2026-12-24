@@ -88,10 +88,20 @@ fall back to generic semantic tokens — this is expected, not a bug.
 ### Special rules — `critical` variant
 - **Explicit confirmation required** before execution
 - **Double-click prevention** enabled automatically: a double-click, a burst of taps or a held Enter key asks for confirmation but never confirms. The second activation counts after a 500 ms pause
+- **Announced**: the confirmation request is read from a `role="status"` region. With `label`, the accessible name also becomes `confirm-label` followed by `label`
 - **Audit log**: every click is recorded
 - **Explicit label**: describe the consequence, not just the action
   - ✅ "Permanently delete the folder"
   - ❌ "Delete"
+
+---
+
+## Translatable text (ADR-115)
+
+| Attribute | Default | Used for |
+|----------|---------|----------|
+| `loading-label` | `Loading…` | Text announced while `loading` |
+| `confirm-label` | `Confirm?` | Text shown when a `critical` button asks for confirmation |
 
 ---
 

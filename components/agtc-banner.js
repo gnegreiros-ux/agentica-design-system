@@ -67,6 +67,10 @@ class AgtcBanner extends LitElement {
     dismissible: { type: Boolean },
     /** Live region behaviour for dynamic use: `off`, `polite` (role `status`) or `assertive` (role `alert`). */
     live:        { type: String },
+    /** Accessible name of the close button (default `Close`). */
+    closeLabel:  { type: String, attribute: 'close-label' },
+    /** Severity read by screen readers before the message; replaces the variant's `Information: `, `Success: `, `Warning: ` or `Error: `. */
+    severityLabel: { type: String, attribute: 'severity-label' },
   };
 
   constructor() {
@@ -75,6 +79,7 @@ class AgtcBanner extends LitElement {
     this.noIcon      = false;
     this.dismissible = false;
     this.live        = 'off';
+    this.closeLabel  = 'Close';
   }
 
   static styles = css`
@@ -172,7 +177,7 @@ class AgtcBanner extends LitElement {
         class="banner ${variant}"
         role="${ifDefined(role)}"
       >
-        <span class="visually-hidden">${SEVERITY_PREFIX[variant] || ''}</span>
+        <span class="visually-hidden">${this.severityLabel ?? SEVERITY_PREFIX[variant] ?? ''}</span>
         ${!this.noIcon ? html`
           <span class="icon"><agtc-icon name="${iconName}" size="inline" decorative></agtc-icon></span>
         ` : ''}
@@ -182,7 +187,7 @@ class AgtcBanner extends LitElement {
           <div class="actions"><slot name="actions"></slot></div>
         </div>
         ${this.dismissible ? html`
-          <button class="close" type="button" aria-label="Close" @click="${this._dismiss}">
+          <button class="close" type="button" aria-label="${this.closeLabel}" @click="${this._dismiss}">
             <agtc-icon name="x" size="inline" decorative></agtc-icon>
           </button>
         ` : ''}

@@ -1,5 +1,25 @@
 # @agentica-ds/components
 
+## 1.3.0
+
+### Minor Changes
+
+- 3f6d92d: Every built-in string can now be translated (ADR-115). Defaults are unchanged.
+
+  | Component          | New attributes                               |
+  | ------------------ | -------------------------------------------- |
+  | `agtc-input`       | `show-password-label`, `hide-password-label` |
+  | `agtc-radio-group` | `required-message`                           |
+  | `agtc-banner`      | `close-label`, `severity-label`              |
+  | `agtc-button`      | `confirm-label`                              |
+  | `agtc-link`        | `new-tab-label`                              |
+  | `agtc-image`       | `unavailable-label`                          |
+
+### Patch Changes
+
+- f95fe05: `agtc-button`: the confirmation request of a `critical` button is now announced to screen
+  readers, and is part of the accessible name of a button that has `label`.
+
 ## 1.2.1
 
 ### Patch Changes

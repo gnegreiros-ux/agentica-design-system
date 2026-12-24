@@ -30,6 +30,7 @@ A textual **navigation** link, internal or external, inline or standalone. Forma
 | `href` | String | `#` | Destination (required) |
 | `external` | Boolean | `false` | Forces external treatment (auto-detected for http(s) from another origin) |
 | `underline` | String | `always` | `always` / `hover` / `none` |
+| `new-tab-label` | String | `(opens in a new tab)` | Text read after an external link (ADR-115). Never leave it empty (WCAG H83) |
 
 Text via the **slot**.
 

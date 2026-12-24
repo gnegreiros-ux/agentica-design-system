@@ -38,6 +38,8 @@ class AgtcLink extends LitElement {
     external:  { type: Boolean, reflect: true },
     /** `always` (default), `hover` or `none`. */
     underline: { type: String, reflect: true },
+    /** Text read by screen readers after an external link (default `(opens in a new tab)`). */
+    newTabLabel: { type: String, attribute: 'new-tab-label' },
   };
 
   constructor() {
@@ -45,6 +47,7 @@ class AgtcLink extends LitElement {
     this.href = '#';
     this.external = false;
     this.underline = 'always';
+    this.newTabLabel = '(opens in a new tab)';
   }
 
   // External if explicitly requested, or if http(s) to another origin.
@@ -111,7 +114,7 @@ class AgtcLink extends LitElement {
         href="${this.href}"
         target="${ifDefined(ext ? '_blank' : undefined)}"
         rel="${ifDefined(ext ? 'noopener noreferrer' : undefined)}"
-      ><slot></slot>${ext ? html`<span class="external-icon"><agtc-icon name="arrow-up-right" size="inline" decorative></agtc-icon></span><span class="visually-hidden"> (opens in a new tab)</span>` : ''}</a>
+      ><slot></slot>${ext ? html`<span class="external-icon"><agtc-icon name="arrow-up-right" size="inline" decorative></agtc-icon></span><span class="visually-hidden"> ${this.newTabLabel}</span>` : ''}</a>
     `;
   }
 }

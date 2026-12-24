@@ -223,6 +223,7 @@ jobs:
               - 'tests/functional/accessibility.spec.js'
               - 'tests/functional/governance-accessibility.spec.js'
               - 'tests/functional/components/forms.spec.js'
+              - 'tests/functional/components/strings.spec.js'
               - 'governance/rules/foundation.md'
               - 'scripts/audit-tokens.js'
               # Storybook registration guard (tests/governance/storybook-
@@ -263,7 +264,7 @@ jobs:
 
       - name: Run governance, governance-accessibility and form tests
         if: steps.changes.outputs.gate == 'true'
-        run: npx playwright test tests/governance tests/functional/accessibility.spec.js tests/functional/governance-accessibility.spec.js tests/functional/components/forms.spec.js --project=chromium --reporter=list
+        run: npx playwright test tests/governance tests/functional/accessibility.spec.js tests/functional/governance-accessibility.spec.js tests/functional/components/forms.spec.js tests/functional/components/strings.spec.js --project=chromium --reporter=list
 
       - name: Upload report
         if: always() && steps.changes.outputs.gate == 'true'
