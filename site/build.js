@@ -8638,6 +8638,9 @@ function buildChangelog() {
           {fr:'Le succès passe à Radix Grass, bien distinct du turquoise ; nouveau token <code>feedback.success-solid</code> pour les coches et pastilles pleines (ADR-112)',en:'Success moves to Radix Grass, clearly distinct from the teal; new token <code>feedback.success-solid</code> for filled marks and status dots (ADR-112)'},
           {fr:'Le turquoise reprend les paliers exacts de Radix ; nouveau token <code>action.primary-text</code> pour les liens, boutons secondaires et onglets actifs (ADR-113)',en:'Teal uses the exact Radix steps again; new token <code>action.primary-text</code> for links, secondary buttons and active tabs (ADR-113)'},
         ]},
+        { fr:'Espacements de densité', en:'Density spacing', items:[
+          {fr:'Les dix espacements <code>space.compact.*</code> et <code>space.comfortable.*</code> du paquet tokens ont leur valeur documentée ; ils étaient publiés sous forme de formules que les navigateurs ignorent, et valaient 0',en:'The ten <code>space.compact.*</code> and <code>space.comfortable.*</code> spacings of the tokens package have their documented value; they were published as formulas that browsers ignore, and resolved to 0'},
+        ]},
         { fr:'Bouton critique', en:'Critical button', items:[
           {fr:'Un double-clic, une rafale de touchers ou la touche Entrée maintenue demandent la confirmation, mais ne confirment plus l\'action',en:'A double-click, a burst of taps or a held Enter key asks for confirmation but no longer confirms the action'},
           {fr:'La demande de confirmation est annoncée aux lecteurs d\'écran et fait partie du nom d\'un bouton qui a l\'attribut <code>label</code>',en:'The confirmation request is announced to screen readers and is part of the name of a button that has <code>label</code>'},

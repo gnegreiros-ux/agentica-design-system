@@ -232,6 +232,10 @@ jobs:
               # the push-to-main run.
               - 'components/**'
               - '.storybook/preview.js'
+              # Token guards (tests/governance/tokens-*.spec.js): they check the
+              # token files and what style-dictionary generates from them.
+              - 'tokens/**'
+              - 'style-dictionary/**'
               # The gate's own definition: a change to this workflow must
               # prove it still runs.
               - '.github/workflows/playwright.yml'
