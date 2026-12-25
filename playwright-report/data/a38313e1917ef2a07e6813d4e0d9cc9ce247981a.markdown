@@ -1,0 +1,769 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/button.spec.js >> Button component — visual regressions >> page button — dark
+- Location: tests/visual/components/button.spec.js:10:5
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  132 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: button-page-dark.png
+
+Call log:
+  - Expect "toHaveScreenshot(button-page-dark.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 132 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 132 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica — Accueil" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - img "Agentica" [ref=e5]
+    - navigation "Navigation principale" [ref=e6]:
+      - link "Home" [ref=e7] [cursor=pointer]:
+        - /url: ../index.html
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+      - link "Architecture" [ref=e9] [cursor=pointer]:
+        - /url: ../architecture.html
+      - link "Quality" [ref=e10] [cursor=pointer]:
+        - /url: ../qualite.html
+      - link "AI" [ref=e11] [cursor=pointer]:
+        - /url: ../ia.html
+      - generic [ref=e12]:
+        - link "Documentation" [ref=e13] [cursor=pointer]:
+          - /url: ../documentation.html
+        - generic:
+          - generic:
+            - heading "Understand" [level=2]
+            - link "Introduction":
+              - /url: ../pourquoi.html
+            - link "Foundations":
+              - /url: ../foundations/index.html
+            - link "Human control":
+              - /url: ../ia.html
+            - link "Single source of truth":
+              - /url: ../architecture.html
+          - generic:
+            - heading "Reference" [level=2]
+            - link "Foundations":
+              - /url: ../foundations/index.html
+            - link "Components":
+              - /url: ../components/index.html
+            - link "Tokens":
+              - /url: ../tokens/index.html
+            - link "Decisions":
+              - /url: ../decisions/index.html
+            - link "Agents":
+              - /url: ../agents/index.html
+            - link "Pipelines":
+              - /url: ../pipelines/index.html
+            - link "Continuity":
+              - /url: ../continuite.html
+          - generic:
+            - heading "Explore" [level=2]
+            - link "Figma library":
+              - /url: ../resources.html
+            - link "Storybook":
+              - /url: https://agentica.design/storybook/
+            - link "GitHub":
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+            - link "Audit":
+              - /url: ../audit.html
+            - link "Changelog":
+              - /url: ../changelog.html
+      - link "Get started" [ref=e14] [cursor=pointer]:
+        - /url: ../get-started.html
+    - generic "Liens rapides" [ref=e15]:
+      - button "Basculer thème sombre / Switch to dark theme" [ref=e16] [cursor=pointer]:
+        - img [ref=e17]
+      - group "Language" [ref=e19]:
+        - button "FR" [ref=e20] [cursor=pointer]
+        - button "EN" [ref=e21] [cursor=pointer]
+      - link "Storybook — Catalogue interactif des composants" [ref=e22] [cursor=pointer]:
+        - /url: https://agentica.design/storybook/
+        - img [ref=e23]
+      - link "GitHub — Code source du projet" [ref=e25] [cursor=pointer]:
+        - /url: https://github.com/gnegreiros-ux/agentica-design-system
+        - img [ref=e26]
+      - link "Figma — Librairie Agentica sur Figma Community" [ref=e29] [cursor=pointer]:
+        - /url: https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system
+        - img [ref=e30]
+  - generic [ref=e36]:
+    - navigation "Secondary navigation / Navigation secondaire" [ref=e37]:
+      - generic [ref=e38]:
+        - generic [ref=e39]: Components
+        - link "Overview" [ref=e40] [cursor=pointer]:
+          - /url: ../components/index.html
+        - link "Button" [ref=e41] [cursor=pointer]:
+          - /url: ../components/button.html
+        - link "Icon" [ref=e42] [cursor=pointer]:
+          - /url: ../components/icon.html
+        - link "Input" [ref=e43] [cursor=pointer]:
+          - /url: ../components/input.html
+        - link "Badge" [ref=e44] [cursor=pointer]:
+          - /url: ../components/badge.html
+        - link "Image" [ref=e45] [cursor=pointer]:
+          - /url: ../components/image.html
+        - link "Card" [ref=e46] [cursor=pointer]:
+          - /url: ../components/card.html
+        - link "Checkbox" [ref=e47] [cursor=pointer]:
+          - /url: ../components/checkbox.html
+        - link "Radio" [ref=e48] [cursor=pointer]:
+          - /url: ../components/radio.html
+        - link "Toggle" [ref=e49] [cursor=pointer]:
+          - /url: ../components/toggle.html
+        - link "Table" [ref=e50] [cursor=pointer]:
+          - /url: ../components/table.html
+        - link "Code Block" [ref=e51] [cursor=pointer]:
+          - /url: ../components/code-block.html
+        - link "Banner" [ref=e52] [cursor=pointer]:
+          - /url: ../components/banner.html
+        - link "Link" [ref=e53] [cursor=pointer]:
+          - /url: ../components/link.html
+        - link "Segmented" [ref=e54] [cursor=pointer]:
+          - /url: ../components/segmented.html
+        - link "Tabs" [ref=e55] [cursor=pointer]:
+          - /url: ../components/tabs.html
+        - link "Feature Card" [ref=e56] [cursor=pointer]:
+          - /url: ../components/feature-card.html
+        - link "Top-nav" [ref=e57] [cursor=pointer]:
+          - /url: ../components/top-nav.html
+    - main [ref=e58]:
+      - heading "Button" [level=1] [ref=e59]
+      - paragraph [ref=e60]:
+        - generic [ref=e61]:
+          - text: Triggers a user action. Four variants, each with a precise hierarchy and use case. The
+          - code [ref=e62]: critical
+          - text: variant carries special behavioral rules for irreversible actions.
+      - heading "Variants" [level=2] [ref=e63]
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - generic [ref=e66]: Primary — main action, 1 maximum per section
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - button "Save changes" [ref=e69] [cursor=pointer]:
+                - generic [ref=e70]: Save changes
+              - status [ref=e71]
+            - generic:
+              - button "Save (disabled)" [disabled]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Save (disabled)
+              - status
+        - generic [ref=e72]:
+          - generic [ref=e73]: Secondary — alternative action
+          - generic [ref=e74]:
+            - generic [ref=e75]:
+              - button "Cancel" [ref=e76] [cursor=pointer]:
+                - generic [ref=e77]: Cancel
+              - status [ref=e78]
+            - generic:
+              - button "Cancel (disabled)" [disabled]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Cancel (disabled)
+              - status
+        - generic [ref=e79]:
+          - generic [ref=e80]: Ghost — tertiary action, low emphasis
+          - generic [ref=e81]:
+            - generic [ref=e82]:
+              - button "Learn more" [ref=e83] [cursor=pointer]:
+                - generic [ref=e84]: Learn more
+              - status [ref=e85]
+            - generic:
+              - button "Learn more (disabled)" [disabled]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: Learn more (disabled)
+              - status
+        - generic [ref=e86]:
+          - generic [ref=e87]: Critical — irreversible action (confirmation required)
+          - generic [ref=e89]:
+            - button "Delete permanently" [ref=e90] [cursor=pointer]:
+              - generic [ref=e91]: Delete permanently
+            - status [ref=e92]
+      - heading "Icons" [level=2] [ref=e93]
+      - paragraph [ref=e94]: "Hybrid approach: property (Figma, React, all frameworks) or slot (advanced composition). Slotted content always takes priority over the property."
+      - generic [ref=e95]:
+        - generic [ref=e96]:
+          - generic [ref=e97]: Leading icon (prefix)
+          - generic [ref=e98]:
+            - generic [ref=e99]:
+              - button "plus Add" [ref=e100] [cursor=pointer]:
+                - generic [ref=e101]:
+                  - img "plus" [ref=e104]
+                  - generic [ref=e105]: Add
+              - status [ref=e106]
+            - generic [ref=e107]:
+              - button "download Download" [ref=e108] [cursor=pointer]:
+                - generic [ref=e109]:
+                  - img "download" [ref=e112]
+                  - generic [ref=e115]: Download
+              - status [ref=e116]
+            - generic [ref=e117]:
+              - button "settings Settings" [ref=e118] [cursor=pointer]:
+                - generic [ref=e119]:
+                  - img "settings" [ref=e122]
+                  - generic [ref=e125]: Settings
+              - status [ref=e126]
+        - generic [ref=e127]:
+          - generic [ref=e128]: Trailing icon (suffix)
+          - generic [ref=e129]:
+            - generic [ref=e130]:
+              - button "Continue arrow-right" [ref=e131] [cursor=pointer]:
+                - generic [ref=e132]:
+                  - generic [ref=e133]: Continue
+                  - img "arrow-right" [ref=e136]
+              - status [ref=e138]
+            - generic [ref=e139]:
+              - button "Export external-link" [ref=e140] [cursor=pointer]:
+                - generic [ref=e141]:
+                  - generic [ref=e142]: Export
+                  - img "external-link" [ref=e145]
+              - status [ref=e149]
+        - generic [ref=e150]:
+          - generic [ref=e152]:
+            - text: Icon-only —
+            - code [ref=e153]: label
+            - text: required (WCAG 1.1.1)
+          - generic [ref=e154]:
+            - generic [ref=e155]:
+              - button "Add" [ref=e156] [cursor=pointer]:
+                - img "plus" [ref=e160]
+              - status [ref=e161]
+            - generic [ref=e162]:
+              - button "Edit" [ref=e163] [cursor=pointer]:
+                - img "pencil" [ref=e167]
+              - status [ref=e170]
+            - generic [ref=e171]:
+              - button "Settings" [ref=e172] [cursor=pointer]:
+                - img "settings" [ref=e176]
+              - status [ref=e179]
+            - generic [ref=e180]:
+              - button "Delete permanently" [ref=e181] [cursor=pointer]:
+                - img "trash-2" [ref=e185]
+              - status [ref=e188]
+      - generic [ref=e189]:
+        - code [ref=e190]: <!-- icon property — Figma Code Connect, React, and every framework --> <agtc-button icon="plus"> Add item</agtc-button> <agtc-button variant="secondary" icon-suffix="arrow-right"> Continue</agtc-button> <!-- Icon-only — label="" mandatory --> <agtc-button icon-only icon="x" label=" Close panel"></agtc-button> <!-- Slot — advanced composition, custom SVG --> <agtc-button> <agtc-icon slot="prefix" name="plus"></agtc-icon> Add item </agtc-button>
+        - generic [ref=e191]: html
+        - button "Copy code (html)" [ref=e192] [cursor=pointer]: Copy
+      - heading "Absolute rules" [level=2] [ref=e193]
+      - list [ref=e194]:
+        - listitem [ref=e195]:
+          - img [ref=e197]
+          - generic [ref=e200]:
+            - text: Maximum 1
+            - code [ref=e201]: primary
+            - text: button per section or form
+        - listitem [ref=e202]:
+          - img [ref=e204]
+          - text: Always an explicit label — never "OK" or "Confirm" alone
+        - listitem [ref=e207]:
+          - img [ref=e209]
+          - generic [ref=e212]:
+            - text: The
+            - code [ref=e213]: critical
+            - text: button MUST trigger a confirmation pattern
+        - listitem [ref=e214]:
+          - img [ref=e216]
+          - generic [ref=e219]:
+            - text: Always a visible
+            - code [ref=e220]: :focus-visible
+            - text: —
+            - code [ref=e221]: "outline: 2px solid var(--agtc-semantic-color-border-focus)"
+        - listitem [ref=e222]:
+          - img [ref=e224]
+          - generic [ref=e228]:
+            - text: Never two
+            - code [ref=e229]: primary
+            - text: buttons side by side
+        - listitem [ref=e230]:
+          - img [ref=e232]
+          - text: Never hardcoded colors or spacing
+        - listitem [ref=e236]:
+          - img [ref=e238]
+          - generic [ref=e242]:
+            - text: Never an invented variant outside
+            - code [ref=e243]: component.json
+      - heading "Component tokens" [level=2] [ref=e244]
+      - table [ref=e246]:
+        - rowgroup [ref=e251]:
+          - row "Token CSS Semantic reference Resolved value" [ref=e252]:
+            - columnheader "Token CSS" [ref=e253]
+            - columnheader "Semantic reference" [ref=e254]
+            - columnheader "Resolved value" [ref=e255]
+        - rowgroup [ref=e256]:
+          - 'row "--agtc-component-button-primary-background semantic.color.action.primary #008573" [ref=e257]':
+            - cell "--agtc-component-button-primary-background" [ref=e258]:
+              - code [ref=e259]: "--agtc-component-button-primary-background"
+            - cell "semantic.color.action.primary" [ref=e260]:
+              - code [ref=e261]: semantic.color.action.primary
+            - cell "#008573" [ref=e262]
+          - 'row "--agtc-component-button-primary-background-hover semantic.color.action.primary-hover #0d3d38" [ref=e263]':
+            - cell "--agtc-component-button-primary-background-hover" [ref=e264]:
+              - code [ref=e265]: "--agtc-component-button-primary-background-hover"
+            - cell "semantic.color.action.primary-hover" [ref=e266]:
+              - code [ref=e267]: semantic.color.action.primary-hover
+            - cell "#0d3d38" [ref=e268]
+          - 'row "--agtc-component-button-primary-background-disabled semantic.color.action.primary-disabled #d9d9e0" [ref=e269]':
+            - cell "--agtc-component-button-primary-background-disabled" [ref=e270]:
+              - code [ref=e271]: "--agtc-component-button-primary-background-disabled"
+            - cell "semantic.color.action.primary-disabled" [ref=e272]:
+              - code [ref=e273]: semantic.color.action.primary-disabled
+            - cell "#d9d9e0" [ref=e274]
+          - 'row "--agtc-component-button-primary-text semantic.color.text.on-action #ffffff" [ref=e275]':
+            - cell "--agtc-component-button-primary-text" [ref=e276]:
+              - code [ref=e277]: "--agtc-component-button-primary-text"
+            - cell "semantic.color.text.on-action" [ref=e278]:
+              - code [ref=e279]: semantic.color.text.on-action
+            - cell "#ffffff" [ref=e280]
+          - row "--agtc-component-button-primary-padding-x semantic.space.control.padding-x 16px" [ref=e281]:
+            - cell "--agtc-component-button-primary-padding-x" [ref=e282]:
+              - code [ref=e283]: "--agtc-component-button-primary-padding-x"
+            - cell "semantic.space.control.padding-x" [ref=e284]:
+              - code [ref=e285]: semantic.space.control.padding-x
+            - cell "16px" [ref=e286]
+          - row "--agtc-component-button-primary-padding-y semantic.space.control.padding-y 8px" [ref=e287]:
+            - cell "--agtc-component-button-primary-padding-y" [ref=e288]:
+              - code [ref=e289]: "--agtc-component-button-primary-padding-y"
+            - cell "semantic.space.control.padding-y" [ref=e290]:
+              - code [ref=e291]: semantic.space.control.padding-y
+            - cell "8px" [ref=e292]
+          - row "--agtc-component-button-primary-radius semantic.radius.control 6px" [ref=e293]:
+            - cell "--agtc-component-button-primary-radius" [ref=e294]:
+              - code [ref=e295]: "--agtc-component-button-primary-radius"
+            - cell "semantic.radius.control" [ref=e296]:
+              - code [ref=e297]: semantic.radius.control
+            - cell "6px" [ref=e298]
+          - 'row "--agtc-component-button-critical-background semantic.color.feedback.danger #ce2c31" [ref=e299]':
+            - cell "--agtc-component-button-critical-background" [ref=e300]:
+              - code [ref=e301]: "--agtc-component-button-critical-background"
+            - cell "semantic.color.feedback.danger" [ref=e302]:
+              - code [ref=e303]: semantic.color.feedback.danger
+            - cell "#ce2c31" [ref=e304]
+          - 'row "--agtc-component-button-secondary-text semantic.color.action.primary-text #0d3d38" [ref=e305]':
+            - cell "--agtc-component-button-secondary-text" [ref=e306]:
+              - code [ref=e307]: "--agtc-component-button-secondary-text"
+            - cell "semantic.color.action.primary-text" [ref=e308]:
+              - code [ref=e309]: semantic.color.action.primary-text
+            - cell "#0d3d38" [ref=e310]
+          - 'row "--agtc-component-button-secondary-border semantic.color.action.primary #008573" [ref=e311]':
+            - cell "--agtc-component-button-secondary-border" [ref=e312]:
+              - code [ref=e313]: "--agtc-component-button-secondary-border"
+            - cell "semantic.color.action.primary" [ref=e314]:
+              - code [ref=e315]: semantic.color.action.primary
+            - cell "#008573" [ref=e316]
+          - 'row "--agtc-component-button-ghost-text semantic.color.action.primary-text #0d3d38" [ref=e317]':
+            - cell "--agtc-component-button-ghost-text" [ref=e318]:
+              - code [ref=e319]: "--agtc-component-button-ghost-text"
+            - cell "semantic.color.action.primary-text" [ref=e320]:
+              - code [ref=e321]: semantic.color.action.primary-text
+            - cell "#0d3d38" [ref=e322]
+      - heading "Accessibility" [level=2] [ref=e323]
+      - list [ref=e324]:
+        - listitem [ref=e325]: Minimum contrast 4.5:1 on white background (WCAG AA)
+        - listitem [ref=e326]: Full keyboard navigation — Tab, Enter, Space
+        - listitem [ref=e327]:
+          - generic [ref=e328]:
+            - text: "Visible focus:"
+            - code [ref=e329]: "outline: 2px solid var(--agtc-semantic-color-border-focus); outline-offset: 2px"
+        - listitem [ref=e330]:
+          - generic [ref=e331]:
+            - text: "For icon-only buttons:"
+            - code [ref=e332]: aria-label
+            - text: required
+        - listitem [ref=e333]:
+          - generic [ref=e334]:
+            - code [ref=e335]: loading
+            - text: "state:"
+            - code [ref=e336]: aria-busy="true"
+            - text: + width preserved
+        - listitem [ref=e337]:
+          - generic [ref=e338]:
+            - code [ref=e339]: disabled
+            - text: "state:"
+            - code [ref=e340]: aria-disabled="true"
+            - text: or
+            - code [ref=e341]: disabled
+      - heading "Special rules — critical variant" [level=2] [ref=e342]
+      - paragraph [ref=e343]:
+        - text: Token
+        - code [ref=e344]: component.button.critical.$metadata.requires-confirmation
+        - text: =
+        - code [ref=e345]: "true"
+        - text: ". Before using this variant, verify:"
+      - list [ref=e346]:
+        - listitem [ref=e347]: The confirmation pattern exists in the UI (modal, popconfirm)
+        - listitem [ref=e348]: The label describes the action — e.g. "Delete folder permanently"
+        - listitem [ref=e349]: Contrast is ≥ 4.5:1 on white background
+        - listitem [ref=e350]: The agent escalates to a human if the irreversibility of the action is uncertain
+      - heading "Framework compatibility" [level=2] [ref=e351]
+      - table [ref=e353]:
+        - rowgroup [ref=e359]:
+          - row "Framework icon=\"...\" slot=\"prefix\" Figma Code Connect" [ref=e360]:
+            - columnheader "Framework" [ref=e361]
+            - columnheader "icon=\"...\"" [ref=e362]:
+              - code [ref=e363]: icon="..."
+            - columnheader "slot=\"prefix\"" [ref=e364]:
+              - code [ref=e365]: slot="prefix"
+            - columnheader "Figma Code Connect" [ref=e366]
+        - rowgroup [ref=e367]:
+          - row "HTML natif ✅ ✅ —" [ref=e368]:
+            - cell "HTML natif" [ref=e369]:
+              - generic [ref=e370]:
+                - img [ref=e371]
+                - text: HTML natif
+            - cell "✅" [ref=e374]
+            - cell "✅" [ref=e375]
+            - cell "—" [ref=e376]
+          - row "React React 19 ✅ ✅ ✅" [ref=e377]:
+            - cell "React React 19" [ref=e378]:
+              - generic [ref=e379]:
+                - img "React" [ref=e380]
+                - text: React 19
+            - cell "✅" [ref=e381]
+            - cell "✅" [ref=e382]
+            - cell "✅" [ref=e383]
+          - row "React React 18 ✅ ⚠️ via ref ✅" [ref=e384]:
+            - cell "React React 18" [ref=e385]:
+              - generic [ref=e386]:
+                - img "React" [ref=e387]
+                - text: React 18
+            - cell "✅" [ref=e388]
+            - cell "⚠️ via ref" [ref=e389]
+            - cell "✅" [ref=e390]
+          - row "Angular Angular ✅ ✅ ✅" [ref=e391]:
+            - cell "Angular Angular" [ref=e392]:
+              - generic [ref=e393]:
+                - img "Angular" [ref=e394]
+                - text: Angular
+            - cell "✅" [ref=e395]
+            - cell "✅" [ref=e396]
+            - cell "✅" [ref=e397]
+          - row "Vue Vue 3 ✅ ✅ ✅" [ref=e398]:
+            - cell "Vue Vue 3" [ref=e399]:
+              - generic [ref=e400]:
+                - img "Vue" [ref=e401]
+                - text: Vue 3
+            - cell "✅" [ref=e402]
+            - cell "✅" [ref=e403]
+            - cell "✅" [ref=e404]
+          - row "Svelte Svelte ✅ ✅ ✅" [ref=e405]:
+            - cell "Svelte Svelte" [ref=e406]:
+              - generic [ref=e407]:
+                - img "Svelte" [ref=e408]
+                - text: Svelte
+            - cell "✅" [ref=e409]
+            - cell "✅" [ref=e410]
+            - cell "✅" [ref=e411]
+      - heading "Implementation — Lit Web Component" [level=2] [ref=e412]
+      - generic [ref=e413]:
+        - code [ref=e414]: "import { LitElement, html, css } from 'lit'; import { ifDefined } from 'lit/directives/if-defined.js'; // agtc-icon must be registered by the consumer for the icon/icon-suffix properties // import './agtc-icon.js'; class AgtcButton extends LitElement { static properties = { variant: { type: String, reflect: true }, // 'primary'|'secondary'|'ghost'|'critical' disabled: { type: Boolean, reflect: true }, loading: { type: Boolean, reflect: true }, iconOnly: { type: Boolean, reflect: true, attribute: 'icon-only' }, icon: { type: String }, // Lucide icon name (prefix) iconSuffix: { type: String, attribute: 'icon-suffix' }, // icon name (suffix) label: { type: String }, // aria-label — mandatory for icon-only loadingLabel: { type: String, attribute: 'loading-label' }, }; render() { const busy = this.loading; return html` <button class=\"${[this.variant, busy ? 'loading' : '', this.iconOnly ? 'icon-only' : ''].filter(Boolean).join(' ')}\" ?disabled=\"${this.disabled || busy}\" aria-busy=\"${busy}\" aria-label=\"${ifDefined(this.label ? (busy ? this.loadingLabel : this.label) : undefined)}\" > <span class=\"spinner\" aria-hidden=\"true\"></span> <span class=\"content\"> <slot name=\"prefix\"> ${this.icon ? html`<agtc-icon name=\"${this.icon}\" size=\"control\"></agtc-icon>` : ''} </slot> <slot></slot> <slot name=\"suffix\"> ${this.iconSuffix ? html`<agtc-icon name=\"${this.iconSuffix}\" size=\"control\"></agtc-icon>` : ''} </slot> </span> </button> `; } } customElements.define('agtc-button', AgtcButton);"
+        - generic [ref=e415]: javascript
+        - button "Copy code (javascript)" [ref=e416] [cursor=pointer]: Copy
+      - heading "DOs and DON'Ts" [level=2] [ref=e417]
+      - generic [ref=e418]:
+        - generic [ref=e419]:
+          - heading "Do" [level=3] [ref=e420]:
+            - img [ref=e421]
+            - text: Do
+          - list [ref=e424]:
+            - listitem [ref=e425]:
+              - generic [ref=e426]:
+                - text: Explicit label describing the action (
+                - emphasis [ref=e427]: "\"Delete folder permanently\""
+                - text: )
+            - listitem [ref=e428]:
+              - generic [ref=e429]:
+                - text: Maximum 1
+                - code [ref=e430]: primary
+                - text: button per section or form
+            - listitem [ref=e431]:
+              - generic [ref=e432]:
+                - text: Always a visible
+                - code [ref=e433]: :focus-visible
+                - text: for keyboard navigation
+            - listitem [ref=e434]:
+              - generic [ref=e435]:
+                - code [ref=e436]: loading
+                - text: state with
+                - code [ref=e437]: aria-busy="true"
+                - text: for async actions
+            - listitem [ref=e438]:
+              - generic [ref=e439]:
+                - text: Mandatory confirmation pattern before each
+                - code [ref=e440]: critical
+                - text: action
+        - generic [ref=e441]:
+          - heading "Don't" [level=3] [ref=e442]:
+            - img [ref=e443]
+            - text: Don't
+          - list [ref=e447]:
+            - listitem [ref=e448]:
+              - generic [ref=e449]:
+                - text: "Vague label:"
+                - emphasis [ref=e450]: "\"OK\""
+                - text: ","
+                - emphasis [ref=e451]: "\"Confirm\""
+                - text: ","
+                - emphasis [ref=e452]: "\"Submit\""
+                - text: alone
+            - listitem [ref=e453]:
+              - generic [ref=e454]:
+                - text: Two
+                - code [ref=e455]: primary
+                - text: buttons side by side in the same form
+            - listitem [ref=e456]:
+              - generic [ref=e457]:
+                - text: Hardcoded colors or spacing (
+                - code [ref=e458]: style="background:red"
+                - text: )
+            - listitem [ref=e459]:
+              - generic [ref=e460]:
+                - text: Invented variants outside
+                - code [ref=e461]: tokens/component.json
+            - listitem [ref=e462]:
+              - generic [ref=e463]:
+                - code [ref=e464]: critical
+                - text: button without a confirmation pattern
+      - heading "Anti-patterns" [level=2] [ref=e465]
+      - table [ref=e467]:
+        - rowgroup [ref=e468]:
+          - row "Bad Why" [ref=e469]:
+            - columnheader "Bad" [ref=e470]
+            - columnheader "Why" [ref=e471]
+        - rowgroup [ref=e472]:
+          - row "<button style=\"background:red\">Supprimer</button> Hardcoded value, unrecognized variant, no token" [ref=e473]:
+            - cell "<button style=\"background:red\">Supprimer</button>" [ref=e474]:
+              - code [ref=e475]: <button style="background:red">Supprimer</button>
+            - cell "Hardcoded value, unrecognized variant, no token" [ref=e476]
+          - row "<agtc-button variant=\"critical\">OK</agtc-button> Non-explicit label for a critical action" [ref=e477]:
+            - cell "<agtc-button variant=\"critical\">OK</agtc-button>" [ref=e478]:
+              - code [ref=e479]: <agtc-button variant="critical">OK</agtc-button>
+            - cell "Non-explicit label for a critical action" [ref=e480]
+          - row "Two variant=\"primary\" in the same form Broken hierarchy — loss of UX clarity" [ref=e481]:
+            - cell "Two variant=\"primary\" in the same form" [ref=e482]:
+              - generic [ref=e483]:
+                - text: Two
+                - code [ref=e484]: variant="primary"
+                - text: in the same form
+            - cell "Broken hierarchy — loss of UX clarity" [ref=e485]
+          - row "<agtc-button variant=\"danger\"> Non-existent variant — escalate, ask for the correct variant" [ref=e486]:
+            - cell "<agtc-button variant=\"danger\">" [ref=e487]:
+              - code [ref=e488]: <agtc-button variant="danger">
+            - cell "Non-existent variant — escalate, ask for the correct variant" [ref=e489]
+      - heading "UX Patterns Reference" [level=2] [ref=e490]
+      - blockquote [ref=e491]:
+        - paragraph [ref=e492]:
+          - text: Patterns approved via the
+          - code [ref=e493]: ux-pattern-review
+          - text: "workflow (ADR-036). Decision:"
+          - strong [ref=e494]: all approved
+          - text: .
+      - table [ref=e496]:
+        - rowgroup [ref=e497]:
+          - row "Pattern Source Applied Justification" [ref=e498]:
+            - columnheader "Pattern" [ref=e499]
+            - columnheader "Source" [ref=e500]
+            - columnheader "Applied" [ref=e501]
+            - columnheader "Justification" [ref=e502]
+        - rowgroup [ref=e503]:
+          - row "A single clear primary action per context IxDF — clear primary action ✅ Readable action hierarchy" [ref=e504]:
+            - cell "A single clear primary action per context" [ref=e505]
+            - cell "IxDF — clear primary action" [ref=e506]:
+              - link "IxDF — clear primary action" [ref=e507] [cursor=pointer]:
+                - /url: https://ixdf.org/literature/topics/ui-design-patterns
+            - cell "✅" [ref=e508]
+            - cell "Readable action hierarchy" [ref=e509]
+          - row "Explicit confirmation for destructive action (critical) NN/g — error prevention ✅ requires-confirmation" [ref=e510]:
+            - cell "Explicit confirmation for destructive action (critical)" [ref=e511]:
+              - text: Explicit confirmation for destructive action (
+              - code [ref=e512]: critical
+              - text: )
+            - cell "NN/g — error prevention" [ref=e513]:
+              - link "NN/g — error prevention" [ref=e514] [cursor=pointer]:
+                - /url: https://www.nngroup.com/articles/design-pattern-guidelines/
+            - cell "✅" [ref=e515]
+            - cell "requires-confirmation" [ref=e516]:
+              - code [ref=e517]: requires-confirmation
+          - row "Width preserved during loading Smashing ✅ No layout jump" [ref=e518]:
+            - cell "Width preserved during loading" [ref=e519]:
+              - text: Width preserved during
+              - code [ref=e520]: loading
+            - cell "Smashing" [ref=e521]:
+              - link "Smashing" [ref=e522] [cursor=pointer]:
+                - /url: https://www.smashingmagazine.com/category/design-patterns/
+            - cell "✅" [ref=e523]
+            - cell "No layout jump" [ref=e524]
+          - row "Never disable without indicating why (prefer a motivated disabled over hiding the action) Smashing — hidden vs disabled ✅ A silent disabled is an accessibility anti-pattern — provide help text/tooltip explaining the block" [ref=e525]:
+            - cell "Never disable without indicating why (prefer a motivated disabled over hiding the action)" [ref=e526]:
+              - strong [ref=e527]: Never disable without indicating why
+              - text: (prefer a motivated
+              - code [ref=e528]: disabled
+              - text: over hiding the action)
+            - cell "Smashing — hidden vs disabled" [ref=e529]:
+              - link "Smashing — hidden vs disabled" [ref=e530] [cursor=pointer]:
+                - /url: https://www.smashingmagazine.com/category/design-patterns/
+            - cell "✅" [ref=e531]
+            - cell "A silent disabled is an accessibility anti-pattern — provide help text/tooltip explaining the block" [ref=e532]:
+              - text: A silent
+              - code [ref=e533]: disabled
+              - text: is an accessibility anti-pattern — provide help text/tooltip explaining the block
+          - row "Label describing the consequence, not \"OK\" NN/g ✅ Explicit label" [ref=e534]:
+            - cell "Label describing the consequence, not \"OK\"" [ref=e535]
+            - cell "NN/g" [ref=e536]:
+              - link "NN/g" [ref=e537] [cursor=pointer]:
+                - /url: https://www.nngroup.com/articles/design-pattern-guidelines/
+            - cell "✅" [ref=e538]
+            - cell "Explicit label" [ref=e539]
+      - generic [ref=e540]:
+        - img [ref=e542]
+        - generic [ref=e545]:
+          - strong [ref=e546]: Contribute to this project
+          - paragraph [ref=e547]: This system welcomes contributions — tokens, components, architectural decisions, accessibility fixes, or documentation. Every improvement counts.
+        - link "View on GitHub" [ref=e548] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - generic [ref=e549]: View on GitHub
+    - navigation "Table of contents / Table des matières" [ref=e550]:
+      - generic [ref=e551]: On this page
+      - link "Variants" [ref=e552] [cursor=pointer]:
+        - /url: "#variantes"
+      - link "Icons" [ref=e553] [cursor=pointer]:
+        - /url: "#icones"
+      - link "Absolute rules" [ref=e554] [cursor=pointer]:
+        - /url: "#regles-absolues"
+      - link "Component tokens" [ref=e555] [cursor=pointer]:
+        - /url: "#tokens-de-composant"
+      - link "Accessibility" [ref=e556] [cursor=pointer]:
+        - /url: "#accessibilite"
+      - link "Special rules — critical variant" [ref=e557] [cursor=pointer]:
+        - /url: "#regles-speciales-variante-critical"
+      - link "Framework compatibility" [ref=e558] [cursor=pointer]:
+        - /url: "#compatibilite-frameworks"
+      - link "Implementation — Lit Web Component" [ref=e559] [cursor=pointer]:
+        - /url: "#implementation-lit-web-component"
+      - link "DOs and DON'Ts" [ref=e560] [cursor=pointer]:
+        - /url: "#dos-et-don-ts"
+      - link "Anti-patterns" [ref=e561] [cursor=pointer]:
+        - /url: "#anti-patterns"
+      - link "UX Patterns Reference" [ref=e562] [cursor=pointer]:
+        - /url: "#ux-patterns-reference"
+  - contentinfo [ref=e563]:
+    - generic [ref=e564]:
+      - generic [ref=e565]:
+        - link "Agentica — Accueil" [ref=e566] [cursor=pointer]:
+          - /url: ../index.html
+          - img "Agentica" [ref=e567]
+        - link "Guilherme Negreiros" [ref=e568] [cursor=pointer]:
+          - /url: https://www.linkedin.com/in/gnegreiros/
+          - img [ref=e569]
+          - text: Guilherme Negreiros
+        - link "Contact" [ref=e573] [cursor=pointer]:
+          - /url: mailto:guilherme@gnegreiros.com
+          - img [ref=e574]
+          - text: Contact
+      - generic [ref=e577]:
+        - generic [ref=e578]: Navigation
+        - link "Home" [ref=e579] [cursor=pointer]:
+          - /url: ../index.html
+        - link "Why" [ref=e580] [cursor=pointer]:
+          - /url: ../pourquoi.html
+        - link "Architecture" [ref=e581] [cursor=pointer]:
+          - /url: ../architecture.html
+        - link "Quality" [ref=e582] [cursor=pointer]:
+          - /url: ../qualite.html
+        - link "AI" [ref=e583] [cursor=pointer]:
+          - /url: ../ia.html
+      - generic [ref=e584]:
+        - generic [ref=e585]: Documentation
+        - link "Understand" [ref=e586] [cursor=pointer]:
+          - /url: ../pourquoi.html
+        - link "Get started" [ref=e587] [cursor=pointer]:
+          - /url: ../get-started.html
+        - link "Foundations" [ref=e588] [cursor=pointer]:
+          - /url: ../foundations/index.html
+        - link "Components" [ref=e589] [cursor=pointer]:
+          - /url: ../components/index.html
+        - link "Tokens" [ref=e590] [cursor=pointer]:
+          - /url: ../tokens/index.html
+        - link "Decisions" [ref=e591] [cursor=pointer]:
+          - /url: ../decisions/index.html
+        - link "Continuity" [ref=e592] [cursor=pointer]:
+          - /url: ../continuite.html
+      - generic [ref=e593]:
+        - generic [ref=e594]: Explorer
+        - link "Figma library" [ref=e595] [cursor=pointer]:
+          - /url: ../resources.html
+        - link "Storybook" [ref=e596] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+        - link "GitHub" [ref=e597] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+        - link "Audit" [ref=e598] [cursor=pointer]:
+          - /url: ../audit.html
+        - link "Changelog" [ref=e599] [cursor=pointer]:
+          - /url: ../changelog.html
+        - link "AI Brief" [ref=e600] [cursor=pointer]:
+          - /url: ../ai-brief.html
+        - link "Privacy" [ref=e601] [cursor=pointer]:
+          - /url: ../privacy.html
+    - generic [ref=e602]:
+      - generic [ref=e603]: © 2026 Guilherme Negreiros
+      - generic [ref=e604]: Built with Claude Code.
+  - button "Retour en haut" [ref=e605] [cursor=pointer]:
+    - img [ref=e606]
+    - generic [ref=e608]: Top
+  - status [ref=e609]
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | 
+  3  | test.describe('Button component — visual regressions', () => {
+  4  |   test.beforeEach(async ({ page }) => {
+  5  |     await page.goto('/components/button.html');
+  6  |     await page.waitForLoadState('networkidle');
+  7  |   });
+  8  | 
+  9  |   for (const theme of ['light', 'dark']) {
+  10 |     test(`page button — ${theme}`, async ({ page }) => {
+  11 |       await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+> 12 |       await expect(page).toHaveScreenshot(`button-page-${theme}.png`, { fullPage: true });
+     |                          ^ Error: expect(page).toHaveScreenshot(expected) failed
+  13 |     });
+  14 |   }
+  15 | });
+  16 | 
+```
