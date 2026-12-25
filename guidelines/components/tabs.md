@@ -99,7 +99,8 @@ Emits **`change`** (`detail: { value }`) on in-page tab change.
 - `role="tablist"` + `aria-label` on the container
 - `role="tab"` + `aria-selected` + `aria-controls` on each tab
 - `role="tabpanel"` + `aria-labelledby` on each panel
-- Roving tabindex: active tab `tabindex="0"`, others `tabindex="-1"`
+- Roving tabindex: active tab `tabindex="0"`, others `tabindex="-1"`. Without an active tab
+  (only links, or `selected` matches no tab), the first one takes `tabindex="0"`
 - Tokenized `:focus-visible` (`border-focus`)
 - `:visited` neutralized (ADR-047)
 - Active text contrast (teal 12 on the page background): 11.75:1 ✅ WCAG AA
