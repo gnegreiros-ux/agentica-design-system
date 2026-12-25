@@ -120,6 +120,29 @@ test.describe('Navigation — functional tests', () => {
     });
   });
 
+  test.describe('visitor who prefers the light theme', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript(() => {
+        localStorage.setItem('agtc-theme', 'light');
+        window.themes = [];
+        new MutationObserver(() => window.themes.push(document.documentElement.dataset.theme))
+          .observe(document, { subtree: true, attributeFilter: ['data-theme'] });
+      });
+    });
+
+    // The home page is always dark. A light flash also made the contrast audit fail at random.
+    test('the home page is dark from the first paint', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      expect(await page.evaluate(() => window.themes)).not.toContain('light');
+    });
+
+    test('the other pages are light', async ({ page }) => {
+      await page.goto('/documentation.html');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    });
+  });
+
   // --- Back-to-top button ---
 
   test.describe('back-to-top', () => {

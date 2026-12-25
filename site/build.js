@@ -3464,8 +3464,8 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
-<link rel="stylesheet" href="${base}tokens.css">
+${homePage /* always dark: a script here would first show it in light */ ? '' : `<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
+`}<link rel="stylesheet" href="${base}tokens.css">
 <link rel="stylesheet" href="${base}site.css">
 <script src="${base}components/agtc.js" defer></script>
 </head>
@@ -8750,6 +8750,9 @@ function buildChangelog() {
         ]},
         { fr:'Onglets', en:'Tabs', items:[
           {fr:'<code>agtc-tabs</code> : la touche Tab atteint toujours un onglet, même quand aucun n\'est actif (onglets faits seulement de liens, ou onglet actif retiré)',en:'<code>agtc-tabs</code>: the Tab key always reaches a tab, even when none is active (tabs made only of links, or active tab removed)'},
+        ]},
+        { fr:'Page d\'accueil', en:'Home page', items:[
+          {fr:'La page d\'accueil est sombre dès le premier affichage ; en thème clair, elle s\'affichait un instant en clair',en:'The home page is dark from the first paint; with the light theme, it was briefly shown in light'},
         ]},
         { fr:'Couleurs', en:'Colors', items:[
           {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
