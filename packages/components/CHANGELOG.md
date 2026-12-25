@@ -1,5 +1,26 @@
 # @agentica-ds/components
 
+## 1.4.0
+
+### Minor Changes
+
+- a1e07b4: `focus()` now works on eight components (ADR-116). It did nothing before.
+
+  | Component                                                                | What takes the focus                            |
+  | ------------------------------------------------------------------------ | ----------------------------------------------- |
+  | `agtc-button`, `agtc-link`, `agtc-input`, `agtc-checkbox`, `agtc-toggle` | The inner control                               |
+  | `agtc-radio-group`                                                       | The selected option, else the first enabled one |
+  | `agtc-segmented`, `agtc-tabs`                                            | The selected item, else the first one           |
+
+  A disabled component does not take the focus, and focusing never changes a selection.
+
+### Patch Changes
+
+- bb95e55: `agtc-button`, `agtc-input`, `agtc-checkbox` and `agtc-toggle` work again once `disabled` is set back to `false` from code.
+  Since 1.2.0, the inner control stayed blocked. Removing the attribute, or enabling the surrounding `<fieldset>`, was not affected.
+
+  A disabled `required` checkbox no longer raises a `setValidity` error.
+
 ## 1.3.0
 
 ### Minor Changes
