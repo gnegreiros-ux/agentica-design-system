@@ -119,6 +119,14 @@ convention. See ADR-037.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the box, without checking it. A disabled box does not take it.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved by the Design System Lead via the `ux-pattern-review` workflow
@@ -134,6 +142,15 @@ convention. See ADR-037.
 | Positively phrased label (no negation) | [NN/g — checkboxes](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/) | ✅ | `label` writing rule (documented anti-pattern) |
 | No pre-checked consent (anti-dark-pattern) | [IxDF — deceptive patterns](https://ixdf.org/literature/topics/ui-design-patterns) | ✅ | `checked` defaults to `false` |
 | Native ARIA semantics (`role=checkbox`, `aria-checked`) | [NN/g — checkboxes](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/) | ✅ | Native `<input type="checkbox">`, `indeterminate` → `mixed` |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/checkbox/checkbox.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | No effect to gain: the method already covers `focus()` (ADR-116) |
 
 ---
 

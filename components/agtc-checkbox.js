@@ -134,6 +134,14 @@ class AgtcCheckbox extends LitElement {
     }));
   }
 
+  /** Moves the focus to the inner checkbox. */
+  focus(options) {
+    if (!this.isConnected) return;
+    // Renders a pending change first: focus() works right after an insertion or a change (ADR-116).
+    if (this.isUpdatePending) this.performUpdate();
+    this.renderRoot.querySelector('input')?.focus(options);
+  }
+
   static styles = css`
     :host { display: inline-block; }
     :host(:is([disabled], :disabled)) { pointer-events: none; }

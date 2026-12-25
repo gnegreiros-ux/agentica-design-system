@@ -132,6 +132,15 @@ Allow choosing **exactly one** option in a mutually exclusive set.
 
 ---
 
+## Focus from code (ADR-116)
+
+- On the group, `focus()` moves the focus to the selected option, or to the first enabled one.
+  The selection does not change. A disabled group does not take the focus.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved by the Design System Lead via the `ux-pattern-review` workflow
@@ -147,6 +156,16 @@ Allow choosing **exactly one** option in a mutually exclusive set.
 | Touch target ≥ 24×24px | [IxDF](https://ixdf.org/literature/topics/ui-design-patterns) | ✅ | `min-height: 24px` (WCAG 2.5.8) |
 | Arrow navigation = selection (native radio) | [NN/g](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/) | ✅ | Managed by the group (WAI-ARIA radiogroup) |
 | Complete visible states | [NN/g](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/) | ✅ | default/hover/focus/selected/disabled |
+| `focus()` goes to the selected option, else the first | [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) | ✅ | Same target as the Tab key (ADR-116) |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/radio-group/radio-group.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | No effect: the options are outside the shadow DOM of the group (ADR-116) |
 
 ---
 

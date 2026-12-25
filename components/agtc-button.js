@@ -188,6 +188,14 @@ class AgtcButton extends LitElement {
     }
   }
 
+  /** Moves the focus to the inner button. */
+  focus(options) {
+    if (!this.isConnected) return;
+    // Renders a pending change first: focus() works right after an insertion or a change (ADR-116).
+    if (this.isUpdatePending) this.performUpdate();
+    this.renderRoot.querySelector('button')?.focus(options);
+  }
+
   static styles = css`
     :host {
       display: inline-flex;

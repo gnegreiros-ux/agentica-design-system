@@ -8745,6 +8745,9 @@ function buildChangelog() {
           {fr:'Un bouton, un champ, une case à cocher ou un interrupteur réactivé avec <code>disabled = false</code> fonctionne de nouveau ; il restait bloqué depuis la version 1.2.0',en:'A button, input, checkbox or toggle enabled again with <code>disabled = false</code> works again; it had stayed blocked since version 1.2.0'},
           {fr:'Une case à cocher obligatoire et désactivée ne déclenche plus d\'erreur JavaScript',en:'A disabled required checkbox no longer raises a JavaScript error'},
         ]},
+        { fr:'Focus des composants', en:'Component focus', items:[
+          {fr:'<code>focus()</code> fonctionne sur huit composants : il place le focus sur le contrôle interne, ou sur l\'élément sélectionné d\'un groupe radio, d\'un segmenté ou d\'onglets (ADR-116)',en:'<code>focus()</code> works on eight components: it moves the focus to the inner control, or to the selected item of a radio group, a segmented control or tabs (ADR-116)'},
+        ]},
         { fr:'Couleurs', en:'Colors', items:[
           {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
           {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},

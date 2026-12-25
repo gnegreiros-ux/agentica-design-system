@@ -109,6 +109,15 @@ Emits **`change`** (`detail: { value }`) on every selection.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the selected segment, or to the first one. The selection does
+  not change.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved via the `ux-pattern-review` workflow (ADR-036/044). Decision: **SG1–SG8 all approved**.
@@ -123,6 +132,15 @@ Emits **`change`** (`detail: { value }`) on every selection.
 | `:focus-visible` per segment, native Tab | [Primer](https://primer.style/product/components/segmented-control/accessibility/) | ✅ | Native buttons |
 | Equal-width segments, icon + label | NN/g | ✅ | `equal-width`, `icon` optional |
 | `value` API + `change` event | [Primer](https://primer.style/product/components/segmented-control/accessibility/) | ✅ | Integration |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/input/input.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | Always picks the first segment, even when another one is selected (ADR-116) |
 
 ---
 

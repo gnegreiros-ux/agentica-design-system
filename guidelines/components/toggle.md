@@ -118,6 +118,14 @@ instantly, with no "Save" button.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the switch, without changing it. A disabled toggle does not take it.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved by the Design System Lead via the `ux-pattern-review` workflow
@@ -132,6 +140,15 @@ instantly, with no "Save" button.
 | Concise label describing the "on" state, frontloaded | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | `label` writing rule |
 | Clickable label + target ≥ 24px | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) · [IxDF](https://ixdf.org/literature/topics/ui-design-patterns) | ✅ | Enclosing `<label>`, `min-height: 24px` |
 | Binary only | [NN/g](https://www.nngroup.com/articles/toggle-switch-guidelines/) | ✅ | Otherwise radio/checkbox |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/switch/switch.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | No effect to gain: the method already covers `focus()` (ADR-116) |
 
 ---
 

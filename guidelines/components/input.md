@@ -165,6 +165,15 @@ Allow the user to enter textual or structured data in a form.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the text field, never to the "show password" button. Use it
+  to send the user to the first field in error. A disabled field does not take the focus.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved by the Design System Lead via the `ux-pattern-review` workflow
@@ -185,6 +194,15 @@ Allow the user to enter textual or structured data in a form.
 
 **Validation contract (synthesis of patterns 2 + 3):** validate on `onBlur`, then re-validate on
 every keystroke while the field is in an error state. Never validate on the first keystroke.
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/input/input.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | The helper text and the error message could no longer be selected (ADR-116) |
 
 ---
 

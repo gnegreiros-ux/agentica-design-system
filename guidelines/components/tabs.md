@@ -135,6 +135,15 @@ Emits **`change`** (`detail: { value }`) on in-page tab change.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the selected tab, or to the first one. The selection does not
+  change.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 | Pattern | Source (link) | Applied | Justification |
@@ -147,3 +156,13 @@ Emits **`change`** (`detail: { value }`) on in-page tab change.
 | Labels in natural case | [NN/g](https://www.nngroup.com/articles/tabs-used-right/) | ✅ | Readability — never ALL-CAPS |
 | `:visited` neutralized | [ADR-047](decisions/ADR-047-no-visited-nav.md) | ✅ | System rule — navigation |
 | Optional `href` (navigation tabs) | [NN/g](https://www.nngroup.com/articles/tabs-used-right/) | ✅ | Mixed in-page + external link tabs |
+| `focus()` goes to the selected tab | [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | ✅ | Same target as the Tab key (ADR-116) |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/input/input.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | Always picks the first tab, and a click in a panel would move the focus to it (ADR-116) |

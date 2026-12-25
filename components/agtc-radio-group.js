@@ -177,6 +177,15 @@ class AgtcRadioGroup extends LitElement {
     }
   }
 
+  /** Moves the focus to the selected option, or to the first enabled one. */
+  focus(options) {
+    if (!this.isConnected) return;
+    // Renders a pending change first: focus() works right after an insertion or a change (ADR-116).
+    if (this.isUpdatePending) this.performUpdate();
+    const radios = this._radios.filter((r) => !r.disabled);
+    (radios.find((r) => r.checked) ?? radios[0])?.focus(options);
+  }
+
   render() {
     return html`<slot @slotchange="${this._sync}"></slot>`;
   }

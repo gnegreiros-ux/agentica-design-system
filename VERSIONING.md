@@ -34,6 +34,7 @@ A breaking change to any of these needs a major release.
 
 - tag names, attributes and properties, and their default values;
 - events and the shape of their `detail`;
+- the `focus()` method;
 - slots and CSS parts;
 - export paths and the supported range of the `lit` peer dependency.
 
@@ -74,5 +75,4 @@ security defect, it can be fixed without this delay. The changelog says so.
 | Frameworks | Any that renders custom elements | Vite (plain JavaScript) and Angular 21 and 22, see [`framework-examples/`](framework-examples/README.md) |
 | Server-side rendering | Not supported | No |
 
-The components are not form-associated yet
-([issue 315](https://github.com/gnegreiros-ux/agentica-design-system/issues/315)).
+The form controls take part in native `<form>` elements since components 1.2.0 (ADR-111).
