@@ -8741,6 +8741,10 @@ function buildChangelog() {
         { fr:'Mesure d\'audience', en:'Audience measurement', items:[
           {fr:'Mesure d\'audience avec Google Analytics, seulement après accord ; nouvelle <a href="privacy.html">page de confidentialité</a>, où l\'on peut changer d\'avis',en:'Audience measurement with Google Analytics, only after consent; new <a href="privacy.html">privacy page</a>, where the answer can be changed'},
         ]},
+        { fr:'Composants de formulaire', en:'Form components', items:[
+          {fr:'Un bouton, un champ, une case à cocher ou un interrupteur réactivé avec <code>disabled = false</code> fonctionne de nouveau ; il restait bloqué depuis la version 1.2.0',en:'A button, input, checkbox or toggle enabled again with <code>disabled = false</code> works again; it had stayed blocked since version 1.2.0'},
+          {fr:'Une case à cocher obligatoire et désactivée ne déclenche plus d\'erreur JavaScript',en:'A disabled required checkbox no longer raises a JavaScript error'},
+        ]},
         { fr:'Couleurs', en:'Colors', items:[
           {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
           {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},

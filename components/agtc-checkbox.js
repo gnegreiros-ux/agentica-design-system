@@ -89,12 +89,19 @@ class AgtcCheckbox extends LitElement {
     if (!input) return;
     input.checked = this.checked;
     input.required = this.required;
-    if (input.validity.valid) this._internals.setValidity({});
+    // A disabled field takes no part in validation: the browser then has no message to give.
+    if (!input.willValidate || input.validity.valid) this._internals.setValidity({});
     else this._internals.setValidity(input.validity, input.validationMessage, input);
   }
 
   formResetCallback() {
     this.checked = this._defaultChecked ?? false;
+  }
+
+  // Reflected before the render, not after: the browser then calls formDisabledCallback in
+  // time, and the inner control does not stay blocked once `disabled` is back to false.
+  willUpdate(changed) {
+    if (changed.has('disabled')) this.toggleAttribute('disabled', !!this.disabled);
   }
 
   formDisabledCallback(disabled) {
