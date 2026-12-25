@@ -1,7 +1,7 @@
 # ADR-116 — `focus()` on a component focuses its inner control
 
 > **Date:** 2026-12-24
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** component
 > **Logical path:** decisions/ADR-116-component-focus-method.md

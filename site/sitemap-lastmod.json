@@ -136,8 +136,8 @@
     "lastmod": "2026-12-24"
   },
   "decisions/index.html": {
-    "hash": "42498b41008dbc84",
-    "lastmod": "2026-12-24"
+    "hash": "7aa502f0307fdd17",
+    "lastmod": "2026-12-25"
   },
   "agents/index.html": {
     "hash": "9175ee934b4bdd79",
@@ -616,8 +616,8 @@
     "lastmod": "2026-12-24"
   },
   "decisions/adr-116.html": {
-    "hash": "cea66d9ce6f5dc31",
-    "lastmod": "2026-12-24"
+    "hash": "a8a86582ec365a5c",
+    "lastmod": "2026-12-25"
   },
   "pipelines/quality-gate.html": {
     "hash": "7aa2b3e4e5125460",
