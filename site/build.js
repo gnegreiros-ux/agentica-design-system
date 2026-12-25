@@ -8748,6 +8748,9 @@ function buildChangelog() {
         { fr:'Focus des composants', en:'Component focus', items:[
           {fr:'<code>focus()</code> fonctionne sur huit composants : il place le focus sur le contrôle interne, ou sur l\'élément sélectionné d\'un groupe radio, d\'un segmenté ou d\'onglets (ADR-116)',en:'<code>focus()</code> works on eight components: it moves the focus to the inner control, or to the selected item of a radio group, a segmented control or tabs (ADR-116)'},
         ]},
+        { fr:'Onglets', en:'Tabs', items:[
+          {fr:'<code>agtc-tabs</code> : la touche Tab atteint toujours un onglet, même quand aucun n\'est actif (onglets faits seulement de liens, ou onglet actif retiré)',en:'<code>agtc-tabs</code>: the Tab key always reaches a tab, even when none is active (tabs made only of links, or active tab removed)'},
+        ]},
         { fr:'Couleurs', en:'Colors', items:[
           {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
           {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},

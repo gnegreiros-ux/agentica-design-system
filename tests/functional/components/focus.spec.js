@@ -92,6 +92,26 @@ test('tabs: the selected tab, without changing the selection', async ({ page }) 
   expect(await page.evaluate(() => document.getElementById('tabs').selected)).toBe('two');
 });
 
+// WCAG 2.1.1: one tab always takes the Tab key, even when no tab is the active one.
+for (const [name, props, first, next] of [
+  ['only links', { tabs: [{ value: 'a', label: 'Docs', href: '#a' }, { value: 'b', label: 'Code', href: '#b' }], selected: '' }, 'a Docs', 'a Code'],
+  ['the active tab was removed', { tabs: [{ value: 'one', label: 'One' }, { value: 'two', label: 'Two' }], selected: 'gone' }, 'button One', 'button Two'],
+]) {
+  test(`tabs, ${name}: the Tab key reaches the first tab, then the arrows work`, async ({ page }) => {
+    await set(page, 'tabs', { ...props, activation: 'manual' });
+    await page.evaluate(async () => {
+      const tabs = document.getElementById('tabs');
+      await tabs.updateComplete;
+      tabs.before(document.getElementById('before'));
+      document.getElementById('before').focus();
+    });
+    await page.keyboard.press('Tab');
+    expect(await page.evaluate(() => window.focused())).toBe(`#tabs > ${first}`);
+    await page.keyboard.press('ArrowRight');
+    expect(await page.evaluate(() => window.focused())).toBe(`#tabs > ${next}`);
+  });
+}
+
 test('focus() right after a change does not need a delay', async ({ page }) => {
   expect(await page.evaluate(() => {
     document.getElementById('button-disabled').disabled = false;

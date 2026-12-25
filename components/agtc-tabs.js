@@ -164,12 +164,15 @@ class AgtcTabs extends LitElement {
 
   render() {
     const tabs = this.tabs || [];
+    // One tab always takes the Tab key: without an active tab (only links, or `selected` matches
+    // no tab), it is the first one. Otherwise the keyboard could not reach any of them.
+    const tabbable = Math.max(tabs.findIndex((t) => t.value === this.selected), 0);
     return html`
       <div class="tablist-wrapper">
         <div role="tablist" aria-label="${this.label || ''}">
           ${tabs.map((tab, idx) => {
             const isSelected = this.selected === tab.value;
-            const tabIndex = isSelected ? 0 : -1;
+            const tabIndex = idx === tabbable ? 0 : -1;
 
             if (tab.href) {
               return html`
