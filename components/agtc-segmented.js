@@ -66,6 +66,15 @@ class AgtcSegmented extends LitElement {
     this.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true, composed: true }));
   }
 
+  /** Moves the focus to the selected segment, or to the first one. */
+  focus(options) {
+    if (!this.isConnected) return;
+    // Renders a pending change first: focus() works right after an insertion or a change (ADR-116).
+    if (this.isUpdatePending) this.performUpdate();
+    const segments = [...this.renderRoot.querySelectorAll('button')];
+    (segments.find((s) => s.ariaCurrent === 'true') ?? segments[0])?.focus(options);
+  }
+
   static styles = css`
     :host { display: inline-block; }
 

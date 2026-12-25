@@ -129,6 +129,14 @@ fall back to generic semantic tokens — this is expected, not a bug.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the inner button. A disabled button does not take it.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved via the `ux-pattern-review` workflow (ADR-036). Decision: **all approved**.
@@ -140,6 +148,15 @@ fall back to generic semantic tokens — this is expected, not a bug.
 | Width preserved during `loading` | [Smashing](https://www.smashingmagazine.com/category/design-patterns/) | ✅ | No layout jump |
 | **Never disable without indicating why** (prefer a motivated `disabled` over hiding the action) | [Smashing — hidden vs disabled](https://www.smashingmagazine.com/category/design-patterns/) | ✅ | A silent `disabled` is an accessibility anti-pattern — provide help text/tooltip explaining the block |
 | Label describing the consequence, not "OK" | [NN/g](https://www.nngroup.com/articles/design-pattern-guidelines/) | ✅ | Explicit label |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [NYSDS](https://github.com/its-hcd/nysds/blob/HEAD/packages/nys-button/src/nys-button.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | No effect to gain: the method already covers `focus()` (ADR-116) |
 
 ---
 

@@ -80,6 +80,14 @@ Text via the **slot**.
 
 ---
 
+## Focus from code (ADR-116)
+
+- `focus()` moves the focus to the inner link.
+- It works right after the component is added to the page or changed, and accepts
+  `{ preventScroll: true }`.
+
+---
+
 ## UX Patterns Reference
 
 > Patterns approved via the `ux-pattern-review` workflow (ADR-036/043). Decision: **LK1–LK8 all approved**.
@@ -95,6 +103,15 @@ Text via the **slot**.
 | Distinct visited state | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ❌ | Out of v1 — not very relevant in docs/apps; possible later addition |
 | Thicker underline on hover | [GOV.UK Frontend](https://design-system.service.gov.uk/styles/links/) | ✅ | Replaces the color change, no longer visible in light mode (ADR-113) |
 | Hover cue even without permanent underline | [NN/g](https://www.nngroup.com/articles/guidelines-for-visualizing-links/) | ✅ | `hover`/`none` underline on hover |
+
+---
+
+## Design System Benchmark
+
+| Concern | Source consulted (link) | Convention observed | Adopted ✅ / Diverged ❌ | Justification |
+|---------|-------------------------|---------------------|-------------------------|---------------|
+| Focus from code | [Web Awesome](https://github.com/shoelace-style/webawesome/blob/HEAD/packages/webawesome/src/components/button/button.ts) | `focus(options)` method | ✅ | Same name and options as the native method |
+| Focus from code | [Carbon](https://github.com/carbon-design-system/carbon/blob/HEAD/packages/web-components/src/components/text-input/text-input.ts) | `delegatesFocus` | ❌ | No effect to gain: the method already covers `focus()` (ADR-116) |
 
 ---
 

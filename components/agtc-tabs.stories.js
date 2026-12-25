@@ -15,6 +15,7 @@ export default {
           '- **Automatic activation on focus** (arrows → visible panel without Enter) — [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)',
           '- **Full ARIA**: `tablist/tab/tabpanel` · `aria-selected` · `aria-controls` · roving tabindex',
           '- **Keyboard navigation**: `ArrowLeft/Right` (circular) · `Home/End` · `Tab` leaves the group',
+          '- **`focus()` goes to the selected tab** (ADR-116) — [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)',
           '- **`:visited` neutralized** on tabs (navigation, ADR-047)',
           '- **Optional `href`** per tab for external navigation links',
           '',

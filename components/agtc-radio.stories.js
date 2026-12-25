@@ -17,6 +17,7 @@ export default {
           '',
           '- **Round shape** (square = checkbox), **exclusive selection**, **clickable label** — [NN/g — checkboxes vs radio](https://www.nngroup.com/articles/checkboxes-vs-radio-buttons/)',
           '- **Pre-select a sensible default** (except ethical/legal exceptions) — [NN/g — radio default selection](https://www.nngroup.com/articles/radio-buttons-default-selection/)',
+          '- **`focus()` on the group goes to the selected option**, else the first enabled one (ADR-116) — [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)',
           '- **Touch target ≥ 24px** — [IxDF](https://ixdf.org/literature/topics/ui-design-patterns)',
           '',
           'Details: `guidelines/components/radio.md` § UX Patterns Reference.',

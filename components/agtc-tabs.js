@@ -96,6 +96,15 @@ class AgtcTabs extends LitElement {
     }
   }
 
+  /** Moves the focus to the selected tab, or to the first one. */
+  focus(options) {
+    if (!this.isConnected) return;
+    // Renders a pending change first: focus() works right after an insertion or a change (ADR-116).
+    if (this.isUpdatePending) this.performUpdate();
+    const tabs = [...this.renderRoot.querySelectorAll('[role="tab"]')];
+    (tabs.find((t) => t.ariaSelected === 'true') ?? tabs[0])?.focus(options);
+  }
+
   static styles = css`
     :host { display: block; }
 
