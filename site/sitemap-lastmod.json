@@ -76,32 +76,32 @@
     "lastmod": "2026-12-24"
   },
   "components/card.html": {
-    "hash": "e45cd98bff9b53ce",
-    "lastmod": "2026-12-24"
+    "hash": "f96c19032ec3f2bc",
+    "lastmod": "2026-12-25"
   },
   "components/checkbox.html": {
-    "hash": "e9fe7f6ff9a029fd",
-    "lastmod": "2026-12-24"
+    "hash": "b952cbb7a2b7e7d4",
+    "lastmod": "2026-12-25"
   },
   "components/radio.html": {
-    "hash": "b51b995d3451f8ee",
-    "lastmod": "2026-12-24"
+    "hash": "63916372d1c2600e",
+    "lastmod": "2026-12-25"
   },
   "components/toggle.html": {
-    "hash": "11b16d3dcbcaa58e",
-    "lastmod": "2026-12-24"
+    "hash": "5c051df46d585352",
+    "lastmod": "2026-12-25"
   },
   "components/table.html": {
-    "hash": "e52dc1e79da2005b",
-    "lastmod": "2026-12-24"
+    "hash": "8a0741b52e90ef77",
+    "lastmod": "2026-12-25"
   },
   "components/code-block.html": {
-    "hash": "14fd9fc51b31f473",
-    "lastmod": "2026-12-24"
+    "hash": "96a4a95c54d3bce4",
+    "lastmod": "2026-12-25"
   },
   "components/banner.html": {
-    "hash": "20cab9358aa2843b",
-    "lastmod": "2026-12-24"
+    "hash": "496db830430e18a7",
+    "lastmod": "2026-12-25"
   },
   "components/link.html": {
     "hash": "2f3f4d8e77dadf2f",
@@ -128,8 +128,8 @@
     "lastmod": "2026-12-24"
   },
   "components/top-nav.html": {
-    "hash": "36f5c17568f25c67",
-    "lastmod": "2026-12-24"
+    "hash": "1171cc0cf772cf93",
+    "lastmod": "2026-12-25"
   },
   "tokens/index.html": {
     "hash": "b0d9811bd844c9b8",
@@ -148,7 +148,7 @@
     "lastmod": "2026-12-24"
   },
   "changelog.html": {
-    "hash": "c0816ffad83b79f2",
+    "hash": "d2d1afaa70d089ec",
     "lastmod": "2026-12-25"
   },
   "privacy.html": {

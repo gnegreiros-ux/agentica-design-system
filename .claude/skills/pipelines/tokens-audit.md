@@ -69,6 +69,9 @@ Verify that the site defines every token its components read
 - Every semantic or component token in `components/agtc-*.js` → defined in
   `site/dist/tokens.css`, with the reference written in `tokens/component.json`.
   `site/build.js` generates them: never add one there by hand.
+- Every row of a component page's token table → a token that exists, with the reference
+  written in `tokens/component.json`. `componentTokenRows()` generates the rows: list only
+  the token names.
 
 ### 3. Orphan tokens
 
