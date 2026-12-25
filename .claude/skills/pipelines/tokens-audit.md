@@ -72,6 +72,8 @@ Verify that the site defines every token its components read
 - Every row of a component page's token table → a token that exists, with the reference
   written in `tokens/component.json`. `componentTokenRows()` generates the rows: list only
   the token names.
+- No primitive token named on a component page or in `guidelines/components/`. In another
+  table, read the reference with `componentToken()` instead of typing it.
 
 ### 3. Orphan tokens
 
