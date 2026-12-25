@@ -89,3 +89,17 @@ test('the token tables of the component pages match tokens/component.json', () =
   });
   expect(wrong, 'build these rows with componentTokenRows() in site/build.js').toEqual([]);
 });
+
+// Components never use a primitive (governance/rules/foundation.md), so their documentation
+// must not name one. Covers the tables that are not built with componentTokenRows(): the
+// padding table of the card page and guide named primitive.space.3 and primitive.space.6.
+test('the component pages and guides name no primitive token', () => {
+  const files = [['site', 'dist', 'components'], ['guidelines', 'components']].flatMap(path =>
+    readdirSync(join(ROOT, ...path)).filter(name => /\.(html|md)$/.test(name)).map(name => join(...path, name)));
+  expect(files.length, 'no component page or guide found — has a folder moved?').toBeGreaterThan(0);
+
+  const named = files.flatMap(file =>
+    [...readFileSync(join(ROOT, file), 'utf8').matchAll(/(?:\bprimitive\.|--agtc-primitive-)[\w.-]+/g)]
+      .map(([name]) => `${file}: ${name}`));
+  expect(named, 'name the semantic token the component refers to in tokens/component.json').toEqual([]);
+});

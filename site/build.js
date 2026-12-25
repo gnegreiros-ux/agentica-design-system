@@ -263,13 +263,17 @@ const COMP = flattenTokens(componentData, toCssReference);
 // and value come from component.json, so a table cannot drift from the contract. A literal
 // (9999px) has no reference and shows "—". Throws rather than show an empty cell.
 const COMP_SOURCE = flattenTokens(componentData, String);
+function componentToken(name) {
+  const source = COMP_SOURCE[name];
+  const ref = source?.match(/^\{semantic\.(.+)\}$/)?.[1];
+  const value = ref ? SEM[ref.replaceAll('.', '-')] : source;
+  if (!value || value.startsWith('{')) throw new Error(`Token table: no value for "${name}" in tokens/component.json`);
+  return { reference: ref ? `semantic.${ref}` : '—', value };
+}
 function componentTokenRows(names) {
   return names.map(name => {
-    const source = COMP_SOURCE[name];
-    const ref = source?.match(/^\{semantic\.(.+)\}$/)?.[1];
-    const value = ref ? SEM[ref.replaceAll('.', '-')] : source;
-    if (!value || value.startsWith('{')) throw new Error(`Token table: no value for "${name}" in tokens/component.json`);
-    return `<tr class="token-row"><td><code>--agtc-component-${name}</code></td><td><code>${ref ? `semantic.${ref}` : '—'}</code></td><td class="mono-sm">${value}</td></tr>`;
+    const { reference, value } = componentToken(name);
+    return `<tr class="token-row"><td><code>--agtc-component-${name}</code></td><td><code>${reference}</code></td><td class="mono-sm">${value}</td></tr>`;
   }).join('');
 }
 
@@ -6224,10 +6228,10 @@ function buildCard() {
 <table class="token-table">
   <thead><tr><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th><th><span class="lang-fr">Token</span><span class="lang-en">Token</span></th><th><span class="lang-fr">Usage</span><span class="lang-en">Usage</span></th></tr></thead>
   <tbody>
-    <tr><td><code>none</code></td><td><code>0px</code></td><td><span class="lang-fr">Médias plein-bord, listes sans padding</span><span class="lang-en">Full-bleed media, lists without padding</span></td></tr>
-    <tr><td><code>sm</code></td><td><code>primitive.space.3</code></td><td><span class="lang-fr">Espaces contraints</span><span class="lang-en">Constrained spaces</span></td></tr>
-    <tr><td><code>md</code></td><td><code>semantic.space.layout.component</code></td><td><span class="lang-fr">Défaut — usage général</span><span class="lang-en">Default — general use</span></td></tr>
-    <tr><td><code>lg</code></td><td><code>primitive.space.6</code></td><td><span class="lang-fr">Contenu spacieux, formulaires</span><span class="lang-en">Spacious content, forms</span></td></tr>
+    <tr><td><code>none</code></td><td><code>${componentToken('card-padding-none').value}</code></td><td><span class="lang-fr">Médias plein-bord, listes sans padding</span><span class="lang-en">Full-bleed media, lists without padding</span></td></tr>
+    <tr><td><code>sm</code></td><td><code>${componentToken('card-padding-sm').reference}</code></td><td><span class="lang-fr">Espaces contraints</span><span class="lang-en">Constrained spaces</span></td></tr>
+    <tr><td><code>md</code></td><td><code>${componentToken('card-default-padding').reference}</code></td><td><span class="lang-fr">Défaut — usage général</span><span class="lang-en">Default — general use</span></td></tr>
+    <tr><td><code>lg</code></td><td><code>${componentToken('card-padding-lg').reference}</code></td><td><span class="lang-fr">Contenu spacieux, formulaires</span><span class="lang-en">Spacious content, forms</span></td></tr>
   </tbody>
 </table>
 

@@ -38,9 +38,9 @@ Group visually related information inside a bounded container, with optional hea
 | Value | Size | Usage |
 |--------|--------|-------|
 | `none` | 0px | Full-bleed media, padding-free lists |
-| `sm` | `primitive.space.3` | Constrained spaces |
+| `sm` | `semantic.space.component.padding-md` | Constrained spaces |
 | `md` | `semantic.space.layout.component` | Default — general use |
-| `lg` | `primitive.space.6` | Spacious content, forms |
+| `lg` | `semantic.space.component.padding-2xl` | Spacious content, forms |
 
 ---
 
