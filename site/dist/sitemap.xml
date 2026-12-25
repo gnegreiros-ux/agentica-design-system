@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://agentica.design/decisions/index.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -926,7 +926,7 @@
   </url>
   <url>
     <loc>https://agentica.design/decisions/adr-116.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
