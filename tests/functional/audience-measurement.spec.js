@@ -213,7 +213,7 @@ test.describe('Audience measurement — accessibility of the bar', () => {
     });
   }
 
-  test('keyboard: reached right after the skip link, operable, never covers the focus', async ({ page, context }) => {
+  test('keyboard: reached right after the skip link, never covers the focus', async ({ page, context }) => {
     await serve(context);
     await page.goto(`${SITE}/documentation.html`);
     await expect(bar(page)).toBeVisible();
@@ -225,8 +225,23 @@ test.describe('Audience measurement — accessibility of the bar', () => {
     // Polled: the page scrolls smoothly to the focused link.
     await expect.poll(() => page.evaluate(() => document.activeElement.getBoundingClientRect().bottom
       <= document.querySelector('.consent-bar').getBoundingClientRect().top)).toBe(true);
-
-    await bar(page).locator('agtc-button[data-consent="denied"]').press('Enter');
-    await expect(bar(page)).toHaveCount(0);
   });
+
+  for (const [value, key] of [['denied', 'Enter'], ['granted', 'Space']]) {
+    test(`keyboard: ${key} on the "${value}" button answers`, async ({ page, context }) => {
+      await serve(context);
+      await page.goto(`${SITE}/documentation.html`);
+      await expect(bar(page)).toBeVisible();
+      // Real Tab presses: agtc-button does not pass focus() on to its inner button, so
+      // locator.press() would send the key to whatever had the focus before.
+      const focused = () => page.evaluate(() => document.activeElement.dataset.consent);
+      for (let i = 0; i < 4 && await focused() !== value; i++) await page.keyboard.press('Tab');
+      expect(await focused()).toBe(value);
+
+      await page.keyboard.press(key);
+      await expect(bar(page)).toHaveCount(0);
+      expect(await page.evaluate(() => localStorage.getItem('agtc-consent-analytics'))).toBe(value);
+      expect(page.url()).toBe(`${SITE}/documentation.html`);
+    });
+  }
 });
