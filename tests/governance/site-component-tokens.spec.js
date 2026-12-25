@@ -8,6 +8,9 @@
 // against the published token package. validateCssVars() in site/build.js reads the
 // site's CSS and HTML, never the component source files.
 //
+// The token tables of the component pages were hand-written copies too: 9 rows named
+// another reference than the contract, 22 a token that does not exist.
+//
 // Reads the built site: run `node site/build.js` first (the PR gate does).
 
 import { test, expect } from '@playwright/test';
@@ -65,4 +68,38 @@ test('site/dist/tokens.css keeps the references of tokens/component.json', () =>
     .filter(([name, expected]) => defined.get(name) !== expected)
     .map(([name, expected]) => `${name}: expected ${expected}, found ${defined.get(name)}`);
   expect(different, 'the site must take its component tokens from tokens/component.json').toEqual([]);
+});
+
+test('the token tables of the component pages match tokens/component.json', () => {
+  const contract = new Map(componentTokens(JSON.parse(readFileSync(join(ROOT, 'tokens', 'component.json'), 'utf8'))));
+  const defined = siteTokens();
+  const pages = join(ROOT, 'site', 'dist', 'components');
+
+  const rows = readdirSync(pages).filter(name => name.endsWith('.html')).flatMap(page =>
+    [...readFileSync(join(pages, page), 'utf8')
+      .matchAll(/<tr class="token-row"><td><code>(--agtc-[\w-]+)<\/code><\/td><td><code>([^<]+)<\/code>/g)]
+      .map(([, name, reference]) => ({ page, name, reference })));
+  expect(rows.length, 'no token row found in site/dist/components — has the markup changed?').toBeGreaterThan(0);
+
+  const wrong = rows.flatMap(({ page, name, reference }) => {
+    if (!defined.has(name)) return `${page}: ${name} does not exist`;
+    if (!contract.has(name)) return []; // semantic token, listed as itself (icon, feature-card)
+    const expected = contract.get(name).match(/^\{(.+)\}$/)?.[1] ?? '—';
+    return reference === expected ? [] : `${page}: ${name} refers to ${expected}, the page says ${reference}`;
+  });
+  expect(wrong, 'build these rows with componentTokenRows() in site/build.js').toEqual([]);
+});
+
+// Components never use a primitive (governance/rules/foundation.md), so their documentation
+// must not name one. Covers the tables that are not built with componentTokenRows(): the
+// padding table of the card page and guide named primitive.space.3 and primitive.space.6.
+test('the component pages and guides name no primitive token', () => {
+  const files = [['site', 'dist', 'components'], ['guidelines', 'components']].flatMap(path =>
+    readdirSync(join(ROOT, ...path)).filter(name => /\.(html|md)$/.test(name)).map(name => join(...path, name)));
+  expect(files.length, 'no component page or guide found — has a folder moved?').toBeGreaterThan(0);
+
+  const named = files.flatMap(file =>
+    [...readFileSync(join(ROOT, file), 'utf8').matchAll(/(?:\bprimitive\.|--agtc-primitive-)[\w.-]+/g)]
+      .map(([name]) => `${file}: ${name}`));
+  expect(named, 'name the semantic token the component refers to in tokens/component.json').toEqual([]);
 });

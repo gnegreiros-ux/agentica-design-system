@@ -259,6 +259,24 @@ function tint(ref, alpha) {
 const toCssReference = val => String(val).replace(/\{([^}]+)\}/g, (_, ref) => `var(--agtc-${ref.split('.').join('-')})`);
 const COMP = flattenTokens(componentData, toCssReference);
 
+// Rows of the token tables on the component pages. The page only lists the names: reference
+// and value come from component.json, so a table cannot drift from the contract. A literal
+// (9999px) has no reference and shows "—". Throws rather than show an empty cell.
+const COMP_SOURCE = flattenTokens(componentData, String);
+function componentToken(name) {
+  const source = COMP_SOURCE[name];
+  const ref = source?.match(/^\{semantic\.(.+)\}$/)?.[1];
+  const value = ref ? SEM[ref.replaceAll('.', '-')] : source;
+  if (!value || value.startsWith('{')) throw new Error(`Token table: no value for "${name}" in tokens/component.json`);
+  return { reference: ref ? `semantic.${ref}` : '—', value };
+}
+function componentTokenRows(names) {
+  return names.map(name => {
+    const { reference, value } = componentToken(name);
+    return `<tr class="token-row"><td><code>--agtc-component-${name}</code></td><td><code>${reference}</code></td><td class="mono-sm">${value}</td></tr>`;
+  }).join('');
+}
+
 // ─── PIPELINES DATA ──────────────────────────────────────────────────────────
 const PIPELINES = [
   {
@@ -5403,19 +5421,19 @@ function buildComponentsIndex() {
 
 // ─── PAGE: BUTTON ───────────────────────────────────────────────────────────
 function buildButton() {
-  const tokenRows = [
-    ['button-primary-background',          'semantic.color.action.primary',         SEM['color-action-primary']],
-    ['button-primary-background-hover',    'semantic.color.action.primary-hover',   SEM['color-action-primary-hover']],
-    ['button-primary-background-disabled', 'semantic.color.action.primary-disabled',SEM['color-action-primary-disabled']],
-    ['button-primary-text',                'semantic.color.text.on-action',         SEM['color-text-on-action']],
-    ['button-primary-padding-x',           'semantic.space.control.padding-x',      SEM['space-control-padding-x']],
-    ['button-primary-padding-y',           'semantic.space.control.padding-y',      SEM['space-control-padding-y']],
-    ['button-primary-radius',              'semantic.radius.control',               SEM['radius-control']],
-    ['button-critical-background',         'semantic.color.feedback.danger',        SEM['color-feedback-danger']],
-    ['button-secondary-text',              'semantic.color.action.primary-text',         SEM['color-action-primary-text']],
-    ['button-secondary-border',            'semantic.color.action.primary',         SEM['color-action-primary']],
-    ['button-ghost-text',                  'semantic.color.action.primary-text',         SEM['color-action-primary-text']],
-  ];
+  const tokenRows = componentTokenRows([
+    'button-primary-background',
+    'button-primary-background-hover',
+    'button-primary-background-disabled',
+    'button-primary-text',
+    'button-primary-padding-x',
+    'button-primary-padding-y',
+    'button-primary-radius',
+    'button-critical-background',
+    'button-secondary-text',
+    'button-secondary-border',
+    'button-ghost-text',
+  ]);
 
   const body = `
 <h1>Button</h1>
@@ -5513,7 +5531,7 @@ function buildButton() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence sémantique</span><span class="lang-en">Semantic reference</span></th><th><span class="lang-fr">Valeur résolue</span><span class="lang-en">Resolved value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -5794,17 +5812,17 @@ npm install lucide
 
 // ─── PAGE: INPUT ────────────────────────────────────────────────────────────
 function buildInput() {
-  const tokenRows = [
-    ['input-default-background',    'semantic.color.background.surface',  SEM['color-background-surface']],
-    ['input-default-border',        'semantic.color.border.control',       SEM['color-border-control']],
-    ['input-default-border-focus',  'semantic.color.border.focus',         SEM['color-border-focus']],
-    ['input-default-border-error',  'semantic.color.border.danger',        SEM['color-border-danger']],
-    ['input-default-text',          'semantic.color.text.primary',         SEM['color-text-primary']],
-    ['input-default-placeholder',   'semantic.color.text.secondary',       SEM['color-text-secondary']],
-    ['input-default-radius',        'semantic.radius.control',             SEM['radius-control']],
-    ['input-default-padding-x',     'semantic.space.control.padding-x',    SEM['space-control-padding-x']],
-    ['input-default-padding-y',     'semantic.space.control.padding-y',    SEM['space-control-padding-y']],
-  ];
+  const tokenRows = componentTokenRows([
+    'input-default-background',
+    'input-default-border',
+    'input-default-border-focus',
+    'input-default-border-error',
+    'input-default-text',
+    'input-default-placeholder',
+    'input-default-radius',
+    'input-default-padding-x',
+    'input-default-padding-y',
+  ]);
 
   const body = `
 <h1>Input</h1>
@@ -5847,7 +5865,7 @@ function buildInput() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence sémantique</span><span class="lang-en">Semantic reference</span></th><th><span class="lang-fr">Valeur résolue</span><span class="lang-en">Resolved value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Types supportés</span><span class="lang-en">Supported types</span></h2>
@@ -5924,21 +5942,21 @@ function buildInput() {
 
 // ─── PAGE: BADGE ─────────────────────────────────────────────────────────────
 function buildBadge() {
-  const tokenRows = [
-    ['badge-neutral-background', 'semantic.color.background.subtle',     SEM['color-background-subtle']],
-    ['badge-neutral-text',       'semantic.color.text.secondary',         SEM['color-text-secondary']],
-    ['badge-neutral-border',     'semantic.color.border.default',         SEM['color-border-default']],
-    ['badge-brand-background',   'semantic.color.brand.primary-subtle',   SEM['color-brand-primary-subtle']],
-    ['badge-success-background', 'semantic.color.feedback.success-subtle', SEM['color-feedback-success-subtle']],
-    ['badge-success-text',       'semantic.color.feedback.success',       SEM['color-feedback-success']],
-    ['badge-warning-background', 'semantic.color.feedback.warning-subtle', SEM['color-feedback-warning-subtle']],
-    ['badge-danger-background',  'semantic.color.feedback.danger-subtle', SEM['color-feedback-danger-subtle']],
-    ['badge-danger-text',        'semantic.color.feedback.danger',        SEM['color-feedback-danger']],
-    ['badge-info-background',    'semantic.color.feedback.info-subtle', SEM['color-feedback-info-subtle']],
-    ['badge-md-radius',          '—',                                     '9999px'],
-    ['badge-md-font-size',       'semantic.typography.label.size',        SEM['typography-label-size']],
-    ['badge-sm-font-size',       'semantic.typography.detail.size',       SEM['typography-detail-size']],
-  ];
+  const tokenRows = componentTokenRows([
+    'badge-neutral-background',
+    'badge-neutral-text',
+    'badge-neutral-border',
+    'badge-brand-background',
+    'badge-success-background',
+    'badge-success-text',
+    'badge-warning-background',
+    'badge-danger-background',
+    'badge-danger-text',
+    'badge-info-background',
+    'badge-md-radius',
+    'badge-md-font-size',
+    'badge-sm-font-size',
+  ]);
 
   const variantDemo = (variant, labelFr, labelEn) => `
     <div class="demo-group">
@@ -5978,7 +5996,7 @@ function buildBadge() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6037,13 +6055,13 @@ function buildBadge() {
 
 // ─── PAGE: IMAGE ─────────────────────────────────────────────────────────────
 function buildImage() {
-  const tokenRows = [
-    ['image-skeleton-background',       'semantic.color.background.subtle', SEM['color-background-subtle']],
-    ['image-skeleton-background-pulse', 'semantic.color.background.hover',  SEM['color-background-hover']],
-    ['image-fallback-background',       'semantic.color.background.subtle', SEM['color-background-subtle']],
-    ['image-fallback-icon',             'semantic.color.text.secondary',    SEM['color-text-secondary']],
-    ['image-fallback-text',             'semantic.color.text.secondary',    SEM['color-text-secondary']],
-  ];
+  const tokenRows = componentTokenRows([
+    'image-skeleton-background',
+    'image-skeleton-background-pulse',
+    'image-fallback-background',
+    'image-fallback-icon',
+    'image-fallback-text',
+  ]);
 
   const body = `
 <h1>Image</h1>
@@ -6090,7 +6108,7 @@ function buildImage() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6144,17 +6162,17 @@ function buildImage() {
 
 // ─── PAGE: CARD ──────────────────────────────────────────────────────────────
 function buildCard() {
-  const tokenRows = [
-    ['card-default-background',  'semantic.color.background.surface',  SEM['color-background-surface']],
-    ['card-default-border',      'semantic.color.border.default',       SEM['color-border-default']],
-    ['card-default-radius',      'semantic.radius.card',                SEM['radius-card']],
-    ['card-default-padding',     'semantic.space.layout.component',     SEM['space-layout-component']],
-    ['card-elevated-shadow',     'semantic.shadow.card',                SEM['shadow-card']],
-    ['card-flat-background',     'semantic.color.background.subtle',    SEM['color-background-subtle']],
-    ['card-padding-none',        '—',                                   '0px'],
-    ['card-padding-sm',          'primitive.space.3',                   ''],
-    ['card-padding-lg',          'primitive.space.6',                   ''],
-  ];
+  const tokenRows = componentTokenRows([
+    'card-default-background',
+    'card-default-border',
+    'card-default-radius',
+    'card-default-padding',
+    'card-elevated-shadow',
+    'card-flat-background',
+    'card-padding-none',
+    'card-padding-sm',
+    'card-padding-lg',
+  ]);
 
   const body = `
 <h1>Card</h1>
@@ -6210,17 +6228,17 @@ function buildCard() {
 <table class="token-table">
   <thead><tr><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th><th><span class="lang-fr">Token</span><span class="lang-en">Token</span></th><th><span class="lang-fr">Usage</span><span class="lang-en">Usage</span></th></tr></thead>
   <tbody>
-    <tr><td><code>none</code></td><td><code>0px</code></td><td><span class="lang-fr">Médias plein-bord, listes sans padding</span><span class="lang-en">Full-bleed media, lists without padding</span></td></tr>
-    <tr><td><code>sm</code></td><td><code>primitive.space.3</code></td><td><span class="lang-fr">Espaces contraints</span><span class="lang-en">Constrained spaces</span></td></tr>
-    <tr><td><code>md</code></td><td><code>semantic.space.layout.component</code></td><td><span class="lang-fr">Défaut — usage général</span><span class="lang-en">Default — general use</span></td></tr>
-    <tr><td><code>lg</code></td><td><code>primitive.space.6</code></td><td><span class="lang-fr">Contenu spacieux, formulaires</span><span class="lang-en">Spacious content, forms</span></td></tr>
+    <tr><td><code>none</code></td><td><code>${componentToken('card-padding-none').value}</code></td><td><span class="lang-fr">Médias plein-bord, listes sans padding</span><span class="lang-en">Full-bleed media, lists without padding</span></td></tr>
+    <tr><td><code>sm</code></td><td><code>${componentToken('card-padding-sm').reference}</code></td><td><span class="lang-fr">Espaces contraints</span><span class="lang-en">Constrained spaces</span></td></tr>
+    <tr><td><code>md</code></td><td><code>${componentToken('card-default-padding').reference}</code></td><td><span class="lang-fr">Défaut — usage général</span><span class="lang-en">Default — general use</span></td></tr>
+    <tr><td><code>lg</code></td><td><code>${componentToken('card-padding-lg').reference}</code></td><td><span class="lang-fr">Contenu spacieux, formulaires</span><span class="lang-en">Spacious content, forms</span></td></tr>
   </tbody>
 </table>
 
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6389,17 +6407,17 @@ function buildFeatureCard() {
 
 // ─── PAGE: CHECKBOX ──────────────────────────────────────────────────────────
 function buildCheckbox() {
-  const tokenRows = [
-    ['checkbox-default-background',   'semantic.color.background.surface',   SEM['color-background-surface']],
-    ['checkbox-default-border',       'semantic.color.border.control',       SEM['color-border-control']],
-    ['checkbox-default-border-hover', 'semantic.color.action.primary',       SEM['color-action-primary']],
-    ['checkbox-default-border-focus', 'semantic.color.border.focus',         SEM['color-border-focus']],
-    ['checkbox-default-fill',         'semantic.color.action.primary',       SEM['color-action-primary']],
-    ['checkbox-default-fill-hover',   'semantic.color.action.primary-hover', SEM['color-action-primary-hover']],
-    ['checkbox-default-check',        'semantic.color.text.on-action',       SEM['color-text-on-action']],
-    ['checkbox-default-label',        'semantic.color.text.primary',         SEM['color-text-primary']],
-    ['checkbox-default-radius',       'semantic.radius.control',             SEM['radius-control']],
-  ];
+  const tokenRows = componentTokenRows([
+    'checkbox-default-background',
+    'checkbox-default-border',
+    'checkbox-default-border-hover',
+    'checkbox-default-border-focus',
+    'checkbox-default-fill',
+    'checkbox-default-fill-hover',
+    'checkbox-default-check',
+    'checkbox-default-label',
+    'checkbox-default-radius',
+  ]);
 
   const body = `
 <h1>Checkbox</h1>
@@ -6439,7 +6457,7 @@ function buildCheckbox() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence sémantique</span><span class="lang-en">Semantic reference</span></th><th><span class="lang-fr">Valeur résolue</span><span class="lang-en">Resolved value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6493,14 +6511,14 @@ function buildCheckbox() {
 
 // ─── PAGE: RADIO ─────────────────────────────────────────────────────────────
 function buildRadio() {
-  const tokenRows = [
-    ['radio-default-background',   'semantic.color.background.surface',   SEM['color-background-surface']],
-    ['radio-default-border',       'semantic.color.border.control',       SEM['color-border-control']],
-    ['radio-default-border-hover', 'semantic.color.action.primary',       SEM['color-action-primary']],
-    ['radio-default-border-focus', 'semantic.color.border.focus',         SEM['color-border-focus']],
-    ['radio-default-fill',         'semantic.color.action.primary',       SEM['color-action-primary']],
-    ['radio-default-label',        'semantic.color.text.primary',         SEM['color-text-primary']],
-  ];
+  const tokenRows = componentTokenRows([
+    'radio-default-background',
+    'radio-default-border',
+    'radio-default-border-hover',
+    'radio-default-border-focus',
+    'radio-default-fill',
+    'radio-default-label',
+  ]);
 
   const body = `
 <h1>Radio</h1>
@@ -6545,7 +6563,7 @@ function buildRadio() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence sémantique</span><span class="lang-en">Semantic reference</span></th><th><span class="lang-fr">Valeur résolue</span><span class="lang-en">Resolved value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></h2>
@@ -6565,15 +6583,15 @@ function buildRadio() {
 
 // ─── PAGE: TOGGLE ────────────────────────────────────────────────────────────
 function buildToggle() {
-  const tokenRows = [
-    ['toggle-default-track-off',       'semantic.color.control.track-off', SEM['color-control-track-off']],
-    ['toggle-default-track-off-hover', 'semantic.color.control.track-off-hover', SEM['color-control-track-off-hover']],
-    ['toggle-default-track-on',        'semantic.color.action.primary',       SEM['color-action-primary']],
-    ['toggle-default-track-on-hover',  'semantic.color.action.primary-hover', SEM['color-action-primary-hover']],
-    ['toggle-default-knob',            'semantic.color.background.surface',   SEM['color-background-surface']],
-    ['toggle-default-border-focus',    'semantic.color.border.focus',         SEM['color-border-focus']],
-    ['toggle-default-label',           'semantic.color.text.primary',         SEM['color-text-primary']],
-  ];
+  const tokenRows = componentTokenRows([
+    'toggle-default-track-off',
+    'toggle-default-track-off-hover',
+    'toggle-default-track-on',
+    'toggle-default-track-on-hover',
+    'toggle-default-knob',
+    'toggle-default-border-focus',
+    'toggle-default-label',
+  ]);
 
   const body = `
 <h1>Toggle</h1>
@@ -6621,7 +6639,7 @@ function buildToggle() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur résolue</span><span class="lang-en">Resolved value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></h2>
@@ -6638,20 +6656,20 @@ function buildToggle() {
 
 // ─── PAGE: TABLE ─────────────────────────────────────────────────────────────
 function buildTable() {
-  const tokenRows = [
-    ['table-default-header-background', 'semantic.color.background.subtle', SEM['color-background-subtle']],
-    ['table-default-header-text',       'semantic.color.text.secondary',    SEM['color-text-secondary']],
-    ['table-default-cell-text',         'semantic.color.text.primary',      SEM['color-text-primary']],
-    ['table-default-border',            'semantic.color.border.default',    SEM['color-border-default']],
-    ['table-default-row-hover',         'semantic.color.background.hover',   SEM['color-background-hover']],
-    ['table-default-stripe',            'semantic.color.background.subtle',  SEM['color-background-subtle']],
-    ['table-default-caption-text',      'semantic.color.text.secondary',     SEM['color-text-secondary']],
-    ['table-default-radius',            'semantic.radius.card',              SEM['radius-card']],
-    ['table-default-font-size',         'semantic.typography.label.size',    SEM['typography-label-size']],
-    ['table-padding-x',                 'primitive.space.3',                 '12px'],
-    ['table-padding-y-compact',         'primitive.space.2',                 '8px'],
-    ['table-padding-y-comfortable',     'primitive.space.3',                 '12px'],
-  ];
+  const tokenRows = componentTokenRows([
+    'table-default-header-background',
+    'table-default-header-text',
+    'table-default-cell-text',
+    'table-default-border',
+    'table-default-row-hover',
+    'table-default-stripe',
+    'table-default-caption-text',
+    'table-default-radius',
+    'table-default-font-size',
+    'table-padding-x',
+    'table-padding-y-compact',
+    'table-padding-y-comfortable',
+  ]);
 
   // Demo: a real <table class="agtc-table"> — the light-DOM side of the mix, no JS.
   const demoTable = (striped) => `
@@ -6695,7 +6713,7 @@ function buildTable() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:46%"><col style="width:34%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6759,17 +6777,17 @@ function buildTable() {
 
 // ─── PAGE: CODE BLOCK ────────────────────────────────────────────────────────
 function buildCodeBlock() {
-  const tokenRows = [
-    ['code-block-default-background',            'semantic.color.background.code', SEM['color-background-code']],
-    ['code-block-default-text',                  'semantic.color.text.on-code', SEM['color-text-on-code']],
-    ['code-block-default-meta-text',             'semantic.color.text.on-code-muted', SEM['color-text-on-code-muted']],
-    ['code-block-default-copy-background',       'semantic.color.background.code-raised', SEM['color-background-code-raised']],
-    ['code-block-default-copy-text',             'semantic.color.text.on-code-strong', SEM['color-text-on-code-strong']],
-    ['code-block-default-border-focus',          'semantic.color.border.focus', SEM['color-border-focus']],
-    ['code-block-default-font-size',             'semantic.typography.label.size', SEM['typography-label-size']],
-    ['code-block-default-padding-x',             'primitive.space.5',       '20px'],
-    ['code-block-default-padding-y',             'primitive.space.4',       '16px'],
-  ];
+  const tokenRows = componentTokenRows([
+    'code-block-default-background',
+    'code-block-default-text',
+    'code-block-default-meta-text',
+    'code-block-default-copy-background',
+    'code-block-default-copy-text',
+    'code-block-default-border-focus',
+    'code-block-default-font-size',
+    'code-block-default-padding-x',
+    'code-block-default-padding-y',
+  ]);
 
   const body = `
 <h1>Code Block</h1>
@@ -6798,7 +6816,7 @@ function buildCodeBlock() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:46%"><col style="width:34%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6848,17 +6866,17 @@ function buildCodeBlock() {
 
 // ─── PAGE: BANNER ─────────────────────────────────────────────────────────────
 function buildBanner() {
-  const tokenRows = [
-    ['banner-info-accent',    'semantic.color.feedback.info',          SEM['color-feedback-info']],
-    ['banner-success-accent', 'semantic.color.feedback.success',       SEM['color-feedback-success']],
-    ['banner-warning-accent', 'semantic.color.feedback.warning', SEM['color-feedback-warning']],
-    ['banner-danger-accent',  'semantic.color.feedback.danger',        SEM['color-feedback-danger']],
-    ['banner-brand-accent',   'semantic.color.brand.primary',          SEM['color-brand-primary']],
-    ['banner-heading-text',   'semantic.color.text.primary',           SEM['color-text-primary']],
-    ['banner-body-text',      'semantic.color.text.secondary',         SEM['color-text-secondary']],
-    ['banner-radius',         'semantic.radius.card',                  SEM['radius-card']],
-    ['banner-padding-x',      'primitive.space.5',                     '20px'],
-  ];
+  const tokenRows = componentTokenRows([
+    'banner-info-accent',
+    'banner-success-accent',
+    'banner-warning-accent',
+    'banner-danger-accent',
+    'banner-brand-accent',
+    'banner-heading-text',
+    'banner-body-text',
+    'banner-radius',
+    'banner-padding-x',
+  ]);
 
   const bannerDemo = (variant, headFr, headEn, bodyFr, bodyEn) => `
     <agtc-banner variant="${variant}">
@@ -6895,7 +6913,7 @@ function buildBanner() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:42%"><col style="width:36%"><col style="width:22%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -6950,11 +6968,11 @@ function buildBanner() {
 
 // ─── PAGE: LINK ───────────────────────────────────────────────────────────────
 function buildLink() {
-  const tokenRows = [
-    ['link-default-text',         'semantic.color.action.primary-text',       SEM['color-action-primary-text']],
-    ['link-default-text-hover',   'semantic.color.action.primary-hover', SEM['color-action-primary-hover']],
-    ['link-default-border-focus', 'semantic.color.border.focus',         SEM['color-border-focus']],
-  ];
+  const tokenRows = componentTokenRows([
+    'link-default-text',
+    'link-default-text-hover',
+    'link-default-border-focus',
+  ]);
 
   // Demo: real <agtc-link> — shadow DOM, external automatically handles the icon and the visually-hidden text.
 
@@ -6984,7 +7002,7 @@ function buildLink() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:42%"><col style="width:36%"><col style="width:22%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -7035,14 +7053,14 @@ function buildLink() {
 
 // ─── PAGE: SEGMENTED ──────────────────────────────────────────────────────────
 function buildSegmented() {
-  const tokenRows = [
-    ['segmented-default-track-background',   'semantic.color.background.subtle', SEM['color-background-subtle']],
-    ['segmented-default-text',               'semantic.color.text.secondary',    SEM['color-text-secondary']],
-    ['segmented-default-selected-background','semantic.color.action.primary',    SEM['color-action-primary']],
-    ['segmented-default-selected-text',      'semantic.color.text.on-action',    SEM['color-text-on-action']],
-    ['segmented-default-border-focus',       'semantic.color.border.focus',      SEM['color-border-focus']],
-    ['segmented-default-radius',             'semantic.radius.control',          SEM['radius-control']],
-  ];
+  const tokenRows = componentTokenRows([
+    'segmented-default-track-background',
+    'segmented-default-text',
+    'segmented-default-selected-background',
+    'segmented-default-selected-text',
+    'segmented-default-border-focus',
+    'segmented-default-radius',
+  ]);
 
   // Demo: real <agtc-segmented> — options via a JSON attribute (Lit Array converter).
   const seg = (label, opts, val) => {
@@ -7085,7 +7103,7 @@ function buildSegmented() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:46%"><col style="width:34%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -7134,16 +7152,16 @@ function buildSegmented() {
 
 // ─── PAGE: TABS ─────────────────────────────────────────────────────────────
 function buildTabs() {
-  const tokenRows = [
-    ['tabs-default-tab-text',        'semantic.color.text.secondary',  SEM['color-text-secondary']],
-    ['tabs-default-tab-text-hover',  'semantic.color.text.primary',    SEM['color-text-primary']],
-    ['tabs-default-tab-text-active', 'semantic.color.action.primary-text',  SEM['color-action-primary-text']],
-    ['tabs-default-indicator',       'semantic.color.action.primary',  SEM['color-action-primary']],
-    ['tabs-default-border',          'semantic.color.border.default',  SEM['color-border-default']],
-    ['tabs-default-border-focus',    'semantic.color.border.focus',    SEM['color-border-focus']],
-    ['tabs-default-padding-x',       'semantic.space.control.padding-x', SEM['space-control-padding-x']],
-    ['tabs-default-padding-y',       'semantic.space.control.padding-y', SEM['space-control-padding-y']],
-  ];
+  const tokenRows = componentTokenRows([
+    'tabs-default-tab-text',
+    'tabs-default-tab-text-hover',
+    'tabs-default-tab-text-active',
+    'tabs-default-indicator',
+    'tabs-default-border',
+    'tabs-default-border-focus',
+    'tabs-default-padding-x',
+    'tabs-default-padding-y',
+  ]);
 
   const body = `
 <h1>Tabs</h1>
@@ -7204,7 +7222,7 @@ function buildTabs() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:46%"><col style="width:34%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -7260,19 +7278,19 @@ function buildTabs() {
 
 // ─── PAGE: TOP-NAV ───────────────────────────────────────────────────────────
 function buildTopNav() {
-  const tokenRows = [
-    ['top-nav-tab-color',                'semantic.color.text.secondary',        SEM['color-text-secondary']],
-    ['top-nav-tab-color-hover',          'semantic.color.text.primary',          SEM['color-text-primary']],
-    ['top-nav-tab-background-hover',     'semantic.color.background.subtle',     SEM['color-background-subtle']],
-    ['top-nav-tab-color-active',         'semantic.color.action.primary-text',        SEM['color-action-primary-text']],
-    ['top-nav-tab-indicator-color',      'semantic.color.action.primary',        SEM['color-action-primary']],
-    ['top-nav-tab-font-weight-active',   'semantic.fontWeight.bold',             SEM['fontWeight-bold']],
-    ['top-nav-tab-focus-ring',           'semantic.color.border.focus',          SEM['color-border-focus']],
-    ['top-nav-cta-background',           'semantic.color.action.primary',        SEM['color-action-primary']],
-    ['top-nav-cta-background-hover',     'semantic.color.action.primary-hover',  SEM['color-action-primary-hover']],
-    ['top-nav-cta-color',                'semantic.color.text.on-action',        SEM['color-text-on-action']],
-    ['top-nav-cta-radius',               'semantic.radius.control',              SEM['radius-control']],
-  ];
+  const tokenRows = componentTokenRows([
+    'top-nav-tab-color',
+    'top-nav-tab-color-hover',
+    'top-nav-tab-background-hover',
+    'top-nav-tab-color-active',
+    'top-nav-tab-indicator-color',
+    'top-nav-tab-font-weight-active',
+    'top-nav-tab-focus-ring',
+    'top-nav-cta-background',
+    'top-nav-cta-background-hover',
+    'top-nav-cta-color',
+    'top-nav-cta-radius',
+  ]);
 
   const body = `
 <h1>Top-nav</h1>
@@ -7328,7 +7346,7 @@ function buildTopNav() {
 <h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
 <table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
   <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody>${tokenRows.map(([k,r,v]) => `<tr class="token-row"><td><code>--agtc-component-${k}</code></td><td><code>${r}</code></td><td class="mono-sm">${v||'—'}</td></tr>`).join('')}</tbody>
+  <tbody>${tokenRows}</tbody>
 </table>
 
 <h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
@@ -8762,6 +8780,7 @@ function buildChangelog() {
         ]},
         { fr:'Tokens de composant du site', en:'Component tokens on the site', items:[
           {fr:'Le site reprend les 189 tokens de composant tels que les composants publiés les lisent ; 26 manquaient, dont ceux des cases à cocher et des boutons radio, affichés sans bordure ni fond',en:'The site takes all 189 component tokens as the published components read them; 26 were missing, including those of checkboxes and radio buttons, shown with no border or background'},
+          {fr:'Les tableaux de tokens des pages composant sont générés depuis <code>component.json</code> ; neuf lignes nommaient une autre référence, et les pages Checkbox, Radio et Toggle affichaient des noms de tokens qui n\'existent pas',en:'The token tables of the component pages are generated from <code>component.json</code>; nine rows named another reference, and the Checkbox, Radio and Toggle pages showed token names that do not exist'},
         ]},
         { fr:'Espacements de densité', en:'Density spacing', items:[
           {fr:'Les dix espacements <code>space.compact.*</code> et <code>space.comfortable.*</code> du paquet tokens ont leur valeur documentée ; ils étaient publiés sous forme de formules que les navigateurs ignorent, et valaient 0',en:'The ten <code>space.compact.*</code> and <code>space.comfortable.*</code> spacings of the tokens package have their documented value; they were published as formulas that browsers ignore, and resolved to 0'},

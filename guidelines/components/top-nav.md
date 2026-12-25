@@ -130,7 +130,7 @@ document.querySelector('agtc-top-nav').classList.toggle('open');
 | `--agtc-component-top-nav-tab-padding-x` | `14px` | Horizontal tab spacing |
 | `--agtc-component-top-nav-tab-font-size` | `semantic.typography.label.size` | Text size |
 | `--agtc-component-top-nav-tab-font-weight` | `semantic.typography.label.weight` | Default weight |
-| `--agtc-component-top-nav-tab-font-weight-active` | `semantic.fontWeight.bold` | Active page weight |
+| `--agtc-component-top-nav-tab-font-weight-active` | `semantic.typography.label-bold.weight` | Active page weight |
 | `--agtc-component-top-nav-tab-focus-ring` | `semantic.color.border.focus` | Keyboard focus ring |
 | `--agtc-component-top-nav-cta-gap` | `8px` | Tabs → CTA separation |
 | `--agtc-component-top-nav-cta-background` | `semantic.color.action.primary` | CTA background |
