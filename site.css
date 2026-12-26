@@ -105,7 +105,7 @@ body{
 .stat-text{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px;display:block}
 .stat-band .stat-text{color:rgba(255,255,255,.72)}
 
-.home-section{padding:var(--agtc-space-9,96px) var(--agtc-space-5,24px);max-width:var(--agtc-content-max,1180px);margin:0 auto}
+.home-section{padding:var(--agtc-space-9,96px) var(--agtc-space-5,24px);max-width:var(--agtc-content-max,1200px);margin:0 auto}
 .home-section h2{font-size:var(--agtc-semantic-typography-heading-3-size);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-snug);margin-bottom:8px}
 .home-section > p{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-bottom:32px;line-height:1.7}
 
@@ -146,11 +146,11 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 .illus-block svg{display:block;width:100%;height:auto}
 .illus-lazy[data-svg]{aspect-ratio:800/420;width:100%;background:var(--agtc-semantic-color-background-subtle);display:block}
 .illus-dark-row{background:var(--agtc-semantic-color-brand-secondary);width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:var(--agtc-space-8,64px) 0;line-height:0}
-.illus-dark-row .illus-block{margin:0;border-radius:0;max-width:var(--agtc-content-max,1180px);margin-left:auto;margin-right:auto}
+.illus-dark-row .illus-block{margin:0;border-radius:0;max-width:var(--agtc-content-max,1200px);margin-left:auto;margin-right:auto}
 
 /* ── SECTION FOND SECONDAIRE (bronze) ─────────────────────── */
 .section-secondary{background:var(--agtc-semantic-color-brand-secondary);padding:var(--agtc-space-9) var(--agtc-space-5);position:relative;overflow:hidden}
-.section-secondary .si-inner{max-width:var(--agtc-content-max,1180px);margin:0 auto;position:relative}
+.section-secondary .si-inner{max-width:var(--agtc-content-max,1200px);margin:0 auto;position:relative}
 .section-secondary h2{font-size:var(--agtc-semantic-typography-heading-3-size);color:var(--agtc-semantic-color-text-on-dark);border-top:none;padding-top:0;margin-top:0}
 .section-secondary .eyebrow{color:rgba(255,255,255,.55)}
 .section-secondary .si-inner>p{color:rgba(255,255,255,.75)}
@@ -873,7 +873,7 @@ html { scroll-padding-top:calc(var(--agtc-header-height,64px) + 12px); }
     linear-gradient(90deg,var(--agtc-surface-grid) 1px,transparent 1px);
   background-size:48px 48px;opacity:.5;pointer-events:none;
 }
-.hero-inner{position:relative;z-index:1;max-width:var(--agtc-content-max,1180px);margin:0 auto;padding:0 var(--agtc-space-6,32px)}
+.hero-inner{position:relative;z-index:1;max-width:var(--agtc-content-max,1200px);margin:0 auto;padding:0 var(--agtc-space-6,32px)}
 .hero-badge{
   display:inline-flex;align-items:center;gap:var(--agtc-space-2,8px);
   padding:var(--agtc-space-1,4px) var(--agtc-space-3,12px);
@@ -1492,7 +1492,7 @@ body{overflow-x:hidden}
   --site-rose: var(--agtc-semantic-color-brand-accent);
   --site-violet: var(--agtc-primitive-color-violet-9, #6e56cf); /* audit-ignore: documentation-site accent color; no semantic violet token exists yet (structural fix tracked in GitHub Projects), so this primitive reference is a reviewed, temporary exception to Rule 4 */
   --site-radius: var(--agtc-semantic-radius-card, 16px);
-  --site-shell: min(var(--agtc-content-max, 1180px), calc(100vw - 48px));
+  --site-shell: min(var(--agtc-content-max, 1200px), calc(100vw - 48px));
 }
 
 html{scroll-behavior:smooth;overflow-x:hidden}

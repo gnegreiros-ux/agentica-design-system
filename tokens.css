@@ -408,6 +408,7 @@
   --agtc-primitive-space-4: 16px;
   --agtc-primitive-space-5: 20px;
   --agtc-primitive-space-6: 24px;
+  --agtc-primitive-space-7: 28px;
   --agtc-primitive-space-8: 32px;
   --agtc-primitive-space-10: 40px;
   --agtc-primitive-space-12: 48px;
@@ -415,8 +416,7 @@
   --agtc-primitive-space-20: 80px;
   --agtc-primitive-space-24: 96px;
   --agtc-primitive-space-30: 120px;
-  --agtc-primitive-space-120: 480px;
-  --agtc-primitive-space-160: 640px;
+  --agtc-primitive-space-none: 0px;
 
   /* ── Semantic tokens — UX intentions ── */
   --agtc-semantic-color-action-primary: #008573;
@@ -519,10 +519,10 @@
   --agtc-semantic-color-brand-tertiary: #8b8d98;
   --agtc-semantic-color-brand-logo-black: #000000;
   --agtc-semantic-color-brand-logo-gray: #6B7280;
-  --agtc-semantic-shadow-header: 0 2px 24px rgba(0,0,0,0.12);
+  --agtc-semantic-shadow-header: 0 2px 24px rgba(0,0,0,0.10);
   --agtc-semantic-shadow-raised: 0 4px 16px rgba(0,0,0,0.10);
   --agtc-semantic-shadow-card-hover: 0 4px 16px rgba(13,116,206,0.10);
-  --agtc-semantic-shadow-card: 0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06);
+  --agtc-semantic-shadow-card: 0 2px 4px rgba(0,0,0,0.10);
   --agtc-semantic-space-density-factor-compact: 0.75;
   --agtc-semantic-space-density-factor-normal: 1;
   --agtc-semantic-space-density-factor-comfortable: 1.25;
@@ -553,10 +553,10 @@
   --agtc-semantic-size-control-max-width: 480px;
   --agtc-semantic-size-control-max-width-multiline: 640px;
   --agtc-semantic-radius-control-tight: 2px;
-  --agtc-semantic-radius-control: 6px;
-  --agtc-semantic-radius-card: 10px;
-  --agtc-semantic-radius-pill: 9999px;
-  --agtc-semantic-radius-control-inner: 4px;
+  --agtc-semantic-radius-control: 4px;
+  --agtc-semantic-radius-card: 8px;
+  --agtc-semantic-radius-pill: 10000px;
+  --agtc-semantic-radius-control-inner: 2px;
   --agtc-semantic-fontWeight-bold: 700;
   --agtc-semantic-fontWeight-display: 800;
   --agtc-semantic-typography-fontFamily: 'Atkinson Hyperlegible', system-ui, sans-serif;
@@ -625,9 +625,9 @@
   --agtc-semantic-marketing-space-section-breathing: 96px;
   --agtc-semantic-marketing-space-hero-gap: 120px;
   --agtc-semantic-layout-container-cta: 600px;
-  --agtc-semantic-layout-container-intro: 700px;
+  --agtc-semantic-layout-container-intro: 720px;
   --agtc-semantic-layout-container-docs: 960px;
-  --agtc-semantic-layout-container-default: 1180px;
+  --agtc-semantic-layout-container-default: 1200px;
   --agtc-semantic-layout-container-wide: 1280px;
 
   /* ── Component tokens — UI contracts ── */
@@ -679,11 +679,11 @@
   --agtc-component-badge-info-background: var(--agtc-semantic-color-feedback-info-subtle);
   --agtc-component-badge-info-text: var(--agtc-semantic-color-feedback-info-text);
   --agtc-component-badge-info-border: transparent;
-  --agtc-component-badge-md-radius: 9999px;
+  --agtc-component-badge-md-radius: var(--agtc-semantic-radius-pill);
   --agtc-component-badge-md-padding-x: var(--agtc-semantic-space-component-padding-md);
   --agtc-component-badge-md-padding-y: var(--agtc-semantic-space-component-padding-xs);
   --agtc-component-badge-md-font-size: var(--agtc-semantic-typography-label-size);
-  --agtc-component-badge-sm-radius: 9999px;
+  --agtc-component-badge-sm-radius: var(--agtc-semantic-radius-pill);
   --agtc-component-badge-sm-padding-x: var(--agtc-semantic-space-component-padding-sm);
   --agtc-component-badge-sm-padding-y: var(--agtc-semantic-space-component-padding-2xs);
   --agtc-component-badge-sm-font-size: var(--agtc-semantic-typography-detail-size);
@@ -721,7 +721,7 @@
   --agtc-component-checkbox-default-fill-hover: var(--agtc-semantic-color-action-primary-hover);
   --agtc-component-checkbox-default-check: var(--agtc-semantic-color-text-on-action);
   --agtc-component-checkbox-default-label: var(--agtc-semantic-color-text-primary);
-  --agtc-component-checkbox-default-radius: var(--agtc-semantic-radius-control);
+  --agtc-component-checkbox-default-radius: var(--agtc-semantic-radius-control-inner);
   --agtc-component-radio-default-background: var(--agtc-semantic-color-background-surface);
   --agtc-component-radio-default-border: var(--agtc-semantic-color-border-control);
   --agtc-component-radio-default-border-hover: var(--agtc-semantic-color-action-primary);
@@ -832,7 +832,7 @@
   --agtc-site-header-padding-x:24px;
   --agtc-site-sidebar-width:236px;
   --agtc-site-toc-width:208px;
-  --agtc-content-max:var(--agtc-semantic-layout-container-default, 1180px); /* alias — ADR-096 */
+  --agtc-content-max:var(--agtc-semantic-layout-container-default, 1200px); /* alias — ADR-096 */
   --agtc-shadow-glow:0 0 0 1px rgba(13,155,138,.20),0 12px 32px -8px rgba(13,155,138,.30);
   --agtc-drop-shadow-sm:0 1px 2px rgba(0,0,0,.3);
   --agtc-font-size-detail:.75rem;   --agtc-font-size-label:.875rem;
@@ -944,7 +944,7 @@
   --agtc-semantic-color-illustration-icon-on-brand:#0d1514;
   --agtc-semantic-shadow-header:0 2px 24px rgba(0,0,0,0.50);
   --agtc-semantic-shadow-raised:0 4px 16px rgba(0,0,0,0.50);
-  --agtc-semantic-shadow-card:0 1px 3px rgba(0,0,0,0.50), 0 1px 2px rgba(0,0,0,0.40);
+  --agtc-semantic-shadow-card:0 2px 4px rgba(0,0,0,0.50);
   --agtc-shadow-glow:0 0 0 1px rgba(11,216,182,.28),0 14px 36px -8px rgba(11,216,182,.22);
   color-scheme:dark;
 }
