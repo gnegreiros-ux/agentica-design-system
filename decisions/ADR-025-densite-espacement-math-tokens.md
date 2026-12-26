@@ -1,7 +1,7 @@
 # ADR-025 — Spacing density: floor/ceil on a 4px grid via math tokens
 
 > **Date:** 2026-05-29
-> **Status:** ✅ Active — v2 (2026-05-29 correction: floor/ceil technique)
+> **Status:** ✅ Active — v2 (2026-05-29 correction: floor/ceil technique); formulas replaced by direct references in [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26), modes and values kept
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-025-densite-espacement-math-tokens.md
@@ -177,7 +177,7 @@ Math tokens are resolved at compile time (Style Dictionary), producing portable 
 # ADR-025 — Densité d'espacement : floor/ceil sur grille 4px via math tokens
 
 > **Date :** 2026-05-29
-> **Statut :** ✅ Actif — v2 (correction du 2026-05-29 : technique floor/ceil)
+> **Statut :** ✅ Actif — v2 (correction du 2026-05-29 : technique floor/ceil) ; formules remplacées par des références directes dans [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26), modes et valeurs conservés
 > **Décideurs :** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Chemin logique:** decisions/ADR-025-densite-espacement-math-tokens.md

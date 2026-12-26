@@ -1,7 +1,7 @@
 # ADR-085 — `audit-tokens.js` debt triage: exclusions, `audit-ignore` escape hatch, 7 promoted tokens
 
 > **Date:** 2026-07-22
-> **Status:** ✅ Active
+> **Status:** ✅ Active — value of `radius.pill` replaced by [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26)
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-085-audit-tokens-debt-triage.md
