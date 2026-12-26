@@ -5,7 +5,7 @@
 > **Logical path:** guidelines/foundations/typography.md
 > **Author:** Guilherme Negreiros
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/tokens-system.md
-> **Relations:** tokens/semantic.json, tokens/primitives.json, decisions/ADR-021-atkinson-hyperlegible.md, decisions/ADR-023-echelle-typographique-minor-third.md
+> **Relations:** tokens/semantic.json, tokens/primitives.json, decisions/ADR-021-atkinson-hyperlegible.md, decisions/ADR-023-echelle-typographique-minor-third.md, decisions/ADR-028-atkinson-hyperlegible-mono.md, decisions/ADR-117-marketing-typeface-special-gothic.md
 
 ---
 
@@ -24,6 +24,25 @@ Goal: maximum differentiation of ambiguous characters for people with low vision
 | `n` / `u` / `m` | Accentuated counter-forms |
 
 See [ADR-021](../../decisions/ADR-021-atkinson-hyperlegible.md) for the full rationale.
+
+---
+
+## Marketing typeface — Special Gothic
+
+For pages with `data-context="marketing"` only, through `semantic.marketing.typography.family`.
+Documentation, product screens and component code stay in Atkinson Hyperlegible. Code stays in
+Atkinson Hyperlegible Mono on every page.
+
+Special Gothic is not designed for low vision. That is why it never enters the product.
+
+| | |
+|---|---|
+| **License** | SIL Open Font License |
+| **Weights to load** | 400 to 700, in one file. Page text uses 400 and 500; components also use 700 |
+| **Title weight** | Regular |
+
+See [ADR-117](../../decisions/ADR-117-marketing-typeface-special-gothic.md). The marketing pages
+online keep Atkinson Hyperlegible until the new pages ship.
 
 ---
 
@@ -58,6 +77,10 @@ See [ADR-023](../../decisions/ADR-023-echelle-typographique-minor-third.md) for 
 | `primitive.fontSize.3xl`  | 2rem     | 32px | Heading 2 |
 | `primitive.fontSize.4xl`  | 2.5rem   | 40px | Heading 1 |
 | `primitive.fontSize.5xl`  | 3rem     | 48px | Hero display |
+| `primitive.fontSize.6xl`  | 3.75rem  | 60px | Marketing section title |
+| `primitive.fontSize.9xl`  | 6.5rem   | 104px | Marketing page title |
+
+`7xl` (72px) and `8xl` (88px) are not defined. Their names are kept free.
 
 ---
 
@@ -69,7 +92,7 @@ Only three values, assigned by size context:
 |-------|--------|-------|
 | `primitive.lineHeight.reading` | 1.6 | Any text ≤ base (xs, sm, base) — WCAG 1.4.12 |
 | `primitive.lineHeight.heading` | 1.1 | Intermediate headings (lg, xl, 2xl) |
-| `primitive.lineHeight.display` | 1.0 | Large headings (3xl, 4xl, 5xl) |
+| `primitive.lineHeight.display` | 1.0 | Large headings (3xl and above) |
 
 ---
 
@@ -116,6 +139,13 @@ the same names except for two historical exceptions preserved to avoid touching 
 | `semantic.typography.heading.1` | 4xl (40px) | 700 | 1.0 | Main H1 |
 | `semantic.typography.hero`      | 5xl (48px) | 700 | 1.0 | Hero title, landing page |
 
+Two more levels exist for marketing pages only:
+
+| Semantic token | Size | Weight | Line-height | Role |
+|-----------------|--------|---------|-------------|------|
+| `semantic.marketing.typography.hero` | 9xl (104px at most) | 400 | 1.0 | Page title |
+| `semantic.marketing.typography.display` | 6xl (60px at most) | 700, then 400 with the new pages | 1.0 | Section title |
+
 ---
 
 ## Usage rules
@@ -123,6 +153,7 @@ the same names except for two historical exceptions preserved to avoid touching 
 ```
 ✅ Always reference a semantic token for typography
 ✅ font-family always via var(--agtc-semantic-typography-fontFamily)
+   (marketing pages: var(--agtc-semantic-marketing-typography-family))
 ✅ Choose the level by INTENT (h1 for main title, body for paragraph)
 
 ❌ Never a hardcoded font-size: font-size: 16px

@@ -55,6 +55,20 @@ layout()
 
 ---
 
+## Light and dark (ADR-119)
+
+```
+✅ Every page works in light and in dark, home included
+✅ layout() sets the theme in <head>, before the first paint: the visitor's choice, else the device
+✅ The theme button is in the common header, on every page
+❌ No page forces a theme, no section keeps the other theme
+```
+
+> **Until the new pages ship:** `index.html` is always dark and hides the button. This is the only
+> exception, and ADR-119 removes it.
+
+---
+
 ## Why `<aside>` outside `<main>` (WCAG 1.3.6 + 4.1.2)
 
 ARIA landmark regions must be semantically distinct:
