@@ -6,17 +6,30 @@ paths:
 
 # Rule: illustrations-source
 
-> Single source of truth for all illustrations — Brand/illustrations/.
+> Where illustrations come from: code for the new site, Brand/illustrations/ for images.
 > **Type:** rule
 > **Logical path:** governance/rules/illustrations-source.md
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/performance.md
-> **Relations:** site/build.js (copyImages), governance/rules/performance.md
+> **Relations:** site/build.js (copyImages), governance/rules/performance.md, guidelines/foundations/illustration.md, decisions/ADR-118
 
 ---
 
 ## Absolute rule
 
-> **`Brand/illustrations/` is the single source of truth for all illustrations.**
+> **Every illustration has one source, and only one.**
+
+| Illustration | Source |
+|--------------|--------|
+| Drawing of the new site | Code, in the site sources (ADR-118) |
+| Image file: current site, presentations, posters | `Brand/illustrations/` |
+
+**Drawings in code** follow `guidelines/foundations/illustration.md`: no text, tokens only, light and
+dark. They never get a copy as an image file. The current site keeps its images until the new pages
+ship; do not add a new image to a page of the site.
+
+The rest of this file is about image files.
+
+> **`Brand/illustrations/` is the single source of truth for all image files.**
 > Never add, modify, or delete an illustration directly in `site/dist/img/`.
 
 ```
@@ -55,7 +68,7 @@ only — they're meant for presentations and communications, not the website.
 
 **No live JS swap mechanism exists today** (removed 2026-09-11 — `applyThemeImages()` and
 its `.img-theme-aware[data-src-dark][data-src-light]` selector were dead code: the home
-page (`index.html`) is always dark mode, toggle hidden, so nothing ever applied that class
+page (`index.html`) is always dark mode, toggle hidden (until ADR-119 applies), so nothing ever applied that class
 or those attributes to a generated `<agtc-image>`). Illustrations declared in `build.js`
 today are a single hardcoded `src`, picked at authoring time for whichever theme the
 surrounding section actually renders in — not swapped at runtime.

@@ -4,7 +4,7 @@
 > **Type:** guideline
 > **Logical path:** guidelines/foundations/contextes.md
 > **Read before:** DESIGN.md, governance/rules/contexts-utilisation.md
-> **Relations:** decisions/ADR-057, tokens/semantic.json (semantic.marketing.*)
+> **Relations:** decisions/ADR-057, decisions/ADR-117, decisions/ADR-118, decisions/ADR-119, tokens/semantic.json (semantic.marketing.*)
 
 ---
 
@@ -21,8 +21,13 @@ The two contexts formalize a difference in intent:
 | **Purpose** | Enable action | Communicate a vision |
 | **Reader** | User who is working | Visitor who is evaluating |
 | **Tone** | Precision, efficiency | Clarity, conviction |
+| **Typeface** | Atkinson Hyperlegible | Special Gothic. Code stays in Atkinson Hyperlegible Mono |
 | **Space** | Normal density | Generous breathing room |
 | **Hierarchy** | Repeatable, predictable | Editorial, unique |
+| **Themes** | Light and dark | Light and dark |
+
+> **Until the new pages ship:** the marketing pages online keep Atkinson Hyperlegible and a 60px
+> bold title, and the home page is always dark (ADR-117, ADR-119).
 
 ---
 
@@ -56,9 +61,18 @@ padding: var(--agtc-semantic-space-layout-component);           /* 24px */
 ### Marketing Mode — additional tokens
 
 ```css
-/* Display typography — hero only */
+/* Font — set once on the page, components inherit it */
+font-family: var(--agtc-semantic-marketing-typography-family);            /* Special Gothic */
+
+/* Page title — maximum size, shrinks with the viewport */
+font-size: clamp(2.625rem, 6.5vw, var(--agtc-semantic-marketing-typography-hero-size)); /* up to 104px */
+font-weight: var(--agtc-semantic-marketing-typography-hero-weight);       /* regular */
+line-height: var(--agtc-semantic-marketing-typography-hero-line-height);  /* display */
+letter-spacing: var(--agtc-semantic-typography-letter-spacing-tighter);
+
+/* Section title */
 font-size: var(--agtc-semantic-marketing-typography-display-size);        /* 60px */
-font-weight: var(--agtc-semantic-marketing-typography-display-weight);    /* bold */
+font-weight: var(--agtc-semantic-marketing-typography-display-weight);    /* bold today, regular with the new pages */
 line-height: var(--agtc-semantic-marketing-typography-display-line-height); /* display */
 
 /* Eyebrow label */
@@ -106,11 +120,12 @@ These mistakes apply specifically to Marketing Mode:
 
 ```
 ❌ More than 3 sizes per section (headline, body, caption — max)
-❌ More than 2 weights across the entire page
-❌ Display title > 60px (beyond marketing.typography.display)
+❌ More than 2 weights in the text of the page (components keep their own)
+❌ Page title > 104px (beyond marketing.typography.hero)
+❌ Section title > 60px (beyond marketing.typography.display)
 ❌ Italic in body text
 ❌ All-caps except for 11-12px labels
-✅ Eyebrow 12px bold → title 60px bold → body 16-17px regular: clear hierarchy
+✅ Page title up to 104px regular → section title up to 60px → body 16px regular: clear hierarchy
 ```
 
 ### Visuals
@@ -121,7 +136,7 @@ These mistakes apply specifically to Marketing Mode:
 ❌ Decorative shadows (glassmorphism, backdrop-filter, colored shadows > 4px)
 ❌ 3D orbs, spheres, floating blobs in the hero
 ❌ Particles, mesh gradients, "cosmic" images
-✅ Hero image = real UI or real artifact (or text only if nothing real exists)
+✅ Hero image = real UI, real artifact, or a drawing made in code that shows a relation (ADR-118)
 ```
 
 ### Motion
@@ -149,9 +164,8 @@ These mistakes apply specifically to Marketing Mode:
 ### DO — Controlled asymmetry (home page)
 
 ```
-[eyebrow 12px bold]   "AGENTIC DESIGN SYSTEM"
-[H1 60px bold]        "Design tokens agents understand."
-[body 17px]           "Agentica encodes interface decisions for humans and AI alike."
+[H1 up to 104px]      "Design tokens agents understand."
+[body 16px]           "Agentica encodes interface decisions for humans and AI alike."
 [CTA]                 → 96px of breathing room before the next section
 ```
 
@@ -173,8 +187,9 @@ These mistakes apply specifically to Marketing Mode:
 ## Pre-publication checklist
 
 - [ ] The mode is declared (`data-context="marketing"` or absent)
-- [ ] Typography: max 3 sizes per section, max 2 weights on the page
+- [ ] Typography: max 3 sizes per section, max 2 weights in the text of the page
 - [ ] Spacing: values from `semantic.marketing.space.*` or `semantic.space.*`
 - [ ] No gradient on more than one element
-- [ ] Hero image: real content or text only
+- [ ] Hero image: real content, a drawing that shows a relation, or text only
+- [ ] Seen in light and in dark, on a phone and on a desktop
 - [ ] Headlines: assertions, no buzzwords

@@ -102,6 +102,22 @@ Agentica SVGs use `var(--agtc-semantic-color-*)` for dark mode. An `<img>` creat
 
 ---
 
+### Drawings built by a script (ADR-118)
+
+The drawings of the new site are not SVG files: a script builds them in the page. The rules are the
+same in spirit: nothing heavy in the HTML, no page jump.
+
+```
+✅ One script for all drawings, loaded with defer, only on pages that have a drawing
+✅ The container is empty in the HTML, with aria-hidden="true" and an aspect-ratio
+✅ The page is complete without JavaScript: the drawing is decorative
+❌ No drawing written into the HTML
+```
+
+Reference: the nine drawings weigh 17 KB compressed. The images they replace weigh 4.9 MB.
+
+---
+
 ## Standard 2 — Web fonts: `<link>` in `<head>`, never `@import`
 
 ### ❌ FORBIDDEN — creates a cascade of 3 network round trips
@@ -127,6 +143,8 @@ Blocking sequence:
 ```
 
 **Additional rules:**
+- Special Gothic (marketing pages, ADR-117) joins this same `<link>`: `&family=Special+Gothic:wght@400..700`.
+  Browsers download it only on pages that use it
 - Always include `&display=swap` — shows text in the fallback font while loading (avoids FOIT)
 - Always include both `preconnect` tags — cuts DNS+TLS latency by ~150 ms
 - Don't remove `preconnect` tags during CSS audits (documented ADR-059 pattern)
@@ -212,7 +230,7 @@ The bilingual FR/EN system doubles up visible text (`<span class="lang-fr">` +
 ## Rules for agents
 
 ```
-✅ Always use the illus-lazy pattern for SVGs > 10 KB
+✅ Always use the illus-lazy pattern for SVG files > 10 KB
 ✅ Always check index.html's size after modifying the home template
 ✅ Keep the <link rel="preconnect"> and <link rel="stylesheet"> tags for Google Fonts
 ❌ Never add @import in site.css

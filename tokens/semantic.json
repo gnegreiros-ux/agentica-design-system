@@ -667,6 +667,357 @@
           "$value": "{primitive.color.slate.3}",
           "$type": "color",
           "$intent": "Illustration — breathing room, light negative space (ADR-051)"
+        },
+        "volume-base": {
+          "top": {
+            "$value": "{primitive.color.teal.1}",
+            "$type": "color",
+            "$description": "Top face. Base volume of a drawing: ground, platforms, panels. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-ground",
+                "use": [
+                  "Ground, platforms and panels of a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "left": {
+            "$value": "{primitive.color.teal.3}",
+            "$type": "color",
+            "$description": "Left face. Base volume of a drawing: ground, platforms, panels. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-ground",
+                "use": [
+                  "Ground, platforms and panels of a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "right": {
+            "$value": "{primitive.color.teal.5}",
+            "$type": "color",
+            "$description": "Right face. Base volume of a drawing: ground, platforms, panels. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-ground",
+                "use": [
+                  "Ground, platforms and panels of a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "edge": {
+            "$value": "{primitive.color.teal.8}",
+            "$type": "color",
+            "$description": "Outline. Base volume of a drawing: ground, platforms, panels. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-ground",
+                "use": [
+                  "Ground, platforms and panels of a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          }
+        },
+        "volume-brand": {
+          "top": {
+            "$value": "{primitive.color.teal.7}",
+            "$type": "color",
+            "$description": "Top face. Brand volume of a drawing: people, and what the system owns. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-brand-volume",
+                "use": [
+                  "People in a drawing",
+                  "What the system owns in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "left": {
+            "$value": "{primitive.color.teal.9}",
+            "$type": "color",
+            "$description": "Left face. Brand volume of a drawing: people, and what the system owns. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-brand-volume",
+                "use": [
+                  "People in a drawing",
+                  "What the system owns in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "right": {
+            "$value": "{primitive.color.teal.11}",
+            "$type": "color",
+            "$description": "Right face. Brand volume of a drawing: people, and what the system owns. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-brand-volume",
+                "use": [
+                  "People in a drawing",
+                  "What the system owns in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "edge": {
+            "$value": "{primitive.color.teal.11}",
+            "$type": "color",
+            "$description": "Outline. Brand volume of a drawing: people, and what the system owns. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-brand-volume",
+                "use": [
+                  "People in a drawing",
+                  "What the system owns in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          }
+        },
+        "volume-accent": {
+          "top": {
+            "$value": "{primitive.color.crimson.7}",
+            "$type": "color",
+            "$description": "Top face. Accent volume of a drawing: the one thing to notice. Rare. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-accent-volume",
+                "use": [
+                  "The one thing to notice in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "left": {
+            "$value": "{primitive.color.crimson.9}",
+            "$type": "color",
+            "$description": "Left face. Accent volume of a drawing: the one thing to notice. Rare. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-accent-volume",
+                "use": [
+                  "The one thing to notice in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "right": {
+            "$value": "{primitive.color.crimson.11}",
+            "$type": "color",
+            "$description": "Right face. Accent volume of a drawing: the one thing to notice. Rare. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-accent-volume",
+                "use": [
+                  "The one thing to notice in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "edge": {
+            "$value": "{primitive.color.crimson.11}",
+            "$type": "color",
+            "$description": "Outline. Accent volume of a drawing: the one thing to notice. Rare. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-accent-volume",
+                "use": [
+                  "The one thing to notice in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          }
+        },
+        "volume-neutral": {
+          "top": {
+            "$value": "{primitive.color.slate.3}",
+            "$type": "color",
+            "$description": "Top face. Neutral volume of a drawing: what is old or outside the system. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-neutral-volume",
+                "use": [
+                  "What is old or outside the system in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "left": {
+            "$value": "{primitive.color.slate.6}",
+            "$type": "color",
+            "$description": "Left face. Neutral volume of a drawing: what is old or outside the system. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-neutral-volume",
+                "use": [
+                  "What is old or outside the system in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "right": {
+            "$value": "{primitive.color.slate.8}",
+            "$type": "color",
+            "$description": "Right face. Neutral volume of a drawing: what is old or outside the system. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-neutral-volume",
+                "use": [
+                  "What is old or outside the system in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "edge": {
+            "$value": "{primitive.color.slate.8}",
+            "$type": "color",
+            "$description": "Outline. Neutral volume of a drawing: what is old or outside the system. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-neutral-volume",
+                "use": [
+                  "What is old or outside the system in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          }
+        },
+        "volume-paper": {
+          "top": {
+            "$value": "{primitive.color.slate.1}",
+            "$type": "color",
+            "$description": "Top face. Paper volume of a drawing: written documents. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-paper",
+                "use": [
+                  "Written documents in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "left": {
+            "$value": "{primitive.color.slate.5}",
+            "$type": "color",
+            "$description": "Left face. Paper volume of a drawing: written documents. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-paper",
+                "use": [
+                  "Written documents in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "right": {
+            "$value": "{primitive.color.slate.7}",
+            "$type": "color",
+            "$description": "Right face. Paper volume of a drawing: written documents. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-paper",
+                "use": [
+                  "Written documents in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          },
+          "edge": {
+            "$value": "{primitive.color.slate.8}",
+            "$type": "color",
+            "$description": "Outline. Paper volume of a drawing: written documents. Gives shape, not information.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "illustration-paper",
+                "use": [
+                  "Written documents in a drawing"
+                ],
+                "doNotUse": "Interface, text or data — use color.action, color.text or color.viz. The four tokens of a volume go together: never mix two materials on one shape.",
+                "decision": "ADR-118"
+              }
+            }
+          }
+        },
+        "icon": {
+          "$value": "{primitive.color.teal.11}",
+          "$type": "color",
+          "$description": "Icon on a base volume of a drawing. 4.49:1 on volume-base.top (WCAG 1.4.11 asks for 3:1).",
+          "$extensions": {
+            "com.agentica.usage": {
+              "role": "illustration-icon",
+              "use": [
+                "Lucide icon on a base volume of a drawing"
+              ],
+              "doNotUse": "Interface icons — agtc-icon inherits the color of the text around it. Icon on a brand or accent volume — use illustration.icon-on-brand. Icon on a paper volume: only 1.57:1 in dark.",
+              "alternative": [
+                "semantic.color.illustration.icon-on-brand"
+              ],
+              "decision": "ADR-118"
+            }
+          }
+        },
+        "icon-on-brand": {
+          "$value": "{primitive.color.teal.12}",
+          "$type": "color",
+          "$description": "Icon on a brand or accent volume of a drawing. 6.58:1 on volume-brand.top, 6.42:1 on volume-accent.top.",
+          "$extensions": {
+            "com.agentica.usage": {
+              "role": "illustration-icon",
+              "use": [
+                "Lucide icon on a brand or accent volume of a drawing"
+              ],
+              "doNotUse": "Text or icons on a button — use text.on-action. Icon on a base volume — use illustration.icon.",
+              "alternative": [
+                "semantic.color.text.on-action",
+                "semantic.color.illustration.icon"
+              ],
+              "decision": "ADR-118"
+            }
+          }
         }
       },
       "brand": {
@@ -1401,6 +1752,82 @@
         "$type": "other"
       },
       "typography": {
+        "family": {
+          "$value": "{primitive.fontFamily.marketing}",
+          "$type": "fontFamily",
+          "$description": "Special Gothic — all text of a marketing page, except code. Set once on the page: components inherit it. Load weights 400 to 700, because components use 500 and 700.",
+          "$extensions": {
+            "com.agentica.usage": {
+              "role": "marketing-font",
+              "use": [
+                "Page with data-context=\"marketing\""
+              ],
+              "doNotUse": "Product pages, documentation and component code — use typography.fontFamily. Code on any page — use typography.mono.family.",
+              "alternative": [
+                "semantic.typography.fontFamily",
+                "semantic.typography.mono.family"
+              ],
+              "decision": "ADR-117"
+            }
+          }
+        },
+        "hero": {
+          "size": {
+            "$value": "{primitive.fontSize.9xl}",
+            "$type": "dimension",
+            "$description": "104px — largest size of a marketing page title. It is a maximum: the title shrinks with the viewport and stays readable at 200% zoom (WCAG 1.4.4).",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "marketing-page-title",
+                "use": [
+                  "Page title of a marketing page (h1)"
+                ],
+                "doNotUse": "Section titles — use marketing.typography.display.size (60px). Never in a Product context — use typography.heading.1.size.",
+                "alternative": [
+                  "semantic.marketing.typography.display.size",
+                  "semantic.typography.heading.1.size"
+                ],
+                "decision": "ADR-117"
+              }
+            }
+          },
+          "weight": {
+            "$value": "{primitive.fontWeight.regular}",
+            "$type": "fontWeight",
+            "$description": "Regular — at this size, the regular weight is strong enough.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "marketing-page-title",
+                "use": [
+                  "Page title of a marketing page (h1)"
+                ],
+                "doNotUse": "Product headings — use typography.heading.1.weight.",
+                "alternative": [
+                  "semantic.typography.heading.1.weight"
+                ],
+                "decision": "ADR-117"
+              }
+            }
+          },
+          "line-height": {
+            "$value": "{primitive.lineHeight.display}",
+            "$type": "number",
+            "$description": "1.0 — line height of a marketing page title.",
+            "$extensions": {
+              "com.agentica.usage": {
+                "role": "marketing-page-title",
+                "use": [
+                  "Page title of a marketing page (h1)"
+                ],
+                "doNotUse": "Reading text — use typography.body.line-height (WCAG 1.4.12).",
+                "alternative": [
+                  "semantic.typography.body.line-height"
+                ],
+                "decision": "ADR-117"
+              }
+            }
+          }
+        },
         "display": {
           "size": {
             "$value": "{primitive.fontSize.6xl}",

@@ -430,6 +430,7 @@
   --agtc-primitive-fontSize-4xl: 2.5rem;
   --agtc-primitive-fontSize-5xl: 3rem;
   --agtc-primitive-fontSize-6xl: 3.75rem;
+  --agtc-primitive-fontSize-9xl: 6.5rem;
   --agtc-primitive-fontWeight-regular: 400;
   --agtc-primitive-fontWeight-medium: 500;
   --agtc-primitive-fontWeight-bold: 700;
@@ -453,6 +454,7 @@
   --agtc-primitive-radius-md: 10px;
   --agtc-primitive-fontFamily-base: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --agtc-primitive-fontFamily-mono: 'Atkinson Hyperlegible Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
+  --agtc-primitive-fontFamily-marketing: 'Special Gothic', Arial, sans-serif;
   --agtc-primitive-iconSize-sm: 16px;
   --agtc-primitive-iconSize-md: 20px;
   --agtc-primitive-iconSize-lg: 24px;

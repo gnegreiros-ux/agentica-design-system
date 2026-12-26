@@ -260,6 +260,106 @@
           "$value": "{primitive.color-dark.mauve.1}",
           "$type": "color",
           "$intent": "Dark masses of dark-mode illustrations — contrast anchor"
+        },
+        "volume-base": {
+          "top": {
+            "$value": "{primitive.color-dark.teal.2}",
+            "$type": "color"
+          },
+          "left": {
+            "$value": "{primitive.color-dark.teal.3}",
+            "$type": "color"
+          },
+          "right": {
+            "$value": "{primitive.color-dark.teal.4}",
+            "$type": "color"
+          },
+          "edge": {
+            "$value": "{primitive.color-dark.teal.8}",
+            "$type": "color"
+          }
+        },
+        "volume-brand": {
+          "top": {
+            "$value": "{primitive.color-dark.teal.11}",
+            "$type": "color"
+          },
+          "left": {
+            "$value": "{primitive.color-dark.teal.9}",
+            "$type": "color"
+          },
+          "right": {
+            "$value": "{primitive.color-dark.teal.7}",
+            "$type": "color"
+          },
+          "edge": {
+            "$value": "{primitive.color-dark.teal.12}",
+            "$type": "color"
+          }
+        },
+        "volume-accent": {
+          "top": {
+            "$value": "{primitive.color-dark.crimson.11}",
+            "$type": "color"
+          },
+          "left": {
+            "$value": "{primitive.color-dark.crimson.9}",
+            "$type": "color"
+          },
+          "right": {
+            "$value": "{primitive.color-dark.crimson.8}",
+            "$type": "color"
+          },
+          "edge": {
+            "$value": "{primitive.color-dark.crimson.12}",
+            "$type": "color"
+          }
+        },
+        "volume-neutral": {
+          "top": {
+            "$value": "{primitive.color-dark.slate.6}",
+            "$type": "color"
+          },
+          "left": {
+            "$value": "{primitive.color-dark.slate.4}",
+            "$type": "color"
+          },
+          "right": {
+            "$value": "{primitive.color-dark.slate.3}",
+            "$type": "color"
+          },
+          "edge": {
+            "$value": "{primitive.color-dark.slate.9}",
+            "$type": "color"
+          }
+        },
+        "volume-paper": {
+          "top": {
+            "$value": "{primitive.color-dark.slate.12}",
+            "$type": "color"
+          },
+          "left": {
+            "$value": "{primitive.color-dark.slate.10}",
+            "$type": "color"
+          },
+          "right": {
+            "$value": "{primitive.color-dark.slate.8}",
+            "$type": "color"
+          },
+          "edge": {
+            "$value": "{primitive.color-dark.slate.7}",
+            "$type": "color"
+          }
+        },
+        "icon": {
+          "$value": "{primitive.color-dark.teal.11}",
+          "$type": "color",
+          "$description": "9.55:1 on volume-base.top."
+        },
+        "icon-on-brand": {
+          "$value": "{primitive.color-dark.teal.1}",
+          "$type": "color",
+          "$description": "10.15:1 on volume-brand.top, 8.79:1 on volume-accent.top."
         }
       }
     },

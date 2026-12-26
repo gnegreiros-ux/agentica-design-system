@@ -1,29 +1,21 @@
 # Foundation — Illustration
 
-> Style spec for Agentica system illustrations — "Tactile Tech" style.
-> **Status:** ✅ Approved (human, 2026-06-06) — formalized by ADR-051. Each illustration
-> produced remains subject to individual approval (see `governance/rules/ux-patterns-sources.md`).
+> How Agentica illustrations are drawn: isometric volumes, built in code, colored by tokens.
+> **Status:** ✅ Approved (human, 2026-12-25) — ADR-118. The current site keeps its images until
+> the new pages ship.
 > **Type:** guideline
 > **Logical path:** guidelines/foundations/illustration.md
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/tokens-system.md
-> **Relations:** guidelines/foundations/color.md, tokens/semantic.json, decisions/ADR-051,
-> governance/rules/illustrations-source.md
+> **Relations:** guidelines/foundations/color.md, tokens/semantic.json, tokens/semantic.dark.json,
+> decisions/ADR-118-illustrations-drawn-in-code.md, governance/rules/illustrations-source.md,
+> governance/rules/performance.md
 
 ---
 
-## Why this style
+## Principle
 
-Style chosen: **"Tactile Tech: Humanizing Complexity"**
-(ref. https://getillustrations.com/blog/saas-illustration-styles-that-convert/, style #1).
-
-This style "bridges the gap between the coldness of a software product and the warmth" of
-the human experience. Deliberate imperfection (grain, stipple, brush touches) signals
-**intentional care** rather than over-smoothed AI-generic. It directly serves the system's
-narrative: *"the last word is always human"* — the machine is precise, the human makes it
-warm and governs it.
-
-Usage targets: hero sections, the "For each role" section, and the **Pipelines &
-Workflows showcase**. A single shared visual language across all these surfaces.
+An illustration makes a decision or a relation visible: who decides, what depends on what, what
+stays when a framework changes. It never replaces the text next to it.
 
 ---
 
@@ -31,73 +23,75 @@ Workflows showcase**. A single shared visual language across all these surfaces.
 
 | Dimension | Decision |
 |-----------|----------|
-| **Foundation** | Precise geometric vector shapes, large overlapping angular fills (ref. `color-pattern.jpg`, archived outside the repo with the rest of the exploration prototype) |
-| **Texture** | Grain + stipple + brush touches over the vector — precision/imperfection tension |
-| **Depth** | Light, through layering of fills and transparency; no realistic drop shadows |
-| **Level of detail** | Balanced — refined enough to feel professional, textured enough to feel "hand-made" |
-| **Tone** | Professional but warm; technical but human |
-| **Subject** | Show the **outcome** (aligned team, corrected drift, tracked decision) — never UI screenshots |
+| **View** | Isometric, the same angle everywhere |
+| **Shapes** | Cubes, plates, sheets of paper and threads, shared by all drawings |
+| **People** | A solid volume, built like the cubes. Never a flat silhouette |
+| **Links** | Threads that start from the objects. Arrows, branches and paths are made of threads |
+| **Icons** | Lucide, on a plain face, only when they help recognition |
+| **Text** | None. One drawing serves French and English |
+| **Depth** | Three faces and an outline. No shadow, no gradient, no blur |
+| **Motion** | None. Nothing is triggered by scrolling |
+| **Themes** | Light and dark, through tokens |
+| **Phone** | Its own framing, not a reduced desktop drawing |
 
 ---
 
-## Illustration palette
+## Palette
 
-Tokenized as `semantic.color.illustration.*` (ADR-051) — mapping from `brand-colors.jpg` (archived
-outside the repo) to the closest primitive step, teal already being common to the brand.
+All tokens start with `semantic.color.illustration.`. A material has four tokens: `top`, `left`,
+`right` and `edge`. They always go together.
 
-| Semantic token | Primitive | Illustration usage |
-|------------------|-----------|---------------------------|
-| `color.illustration.ink`     | `mauve.12`   | dark masses, anchoring |
-| `color.illustration.accent`  | `crimson.9`  | warm focal point, energy |
-| `color.illustration.brand`   | `teal.9`     | visual link to the product, throughline |
-| `color.illustration.neutral` | `slate.9`    | secondary masses, depth |
-| `color.illustration.surface` | `slate.3`    | breathing room, light negative space |
+| Material | Use |
+|----------|-----|
+| `volume-base` | Ground, platforms, panels |
+| `volume-brand` | People, and what the system owns |
+| `volume-accent` | The one thing to notice. Rare |
+| `volume-neutral` | What is old or outside the system |
+| `volume-paper` | Written documents |
 
-> Light AND dark (see dual-theme decision): the palette must stay legible on light **and**
-> dark backgrounds. Plan a per-theme variant for neutral fills. Re-run through the
-> **axe-core** gate (contrast of meaning-bearing elements ≥ 3:1).
+| Token | Use |
+|-------|-----|
+| `icon` | Icon on a base volume. Never on paper: 1.57:1 in dark |
+| `icon-on-brand` | Icon on a brand or accent volume |
+| `brand` | Threads |
+| `accent` | The one thread to follow. Rare |
+
+Values and contrasts, in both themes: ADR-118.
+
+`ink`, `neutral` and `surface` come from the previous style. Do not use them in a new drawing.
 
 ---
 
-## Consistency rules
+## Accessibility
+
+- A drawing is decorative: `aria-hidden="true"` on its container.
+- The text next to it says the same thing. If it does not, fix the text.
+- An icon reaches at least 3:1 on its face, in both themes. The two icon tokens do.
+- Color is never the only difference between two objects: shape or position also changes.
+
+---
+
+## Rules
 
 ```
-✅ Always the same tokenized palette (no hardcoded color in the export pipeline)
-✅ Always geometric shapes + grain/stipple — never one without the other
-✅ Always illustrate a business OUTCOME, not an interface
-✅ Legibility guaranteed in light AND dark
-❌ No screenshots disguised as illustrations
-❌ No realistic gradients / heavy drop shadows
-❌ No inconsistent style from one section to another
+✅ Reuse the shared shapes before drawing a new one
+✅ Look at the drawing in light and in dark, on a phone and on a desktop
+✅ Keep the space of the drawing reserved while it loads
+❌ No text inside a drawing
+❌ No hardcoded color, no color computed from another one
+❌ No object that looks placed on top: a link starts from the object it links
+❌ No screenshot or fake interface disguised as an illustration
+❌ No scattered shapes that say nothing
 ```
 
----
-
-## Illustrations produced (v1 — replaced)
-
-> **2026-07-10:** these 3 SVG diagrams were replaced by the PNG illustration system
-> (`Brand/illustrations/`, see `governance/rules/illustrations-source.md`) before ever being
-> integrated into the site — step 4 of the pipeline below therefore never happened for these
-> files. The `illustrations/` folder was removed from the repo; the table is kept for
-> historical reference.
-
-| File (removed) | Subject | Status |
-|---------|-------|--------|
-| `illustrations/pipeline-tokens.svg` | 3-level architecture (Primitive → Semantic → Component) | ✅ v1 approved (2026-06-06) — replaced by PNG |
-| `illustrations/human-last-word.svg` | Human governance — Agent → Human → System approval flow | ✅ v1 approved (2026-06-06) — replaced by PNG |
-| `illustrations/multi-platform.svg`  | Multi-platform Style Dictionary (6 outputs: CSS, Swift, JS, Android, Angular, Tailwind) | ✅ v1 approved (2026-06-06) — replaced by PNG |
-
-Style: **functional diagram** on an `ink` background (#211f26), teal accents, real code snippets. <!-- audit-ignore: resolved value cited for reference in a historical style description -->
-This SVG diagram style is no longer the chosen direction — see `Brand/illustrations/` for the
-PNG illustrations currently in production on the site.
+A new material needs a Token Change Request (DESIGN.md section 5).
 
 ---
 
-## Production pipeline (historical)
+## History
 
-1. ✅ **Spec approved** (this document) — human decision (2026-06-06).
-2. ✅ **Tokenized palette** (`semantic.color.illustration.*`) + ADR-051.
-3. ✅ **v1 vector compositions** — 3 functional diagram illustrations approved (2026-06-06).
-4. ❌ **Site integration** — never happened; the 3 SVGs were replaced by the PNG system
-   (`Brand/illustrations/`) before integration.
-5. Additional illustrations as needed (roles section, hero, pipelines showcase).
+| Period | Style | Decision |
+|--------|-------|----------|
+| 2026-06-06 | "Tactile Tech": flat shapes with grain. Three SVG diagrams, approved and never put on the site | ADR-051 |
+| Since 2026-07-10 | PNG images in `Brand/illustrations/`, still on the current site and in presentations | `governance/rules/illustrations-source.md` |
+| Approved 2026-12-25 | Isometric drawings in code | ADR-118 |
