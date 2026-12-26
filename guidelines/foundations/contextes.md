@@ -27,7 +27,7 @@ The two contexts formalize a difference in intent:
 | **Themes** | Light and dark | Light and dark |
 
 > **Until the new pages ship:** the marketing pages online keep Atkinson Hyperlegible and a 60px
-> bold title, and the home page is always dark (ADR-117, ADR-119).
+> bold title (ADR-117).
 
 ---
 

@@ -77,7 +77,11 @@ test.describe('Language — English rendering has no French leftovers', () => {
       await page.goto(`/${pagePath}?lang=en`);
       await page.waitForLoadState('networkidle');
 
-      const visibleText = await page.evaluate(() => document.body.innerText);
+      const visibleText = await page.evaluate(() => {
+        // The language button is written in the language it leads to, by design.
+        document.querySelector('.lang-switch').remove();
+        return document.body.innerText;
+      });
       const exceptions = KNOWN_EXCEPTIONS[pagePath] || [];
       const hits = [];
       visibleText.split('\n').forEach((line, idx) => {

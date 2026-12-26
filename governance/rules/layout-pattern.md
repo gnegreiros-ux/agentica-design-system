@@ -31,9 +31,21 @@ layout()
 
 | Page type | `layout()` parameter | `<main>` `class` | CSS |
 |---|---|---|---|
-| Documentation (foundations, components, tokens…) | `fullWidth:false, sidebar:X` | `content` | `padding:52px 64px; max-width:960px` |
+| Documentation (foundations, components, tokens…) | `fullWidth:false, sidebar:X` | `content` | `max-width: layout.container.docs`, table of contents on the right |
 | Marketing with sidebar (why, ai, documentation…) | `fullWidth:true, sidebar:X` | `page-content` | full-width sections with `.shell` |
 | Home (index.html, no sidebar) | `fullWidth:true, sidebar:null` | `''` | `home-layout` |
+
+### Header, menu and footer
+
+`layout()` writes them on every page, from two lists in `site/build.js`: `MENU` and `FOOTER`.
+Their styles, the side list and the table of contents are in one block, `frameCSS()`.
+
+```
+✅ Add a page to the menu or the footer in MENU or FOOTER, in both languages
+✅ The menu entry of a page is marked at build time, from the path of the page
+✅ Side margins come from --site-gutter: header, content and footer stay aligned
+❌ Never restyle the header, the side list or the footer from the styles of a page
+```
 
 ---
 
@@ -63,9 +75,6 @@ layout()
 ✅ The theme button is in the common header, on every page
 ❌ No page forces a theme, no section keeps the other theme
 ```
-
-> **Until the new pages ship:** `index.html` is always dark and hides the button. This is the only
-> exception, and ADR-119 removes it.
 
 ---
 

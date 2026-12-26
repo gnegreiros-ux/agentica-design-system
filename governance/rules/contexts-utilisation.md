@@ -82,8 +82,6 @@ When in doubt: if the page contains component or token documentation → Product
 
 Both modes work in both themes, on every page (ADR-119). No page forces a theme.
 
-> **Until the new pages ship:** the current home page is always dark, because of its images.
-
 ---
 
 ## Rules for agents

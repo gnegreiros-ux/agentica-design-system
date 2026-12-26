@@ -57,7 +57,7 @@ const stampDate = (html, date) => html.split(DATE_MODIFIED_PLACEHOLDER).join(`"d
 const write = (fp, c) => {
   ensureDir(path.dirname(fp));
   if (fp.endsWith('.html') && c.includes('__CANONICAL_URL__')) {
-    c = c.split('__CANONICAL_URL__').join(canonicalUrlFor(fp));
+    c = markMenu(c.split('__CANONICAL_URL__').join(canonicalUrlFor(fp)), path.relative(DIST, fp).split(path.sep).join('/'));
   }
   if (fp.endsWith('.html') && c.includes(DATE_MODIFIED_PLACEHOLDER)) pendingDatePages.add(fp);
   fs.writeFileSync(fp, c, 'utf8');
@@ -591,8 +591,7 @@ function tokensCSS() {
   --agtc-space-9:96px; --agtc-space-10:128px;
   --agtc-header-height:64px;
   /* Dimensions structurelles du site — tokens site-only */
-  --agtc-site-header-padding-x:24px;
-  --agtc-site-sidebar-width:236px;
+  --agtc-site-sidebar-width:200px;
   --agtc-site-toc-width:208px;
   --agtc-content-max:var(--agtc-semantic-layout-container-default, 1200px); /* alias — ADR-096 */
   --agtc-shadow-glow:0 0 0 1px ${tint('color.teal.10', '.20')},0 12px 32px -8px ${tint('color.teal.10', '.30')};
@@ -652,7 +651,7 @@ function siteCSS() { return `
 *{margin:0;padding:0}
 
 body{
-  font-family:'Atkinson Hyperlegible',system-ui,sans-serif;
+  font-family:var(--agtc-semantic-typography-fontFamily);
   background:var(--agtc-semantic-color-background-page);
   color:var(--agtc-semantic-color-text-primary);
   font-size:var(--agtc-semantic-typography-body-size);
@@ -660,80 +659,7 @@ body{
   line-height:var(--agtc-semantic-typography-body-line-height);
 }
 
-/* ── HEADER ─────────────────────────────────────────────── */
-.site-header{
-  position:fixed;top:0;left:0;right:0;height:var(--agtc-header-height,64px);z-index:100;
-  background:color-mix(in srgb,var(--agtc-semantic-color-background-surface) 85%,transparent);
-  backdrop-filter:saturate(150%) blur(14px);
-  -webkit-backdrop-filter:saturate(150%) blur(14px);
-  border-top:3px solid var(--agtc-semantic-color-action-primary);
-  border-bottom:1px solid var(--agtc-semantic-color-border-default);
-  box-shadow:var(--agtc-semantic-shadow-header);
-  display:flex;align-items:center;padding:0 var(--agtc-site-header-padding-x);gap:var(--agtc-space-4);
-}
-.logo{display:flex;align-items:center;gap:var(--agtc-semantic-space-control-gap);text-decoration:none;flex-shrink:0}
-.logo-mark{height:26px;width:26px;flex-shrink:0;display:block}
-.logo-name{font-size:1.05rem;font-weight:var(--agtc-semantic-fontWeight-display);letter-spacing:var(--agtc-tracking-snug);color:var(--agtc-semantic-color-brand-primary);line-height:1}
-/* ── Règle système : no-visited-nav (ADR-047) ───────────────────────────
-   Les éléments de navigation ne portent jamais d'état :visited distinct.
-   Exception Safari : valeur hex avant var() (ADR-059).
-   agtc-top-nav gère :visited dans son shadow DOM (ADR-060). */
-.sidebar a:visited,
-.toc a:visited,
-.nav-card:visited,
-.github-btn:visited,
-.storybook-btn:visited,
-.figma-btn:visited          {color:${SEM['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
-.footer-links a:visited    {color:${SEM['color-text-on-dark-secondary']};color:var(--agtc-semantic-color-text-on-dark-secondary)}
-.audit-footer-link:visited {color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
-/* Dark mode — valeurs résolues pour Safari (var() ignoré dans :visited) */
-[data-theme="dark"] .sidebar a:visited,
-[data-theme="dark"] .toc a:visited,
-[data-theme="dark"] .nav-card:visited,
-[data-theme="dark"] .github-btn:visited,
-[data-theme="dark"] .storybook-btn:visited,
-[data-theme="dark"] .figma-btn:visited     {color:${SEM_DARK['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
-.github-btn,.storybook-btn,.figma-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--agtc-semantic-radius-control);color:var(--agtc-semantic-color-text-secondary);text-decoration:none;transition:color .12s,background .12s;flex-shrink:0}
-.github-btn:hover,.storybook-btn:hover,.figma-btn:hover{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
-.github-btn:active,.storybook-btn:active,.figma-btn:active{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
-.github-btn:focus-visible,.storybook-btn:focus-visible,.figma-btn:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-
-/* ── LAYOUT ─────────────────────────────────────────────── */
-.layout{display:flex;margin-top:var(--agtc-header-height,64px);min-height:calc(100vh - var(--agtc-header-height,64px))}
-.sidebar{
-  width:var(--agtc-site-sidebar-width);flex-shrink:0;align-self:stretch;
-  border-right:1px solid var(--agtc-semantic-color-border-default);
-  background:var(--agtc-semantic-color-background-surface);
-}
-/* Le contenu sticky est sur le fils direct, pas l'élément .sidebar.
-   Ainsi la colonne de fond s'étire sur toute la hauteur de la page. */
-.sidebar>nav,.sidebar>div{
-  position:sticky;top:var(--agtc-header-height,64px);
-  max-height:calc(100vh - var(--agtc-header-height,64px));overflow-y:auto;
-  padding:var(--agtc-semantic-space-layout-component) 0;
-}
-.sidebar-group{margin-bottom:8px}
-.sidebar-label{
-  font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);
-  color:var(--agtc-semantic-color-text-secondary);padding:var(--agtc-space-2) 20px 4px;display:block;
-}
-.sidebar a{
-  display:block;padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-component-padding-xl);text-decoration:none;font-size:var(--agtc-semantic-typography-label-size);
-  color:var(--agtc-semantic-color-text-secondary);border-radius:0;
-  transition:background .1s,color .1s;border-left:2px solid transparent;
-}
-.sidebar a:hover{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
-.sidebar a:focus-visible{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary);outline:none;box-shadow:inset 0 0 0 2px var(--agtc-semantic-color-border-focus)}
-.sidebar a:active{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
-.sidebar a.active{
-  background:var(--agtc-semantic-color-background-surface);color:var(--agtc-semantic-color-action-primary-text);
-  border-left-color:var(--agtc-semantic-color-action-primary);border-left-width:3px;font-weight:var(--agtc-semantic-typography-label-weight);
-}
-.content{flex:1;padding:52px 64px;max-width:var(--agtc-semantic-layout-container-docs)} /* audit-ignore: padding is the documented layout constant, governance/rules/layout-pattern.md — max-width now tokenized (ADR-096) */
-
-/* ── HOME LAYOUT ────────────────────────────────────────── */
-.home-layout{margin-top:var(--agtc-header-height,64px)}
-
+/* ── STAT BAND ───────────────────────────────────────────── */
 .stat-band{
   display:flex;flex-wrap:wrap;
   background:var(--agtc-semantic-color-brand-secondary);
@@ -764,6 +690,7 @@ body{
   padding:var(--agtc-space-5);text-decoration:none;color:inherit;
   transition:border-color .18s;display:block;
 }
+${unvisited(['.nav-card'], 'color-text-secondary')}
 .nav-card:focus-visible{border-color:var(--agtc-semantic-color-action-primary);outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
 .nav-card-icon{width:var(--agtc-semantic-icon-size-nav);height:var(--agtc-semantic-icon-size-nav);margin-bottom:12px;display:flex;align-items:center;justify-content:center;color:var(--agtc-semantic-color-action-primary)}.nav-card-icon svg{width:var(--agtc-semantic-icon-size-nav);height:var(--agtc-semantic-icon-size-nav)}
 .nav-card-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-brand-secondary-text);margin-bottom:6px}
@@ -876,7 +803,7 @@ h2.first{margin-top:32px;padding-top:0;border-top:none}
 h3{font-size:var(--agtc-semantic-typography-body-size);font-weight:var(--agtc-semantic-fontWeight-bold);margin-top:32px;margin-bottom:12px}
 p{color:var(--agtc-semantic-color-text-secondary);margin-bottom:16px;line-height:1.7}
 
-code{font-family:var(--agtc-font-mono);font-size:.85em;background:var(--agtc-semantic-color-background-subtle);padding:var(--agtc-semantic-space-component-padding-2xs) 5px;border-radius:var(--agtc-semantic-radius-control);color:var(--agtc-semantic-color-text-primary)}
+code{overflow-wrap:anywhere;font-family:var(--agtc-font-mono);font-size:.85em;background:var(--agtc-semantic-color-background-subtle);padding:var(--agtc-semantic-space-component-padding-2xs) 5px;border-radius:var(--agtc-semantic-radius-control);color:var(--agtc-semantic-color-text-primary)}
 pre.code-block{background:var(--agtc-component-code-block-default-background);border-radius:var(--agtc-component-code-block-default-radius);padding:var(--agtc-component-code-block-default-padding-y) var(--agtc-component-code-block-default-padding-x);overflow-x:auto;margin:var(--agtc-semantic-space-layout-component) 0;position:relative}
 pre.code-block code{background:none;color:var(--agtc-component-code-block-default-text);font-family:var(--agtc-semantic-typography-mono-family);font-size:var(--agtc-component-code-block-default-font-size);padding:0;border-radius:0}
 pre.code-block .code-lang{position:absolute;top:12px;left:18px;color:var(--agtc-component-code-block-default-meta-text);font-size:var(--agtc-semantic-typography-detail-size);text-transform:uppercase;letter-spacing:var(--agtc-tracking-wider);font-weight:var(--agtc-semantic-typography-label-weight);font-family:var(--agtc-semantic-typography-mono-family)}
@@ -1096,42 +1023,13 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 .rule-can li{color:var(--agtc-semantic-color-feedback-success);font-size:var(--agtc-semantic-typography-label-size)}
 .rule-cannot li{color:var(--agtc-semantic-color-feedback-danger);font-size:var(--agtc-semantic-typography-label-size)}
 
-/* ── SIDEBAR DRAWER (mobile) ─────────────────────────────── */
-.sidebar-toggle{display:none;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);background:var(--agtc-semantic-color-background-subtle);border:1px solid var(--agtc-semantic-color-border-default);cursor:pointer;padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-component-padding-md);color:var(--agtc-semantic-color-text-secondary);border-radius:var(--agtc-semantic-radius-control);font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-typography-label-weight);font-family:inherit;margin-bottom:20px}
-.sidebar-toggle-label{font-size:var(--agtc-semantic-typography-detail-size)}
-.sidebar-toggle:hover,.sidebar-toggle:focus-visible{background:var(--agtc-semantic-color-background-surface);color:var(--agtc-semantic-color-text-primary);border-color:var(--agtc-semantic-color-border-focus);outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-.sidebar-overlay{display:none;position:fixed;inset:0;top:var(--agtc-header-height,64px);background:var(--agtc-surface-overlay);z-index:89;backdrop-filter:blur(2px)}
-.sidebar-overlay.active{display:block}
-
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media(max-width:768px){
-  .layout{flex-direction:column}
-  .sidebar{
-    position:fixed;top:var(--agtc-header-height,64px);left:0;bottom:0;z-index:90;
-    width:280px;max-width:85vw;
-    transform:translateX(-100%);
-    transition:transform .28s cubic-bezier(.4,0,.2,1);
-    border-right:1px solid var(--agtc-semantic-color-border-default);
-    background:var(--agtc-semantic-color-background-surface-raised);
-    box-shadow:var(--agtc-semantic-shadow-raised);
-    overflow-y:auto;
-    height:calc(100vh - var(--agtc-header-height,64px));
-  }
-  .sidebar.open{transform:translateX(0)}
-  .sidebar-toggle{display:flex}
-  .content{padding:var(--agtc-semantic-space-comfortable-layout-component) 20px}
   .home-section{padding:var(--agtc-space-7,48px) var(--agtc-space-4,16px)}
   .home-section-ink .illus-block{margin-left:-20px;margin-right:-20px;margin-top:64px;margin-bottom:0}
   .pipeline{flex-direction:column}
   .pipeline-step+.pipeline-step{border-left:none;border-top:1px solid var(--agtc-semantic-color-border-default)}
   .rules-split{grid-template-columns:1fr}
-  .site-header{padding:0 12px;gap:var(--agtc-space-2)}
-  .logo-name{max-width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .storybook-btn{display:none}
-  .github-btn{display:none}
-  .figma-btn{display:none}
-  .lang-switch{margin-left:auto !important}
-  .menu-toggle{flex-shrink:0}
   .nav-grid{grid-template-columns:repeat(2,1fr)}
 }
 
@@ -1140,27 +1038,6 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 /* Liens de contenu : consomment le contrat du composant link (component.link.* — ADR-043). */
 a{color:var(--agtc-component-link-default-text)}
 a:hover{color:var(--agtc-component-link-default-text-hover);text-decoration-thickness:2px}
-.skip-link{position:absolute;top:-40px;left:8px;background:var(--agtc-semantic-color-action-primary);color:var(--agtc-semantic-color-text-on-action);padding:var(--agtc-space-2) 16px;border-radius:var(--agtc-semantic-radius-control);font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);text-decoration:none;z-index:1000}
-.skip-link:focus{top:8px}
-
-/* ── LANG TOGGLE (consomme .agtc-segmented — ADR-044, dogfooding cat. A) ──── */
-/* Override compact pour le header (le composant n'a pas encore de taille sm). */
-.lang-switch button{padding:var(--agtc-semantic-space-component-padding-xs) 9px;font-size:var(--agtc-semantic-typography-detail-size);letter-spacing:var(--agtc-tracking-wide)}
-html[data-lang="fr"] .lang-en{display:none}
-html[data-lang="en"] .lang-fr{display:none}
-
-/* ── MOBILE MENU ─────────────────────────────────────────── */
-.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:var(--agtc-space-1);color:var(--agtc-semantic-color-text-primary);border-radius:var(--agtc-semantic-radius-control)}
-.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--agtc-semantic-color-background-subtle);outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-
-/* ── TOC ─────────────────────────────────────────────────── */
-.toc{width:var(--agtc-site-toc-width);flex-shrink:0;padding:var(--agtc-semantic-space-layout-component) 16px;position:sticky;top:var(--agtc-header-height,64px);height:calc(100vh - var(--agtc-header-height,64px));overflow-y:auto;border-left:1px solid var(--agtc-semantic-color-border-default);background:var(--agtc-semantic-color-background-surface)}
-.toc:empty{display:none;width:0;padding:0;border:none}
-.toc-title{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin-bottom:10px;display:block}
-.toc a{display:block;font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);text-decoration:none;padding:var(--agtc-space-1) 0 4px 10px;border-left:2px solid transparent;margin-left:-2px;line-height:1.4;transition:color .1s,border-color .1s}
-.toc a:hover,.toc a.active,.toc a:focus-visible{color:var(--agtc-semantic-color-action-primary-text);border-left-color:var(--agtc-semantic-color-action-primary);outline:none}
-.toc a:active{color:var(--agtc-semantic-color-action-primary-text);border-left-color:var(--agtc-semantic-color-action-primary)}
-.toc a:focus-visible{box-shadow:0 0 0 2px var(--agtc-semantic-color-border-focus)}
 
 /* ── DO / DON'T ──────────────────────────────────────────── */
 .dos-donts{display:grid;grid-template-columns:1fr 1fr;gap:var(--agtc-space-4);margin:var(--agtc-space-5) 0}
@@ -1177,22 +1054,6 @@ html[data-lang="en"] .lang-fr{display:none}
 .token-tile{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-space-5);text-align:center}
 .token-tile-count{font-size:var(--agtc-semantic-typography-heading-1-size);font-weight:var(--agtc-semantic-fontWeight-display);color:var(--agtc-semantic-color-action-primary);letter-spacing:var(--agtc-tracking-snug);display:block}
 .token-tile-label{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-top:6px;display:block}
-
-/* ── FOOTER ──────────────────────────────────────────────── */
-.site-footer{background:var(--agtc-semantic-color-background-inverse);color:var(--agtc-semantic-color-text-on-dark-muted);padding:var(--agtc-semantic-space-comfortable-layout-section) 32px;font-size:var(--agtc-semantic-typography-label-size);margin-top:auto}
-.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--agtc-space-6);align-items:start}
-.footer-col{display:flex;flex-direction:column;gap:var(--agtc-semantic-space-control-gap)}
-.footer-col-right{align-items:flex-start;text-align:left}
-.footer-logo{display:inline-flex;align-items:center;gap:var(--agtc-space-2);text-decoration:none;margin-bottom:4px}
-.footer-logo-name{font-size:var(--agtc-semantic-typography-body-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-on-dark)}
-.footer-name{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-on-dark-secondary)}
-.footer-copy{color:var(--agtc-semantic-color-text-on-dark-muted);font-size:var(--agtc-semantic-typography-detail-size)}
-.footer-links{display:flex;flex-direction:column;gap:var(--agtc-space-2)}
-.footer-links a,.footer-link{color:var(--agtc-semantic-color-text-on-dark-secondary);text-decoration:none;display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);transition:color .12s;font-size:var(--agtc-semantic-typography-detail-size)}
-.footer-links a:hover,.footer-link:hover{color:var(--agtc-semantic-color-text-on-dark)}
-.footer-links a:active,.footer-link:active{color:var(--agtc-semantic-color-text-on-dark)}
-.footer-links a:focus-visible,.footer-link:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-.footer-credit{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-on-dark-muted);display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);flex-wrap:wrap}
 
 /* ── INFO CARDS ──────────────────────────────────────────── */
 .info-card{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-semantic-space-layout-component)}
@@ -1234,8 +1095,6 @@ html[data-lang="en"] .lang-fr{display:none}
 .audit-manual-body strong{display:block;font-size:var(--agtc-semantic-typography-label-size);margin-bottom:3px}
 .audit-manual-body span{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)}
 .audit-method{background:var(--agtc-semantic-color-background-subtle);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-semantic-space-layout-component) 24px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.6}
-.audit-footer-link{color:var(--agtc-semantic-color-text-on-dark-muted);text-decoration:none;font-size:var(--agtc-semantic-typography-detail-size);display:inline-flex;align-items:center;gap:var(--agtc-space-1);transition:color .12s}
-.audit-footer-link:hover,.audit-footer-link:active{color:var(--agtc-semantic-color-text-on-dark-secondary)}
 @media(max-width:640px){.audit-cards{grid-template-columns:1fr 1fr}}
 .info-card-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-brand-secondary-text);margin-bottom:4px}
 .info-card-body{font-size:var(--agtc-component-card-typography-body-size);color:var(--agtc-semantic-color-text-secondary)}
@@ -1347,7 +1206,6 @@ html[data-lang="en"] .lang-fr{display:none}
 .stack-node-sub{font-size:var(--agtc-component-card-typography-title-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px}
 
 /* ── RESPONSIVE (additions) ──────────────────────────────── */
-@media(max-width:1200px){.toc{display:none}}
 /* ── CHANGELOG TIMELINE ──────────────────────────────────── */
 .changelog-timeline{position:relative;padding-left:0}
 .changelog-item{position:relative;margin-bottom:36px;display:grid;grid-template-columns:110px 1fr;gap:var(--agtc-semantic-space-comfortable-layout-component);align-items:start}
@@ -1370,20 +1228,12 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
 .changelog-body ul{margin:0 0 10px;padding-left:18px}
 .changelog-body li{font-size:var(--agtc-semantic-typography-label-size);margin-bottom:4px;color:var(--agtc-semantic-color-text-primary)}
 @media(max-width:768px){.changelog-item{grid-template-columns:1fr}.changelog-item-date{padding-top:0;text-align:left}.changelog-timeline-track{display:none}.changelog-item-content::before{display:none}}
-.back-to-top{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);padding:var(--agtc-space-2) 14px;background:var(--agtc-semantic-color-background-surface);color:var(--agtc-semantic-color-text-secondary);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-control);font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);cursor:pointer;box-shadow:var(--agtc-semantic-shadow-raised);transition:opacity .2s,transform .2s;opacity:0;transform:translateY(8px);pointer-events:none}
-.back-to-top:not([hidden]){opacity:1;transform:translateY(0);pointer-events:auto}
-.back-to-top:hover{background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary);border-color:var(--agtc-semantic-color-border-focus)}
-.back-to-top:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-@media(max-width:768px){.back-to-top{bottom:16px;right:16px;padding:var(--agtc-space-2) 12px}}
 @media(max-width:768px){
-  .menu-toggle{display:flex;align-items:center}
   .dos-donts{grid-template-columns:1fr}
   .token-tiles{grid-template-columns:1fr}
   .agent-grid{grid-template-columns:1fr}
   .stack-flow{flex-direction:column}
   .stack-node{border-right:none;border-bottom:1px solid var(--agtc-semantic-color-border-default)}
-  .footer-inner{grid-template-columns:1fr;gap:var(--agtc-semantic-space-layout-component)}
-  .footer-col-right{align-items:flex-start;text-align:left}
 }
 
 /* ── MARKETING CONTEXT (data-context="marketing") — ADR-057 ─── */
@@ -1479,23 +1329,6 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
   padding-top:var(--agtc-semantic-marketing-space-section-breathing,96px);
   padding-bottom:var(--agtc-semantic-marketing-space-section-breathing,96px);
 }
-/* ── SCROLL PADDING — compense header fixe (ADR-057) ─────── */
-html { scroll-padding-top:calc(var(--agtc-header-height,64px) + 12px); }
-
-/* ── THEME TOGGLE ────────────────────────────────────────── */
-.theme-toggle{
-  display:flex;align-items:center;justify-content:center;
-  width:36px;height:36px;border-radius:var(--agtc-semantic-radius-pill);
-  background:transparent;border:1px solid var(--agtc-semantic-color-border-default);
-  color:var(--agtc-semantic-color-text-secondary);cursor:pointer;
-  transition:background .15s,color .15s;flex-shrink:0;
-}
-.theme-toggle:hover{background:var(--agtc-semantic-color-background-hover);color:var(--agtc-semantic-color-text-primary)}
-.theme-toggle:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-/* Sun icon in light mode, moon in dark */
-:root[data-theme="light"] .theme-toggle .icon-moon{display:none}
-:root[data-theme="dark"]  .theme-toggle .icon-sun{display:none}
-
 /* ── HERO — aurora background ────────────────────────────── */
 .hero{
   position:relative;overflow:hidden;
@@ -1608,42 +1441,6 @@ html { scroll-padding-top:calc(var(--agtc-header-height,64px) + 12px); }
 /* ══ REDESIGN PHASE 1 — classes issues de Redesign/site.css ══════════════════
    Ajout pur (aucune suppression). Toutes les valeurs passent par les tokens.
    Animations floatUp/particules non incluses (cf. handoff 2026-06-15).        */
-
-/* Base */
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{overflow-x:hidden}
-
-/* ── Header tools ────────────────────────────────────────── */
-.header-tools{display:flex;align-items:center;gap:var(--agtc-space-2);flex-shrink:0}
-.lang-toggle-group{display:flex;gap:var(--agtc-semantic-space-component-padding-2xs)}
-.lang-btn{
-  font-family:inherit;cursor:pointer;
-  border-radius:var(--agtc-semantic-radius-control);
-  border:1.5px solid var(--agtc-semantic-color-border-strong);
-  background:transparent;color:var(--agtc-semantic-color-text-secondary);
-  transition:background .14s,color .14s,border-color .14s;
-  padding:var(--agtc-semantic-space-component-padding-xs) 10px;font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);
-  letter-spacing:var(--agtc-tracking-wide);min-width:38px;min-height:34px;
-}
-.lang-btn.active{background:var(--agtc-semantic-color-action-primary);color:var(--agtc-semantic-color-text-on-action);border-color:var(--agtc-semantic-color-action-primary)}
-.lang-btn:hover:not(.active){background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-primary)}
-.lang-btn:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-.theme-btn{
-  font-family:inherit;cursor:pointer;
-  border-radius:var(--agtc-semantic-radius-control);
-  border:1.5px solid var(--agtc-semantic-color-border-strong);
-  background:transparent;color:var(--agtc-semantic-color-text-secondary);
-  transition:background .14s,color .14s,border-color .14s;
-  width:38px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.theme-btn:hover{color:var(--agtc-semantic-color-text-primary);border-color:var(--agtc-semantic-color-text-secondary)}
-.theme-btn:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px}
-.theme-btn .icon-sun{display:none}
-:root[data-theme="dark"] .theme-btn .icon-sun{display:block}
-:root[data-theme="dark"] .theme-btn .icon-moon{display:none}
-
-
 
 /* ── Card utilities ──────────────────────────────────────── */
 .card-surface{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);box-shadow:var(--agtc-semantic-shadow-card);position:relative;overflow:hidden;transition:border-color .18s}
@@ -2139,113 +1936,7 @@ body{overflow-x:hidden}
   --site-shell: min(var(--agtc-content-max, 1200px), calc(100vw - 48px));
 }
 
-html{scroll-behavior:smooth;overflow-x:hidden}
-
-body.page{
-  min-height:100vh;
-  background:var(--agtc-gradient-aurora),var(--agtc-semantic-color-background-page);
-  color:var(--site-text);
-  overflow-x:hidden;
-}
 .page main{overflow:hidden}
-
-/* Header V2 */
-.site-header{
-  position:fixed;inset:0 0 auto;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  min-height:var(--agtc-header-height,64px);
-  padding:0 var(--agtc-site-header-padding-x,24px);
-  border-bottom:1px solid var(--site-line);
-  background:color-mix(in srgb,var(--agtc-semantic-color-background-page) 85%,transparent);
-  backdrop-filter:blur(18px) saturate(140%);
-}
-.brand{
-  display:inline-flex;align-items:center;gap:var(--agtc-space-2,.5rem);
-  color:var(--site-text);font-weight:var(--agtc-semantic-fontWeight-display,700);text-decoration:none;
-  flex-shrink:0;
-}
-
-/* Navigation V2 */
-.site-nav{display:flex;align-items:center;gap:var(--agtc-component-top-nav-cta-gap,8px)}
-.site-nav a,.docs-trigger,.menu-btn{
-  border:0;border-radius:0;background:transparent;
-  color:var(--site-muted);font:inherit;text-decoration:none;cursor:pointer;
-}
-.site-nav a,.docs-trigger{
-  position:relative;
-  padding:var(--agtc-component-top-nav-cta-padding-y,8px) var(--agtc-component-top-nav-tab-padding-x,14px);
-  font-size:var(--agtc-component-top-nav-tab-font-size);
-  font-weight:var(--agtc-component-top-nav-tab-font-weight);
-}
-.site-nav a:hover,.docs-trigger:hover,.site-nav a:focus-visible,.docs-trigger:focus-visible{color:var(--site-text);outline:none}
-.site-nav a::after,.docs-trigger::after{
-  content:"";position:absolute;inset:auto 0 -.35rem;
-  height:var(--agtc-component-top-nav-tab-indicator-width,2px);
-  background:var(--agtc-component-top-nav-tab-indicator-color,var(--agtc-semantic-color-action-primary));
-  transform:scaleX(0);transform-origin:left;transition:transform .16s ease;
-}
-.site-nav a:hover::after,.site-nav a:focus-visible::after,.site-nav a[aria-current="page"]::after,
-.docs-trigger:hover::after,.docs-trigger:focus-visible::after,.docs-trigger[aria-expanded="true"]::after{transform:scaleX(1)}
-.site-nav a[aria-current="page"],.docs-trigger[aria-expanded="true"]{color:var(--site-text)}
-
-/* Neutralisation :visited sur nav (ADR-047, rule no-visited-nav) */
-/* :not(.nav-cta) — le bouton CTA ne doit jamais hériter de la couleur :visited */
-.site-nav a:not(.nav-cta):visited{color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
-.docs-panel a:visited{color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
-
-.site-nav .nav-cta{
-  margin-left:var(--agtc-component-top-nav-cta-gap,8px);
-  padding-inline:var(--agtc-component-top-nav-cta-padding-x,16px);
-  padding-block:var(--agtc-component-top-nav-cta-padding-y,8px);
-  border-radius:var(--agtc-component-top-nav-cta-radius,var(--agtc-semantic-radius-control,8px));
-  color:var(--agtc-component-top-nav-cta-color,var(--agtc-semantic-color-text-on-action));
-  background:var(--agtc-component-top-nav-cta-background,var(--agtc-semantic-color-action-primary));
-  font-weight:700;
-}
-.site-nav .nav-cta:hover,.site-nav .nav-cta:focus-visible{
-  color:var(--agtc-component-top-nav-cta-color,var(--agtc-semantic-color-text-on-action));
-  background:var(--agtc-component-top-nav-cta-background-hover,var(--agtc-semantic-color-action-primary-hover));
-}
-.site-nav .nav-cta::after{display:none}
-
-.site-header-tools{
-  display:flex;align-items:center;gap:var(--agtc-space-2,8px);
-  margin-left:var(--agtc-space-3,12px);flex-shrink:0;
-}
-.lang-switch{min-height:34px}
-.lang-switch button{padding:var(--agtc-semantic-space-component-padding-xs) 9px;font-size:var(--agtc-semantic-typography-detail-size);letter-spacing:var(--agtc-tracking-wide)}
-
-/* Megapanel Documentation */
-.docs-menu{position:relative}
-.docs-panel{
-  position:absolute;top:calc(100% + 16px);right:-148px;
-  display:grid;width:min(660px,calc(100vw - 48px));grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:1px /* audit-ignore: hairline grid-divider technique, not a spacing decision */;padding:1px /* audit-ignore: hairline grid-divider technique, not a spacing decision */;border:1px solid var(--site-line);border-radius:18px /* audit-ignore: outer panel radius, see the nested div:first-child/nth-child(3) 17px = 18px minus the 1px border, concentric by design */;
-  background:var(--agtc-gradient-aurora),var(--agtc-surface-glass);
-  box-shadow:var(--agtc-semantic-shadow-raised);
-  opacity:0;transform:translateY(-8px);pointer-events:none;
-  transition:opacity .18s ease,transform .18s ease;
-}
-.docs-panel.is-open{opacity:1;transform:translateY(0);pointer-events:auto}
-.docs-panel > div{
-  min-height:230px;padding:1.35rem;
-  background:color-mix(in srgb,var(--agtc-semantic-color-background-page) 94%,transparent);
-}
-.docs-panel > div:first-child{border-radius:17px 0 0 17px} /* audit-ignore: concentric with the 18px outer panel radius minus its 1px border */
-.docs-panel > div:nth-child(3){border-radius:0 17px 17px 0} /* audit-ignore: concentric with the 18px outer panel radius minus its 1px border */
-.docs-panel h2{margin:0 0 .9rem;font-size:.86rem;color:var(--site-text);border-top:none;padding-top:0;margin-top:0}
-.docs-panel a{display:block;margin:.2rem 0;padding:.45rem .1rem;color:var(--site-muted)}
-.docs-panel a:hover,.docs-panel a:focus-visible{color:var(--site-text);outline:none}
-
-/* Hamburger / close icons */
-.icon-hamburger,.icon-close{display:block}
-.menu-btn[aria-expanded="true"] .icon-hamburger{display:none}
-.menu-btn[aria-expanded="false"] .icon-close{display:none}
-/* Logo dark/light swap */
-.logo-light{display:none}
-[data-theme="light"] .logo-dark{display:none}
-[data-theme="light"] .logo-light{display:block}
-.menu-btn{display:none;padding:.6rem;border:1px solid var(--site-line)}
 
 /* Sections V2 */
 .site-section{position:relative;padding-block:var(--agtc-semantic-marketing-space-section-breathing,96px)}
@@ -2450,20 +2141,6 @@ body.page{
 .section-anchor{display:block;position:relative;top:-96px;height:0}
 
 
-/* Footer V2 */
-.site-footer{
-  margin-top:0;border-top:1px solid var(--site-line);
-  background:radial-gradient(circle at 18% 0%,${tint('color.teal.9', '.12')},transparent 28rem),
-             var(--agtc-semantic-color-background-page);
-}
-.footer-inner{max-width:var(--site-shell);grid-template-columns:1.15fr .9fr 1fr .9fr}
-.footer-heading{margin-bottom:.25rem;color:var(--agtc-semantic-color-text-on-dark);font-size:var(--agtc-semantic-typography-detail-size)}
-
-/* Back-to-top V2 */
-.back-to-top{opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
-.back-to-top.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
-
-
 /* ── LIGHT MODE — surcharges v2 ────────────────────────────────────────────
    Les variables --v2-* sont définies dans :root avec les valeurs dark (défaut).
    Ce bloc les réassigne aux équivalents sémantiques light mode.
@@ -2477,37 +2154,8 @@ body.page{
   --site-line: var(--agtc-semantic-color-border-default);
 }
 
-/* Aurora light — dégradé doux sur fond clair (sans brun foncé du mode dark) */
-[data-theme="light"] body.page{
-  background:
-    radial-gradient(60% 50% at 18% 8%,${tint('color.teal.9', '.07')} 0%,transparent 60%),
-    radial-gradient(55% 50% at 88% 22%,${tint('color.crimson.9', '.06')} 0%,transparent 62%),
-    var(--agtc-semantic-color-background-page);
-}
-
 /* Kicker — action-primary direct pour lisibilité sur fond clair (contraste ≥ 4.5:1) */
 [data-theme="light"] .kicker{color:var(--agtc-semantic-color-action-primary-text)}
-
-/* Navigation links — visited harmonisé light (ADR-047, ADR-059 : hex avant var()) */
-[data-theme="light"] .site-nav a:not(.nav-cta):visited,
-[data-theme="light"] .docs-panel a:visited,
-[data-theme="light"] .sidebar a:visited,
-[data-theme="light"] .footer-col a:visited{color:${SEM['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
-/* CTA nav — forcer la couleur on-action même sur lien visité (bouton, pas un lien éditorial) */
-[data-theme="light"] .site-nav .nav-cta:visited{color:var(--agtc-component-top-nav-cta-color,var(--agtc-semantic-color-text-on-action))}
-
-/* Sidebar hover — rgba inverse pour fond clair */
-[data-theme="light"] .sidebar a:hover,
-[data-theme="light"] .sidebar a:focus-visible{background:rgba(0,0,0,.05);color:var(--agtc-semantic-color-text-primary)}
-
-/* Docs megapanel — fond opaque en light mode (surface-glass transparente sur blanc = invisible) */
-[data-theme="light"] .docs-panel{
-  background:var(--agtc-semantic-color-background-surface);
-  box-shadow:var(--agtc-semantic-shadow-raised);
-}
-[data-theme="light"] .docs-panel > div{
-  background:var(--agtc-semantic-color-background-surface);
-}
 
 /* Role cards — fond surface + ombre légère en light mode */
 [data-theme="light"] .role-card{
@@ -2554,16 +2202,6 @@ body.page{
 /* Lien doc-block — underline visible sur fond clair */
 [data-theme="light"] .doc-block a{text-decoration-color:rgba(0,0,0,.15)}
 
-/* Mobile nav — fond page au lieu de background-inverse */
-@media(max-width:980px){
-  [data-theme="light"] .site-nav.is-open{
-    background:color-mix(in srgb,var(--agtc-semantic-color-background-surface) 96%,transparent);
-  }
-}
-
-/* Theme toggle — sans border */
-.theme-toggle{border:none!important;box-shadow:none!important;background:transparent!important}
-
 /* ── Page AI Brief ────────────────────────────────────────────────────────── */
 .ai-brief{max-width:900px;margin-inline:auto}
 .ai-hero{padding-block:clamp(2rem,6vw,4rem) clamp(1.5rem,4vw,3rem);border-bottom:1px solid var(--site-line)}
@@ -2601,9 +2239,6 @@ body.page{
   .ai-qa-grid{grid-template-columns:1fr}
   .ai-brief-header{flex-direction:column;align-items:flex-start}
 }
-/* Page d'accueil — dark mode uniquement, toggle masqué */
-[data-page="home"] .theme-toggle{display:none!important}
-
 /* Cards rôles — hauteur uniforme */
 .role-grid{align-items:stretch}
 .role-card{display:flex;flex-direction:column;justify-content:flex-start}
@@ -2613,29 +2248,6 @@ body.page{
 body[data-context="marketing"] .role-card::after{
   background:linear-gradient(90deg,var(--agtc-semantic-color-action-primary),var(--agtc-semantic-color-brand-accent))
 }
-
-/* Footer V2 — 4 colonnes */
-.site-footer{
-  border-top:1px solid var(--site-line);
-  background:radial-gradient(circle at 18% 0%,${tint('color.teal.9', '.08')},transparent 28rem),
-             var(--agtc-semantic-color-background-page);
-  padding:4rem var(--agtc-site-header-padding-x,24px);
-}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:2.5rem}
-.footer-col{display:flex;flex-direction:column;gap:.55rem}
-.footer-col a{color:var(--site-muted);text-decoration:none;font-size:.9rem;line-height:1.5}
-.footer-col a:hover,.footer-col a:focus-visible{color:var(--site-text)}
-.footer-linkedin:hover,.footer-linkedin:focus-visible{color:var(--site-text)!important}
-.footer-col a:visited{color:${SEM['color-text-on-dark-muted']};color:var(--agtc-semantic-color-text-on-dark-muted)}
-.footer-col span{color:var(--site-muted);font-size:.85rem;line-height:1.5}
-.footer-heading{color:var(--site-text)!important;font-weight:700;font-size:.9rem!important;margin-bottom:.5rem}
-.footer-bottom{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;
-  margin-top:2rem;padding-top:1.25rem;
-  border-top:1px solid var(--site-line);
-  color:var(--site-muted);font-size:.85rem;line-height:1.5;
-}
-@media(max-width:560px){.footer-bottom{flex-direction:column;align-items:flex-start}}
 
 /* Icônes dans les blocs éditoriaux des sous-pages */
 .editorial-icon{
@@ -2672,39 +2284,6 @@ body[data-context="marketing"] .role-card::after{
 /* Responsive */
 @media(max-width:980px){
   :root{--site-shell:min(100vw - 32px,760px)}
-  .menu-btn{display:inline-flex;align-items:center}
-  .site-header-tools{order:2;margin-left:auto}
-  .menu-btn{order:3}
-  .site-header-tools .github-btn,.site-header-tools .storybook-btn,.site-header-tools .figma-btn{display:none}
-  .site-nav{
-    position:fixed;
-    inset:calc(var(--agtc-header-height,64px) + var(--agtc-space-2,8px)) var(--agtc-space-4,16px) auto;
-    display:flex;flex-direction:column;align-items:stretch;padding:.6rem;
-    border:1px solid var(--site-line);border-radius:var(--agtc-semantic-radius-card,16px);
-    background:color-mix(in srgb,var(--agtc-semantic-color-background-surface-raised) 96%,transparent);
-    box-shadow:var(--agtc-semantic-shadow-raised);
-    opacity:0;visibility:hidden;transform:translateY(-8px);
-    transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;
-    pointer-events:none;
-  }
-  .site-nav.is-open{
-    opacity:1;visibility:visible;transform:translateY(0);
-    transition:opacity .2s ease,transform .2s ease,visibility 0s linear 0s;
-    pointer-events:auto;
-  }
-  @media(prefers-reduced-motion:reduce){
-    .site-nav,.site-nav.is-open{transition:none}
-  }
-  .site-nav a,.docs-trigger{width:100%;text-align:left}
-  .site-nav a::after,.docs-trigger::after{inset:auto 0 .35rem}
-  .site-nav .nav-cta{margin-left:0}
-  .docs-panel{
-    position:static;width:100%;grid-template-columns:1fr;
-    margin-top:.5rem;transform:none;
-  }
-  .docs-panel > div,.docs-panel > div:first-child,.docs-panel > div:last-child{
-    min-height:auto;border-radius:0;
-  }
   .hero-grid,.final-grid,.immersive-grid,.quality-grid,
   .overlap,.overlap-reverse,.split{grid-template-columns:1fr}
   .illus,.illus-hero,.illus-feature,.illus-ambient,.illus-brand{
@@ -2724,15 +2303,11 @@ body[data-context="marketing"] .role-card::after{
   .role-grid,.editorial-grid,.doc-grid{
     grid-template-columns:1fr;
   }
-  .footer-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
   .editorial-block,.doc-block{background:var(--agtc-semantic-color-background-surface)}
   .editorial-icon{background:color-mix(in srgb,var(--site-teal) 20%,var(--agtc-semantic-color-background-surface))}
   .role-card{min-height:170px}
 }
 @media(max-width:560px){
-  .site-header{padding-inline:16px}
-  .site-footer{padding-inline:16px}
-  .footer-grid{grid-template-columns:1fr;gap:2rem}
   .site-section{padding-block:var(--agtc-semantic-marketing-space-section-breathing,96px)}
   .hero{
     padding-top:calc(var(--agtc-header-height,64px) + var(--agtc-space-7,48px));
@@ -2745,7 +2320,6 @@ body[data-context="marketing"] .role-card::after{
    much room at the bottom, and focused elements scroll clear of it (WCAG 2.4.11). */
 html{scroll-padding-bottom:var(--consent-bar-height,0px)}
 body{padding-bottom:var(--consent-bar-height,0px)}
-.back-to-top{margin-bottom:var(--consent-bar-height,0px)}
 .consent-bar{
   position:fixed;inset:auto 0 0;z-index:150;
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
@@ -2771,22 +2345,24 @@ body{padding-bottom:var(--consent-bar-height,0px)}
 function siteJS() { return `
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ── Theme toggle ─────────────────────────────────────────
-  const prefersDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
-  const savedTheme = localStorage.getItem('agtc-theme') || (prefersDark ? 'dark' : 'light');
-  // Home page — always dark mode (toggle hidden)
-  const isHome = document.documentElement.dataset.page === 'home';
-  document.documentElement.setAttribute('data-theme', isHome ? 'dark' : savedTheme);
+  const root = document.documentElement;
 
-  document.querySelectorAll('[data-theme-toggle], .theme-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('agtc-theme', next);
-      window.agtcTrack?.('theme_change');
-      btn.setAttribute('aria-label', next === 'dark' ? 'Basculer en thème clair / Switch to light theme' : 'Basculer en thème sombre / Switch to dark theme');
-      if (btn.classList.contains('theme-btn')) btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-    });
+  // ── Theme ────────────────────────────────────────────────
+  // Set in <head> before the first paint; this only changes it (ADR-119).
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const setTheme = theme => {
+    root.dataset.theme = theme;
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  setTheme(root.dataset.theme);
+  themeToggle.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    localStorage.setItem('agtc-theme', root.dataset.theme);
+    window.agtcTrack?.('theme_change');
+  });
+  // Without a choice, the page keeps following the device.
+  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('agtc-theme')) setTheme(e.matches ? 'dark' : 'light');
   });
 
   // ── Animated counters — stat-band only (functional, not decorative) ──
@@ -2837,53 +2413,24 @@ document.addEventListener('DOMContentLoaded', () => {
       el.setAttribute('placeholder', lang === 'fr' ? el.dataset.placeholderFr : el.dataset.placeholderEn);
     });
   }
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
-  const savedLang = urlLang || sessionStorage.getItem('agtc-lang') || 'en';
-  document.documentElement.setAttribute('data-lang', savedLang);
-  syncLiveLabels(savedLang);
-  // Language toggle — consumes the .agtc-segmented control (ADR-044).
-  // .lang-switch button selector: targets the header switcher (not <html data-lang>
-  // nor the segmented demos on the component page).
-  document.querySelectorAll('.lang-switch button').forEach(btn => {
-    btn.setAttribute('aria-current', btn.dataset.lang === savedLang ? 'true' : 'false');
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      document.documentElement.setAttribute('data-lang', lang);
-      sessionStorage.setItem('agtc-lang', lang);
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState({}, '', url.toString());
-      window.agtcTrack?.('language_change');
-      document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false'));
-      // Update copy button labels when language switches
-      document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = lang === 'en' ? 'Copy' : 'Copier'; });
-      syncLiveLabels(lang);
-      buildToc();
-    });
-  });
-
-  // ── Language toggle .lang-btn (Redesign/site.css) ───────────────────────
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    const on = btn.dataset.lang === savedLang;
-    btn.classList.toggle('active', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      document.documentElement.setAttribute('data-lang', lang);
-      sessionStorage.setItem('agtc-lang', lang);
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState({}, '', url.toString());
-      window.agtcTrack?.('language_change');
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        const a = b.dataset.lang === lang;
-        b.classList.toggle('active', a);
-        b.setAttribute('aria-pressed', a ? 'true' : 'false');
-      });
-      document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = lang === 'en' ? 'Copy' : 'Copier'; });
-      syncLiveLabels(lang);
-      buildToc();
-    });
+  // One button, written in the language it leads to.
+  const langButton = document.querySelector('.lang-switch button');
+  const showLang = lang => {
+    root.lang = root.dataset.lang = lang;
+    langButton.lang = langButton.dataset.lang = lang === 'fr' ? 'en' : 'fr';
+    langButton.textContent = lang === 'fr' ? 'English' : 'Français';
+    syncLiveLabels(lang);
+  };
+  showLang(root.dataset.lang);
+  langButton.addEventListener('click', () => {
+    showLang(langButton.dataset.lang);
+    sessionStorage.setItem('agtc-lang', root.lang);
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', root.lang);
+    history.replaceState({}, '', url.toString());
+    window.agtcTrack?.('language_change');
+    document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = root.lang === 'en' ? 'Copy' : 'Copier'; });
+    buildToc();
   });
 
   // ── Sidebar drawer (mobile) ──────────────────────────────
@@ -2917,7 +2464,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Active sidebar links ──────────────────────────────────
-  // Note: agtc-top-nav handles aria-current="page" internally (ADR-060).
   const p = window.location.pathname;
   document.querySelectorAll('.sidebar a').forEach(a => {
     if (p.endsWith(a.getAttribute('href')?.split('/').pop() || '')) {
@@ -3093,56 +2639,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const setBackToTopState = () => {
       const visible = window.scrollY > window.innerHeight;
       backToTop.classList.toggle('is-visible', visible);
-      backToTop.setAttribute('tabindex', visible ? '0' : '-1');
     };
     backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', setBackToTopState, { passive: true });
     setBackToTopState();
   }
 
-  // ── Megapanel Documentation (V2) ─────────────────────────────────────────
-  const docsTrigger = document.querySelector('[data-docs-trigger]');
-  const docsPanel   = document.querySelector('[data-docs-panel]');
-  if (docsTrigger && docsPanel) {
-    const closeDocs = () => {
-      docsTrigger.setAttribute('aria-expanded', 'false');
-      docsPanel.classList.remove('is-open');
-      docsPanel.hidden = true;
-    };
-    const openDocs = () => {
-      docsTrigger.setAttribute('aria-expanded', 'true');
-      docsPanel.hidden = false;
-      requestAnimationFrame(() => docsPanel.classList.add('is-open'));
-    };
-    docsTrigger.addEventListener('click', () => {
-      closeDocs(); // ferme le panel et laisse le href naviguer vers documentation.html
-    });
-    docsTrigger.addEventListener('mouseenter', openDocs);
-    docsPanel.addEventListener('mouseenter', openDocs);
-    document.addEventListener('pointerdown', e => {
-      if (!docsPanel.contains(e.target) && !docsTrigger.contains(e.target)) closeDocs();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeDocs(); docsTrigger.focus(); }
-    });
-  }
-
-  // ── Mobile menu ───────────────────────────────────────────────────────────
-  const v2MenuToggle = document.querySelector('[data-menu-toggle]');
-  const v2MainNav    = document.querySelector('[data-main-nav]');
-  if (v2MenuToggle && v2MainNav) {
-    v2MenuToggle.addEventListener('click', () => {
-      const isOpen = v2MenuToggle.getAttribute('aria-expanded') === 'true';
-      v2MenuToggle.setAttribute('aria-expanded', String(!isOpen));
-      v2MainNav.classList.toggle('is-open', !isOpen);
-    });
-    v2MainNav.addEventListener('click', e => {
-      if (e.target.closest('a')) {
-        v2MenuToggle.setAttribute('aria-expanded', 'false');
-        v2MainNav.classList.remove('is-open');
-      }
-    });
-  }
+  // ── Menu on a small screen ────────────────────────────────────────────────
+  // Full page below the header: what it covers is inert, so the focus stays in sight.
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const mainNav = document.querySelector('[data-main-nav]');
+  const setMenu = open => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    mainNav.classList.toggle('is-open', open);
+    for (let el = document.querySelector('.site-header').nextElementSibling; el; el = el.nextElementSibling) el.inert = open;
+  };
+  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    setMenu(false);
+    menuToggle.focus();
+  });
+  window.matchMedia('(min-width:981px)').addEventListener('change', () => setMenu(false));
 
   // ── Scroll reveal V2 ([data-reveal] → .is-visible) ───────────────────────
   const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
@@ -3346,7 +2864,7 @@ function measurementJS() { return `
 })();
 `; }
 
-// ─── HTML LAYOUT ───────────────────────────────────────────────────────────
+// ─── PUBLIC ADDRESSES ──────────────────────────────────────────────────────
 // Storybook published by Chromatic (main branch, always the latest baseline).
 // appId = 6a1c1e665ec5fe8fc0540983; stable permalink verified (HTTP 200).
 // Published with the site by deploy-site.yml (ADR-104) — no longer hosted by Chromatic.
@@ -3355,20 +2873,295 @@ const SITE_URL      = 'https://agentica.design';
 const FIGMA_COMMUNITY_URL = 'https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system';
 const FIGMA_LUCIDE_COMMUNITY_URL = 'https://www.figma.com/community/file/1679898717194296424/agentica-lucide-icons';
 
-function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, body, fullWidth = false, context = '', homePage = false }) {
+// ─── FRAME: header, menu, side list, footer ────────────────────────────────
+// One block for everything layout() writes around a page. The header takes its look from
+// the tokens of agtc-top-nav; the links stay in the page, so they work without script (ADR-087).
+
+// Navigation never shows a visited state (ADR-047). Safari ignores var() inside :visited,
+// so the resolved value comes first (ADR-092). :where() keeps :hover stronger.
+const unvisited = (selectors, token) => [['', SEM], [':where([data-theme="dark"]) ', { ...SEM, ...SEM_DARK }]]
+  .map(([scope, values]) => `${selectors.map(s => `${scope}${s}:visited`).join(',')}{color:${values[token]};color:var(--agtc-semantic-${token})}`)
+  .join('\n');
+
+function frameCSS() { return `
+/* ── FRAME ───────────────────────────────────────────────── */
+:root{
+  /* Side margins of every page: 20 to 64px, then the content stops at 1280px. */
+  --site-gutter:max(clamp(var(--agtc-semantic-space-layout-component),4vw,var(--agtc-space-8)),calc((100% - var(--agtc-semantic-layout-container-wide))/2));
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--agtc-space-5)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{overflow-x:clip;overflow-wrap:break-word}
+body[data-context="marketing"]{font-family:var(--agtc-semantic-marketing-typography-family)}
+html[data-lang="fr"] .lang-en,html[data-lang="en"] .lang-fr{display:none}
+.skip-link{
+  position:absolute;top:var(--agtc-space-2);left:var(--agtc-space-2);z-index:1000;
+  padding:var(--agtc-semantic-space-control-padding-y) var(--agtc-semantic-space-control-padding-x);
+  border-radius:var(--agtc-semantic-radius-control);
+  background:var(--agtc-semantic-color-action-primary);color:var(--agtc-semantic-color-text-on-action);
+  font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);text-decoration:none;
+}
+.skip-link:not(:focus){transform:translateY(-200%)}
+main:focus{outline:none}
+
+/* Header */
+.site-header{
+  position:relative;z-index:100;
+  display:flex;align-items:stretch;
+  height:var(--agtc-header-height);padding-inline:var(--site-gutter);
+  background:var(--agtc-semantic-color-background-page);
+  border-bottom:1px solid var(--agtc-semantic-color-border-default);
+}
+.brand{display:flex;align-items:center;margin-inline-end:auto;color:var(--agtc-semantic-color-text-primary)}
+.brand img{display:block;width:auto;height:var(--agtc-space-6)}
+:root[data-theme="dark"] :is(.logo-light,.theme-toggle .icon-moon),
+:root:not([data-theme="dark"]) :is(.logo-dark,.theme-toggle .icon-sun){display:none}
+
+.site-nav{display:flex;align-items:stretch}
+.site-nav a,.lang-switch button,.theme-toggle,.menu-btn{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 var(--agtc-component-top-nav-tab-padding-x);
+  border:0;border-block:var(--agtc-component-top-nav-tab-indicator-width) solid transparent;
+  background:none;color:var(--agtc-component-top-nav-tab-color);
+  font-family:inherit;line-height:inherit;font-size:var(--agtc-component-top-nav-tab-font-size);font-weight:var(--agtc-component-top-nav-tab-font-weight);
+  text-decoration:none;white-space:nowrap;cursor:pointer;
+}
+${unvisited(['.site-nav a'], 'color-text-secondary')}
+:is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):hover{
+  background:var(--agtc-component-top-nav-tab-background-hover);color:var(--agtc-component-top-nav-tab-color-hover);
+}
+:is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):focus-visible{
+  outline:2px solid var(--agtc-component-top-nav-tab-focus-ring);outline-offset:-4px;
+}
+.site-nav a[aria-current]{
+  color:var(--agtc-component-top-nav-tab-color-active);font-weight:var(--agtc-component-top-nav-tab-font-weight-active);
+  border-bottom-color:var(--agtc-component-top-nav-tab-indicator-color);
+}
+.lang-switch{display:flex}
+.theme-toggle{margin-inline-end:calc(var(--agtc-component-top-nav-tab-padding-x)*-1)}
+.menu-btn{display:none}
+.menu-btn[aria-expanded="false"] .menu-close,.menu-btn[aria-expanded="true"] .menu-open{display:none}
+
+/* Side list and table of contents: they follow the reading */
+.layout{display:flex;gap:var(--agtc-space-7);padding-inline:var(--site-gutter)}
+.sidebar,.toc{
+  position:sticky;top:0;align-self:flex-start;flex-shrink:0;
+  max-height:100vh;overflow-y:auto;padding-block:var(--agtc-space-7);
+}
+.sidebar{width:var(--agtc-site-sidebar-width)}
+.toc{width:var(--agtc-site-toc-width)}
+.toc:empty{display:none}
+.sidebar-group + .sidebar-group{margin-top:var(--agtc-space-5)}
+.sidebar-label,.toc-title{
+  display:block;padding-block:var(--agtc-semantic-space-component-padding-xs);
+  color:var(--agtc-semantic-color-text-primary);
+  font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-bold-weight);
+}
+.sidebar a,.toc a{
+  display:block;padding:var(--agtc-semantic-space-component-padding-xs) var(--agtc-semantic-space-component-padding-md);
+  border-left:2px solid transparent;
+  color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-label-size);text-decoration:none;
+}
+${unvisited(['.sidebar a', '.toc a'], 'color-text-secondary')}
+:is(.sidebar,.toc) a:hover{color:var(--agtc-semantic-color-text-primary);border-left-color:var(--agtc-semantic-color-border-strong)}
+:is(.sidebar,.toc) a:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:-2px}
+:is(.sidebar,.toc) a.active{
+  color:var(--agtc-semantic-color-action-primary-text);font-weight:var(--agtc-semantic-typography-label-bold-weight);
+  border-left-color:var(--agtc-semantic-color-action-primary);
+}
+.content{flex:1;min-width:0;max-width:var(--agtc-semantic-layout-container-docs);padding-block:var(--agtc-space-7) var(--agtc-space-9)}
+.page-content{flex:1;min-width:0}
+.page-content .shell{width:100%}
+.sidebar-toggle{
+  display:none;align-items:center;gap:var(--agtc-semantic-space-control-gap);
+  margin-bottom:var(--agtc-space-5);
+  padding:var(--agtc-semantic-space-control-padding-y) var(--agtc-semantic-space-control-padding-x);
+  border:1px solid var(--agtc-semantic-color-border-control);border-radius:var(--agtc-semantic-radius-control);
+  background:none;color:var(--agtc-semantic-color-text-primary);cursor:pointer;
+  font-family:inherit;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);
+}
+.sidebar-toggle:hover{background:var(--agtc-semantic-color-background-subtle)}
+.sidebar-overlay{display:none;position:fixed;inset:0;z-index:110;background:var(--agtc-surface-overlay)}
+.sidebar-overlay.active{display:block}
+
+/* Footer */
+.site-footer{
+  padding:var(--agtc-space-7) var(--site-gutter) var(--agtc-space-6);
+  border-top:1px solid var(--agtc-semantic-color-border-default);
+  color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-label-size);
+}
+.footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--agtc-space-6) var(--agtc-space-5)}
+.footer-heading{
+  margin:0 0 var(--agtc-space-2);padding:0;border:0;letter-spacing:normal;
+  color:var(--agtc-semantic-color-text-primary);font-size:inherit;font-weight:var(--agtc-semantic-typography-label-bold-weight);
+}
+.footer-col ul{margin:0;padding:0;list-style:none}
+.footer-col li{margin:0;line-height:inherit}
+.site-footer a{display:inline-block;min-width:var(--agtc-space-5);padding-block:var(--agtc-semantic-space-component-padding-xs);color:inherit;text-decoration:none}
+${unvisited(['.site-footer a'], 'color-text-secondary')}
+.site-footer a:hover{color:var(--agtc-semantic-color-text-primary);text-decoration:underline}
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:var(--agtc-space-1) var(--agtc-space-5);margin-top:var(--agtc-space-7)}
+
+.back-to-top{
+  /* Follows the reading, then stops above the footer: it never covers a link there. */
+  position:sticky;bottom:calc(var(--agtc-space-5) + var(--consent-bar-height,0px));z-index:90;
+  display:flex;align-items:center;gap:var(--agtc-semantic-space-control-gap);
+  height:var(--agtc-space-7);margin:calc(var(--agtc-space-7)*-1) var(--agtc-space-5) var(--agtc-space-5) auto;
+  padding:var(--agtc-semantic-space-control-padding-y) var(--agtc-semantic-space-control-padding-x);
+  border:1px solid var(--agtc-semantic-color-border-control);border-radius:var(--agtc-semantic-radius-control);
+  background:var(--agtc-semantic-color-background-page);color:var(--agtc-semantic-color-text-primary);cursor:pointer;
+  font-family:inherit;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);
+}
+.back-to-top:hover{background:var(--agtc-semantic-color-background-subtle)}
+.back-to-top:not(.is-visible){visibility:hidden}
+
+@media(max-width:1200px){.toc{display:none}}
+
+/* The menu becomes a full page below the header */
+@media(max-width:980px){
+  .menu-btn{display:flex;order:2;margin-inline-end:calc(var(--agtc-component-top-nav-tab-padding-x)*-1)}
+  .theme-toggle{margin:0}
+  .site-nav{
+    display:none;flex-direction:column;align-items:flex-start;
+    position:absolute;inset:var(--agtc-header-height) 0 auto;height:calc(100dvh - var(--agtc-header-height));overflow-y:auto;
+    padding:var(--agtc-space-5) var(--site-gutter) calc(var(--agtc-space-6) + var(--consent-bar-height,0px));
+    background:var(--agtc-semantic-color-background-page);
+  }
+  .site-nav.is-open{display:flex}
+  html:has(.site-nav.is-open){overflow:hidden}
+  .site-nav a,.lang-switch button{
+    padding:var(--agtc-semantic-space-component-padding-sm) 0;border:0;
+    font-size:var(--agtc-semantic-typography-heading-4-size);
+  }
+  .site-nav a:not([aria-current]){color:var(--agtc-semantic-color-text-primary)}
+${unvisited(['.site-nav a:not([aria-current])'], 'color-text-primary')}
+  .lang-switch{margin-top:var(--agtc-space-5)}
+  .lang-switch button{font-size:var(--agtc-semantic-typography-body-size)}
+  .site-nav :is(a,button):hover{background:none;text-decoration:underline}
+}
+@media(max-width:768px){
+  .layout{display:block}
+  .sidebar{
+    position:fixed;inset:0 auto 0 0;z-index:120;align-self:stretch;
+    width:min(280px,85vw);max-height:none;padding-inline:var(--agtc-space-4);
+    background:var(--agtc-semantic-color-background-surface-raised);
+    box-shadow:var(--agtc-semantic-shadow-raised);
+    visibility:hidden;transform:translateX(-100%);
+    transition:transform .28s cubic-bezier(.4,0,.2,1),visibility 0s .28s;
+  }
+  .sidebar.open{visibility:visible;transform:none;transition:transform .28s cubic-bezier(.4,0,.2,1)}
+  .sidebar-toggle{display:inline-flex}
+  .page-content>.sidebar-toggle{margin-top:var(--agtc-space-6)}
+  .content{padding-block:var(--agtc-space-6) var(--agtc-space-8)}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+`; }
+
+// Runs in <head>, before the first paint: the visitor's choice, else the device (ADR-119),
+// and the language of the page, which screen readers use to pick a voice (WCAG 3.1.1).
+const firstPaintJS = `(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}`
+  + `d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';`
+  + `d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)`;
+
+// ─── HTML LAYOUT ───────────────────────────────────────────────────────────
+const l2 = (fr, en) => fr === en ? fr : `<span class="lang-fr">${fr}</span><span class="lang-en">${en}</span>`;
+const GITHUB_URL = 'https://github.com/gnegreiros-ux/agentica-design-system';
+
+// Main menu: [French, English, page].
+const MENU = [
+  ['Pourquoi',   'Why',         'pourquoi.html'],
+  ['Fondations', 'Foundations', 'foundations/index.html'],
+  ['Tokens',     'Tokens',      'tokens/index.html'],
+  ['Composants', 'Components',  'components/index.html'],
+  ['Décisions',  'Decisions',   'decisions/index.html'],
+  ['Démarrer',   'Get started', 'get-started.html'],
+];
+const FOOTER = [
+  ['Comprendre', 'Understand', [
+    ['Pourquoi', 'Why', 'pourquoi.html'],
+    ['Architecture', 'Architecture', 'architecture.html'],
+    ['Qualité', 'Quality', 'qualite.html'],
+    ['IA', 'AI', 'ia.html'],
+  ]],
+  ['Construire', 'Build', [
+    ['Démarrer', 'Get started', 'get-started.html'],
+    ['Fondations', 'Foundations', 'foundations/index.html'],
+    ['Tokens', 'Tokens', 'tokens/index.html'],
+    ['Composants', 'Components', 'components/index.html'],
+    ['Librairie Figma', 'Figma library', 'resources.html'],
+  ]],
+  ['Consulter', 'Look up', [
+    ['Documentation', 'Documentation', 'documentation.html'],
+    ['Décisions', 'Decisions', 'decisions/index.html'],
+    ['Agents IA', 'AI agents', 'agents/index.html'],
+    ['Pipelines', 'Pipelines', 'pipelines/index.html'],
+    ['Storybook', 'Storybook', STORYBOOK_URL],
+    ['GitHub', 'GitHub', GITHUB_URL],
+  ]],
+  ['Suivre', 'Follow', [
+    ['Audit', 'Audit', 'audit.html'],
+    ['Changelog', 'Changelog', 'changelog.html'],
+    ['Continuité', 'Continuity', 'continuite.html'],
+    ['Brief IA', 'AI brief', 'ai-brief.html'],
+    ['Confidentialité', 'Privacy', 'privacy.html'],
+  ]],
+];
+const DESCRIPTION = 'Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.';
+
+// Marks the menu entry of a page from its own path: no page has to declare it.
+// "page" on the entry itself, "true" on the entry of its section.
+function markMenu(html, rel) {
+  return html.replace(/ data-menu="([^"]+)"/g, (_, entry) =>
+    rel === entry ? ' aria-current="page"'
+      : entry.endsWith('/index.html') && rel.startsWith(entry.replace('index.html', '')) ? ' aria-current="true"' : '');
+}
+
+function siteHeader(base) {
+  return `<header class="site-header">
+  <a class="brand" href="${base}index.html">
+    <img src="${base}img/logo-color.svg" alt="" class="logo-light" height="32" width="154" fetchpriority="high">
+    <img src="${base}img/logo-color-white.svg" alt="" class="logo-dark" height="32" width="154" fetchpriority="high">
+    <span class="visually-hidden">Agentica, ${l2('accueil', 'home')}</span>
+  </a>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-open">Menu</span><span class="menu-close">${l2('Fermer', 'Close')}</span>
+  </button>
+  <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
+    <span class="visually-hidden" id="main-nav-name">${l2('Menu principal', 'Main menu')}</span>
+    ${MENU.map(([fr, en, page]) => `<a href="${base}${page}" data-menu="${page}">${l2(fr, en)}</a>`).join('\n    ')}
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr">Français</button></span>
+  </nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+    <span class="visually-hidden">${l2('Thème sombre', 'Dark theme')}</span>
+    <span class="icon-moon">${icon('moon', 20)}</span><span class="icon-sun">${icon('sun', 20)}</span>
+  </button>
+</header>`;
+}
+
+function siteFooter(base) {
+  const link = ([fr, en, url]) => url.startsWith('http')
+    ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${l2(fr, en)}</a>`
+    : `<a href="${base}${url}">${l2(fr, en)}</a>`;
+  return `<footer class="site-footer">
+  <nav class="footer-grid" aria-labelledby="footer-name">
+    <span class="visually-hidden" id="footer-name">${l2('Pied de page', 'Footer')}</span>
+    ${FOOTER.map(([fr, en, links]) => `<div class="footer-col">
+      <h2 class="footer-heading">${l2(fr, en)}</h2>
+      <ul>${links.map(item => `<li>${link(item)}</li>`).join('')}</ul>
+    </div>`).join('\n    ')}
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <a class="footer-contact" href="mailto:guilherme@gnegreiros.com">Contact</a>
+    <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>`;
+}
+
+function layout({ title, pageTitle, depth = 0, sidebar = null, body, fullWidth = false, context = '' }) {
   const docTitle = esc(stripCodeSpans(pageTitle || `${title} — Agentica`));
   const base = depth > 0 ? '../' : '';
-  // GET STARTED = CTA (cta:true) — primary adoption action (ADR-060).
-  // Items defined here, passed to the agtc-top-nav component via an inline script.
-  const navItems = JSON.stringify([
-    { labelFr:'Accueil',        labelEn:'Home',           href:`${base}index.html` },
-    { labelFr:'Pourquoi',       labelEn:'Why',            href:`${base}index.html#pourquoi` },
-    { labelFr:'Architecture',   labelEn:'Architecture',   href:`${base}index.html#architecture` },
-    { labelFr:'Qualité',        labelEn:'Quality',        href:`${base}index.html#qualite` },
-    { labelFr:'IA',             labelEn:'AI',             href:`${base}index.html#ia` },
-    { labelFr:'Documentation',  labelEn:'Documentation',  href:`${base}foundations/index.html` },
-    { labelFr:'Démarrer',       labelEn:'Get started',    href:`${base}get-started.html`, cta:true },
-  ]);
+  const marketing = context === 'marketing';
 
   const sidebarHtml = sidebar
     ? `<aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire">${sidebar}</aside>`
@@ -3377,71 +3170,18 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
   // Pages with a sidebar → always .layout (flex). home-layout is reserved for the sidebar-less home page.
   const outerClass = (fullWidth && !sidebar) ? 'home-layout' : 'layout';
 
-  const auditHref = (depth > 0 ? '../'.repeat(depth) : '') + 'audit.html';
-  const footer = `
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <a class="brand" href="${base}index.html" aria-label="Agentica — Accueil" style="margin-bottom:.5rem">
-        <img src="${base}img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="40" width="192" loading="lazy">
-        <img src="${base}img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="40" width="192" loading="lazy">
-      </a>
-      <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s" class="footer-linkedin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        Guilherme Negreiros
-      </a>
-      <a href="mailto:guilherme@gnegreiros.com" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s;margin-top:4px" class="footer-contact">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Contact
-      </a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Navigation</span>
-      <a href="${base}index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
-      <a href="${base}pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-      <a href="${base}architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-      <a href="${base}qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-      <a href="${base}ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Documentation</span>
-      <a href="${base}pourquoi.html"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></a>
-      <a href="${base}get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-      <a href="${base}foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-      <a href="${base}components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-      <a href="${base}tokens/index.html">Tokens</a>
-      <a href="${base}decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-      <a href="${base}continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Explorer</span>
-      <a href="${base}resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-      <a href="${STORYBOOK_URL}" target="_blank" rel="noopener noreferrer">Storybook</a>
-      <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="${base}audit.html">Audit</a>
-      <a href="${base}changelog.html">Changelog</a>
-      <a href="${base}ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
-      <a href="${base}privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Guilherme Negreiros</span>
-    <span><span class="lang-fr">Construit avec Claude Code.</span><span class="lang-en">Built with Claude Code.</span></span>
-  </div>
-</footer>`;
-
   return `<!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark"${homePage ? ' data-page="home"' : ''}>
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="description" content="${DESCRIPTION}">
 <meta name="author" content="Guilherme Negreiros">
 <title>${docTitle}</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
 <meta property="og:title" content="${docTitle}">
-<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta property="og:description" content="${DESCRIPTION}">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
 <meta property="og:image:height" content="681">
@@ -3451,7 +3191,7 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="__CANONICAL_URL__">
 <meta name="twitter:title" content="${docTitle}">
-<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="twitter:description" content="${DESCRIPTION}">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
@@ -3467,7 +3207,7 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
   '@type': 'WebSite',
   name: 'Agentica',
   url: SITE_URL,
-  description: 'Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.',
+  description: DESCRIPTION,
 })}</script>
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
@@ -3476,7 +3216,7 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
   url: '__CANONICAL_URL__',
   mainEntityOfPage: '__CANONICAL_URL__',
   headline: stripCodeSpans(pageTitle || `${title} — Agentica`),
-  description: 'Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.',
+  description: DESCRIPTION,
   dateModified: '__DATE_MODIFIED__',
   isPartOf: { '@type': 'WebSite', name: 'Agentica', url: SITE_URL },
   author: {
@@ -3493,104 +3233,29 @@ function layout({ title, pageTitle, depth = 0, section = '', sidebar = null, bod
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-${homePage /* always dark: a script here would first show it in light */ ? '' : `<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
-`}<link rel="stylesheet" href="${base}tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700${marketing ? '&family=Special+Gothic:wght@400..700' : ''}&display=swap">
+<script>${firstPaintJS}</script>
+<link rel="stylesheet" href="${base}tokens.css">
 <link rel="stylesheet" href="${base}site.css">
 <script src="${base}components/agtc.js" defer></script>
 </head>
-<body${context === 'marketing' ? ' class="page"' : ''}${context ? ` data-context="${context}"` : ''}>
+<body${marketing ? ' class="page"' : ''}${context ? ` data-context="${context}"` : ''}>
 <a class="skip-link" href="#main-content">
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
 </a>
-<header class="site-header" role="banner" data-site-header>
-  <a class="brand" href="${base}index.html" aria-label="Agentica — Accueil">
-    <img src="${base}img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="34" width="163" fetchpriority="high">
-    <img src="${base}img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="34" width="163" fetchpriority="high">
-  </a>
-  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Navigation">
-    <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
-    </svg>
-    <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <line x1="5" y1="5" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <line x1="17" y1="5" x2="5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </button>
-  <nav class="site-nav" id="main-nav" aria-label="Navigation principale" data-main-nav>
-    <a href="${base}index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
-    <a href="${base}pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-    <a href="${base}architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-    <a href="${base}qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-    <a href="${base}ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    <div class="docs-menu">
-      <a href="${base}documentation.html" class="docs-trigger" data-docs-trigger aria-expanded="false" aria-controls="docs-panel">
-        <span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span>
-      </a>
-      <div class="docs-panel" id="docs-panel" data-docs-panel hidden>
-        <div>
-          <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
-          <a href="${base}pourquoi.html"><span class="lang-fr">Introduction</span><span class="lang-en">Introduction</span></a>
-          <a href="${base}foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="${base}ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a>
-          <a href="${base}architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
-          <a href="${base}foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="${base}components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-          <a href="${base}tokens/index.html">Tokens</a>
-          <a href="${base}decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-          <a href="${base}agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a>
-          <a href="${base}pipelines/index.html">Pipelines</a>
-          <a href="${base}continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
-          <a href="${base}resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-          <a href="${STORYBOOK_URL}" target="_blank" rel="noopener noreferrer">Storybook</a>
-          <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="${base}audit.html">Audit</a>
-          <a href="${base}changelog.html">Changelog</a>
-        </div>
-      </div>
-    </div>
-    <a class="nav-cta" href="${base}get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-  </nav>
-  <div class="site-header-tools" aria-label="Liens rapides">
-    <button class="theme-toggle" aria-label="Basculer thème sombre / Switch to dark theme" data-theme-toggle>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <div class="agtc-segmented lang-switch lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="fr" aria-current="false">FR</button>
-      <button type="button" data-lang="en" aria-current="true">EN</button>
-    </div>
-    <a href="${STORYBOOK_URL}" target="_blank" rel="noopener noreferrer" class="storybook-btn" aria-label="Storybook — Catalogue interactif des composants">
-      ${storybookIcon(18)}
-    </a>
-    <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub — Code source du projet">
-      ${icon('github', 18)}
-    </a>
-    <a href="${FIGMA_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer" class="figma-btn" aria-label="Figma — Librairie Agentica sur Figma Community">
-      ${icon('figma', 18)}
-    </a>
-  </div>
-</header>
+${siteHeader(base)}
 ${sidebar ? `<div class="sidebar-overlay" aria-hidden="true"></div>` : ''}
-<div class="${outerClass}" id="main-content"${context === 'marketing' ? ' data-context="marketing"' : ''}>
+<div class="${outerClass}"${marketing ? ' data-context="marketing"' : ''}>
   ${sidebarHtml}
-  <main class="${!fullWidth ? 'content' : sidebar ? 'page-content' : ''}" role="main">${sidebar ? `<button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden>${icon('panel-left', 20)}<span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>` : ''}${body}</main>
+  <main class="${!fullWidth ? 'content' : sidebar ? 'page-content' : ''}" id="main-content" tabindex="-1">${sidebar ? `<button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden>${icon('panel-left', 20)}<span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>` : ''}${body}</main>
   ${tocHtml}
 </div>
-${footer}
-<button class="back-to-top" aria-label="Retour en haut" data-back-to-top tabindex="-1">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+<button class="back-to-top" type="button" data-back-to-top>
+  ${icon('chevron-up', 16)}
   <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
 </button>
+${siteFooter(base)}
 <script src="${base}site.js"></script>
 </body>
 
@@ -4023,7 +3688,7 @@ function buildHome(adrs) {
 
 `;
 
-  write(path.join(DIST, 'index.html'), layout({ title: 'Home', pageTitle: 'Agentica — The decision system for humans and AI agents', depth: 0, fullWidth: true, context: 'marketing', homePage: true, body }));
+  write(path.join(DIST, 'index.html'), layout({ title: 'Home', pageTitle: 'Agentica — The decision system for humans and AI agents', depth: 0, fullWidth: true, context: 'marketing', body }));
 }
 
 // ─── PAGES SECONDAIRES V2 ────────────────────────────────────────────────────
@@ -4857,7 +4522,7 @@ function buildColor() {
   <span class="lang-en">${Object.keys(COLOR_SCALES).length} color scales. The palettes come from Radix Colors, unmodified: <strong>12 numbered steps</strong> following a perceptually uniform system designed for accessibility and dark mode. Two exceptions: pure white and the two logo colors.</span>
 </p>
 
-<div class="radix-guide" style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--agtc-space-3);margin:var(--agtc-semantic-space-layout-component) 0 28px">
+<div class="radix-guide" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--agtc-space-3);margin:var(--agtc-semantic-space-layout-component) 0 28px">
   <div class="step-card">
     <div class="step-card-label"><span class="lang-fr">Paliers 1–2</span><span class="lang-en">Steps 1–2</span></div>
     <div class="step-card-title"><span class="lang-fr">Fonds de page</span><span class="lang-en">Page backgrounds</span></div>
@@ -8759,6 +8424,11 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Cadre du site', en:'Site frame', items:[
+          {fr:'Nouvel en-tête, nouvelles listes latérales et nouveau pied de page, sur toutes les pages ; le menu mène directement aux fondations, aux tokens, aux composants et aux décisions',en:'New header, side lists and footer on every page; the menu leads straight to foundations, tokens, components and decisions'},
+          {fr:'Chaque page suit le thème choisi, ou celui de l\'appareil, dès le premier affichage, page d\'accueil comprise (ADR-119)',en:'Every page follows the chosen theme, or the theme of the device, from the first paint, home page included (ADR-119)'},
+          {fr:'Sur téléphone, plus aucun texte n\'est coupé sur le côté des pages Changelog, Couleurs, Typographie et Button',en:'On phones, the Changelog, Colors, Typography and Button pages no longer cut off text on the side'},
+        ]},
         { fr:'Mesure d\'audience', en:'Audience measurement', items:[
           {fr:'Mesure d\'audience avec Google Analytics, seulement après accord ; nouvelle <a href="privacy.html">page de confidentialité</a>, où l\'on peut changer d\'avis',en:'Audience measurement with Google Analytics, only after consent; new <a href="privacy.html">privacy page</a>, where the answer can be changed'},
         ]},
@@ -8772,9 +8442,6 @@ function buildChangelog() {
         { fr:'Onglets', en:'Tabs', items:[
           {fr:'<code>agtc-tabs</code> : la touche Tab atteint toujours un onglet, même quand aucun n\'est actif (onglets faits seulement de liens, ou onglet actif retiré)',en:'<code>agtc-tabs</code>: the Tab key always reaches a tab, even when none is active (tabs made only of links, or active tab removed)'},
         ]},
-        { fr:'Page d\'accueil', en:'Home page', items:[
-          {fr:'La page d\'accueil est sombre dès le premier affichage ; en thème clair, elle s\'affichait un instant en clair',en:'The home page is dark from the first paint; with the light theme, it was briefly shown in light'},
-        ]},
         { fr:'Couleurs', en:'Colors', items:[
           {fr:'Toutes les couleurs viennent de Radix Colors, sans modification, en clair et en sombre ; seuls le blanc pur et les deux couleurs du logo font exception (ADR-114)',en:'Every color comes from Radix Colors, unmodified, in light and dark; pure white and the two logo colors are the only exceptions (ADR-114)'},
           {fr:'Accent : Crimson. Couleur secondaire : Bronze. Avertissement : Amber. Gris : Slate. L\'information reste bleue en mode sombre, au lieu de prendre le turquoise de la marque (ADR-114)',en:'Accent: Crimson. Secondary: Bronze. Warning: Amber. Grays: Slate. Information stays blue in dark mode instead of taking the brand teal (ADR-114)'},
@@ -8783,7 +8450,6 @@ function buildChangelog() {
         ]},
         { fr:'Typographie marketing et illustrations', en:'Marketing typography and illustrations', items:[
           {fr:'28 nouveaux tokens, sans effet sur les pages actuelles : une police pour les pages marketing (ADR-117) et cinq matières pour des illustrations dessinées en code, en clair et en sombre (ADR-118)',en:'28 new tokens, with no effect on the current pages: a typeface for marketing pages (ADR-117) and five materials for illustrations drawn in code, in light and dark (ADR-118)'},
-          {fr:'Chaque page du futur site suivra le thème choisi, page d\'accueil comprise (ADR-119)',en:'Every page of the future site will follow the chosen theme, home page included (ADR-119)'},
         ]},
         { fr:'Tokens de composant du site', en:'Component tokens on the site', items:[
           {fr:'Le site reprend les 189 tokens de composant tels que les composants publiés les lisent ; 26 manquaient, dont ceux des cases à cocher et des boutons radio, affichés sans bordure ni fond',en:'The site takes all 189 component tokens as the published components read them; 26 were missing, including those of checkboxes and radio buttons, shown with no border or background'},
@@ -9785,7 +9451,7 @@ function build() {
   ensureDir(path.join(DIST, 'pipelines'));
 
   write(path.join(DIST, 'tokens.css'), tokensCSS());
-  write(path.join(DIST, 'site.css'), siteCSS());
+  write(path.join(DIST, 'site.css'), siteCSS() + frameCSS());
   write(path.join(DIST, 'site.js'), siteJS() + measurementJS());
   bundleComponents();
 

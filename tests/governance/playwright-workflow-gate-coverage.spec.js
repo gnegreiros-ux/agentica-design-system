@@ -98,7 +98,7 @@ const EXCLUDED_FUNCTIONAL_SPECS = [
   },
   {
     path: 'tests/functional/nav.spec.js',
-    reason: 'Production-site navigation (mega menu) test — same push-to-main-only matrix.',
+    reason: 'Production-site header test (menu, theme, language) — same push-to-main-only matrix.',
   },
   {
     path: 'tests/functional/sidebar.spec.js',
