@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-029.html#webpage","url":"https://agentica.design/decisions/adr-029.html","mainEntityOfPage":"https://agentica.design/decisions/adr-029.html","headline":"Modular pre-commit quality gate — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-029.html#webpage","url":"https://agentica.design/decisions/adr-029.html","mainEntityOfPage":"https://agentica.design/decisions/adr-029.html","headline":"Modular pre-commit quality gate — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -170,9 +170,7 @@
 <hr>
 <h2>Rationale</h2>
 <h3>Why modular?</h3>
-<p>1. <strong>Extensibility</strong>: Style Dictionary, Storybook, Chromatic, axe-core, Playwright will be added progressively. A monolithic architecture would have required rewriting the pipeline on every addition.</p>
-<p>2. <strong>Traceability</strong>: Each pipeline has its own file, versioned separately. If a rule changes (e.g. WCAG 2.2 → 2.3), only one file is modified.</p>
-<p>3. <strong>Clarity for agents</strong>: An agent reads <code>adr-triggers.md</code> and knows exactly when to create an ADR — no room for interpretation.</p>
+<ol><li><strong>Extensibility</strong>: Style Dictionary, Storybook, Chromatic, axe-core, Playwright will be added progressively. A monolithic architecture would have required rewriting the pipeline on every addition.</li><li><strong>Traceability</strong>: Each pipeline has its own file, versioned separately. If a rule changes (e.g. WCAG 2.2 → 2.3), only one file is modified.</li><li><strong>Clarity for agents</strong>: An agent reads <code>adr-triggers.md</code> and knows exactly when to create an ADR — no room for interpretation.</li></ol>
 <h3>Why stubs for inactive pipelines?</h3>
 <p>Anticipation of the project's evolution. The stubs:</p>
 <ul><li>Document the intent (what will be done)</li><li>Allow immediate activation (the commands are already prepared)</li><li>Clearly signal that these pipelines are not yet blocking</li></ul>
@@ -218,9 +216,7 @@
 <hr>
 <h2>Argumentaire</h2>
 <h3>Pourquoi modulaire ?</h3>
-<p>1. <strong>Extensibilité</strong> : Style Dictionary, Storybook, Chromatic, axe-core, Playwright seront ajoutés progressivement. Une architecture monolithique aurait nécessité de réécrire le pipeline à chaque ajout.</p>
-<p>2. <strong>Traçabilité</strong> : Chaque pipeline a son propre fichier, versionné séparément. Si une règle change (ex: WCAG 2.2 → 2.3), un seul fichier est modifié.</p>
-<p>3. <strong>Clarté pour les agents</strong> : Un agent lit <code>adr-triggers.md</code> et sait exactement quand créer un ADR — pas de place pour l'interprétation.</p>
+<ol><li><strong>Extensibilité</strong> : Style Dictionary, Storybook, Chromatic, axe-core, Playwright seront ajoutés progressivement. Une architecture monolithique aurait nécessité de réécrire le pipeline à chaque ajout.</li><li><strong>Traçabilité</strong> : Chaque pipeline a son propre fichier, versionné séparément. Si une règle change (ex: WCAG 2.2 → 2.3), un seul fichier est modifié.</li><li><strong>Clarté pour les agents</strong> : Un agent lit <code>adr-triggers.md</code> et sait exactement quand créer un ADR — pas de place pour l'interprétation.</li></ol>
 <h3>Pourquoi des stubs pour les pipelines non actifs ?</h3>
 <p>Prévision de l'évolution du projet. Les stubs :</p>
 <ul><li>Documentent l'intention (ce qui sera fait)</li><li>Permettent l'activation immédiate (les commandes sont déjà préparées)</li><li>Signalent clairement que ces pipelines ne bloquent pas encore</li></ul>

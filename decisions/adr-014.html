@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-014.html#webpage","url":"https://agentica.design/decisions/adr-014.html","mainEntityOfPage":"https://agentica.design/decisions/adr-014.html","headline":"Choosing Conventional Commits for commit messages — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-014.html#webpage","url":"https://agentica.design/decisions/adr-014.html","mainEntityOfPage":"https://agentica.design/decisions/adr-014.html","headline":"Choosing Conventional Commits for commit messages — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -146,7 +146,7 @@
 <hr>
 <h2>Decision</h2>
 <p>Adopt the <strong>Conventional Commits</strong> specification with an additional type specific to the design system: <code>token</code>.</p>
-<p>Format: <code><a href="[scope]">type</a>: [short description]</code></p>
+<p>Format: <code>[type]([scope]): [short description]</code></p>
 <p>The types allowed in this project:</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Type</th><th>Usage</th><th>CI trigger</th></tr></thead><tbody><tr><td><code>feat</code></td><td>New component or feature</td><td>—</td></tr><tr><td><code>fix</code></td><td>Bug fix</td><td>—</td></tr><tr><td><code>token</code></td><td>Token modification</td><td><strong>Mandatory governance review</strong></td></tr><tr><td><code>docs</code></td><td>Documentation only</td><td>—</td></tr><tr><td><code>a11y</code></td><td>Accessibility improvement</td><td>Priority axe-core re-run</td></tr><tr><td><code>style</code></td><td>Style change with no functional impact</td><td>—</td></tr><tr><td><code>refactor</code></td><td>Refactor with no behavior change</td><td>—</td></tr><tr><td><code>test</code></td><td>Adding or modifying tests</td><td>—</td></tr><tr><td><code>chore</code></td><td>Maintenance, dependencies</td><td>—</td></tr><tr><td><code>ci</code></td><td>CI/CD configuration</td><td>—</td></tr></tbody></table></div>
 <p>The <code>token</code> type is a local extension to Conventional Commits. It explicitly signals that a token file modification is included — triggering a governance review and potentially a TCR.</p>
@@ -156,27 +156,15 @@
 <hr>
 <h2>Consequences</h2>
 <p><strong>For AI agents:</strong></p>
-<ul><li>An agent generating a commit must choose the appropriate type — <code>token</code> if a</li></ul>
-<p>  <code>tokens/*.json</code> file is modified, <code>a11y</code> if the change targets accessibility</p>
-<ul><li>The <code>token</code> type is a governance rule encoded in the commit message: an agent</li></ul>
-<p>  writing <code>token(semantic): ...</code> knows it triggers a human review</p>
-<ul><li>Agents can filter the git history by type to answer questions:</li></ul>
-<p>  <code>git log --grep="^token" -- tokens/semantic.json</code> → every semantic token change</p>
+<ul><li>An agent generating a commit must choose the appropriate type — <code>token</code> if a <code>tokens/*.json</code> file is modified, <code>a11y</code> if the change targets accessibility</li><li>The <code>token</code> type is a governance rule encoded in the commit message: an agent writing <code>token(semantic): ...</code> knows it triggers a human review</li><li>Agents can filter the git history by type to answer questions: <code>git log --grep="^token" -- tokens/semantic.json</code> → every semantic token change</li></ul>
 <p><strong>For CI/CD:</strong></p>
-<ul><li><code>commitlint</code> can validate each commit's format in a pre-commit hook</li><li>The <code>token</code> type can trigger a specific GitHub Action: notification to the</li></ul>
-<p>  Principal Designer, associated TCR check, automatic drift audit</p>
-<ul><li>The <code>docs</code> type is excluded from visual regression test pipelines — no need to</li></ul>
-<p>  run Chromatic for a documentation change</p>
+<ul><li><code>commitlint</code> can validate each commit's format in a pre-commit hook</li><li>The <code>token</code> type can trigger a specific GitHub Action: notification to the Principal Designer, associated TCR check, automatic drift audit</li><li>The <code>docs</code> type is excluded from visual regression test pipelines — no need to run Chromatic for a documentation change</li></ul>
 <p><strong>For humans:</strong></p>
-<ul><li>The PR is easier to understand: the title (<code>token(semantic): add color.feedback.warning</code>)</li></ul>
-<p>  immediately says which governance applies</p>
-<ul><li>The changelog generated automatically from commits is structured and readable</li><li>Searching the history is predictable: <code>git log --grep="^feat(button)"</code></li></ul>
+<ul><li>The PR is easier to understand: the title (<code>token(semantic): add color.feedback.warning</code>) immediately says which governance applies</li><li>The changelog generated automatically from commits is structured and readable</li><li>Searching the history is predictable: <code>git log --grep="^feat(button)"</code></li></ul>
 <p><strong>For system memory (ADR-013):</strong></p>
-<ul><li>Commits are a layer of the project's decision memory</li><li>A commit <code>token(semantic): add color.feedback.warning</code> + its associated TCR in</li></ul>
-<p>  <code>decisions/</code> form a complete trace: the what (commit), the why (ADR/TCR)</p>
+<ul><li>Commits are a layer of the project's decision memory</li><li>A commit <code>token(semantic): add color.feedback.warning</code> + its associated TCR in <code>decisions/</code> form a complete trace: the what (commit), the why (ADR/TCR)</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Light friction for contributors unfamiliar with Conventional Commits</li><li>Commit linting (<code>commitlint</code>) can be frustrating in case of a typo in the type</li><li>The <code>token</code> type is a local extension — generic changelog tools don't know it</li></ul>
-<p>  and may ignore it</p>
+<ul><li>Light friction for contributors unfamiliar with Conventional Commits</li><li>Commit linting (<code>commitlint</code>) can be frustrating in case of a typo in the type</li><li>The <code>token</code> type is a local extension — generic changelog tools don't know it and may ignore it</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Foundational decision. The indirect trigger: during tests with generative agents on the project's git history, agents couldn't answer "when was this token modified?" with free-form commit messages. With Conventional Commits, the same question becomes a structured <code>git log</code> query.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -187,7 +175,7 @@
 <hr>
 <h2>Décision</h2>
 <p>Adoption de la spécification <strong>Conventional Commits</strong> avec un type supplémentaire spécifique au système de design : <code>token</code>.</p>
-<p>Format : <code><a href="[scope]">type</a>: [description courte]</code></p>
+<p>Format : <code>[type]([scope]): [description courte]</code></p>
 <p>Les types autorisés dans ce projet :</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Type</th><th>Usage</th><th>Déclencheur CI</th></tr></thead><tbody><tr><td><code>feat</code></td><td>Nouveau composant ou fonctionnalité</td><td>—</td></tr><tr><td><code>fix</code></td><td>Correction de bug</td><td>—</td></tr><tr><td><code>token</code></td><td>Modification de tokens</td><td><strong>Revue de gouvernance obligatoire</strong></td></tr><tr><td><code>docs</code></td><td>Documentation uniquement</td><td>—</td></tr><tr><td><code>a11y</code></td><td>Amélioration accessibilité</td><td>Re-run axe-core en priorité</td></tr><tr><td><code>style</code></td><td>Changement de style sans impact fonctionnel</td><td>—</td></tr><tr><td><code>refactor</code></td><td>Refactoring sans changement de comportement</td><td>—</td></tr><tr><td><code>test</code></td><td>Ajout ou modification de tests</td><td>—</td></tr><tr><td><code>chore</code></td><td>Maintenance, dépendances</td><td>—</td></tr><tr><td><code>ci</code></td><td>Configuration CI/CD</td><td>—</td></tr></tbody></table></div>
 <p>Le type <code>token</code> est une extension locale à Conventional Commits. Il signale explicitement qu'une modification de fichier de tokens est incluse — déclenchant une revue de gouvernance et potentiellement un TCR.</p>
@@ -197,27 +185,15 @@
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Un agent qui génère un commit doit choisir le type approprié — <code>token</code> si un fichier</li></ul>
-<p>  <code>tokens/*.json</code> est modifié, <code>a11y</code> si la modification cible l'accessibilité</p>
-<ul><li>Le type <code>token</code> est une règle de gouvernance encodée dans le message de commit :</li></ul>
-<p>  un agent qui écrit <code>token(semantic): ...</code> sait qu'il déclenche une revue humaine</p>
-<ul><li>Les agents peuvent filtrer l'historique git par type pour répondre à des questions :</li></ul>
-<p>  <code>git log --grep="^token" -- tokens/semantic.json</code> → tous les changements de tokens sémantiques</p>
+<ul><li>Un agent qui génère un commit doit choisir le type approprié — <code>token</code> si un fichier <code>tokens/*.json</code> est modifié, <code>a11y</code> si la modification cible l'accessibilité</li><li>Le type <code>token</code> est une règle de gouvernance encodée dans le message de commit : un agent qui écrit <code>token(semantic): ...</code> sait qu'il déclenche une revue humaine</li><li>Les agents peuvent filtrer l'historique git par type pour répondre à des questions : <code>git log --grep="^token" -- tokens/semantic.json</code> → tous les changements de tokens sémantiques</li></ul>
 <p><strong>Pour le CI/CD :</strong></p>
-<ul><li><code>commitlint</code> peut valider le format de chaque commit en pre-commit hook</li><li>Le type <code>token</code> peut déclencher une GitHub Action spécifique : notification</li></ul>
-<p>  au Principal Designer, check de TCR associé, audit de dérive automatique</p>
-<ul><li>Le type <code>docs</code> est exclu des pipelines de test de régression visuelle —</li></ul>
-<p>  pas besoin de faire tourner Chromatic pour un changement de documentation</p>
+<ul><li><code>commitlint</code> peut valider le format de chaque commit en pre-commit hook</li><li>Le type <code>token</code> peut déclencher une GitHub Action spécifique : notification au Principal Designer, check de TCR associé, audit de dérive automatique</li><li>Le type <code>docs</code> est exclu des pipelines de test de régression visuelle — pas besoin de faire tourner Chromatic pour un changement de documentation</li></ul>
 <p><strong>Pour les humains :</strong></p>
-<ul><li>La PR est plus facile à comprendre : le titre (<code>token(semantic): ajouter color.feedback.warning</code>)</li></ul>
-<p>  dit immédiatement quelle gouvernance s'applique</p>
-<ul><li>Le changelog généré automatiquement depuis les commits est structuré et lisible</li><li>La recherche dans l'historique est prévisible : <code>git log --grep="^feat(button)"</code></li></ul>
+<ul><li>La PR est plus facile à comprendre : le titre (<code>token(semantic): ajouter color.feedback.warning</code>) dit immédiatement quelle gouvernance s'applique</li><li>Le changelog généré automatiquement depuis les commits est structuré et lisible</li><li>La recherche dans l'historique est prévisible : <code>git log --grep="^feat(button)"</code></li></ul>
 <p><strong>Pour la mémoire du système (ADR-013) :</strong></p>
-<ul><li>Les commits sont une couche de la mémoire décisionnelle du projet</li><li>Un commit <code>token(semantic): ajouter color.feedback.warning</code> + le TCR associé dans</li></ul>
-<p>  <code>decisions/</code> constituent une trace complète : le quoi (commit), le pourquoi (ADR/TCR)</p>
+<ul><li>Les commits sont une couche de la mémoire décisionnelle du projet</li><li>Un commit <code>token(semantic): ajouter color.feedback.warning</code> + le TCR associé dans <code>decisions/</code> constituent une trace complète : le quoi (commit), le pourquoi (ADR/TCR)</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Friction légère pour les contributeurs non familiers avec Conventional Commits</li><li>Le linting des commits (<code>commitlint</code>) peut frustrer en cas de typo dans le type</li><li>Le type <code>token</code> est une extension locale — les outils génériques de changelog</li></ul>
-<p>  ne le connaissent pas et peuvent l'ignorer</p>
+<ul><li>Friction légère pour les contributeurs non familiers avec Conventional Commits</li><li>Le linting des commits (<code>commitlint</code>) peut frustrer en cas de typo dans le type</li><li>Le type <code>token</code> est une extension locale — les outils génériques de changelog ne le connaissent pas et peuvent l'ignorer</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Décision fondatrice. Le déclencheur indirect : lors de tests avec des agents génératifs sur l'historique git du projet, les agents ne pouvaient pas répondre à "quand ce token a-t-il été modifié ?" avec des messages de commit libres. Avec Conventional Commits, la même question devient une requête <code>git log</code> structurée.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

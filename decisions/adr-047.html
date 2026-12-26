@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-047.html#webpage","url":"https://agentica.design/decisions/adr-047.html","mainEntityOfPage":"https://agentica.design/decisions/adr-047.html","headline":"System rule: no :visited state on navigation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-047.html#webpage","url":"https://agentica.design/decisions/adr-047.html","mainEntityOfPage":"https://agentica.design/decisions/adr-047.html","headline":"System rule: no :visited state on navigation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -144,7 +144,7 @@
 <hr>
 <h2>Decision</h2>
 <p>Adopt a <strong><code>no-visited-nav</code></strong> governance rule (see <code>.claude/rules/no-visited-nav.md</code>):</p>
-<blockquote><p>Every <strong>navigation element</strong> realigns its <code>:visited</code> color with the unvisited state. The rule applies to **the site, the <code>agtc-*</code> components, and consuming applications**.</p></blockquote>
+<blockquote><p>Every <strong>navigation element</strong> realigns its <code>:visited</code> color with the unvisited state. The rule applies to <strong>the site, the <code>agtc-*</code> components, and consuming applications</strong>.</p></blockquote>
 <h3>Rule scope</h3>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>✅ In scope (no visited state)</th><th>❌ Out of scope (visited state allowed)</th></tr></thead><tbody><tr><td>Header nav (+ CTA), sidebar, TOC, tabs, breadcrumbs, pagination, menus, header/footer icon-buttons, footer nav links</td><td><strong>Content</strong> links in prose, result/archive lists where "already read" helps the user</td></tr></tbody></table></div>
 <blockquote><p>Sorting criterion: if the element is used to <strong>move around</strong> the product → navigation → no visited state. If it points to a <strong>resource to read</strong> → visited state allowed.</p></blockquote>
@@ -155,27 +155,16 @@
 <p>Neutral, even beneficial: removing the <code>:visited</code> distinction doesn't reduce any useful information on navigation (the active/current state is still carried by <code>.active</code> + <code>aria-current</code>). No contrast ratio is degraded — the visited color becomes <strong>identical</strong> to the already-validated unvisited color. On <strong>content</strong> links, where <code>:visited</code> can aid orientation, the rule doesn't apply (WCAG 1.4.1 — not conveying information through color alone — is in any case still satisfied by the <code>.active</code>/underline states).</p>
 <hr>
 <h2>Rejected alternatives</h2>
-<ul><li><strong>Keeping the browser's default <code>:visited</code> state</strong> on navigation: a purple tint</li></ul>
-<p>  inconsistent with the brand, breaks hierarchy — rejected.</p>
-<ul><li><strong>Limiting the fix to the website only</strong> (no system rule): perpetuates the drift in</li></ul>
-<p>  components and consuming applications — contrary to the explicit "whole system" request.</p>
-<ul><li><strong>Neutralizing <code>:visited</code> globally on every <code>&lt;a&gt;</code></strong> (including content): deprives</li></ul>
-<p>  content/archive links of a sometimes-useful orientation cue — too broad, rejected in   favor of a "navigation" scope.</p>
+<ul><li><strong>Keeping the browser's default <code>:visited</code> state</strong> on navigation: a purple tint inconsistent with the brand, breaks hierarchy — rejected.</li><li><strong>Limiting the fix to the website only</strong> (no system rule): perpetuates the drift in components and consuming applications — contrary to the explicit "whole system" request.</li><li><strong>Neutralizing <code>:visited</code> globally on every <code>&lt;a&gt;</code></strong> (including content): deprives content/archive links of a sometimes-useful orientation cue — too broad, rejected in favor of a "navigation" scope.</li></ul>
 <hr>
 <h2>Consequences</h2>
-<ul><li>New versioned rule <code>.claude/rules/no-visited-nav.md</code>, applicable to every agent and</li></ul>
-<p>  every surface (site + components + apps).</p>
-<ul><li><code>site/build.js</code>: <code>:visited</code> neutralization <strong>consolidated</strong> across 6 navigation</li></ul>
-<p>  surfaces (<code>top-nav</code>, <code>sidebar</code>, <code>toc</code>, <code>footer-links</code>, <code>audit-footer-link</code>, icon   buttons), via semantic tokens. Build: <strong>662 defined · 177 referenced · 0 phantom</strong>.</p>
-<ul><li>Future components exposing navigation (<code>agtc-link</code> used in nav, <code>agtc-segmented</code>,</li></ul>
-<p>  future <code>agtc-tabs</code>) will need to neutralize <code>:visited</code> in their shadow DOM per the same rule.</p>
-<ul><li>No token added or modified — a purely governance/pattern decision.</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
+<ul><li>New versioned rule <code>.claude/rules/no-visited-nav.md</code>, applicable to every agent and every surface (site + components + apps).</li><li><code>site/build.js</code>: <code>:visited</code> neutralization <strong>consolidated</strong> across 6 navigation surfaces (<code>top-nav</code>, <code>sidebar</code>, <code>toc</code>, <code>footer-links</code>, <code>audit-footer-link</code>, icon buttons), via semantic tokens. Build: <strong>662 defined · 177 referenced · 0 phantom</strong>.</li><li>Future components exposing navigation (<code>agtc-link</code> used in nav, <code>agtc-segmented</code>, future <code>agtc-tabs</code>) will need to neutralize <code>:visited</code> in their shadow DOM per the same rule.</li><li>No token added or modified — a purely governance/pattern decision.</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Au cours du redesign du site, un défaut de pattern a été relevé : les éléments de <strong>navigation</strong> peuvent hériter de l'état <code>:visited</code> du navigateur (teinte violette, ou dérive de couleur), ce qui casse la cohérence visuelle et la hiérarchie. Un menu, un onglet, une sidebar, une table des matières ou un bouton-icône d'en-tête n'est <strong>pas du contenu « lu / non lu »</strong> : son apparence ne doit pas dépendre de l'historique de navigation.</p>
 <p>Le site neutralisait déjà <code>:visited</code> de façon <strong>ponctuelle et dispersée</strong> (uniquement <code>.top-nav</code> et <code>.github-btn</code>), tandis que d'autres surfaces de navigation (<code>.sidebar</code>, <code>.toc</code>, <code>.footer-links</code>, <code>.audit-footer-link</code>) ne l'étaient pas. La demande humaine est explicite : <strong>en faire une règle de portée système entière</strong>, pas seulement une correction locale du site web.</p>
 <hr>
 <h2>Décision</h2>
 <p>Adoption d'une règle de gouvernance <strong><code>no-visited-nav</code></strong> (voir <code>.claude/rules/no-visited-nav.md</code>) :</p>
-<blockquote><p>Tout <strong>élément de navigation</strong> réaligne sa couleur <code>:visited</code> sur l'état non-visité. La règle s'applique au **site, aux composants <code>agtc-*</code> et aux applications consommatrices**.</p></blockquote>
+<blockquote><p>Tout <strong>élément de navigation</strong> réaligne sa couleur <code>:visited</code> sur l'état non-visité. La règle s'applique au <strong>site, aux composants <code>agtc-*</code> et aux applications consommatrices</strong>.</p></blockquote>
 <h3>Périmètre de la règle</h3>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>✅ Concerné (pas d'état visité)</th><th>❌ Non concerné (état visité autorisé)</th></tr></thead><tbody><tr><td>Nav header (+ CTA), sidebar, TOC, onglets, fil d'Ariane, pagination, menus, boutons-icônes header/footer, liens de pied de navigation</td><td>Liens de <strong>contenu</strong> dans la prose, listes de résultats/archives où « déjà lu » aide l'utilisateur</td></tr></tbody></table></div>
 <blockquote><p>Critère de tri : si l'élément sert à <strong>se déplacer</strong> dans le produit → navigation → pas d'état visité. S'il pointe vers une <strong>ressource à lire</strong> → état visité autorisé.</p></blockquote>
@@ -186,21 +175,10 @@
 <p>Neutre, voire bénéfique : supprimer la distinction <code>:visited</code> ne réduit aucune information utile sur de la navigation (l'état actif/courant reste porté par <code>.active</code> + <code>aria-current</code>). Aucun ratio de contraste n'est dégradé — la couleur visitée devient <strong>identique</strong> à la couleur non-visitée déjà validée. Sur les liens de <strong>contenu</strong>, où <code>:visited</code> peut aider l'orientation, la règle ne s'applique pas (WCAG 1.4.1 — ne pas véhiculer l'information par la seule couleur reste de toute façon respecté par les états <code>.active</code>/soulignement).</p>
 <hr>
 <h2>Alternatives rejetées</h2>
-<ul><li><strong>Garder l'état <code>:visited</code> par défaut du navigateur</strong> sur la navigation : teinte violette</li></ul>
-<p>  incohérente avec la marque, casse la hiérarchie — rejeté.</p>
-<ul><li><strong>Limiter la correction au seul site web</strong> (sans règle système) : reconduit la dérive dans les</li></ul>
-<p>  composants et les applications consommatrices — contraire à la demande explicite « au système   complet ».</p>
-<ul><li><strong>Neutraliser <code>:visited</code> globalement sur tout <code>&lt;a&gt;</code></strong> (y compris contenu) : prive les liens de</li></ul>
-<p>  contenu/archives d'un repère d'orientation parfois utile — trop large, rejeté au profit d'un   périmètre « navigation ».</p>
+<ul><li><strong>Garder l'état <code>:visited</code> par défaut du navigateur</strong> sur la navigation : teinte violette incohérente avec la marque, casse la hiérarchie — rejeté.</li><li><strong>Limiter la correction au seul site web</strong> (sans règle système) : reconduit la dérive dans les composants et les applications consommatrices — contraire à la demande explicite « au système complet ».</li><li><strong>Neutraliser <code>:visited</code> globalement sur tout <code>&lt;a&gt;</code></strong> (y compris contenu) : prive les liens de contenu/archives d'un repère d'orientation parfois utile — trop large, rejeté au profit d'un périmètre « navigation ».</li></ul>
 <hr>
 <h2>Conséquences</h2>
-<ul><li>Nouvelle règle versionnée <code>.claude/rules/no-visited-nav.md</code>, applicable à tout agent et toute</li></ul>
-<p>  surface (site + composants + apps).</p>
-<ul><li><code>site/build.js</code> : neutralisation <code>:visited</code> <strong>consolidée</strong> sur 6 surfaces de navigation</li></ul>
-<p>  (<code>top-nav</code>, <code>sidebar</code>, <code>toc</code>, <code>footer-links</code>, <code>audit-footer-link</code>, boutons-icônes), via tokens   sémantiques. Build : <strong>662 défini · 177 référencé · 0 fantôme</strong>.</p>
-<ul><li>Les futurs composants exposant de la navigation (<code>agtc-link</code> en usage nav, <code>agtc-segmented</code>, futur</li></ul>
-<p>  <code>agtc-tabs</code>) devront neutraliser <code>:visited</code> dans leur shadow DOM selon la même règle.</p>
-<ul><li>Aucun token ajouté ou modifié — décision purement de gouvernance/pattern.</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+<ul><li>Nouvelle règle versionnée <code>.claude/rules/no-visited-nav.md</code>, applicable à tout agent et toute surface (site + composants + apps).</li><li><code>site/build.js</code> : neutralisation <code>:visited</code> <strong>consolidée</strong> sur 6 surfaces de navigation (<code>top-nav</code>, <code>sidebar</code>, <code>toc</code>, <code>footer-links</code>, <code>audit-footer-link</code>, boutons-icônes), via tokens sémantiques. Build : <strong>662 défini · 177 référencé · 0 fantôme</strong>.</li><li>Les futurs composants exposant de la navigation (<code>agtc-link</code> en usage nav, <code>agtc-segmented</code>, futur <code>agtc-tabs</code>) devront neutraliser <code>:visited</code> dans leur shadow DOM selon la même règle.</li><li>Aucun token ajouté ou modifié — décision purement de gouvernance/pattern.</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-046.html" class="agtc-button secondary">← ADR-046</a>
     <a href="adr-048.html" class="agtc-button secondary">ADR-048 →</a>
   </div></main>

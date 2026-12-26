@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-003.html#webpage","url":"https://agentica.design/decisions/adr-003.html","mainEntityOfPage":"https://agentica.design/decisions/adr-003.html","headline":"Choosing Style Dictionary for token compilation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-003.html#webpage","url":"https://agentica.design/decisions/adr-003.html","mainEntityOfPage":"https://agentica.design/decisions/adr-003.html","headline":"Choosing Style Dictionary for token compilation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -160,19 +160,13 @@
 <p><strong>For developers:</strong></p>
 <ul><li>A single command compiles all platforms: <code>npx style-dictionary build --config style-dictionary/config.json</code></li><li>Outputs in <code>dist/</code> are gitignored — they regenerate on every build</li><li>Adding a new platform (e.g. Flutter) = adding a block in <code>config.json</code>, not editing token code</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>The structure of <code>dist/</code> is predictable and documented by <code>config.json</code></li><li>An agent can read <code>config.json</code> to know exactly which files exist in <code>dist/</code> without reading them</li><li>Generated CSS token names (<code>--agtc-primitive-color-blue-700</code>) are mechanically derived</li></ul>
-<p>  from the source JSON — an agent can predict a token's CSS name from its JSON path</p>
+<ul><li>The structure of <code>dist/</code> is predictable and documented by <code>config.json</code></li><li>An agent can read <code>config.json</code> to know exactly which files exist in <code>dist/</code> without reading them</li><li>Generated CSS token names (<code>--agtc-primitive-color-blue-700</code>) are mechanically derived from the source JSON — an agent can predict a token's CSS name from its JSON path</li></ul>
 <p><strong>For CI/CD:</strong></p>
-<ul><li>The <code>audit-tokens.js</code> script runs after <code>style-dictionary build</code> to detect orphaned,</li></ul>
-<p>  phantom, and hardcoded-value tokens</p>
-<ul><li>In <code>--ci</code> mode, the command returns <code>exit 1</code> if violations are detected — blocking the merge</li></ul>
+<ul><li>The <code>audit-tokens.js</code> script runs after <code>style-dictionary build</code> to detect orphaned, phantom, and hardcoded-value tokens</li><li>In <code>--ci</code> mode, the command returns <code>exit 1</code> if violations are detected — blocking the merge</li></ul>
 <p><strong>For Figma / Tokens Studio:</strong></p>
-<ul><li>Tokens Studio reads the same source JSON files — Style Dictionary and Figma share</li></ul>
-<p>  the same source of truth without duplication</p>
-<ul><li>The update flow stays: JSON → Style Dictionary → <code>dist/</code> + Tokens Studio sync</li></ul>
+<ul><li>Tokens Studio reads the same source JSON files — Style Dictionary and Figma share the same source of truth without duplication</li><li>The update flow stays: JSON → Style Dictionary → <code>dist/</code> + Tokens Studio sync</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Dependency on an Amazon tool (mitigated by its wide adoption and W3C alignment)</li><li><code>style-dictionary/config.json</code> must be maintained as target platforms evolve</li><li>Custom transformations (e.g. a semantic token referencing a primitive) require a</li></ul>
-<p>  custom <code>transform</code> if the default behavior isn't enough</p>
+<ul><li>Dependency on an Amazon tool (mitigated by its wide adoption and W3C alignment)</li><li><code>style-dictionary/config.json</code> must be maintained as target platforms evolve</li><li>Custom transformations (e.g. a semantic token referencing a primitive) require a custom <code>transform</code> if the default behavior isn't enough</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>No production incident. Decision made while setting up the initial architecture. Style Dictionary is used by Salesforce, Adobe, GitHub, and Shopify for the same need — sufficient external validation to rule out adoption risk.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -197,19 +191,13 @@
 <p><strong>Pour les développeurs :</strong></p>
 <ul><li>Une seule commande compile toutes les plateformes : <code>npx style-dictionary build --config style-dictionary/config.json</code></li><li>Les sorties dans <code>dist/</code> sont gitignorées — elles se regénèrent à chaque build</li><li>Ajouter une nouvelle plateforme (ex: Flutter) = ajouter un bloc dans <code>config.json</code>, pas modifier le code des tokens</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>La structure de <code>dist/</code> est prévisible et documentée par <code>config.json</code></li><li>Un agent peut lire <code>config.json</code> pour savoir exactement quels fichiers existent dans <code>dist/</code> sans les lire</li><li>Les noms de tokens CSS générés (<code>--agtc-primitive-color-blue-700</code>) sont dérivés mécaniquement</li></ul>
-<p>  du JSON source — un agent peut prédire le nom CSS d'un token à partir de son chemin JSON</p>
+<ul><li>La structure de <code>dist/</code> est prévisible et documentée par <code>config.json</code></li><li>Un agent peut lire <code>config.json</code> pour savoir exactement quels fichiers existent dans <code>dist/</code> sans les lire</li><li>Les noms de tokens CSS générés (<code>--agtc-primitive-color-blue-700</code>) sont dérivés mécaniquement du JSON source — un agent peut prédire le nom CSS d'un token à partir de son chemin JSON</li></ul>
 <p><strong>Pour la CI/CD :</strong></p>
-<ul><li>Le script <code>audit-tokens.js</code> s'exécute après <code>style-dictionary build</code> pour détecter</li></ul>
-<p>  tokens orphelins, fantômes et valeurs en dur</p>
-<ul><li>En mode <code>--ci</code>, la commande retourne <code>exit 1</code> si des violations sont détectées — bloquant le merge</li></ul>
+<ul><li>Le script <code>audit-tokens.js</code> s'exécute après <code>style-dictionary build</code> pour détecter tokens orphelins, fantômes et valeurs en dur</li><li>En mode <code>--ci</code>, la commande retourne <code>exit 1</code> si des violations sont détectées — bloquant le merge</li></ul>
 <p><strong>Pour Figma / Tokens Studio :</strong></p>
-<ul><li>Tokens Studio lit les mêmes fichiers JSON source — Style Dictionary et Figma partagent</li></ul>
-<p>  la même source de vérité sans duplication</p>
-<ul><li>Le flux de mise à jour reste : JSON → Style Dictionary → <code>dist/</code> + Tokens Studio sync</li></ul>
+<ul><li>Tokens Studio lit les mêmes fichiers JSON source — Style Dictionary et Figma partagent la même source de vérité sans duplication</li><li>Le flux de mise à jour reste : JSON → Style Dictionary → <code>dist/</code> + Tokens Studio sync</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Dépendance à un outil Amazon (mitigée par son adoption large et son alignement W3C)</li><li>La config <code>style-dictionary/config.json</code> doit être maintenue si les plateformes cibles évoluent</li><li>Les transformations personnalisées (ex: token sémantique qui référence un primitif)</li></ul>
-<p>  nécessitent un <code>transform</code> custom si le comportement par défaut ne suffit pas</p>
+<ul><li>Dépendance à un outil Amazon (mitigée par son adoption large et son alignement W3C)</li><li>La config <code>style-dictionary/config.json</code> doit être maintenue si les plateformes cibles évoluent</li><li>Les transformations personnalisées (ex: token sémantique qui référence un primitif) nécessitent un <code>transform</code> custom si le comportement par défaut ne suffit pas</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Aucun incident en production. Décision prise lors de la mise en place de l'architecture initiale. Style Dictionary est utilisé par Salesforce, Adobe, GitHub et Shopify pour le même besoin — validation externe suffisante pour écarter le risque d'adoption.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

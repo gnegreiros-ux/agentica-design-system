@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-018.html#webpage","url":"https://agentica.design/decisions/adr-018.html","mainEntityOfPage":"https://agentica.design/decisions/adr-018.html","headline":"Migrating semantic references to Radix notation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-018.html#webpage","url":"https://agentica.design/decisions/adr-018.html","mainEntityOfPage":"https://agentica.design/decisions/adr-018.html","headline":"Migrating semantic references to Radix notation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -165,8 +165,7 @@
 <h2>Out of scope — non-color tokens</h2>
 <p><code>semantic.json</code> also contains non-color references (<code>{space.4}</code>, <code>{fontSize.md}</code>, <code>{radius.sm}</code>, etc.) that don't resolve in <code>primitives.json</code> (which contains only colors). These references constitute a second structural inconsistency, distinct from the Tailwind/Radix inconsistency.</p>
 <p>They are not addressed in this ADR:</p>
-<ul><li>They have no impact on accessibility or conformance</li><li>Fixing them requires adding spacing, typography, and radius primitives</li><li>A dedicated ADR (ADR-019) is to be created if the project moves toward</li></ul>
-<p>  dynamic resolution</p>
+<ul><li>They have no impact on accessibility or conformance</li><li>Fixing them requires adding spacing, typography, and radius primitives</li><li>A dedicated ADR (ADR-019) is to be created if the project moves toward dynamic resolution</li></ul>
 <hr>
 <h2>Rejected alternatives</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td><strong>Add a full <code>neutral</code> scale (0–900) to primitives.json</strong></td><td>Creates duplicates with the existing gray scale for most steps. Only 3 steps are missing — no need to add 8.</td></tr><tr><td><strong>Keep the Tailwind-like notation and add a <code>color.X.Y</code> alias in primitives.json</strong></td><td>Introduces an extra layer of indirection. Tailwind references (<code>blue.700</code>) have no semantic meaning in a Radix context.</td></tr><tr><td><strong>Migrate build.js to dynamically resolve tokens</strong></td><td>A significant change in scope — the script would need to implement a DTCG reference resolver. Limited added value while the project doesn't use Style Dictionary or Tokens Studio in production.</td></tr><tr><td><strong>Use <code>{primitive.color.white.1}</code> (rgba) for white</strong></td><td>The rgba notation creates a format ambiguity in tools that expect hex. <code>neutral.0 = #ffffff</code> is more interoperable.</td></tr><tr><td><strong>Accept gray.2 (#f9f9f9) for the hover background instead of #fafafa</strong></td><td>Introduces an unrequired visual change (even if tiny). The value #fafafa is intentional — it matches Tailwind neutral.50 and clearly differentiates the hover background from the page background.</td></tr></tbody></table></div>
@@ -176,9 +175,7 @@
 <p><strong>For token resolvers (Style Dictionary, Tokens Studio):</strong></p>
 <ul><li><code>{primitive.color.X.Y}</code> references now resolve correctly</li><li>The token compilation pipeline can be enabled without manual modification</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>An agent reading <code>semantic.json</code> can trace every token to its primitive</li></ul>
-<p>  value via an unambiguous reference</p>
-<ul><li>No more dependency on an implicit Tailwind→Radix mapping</li></ul>
+<ul><li>An agent reading <code>semantic.json</code> can trace every token to its primitive value via an unambiguous reference</li><li>No more dependency on an implicit Tailwind→Radix mapping</li></ul>
 <p><strong>Remaining technical debt:</strong></p>
 <ul><li><code>site/build.js</code> still hardcodes resolved values in the <code>SEM</code> object</li><li>Non-color tokens in <code>semantic.json</code> reference primitives that don't exist</li><li>Both points are documented but non-blocking for the site's current operation</li></ul>
 <hr>
@@ -221,9 +218,7 @@
 <p><strong>Pour les token resolvers (Style Dictionary, Tokens Studio) :</strong></p>
 <ul><li>Les références <code>{primitive.color.X.Y}</code> se résolvent maintenant correctement</li><li>Le pipeline de compilation tokens peut être activé sans modification manuelle</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Un agent lisant <code>semantic.json</code> peut tracer chaque token jusqu'à sa valeur primitive</li></ul>
-<p>  via une référence non ambiguë</p>
-<ul><li>Plus de dépendance à un mapping implicite Tailwind→Radix</li></ul>
+<ul><li>Un agent lisant <code>semantic.json</code> peut tracer chaque token jusqu'à sa valeur primitive via une référence non ambiguë</li><li>Plus de dépendance à un mapping implicite Tailwind→Radix</li></ul>
 <p><strong>Dette technique restante :</strong></p>
 <ul><li><code>site/build.js</code> hardcode toujours les valeurs résolues dans l'objet <code>SEM</code></li><li>Les tokens non-couleur dans <code>semantic.json</code> référencent des primitives inexistantes</li><li>Ces deux points sont documentés mais non bloquants pour le fonctionnement actuel du site</li></ul>
 <hr>

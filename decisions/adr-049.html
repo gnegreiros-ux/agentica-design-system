@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-049.html#webpage","url":"https://agentica.design/decisions/adr-049.html","mainEntityOfPage":"https://agentica.design/decisions/adr-049.html","headline":"Tokenizing the card's resting shadow: semantic.shadow.card — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-049.html#webpage","url":"https://agentica.design/decisions/adr-049.html","mainEntityOfPage":"https://agentica.design/decisions/adr-049.html","headline":"Tokenizing the card's resting shadow: semantic.shadow.card — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -143,52 +143,34 @@
 <p>Its elevation level (a fine, <strong>resting</strong> shadow: 1–3px) isn't covered by any of the three existing shadow tokens (<code>header</code> = fixed header, <code>raised</code> = menus/popovers at 4/16px, <code>card-hover</code> = brand-tinted hover lift). It needed its own semantic token.</p>
 <hr>
 <h2>Decision</h2>
-<p>1. <strong>Add the semantic token</strong> <code>shadow.card</code>:</p>
-<p>   | Token | Value | Role |    |-------|--------|------|    | <code>semantic.shadow.card</code> | <code>0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06)</code> | Resting card shadow — light elevation |</p>
-<p>2. <strong>Repoint the component token</strong> <code>component.card.elevated.shadow</code>:    the raw value becomes a <strong>reference</strong>, <code>{semantic.shadow.card}</code>.</p>
+<ol><li><strong>Add the semantic token</strong> <code>shadow.card</code>:
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Token</th><th>Value</th><th>Role</th></tr></thead><tbody><tr><td><code>semantic.shadow.card</code></td><td><code>0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06)</code></td><td>Resting card shadow — light elevation</td></tr></tbody></table></div></li><li><strong>Repoint the component token</strong> <code>component.card.elevated.shadow</code>: the raw value becomes a <strong>reference</strong>, <code>{semantic.shadow.card}</code>.</li></ol>
 <blockquote><p><strong>Change in resolved value: NONE.</strong> The final value is strictly identical (<code>var(--agtc-component-card-elevated-shadow)</code> → <code>var(--agtc-semantic-shadow-card)</code> → same <code>rgba</code>). A pure indirection refactor — <strong>zero visual change</strong>.</p></blockquote>
 <hr>
 <h2>Scope</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Included</th><th>Excluded</th></tr></thead><tbody><tr><td><code>semantic.shadow.card</code> (new); <code>component.card.elevated.shadow</code> → semantic reference</td><td>Any other shadow (already tokenized by ADR-046)</td></tr><tr><td>COMP mirror + the card doc's display line in <code>site/build.js</code></td><td>Modifying the shadow value (unchanged)</td></tr></tbody></table></div>
 <hr>
 <h2>Rejected alternatives</h2>
-<ul><li><strong>Reuse <code>shadow.raised</code> for the resting card</strong>: <code>raised</code> (4/16px) is a stronger</li></ul>
-<p>  elevation (menus, popovers) — semantically and visually distinct from the card's resting   shadow (1–3px). Reusing it would distort the intent and change the visual — rejected.</p>
-<ul><li><strong>Leave the raw value in the component</strong>: perpetuates the ADR-046 residual debt;</li></ul>
-<p>  contrary to the "never a raw value, always through a semantic" rule — rejected.</p>
+<ul><li><strong>Reuse <code>shadow.raised</code> for the resting card</strong>: <code>raised</code> (4/16px) is a stronger elevation (menus, popovers) — semantically and visually distinct from the card's resting shadow (1–3px). Reusing it would distort the intent and change the visual — rejected.</li><li><strong>Leave the raw value in the component</strong>: perpetuates the ADR-046 residual debt; contrary to the "never a raw value, always through a semantic" rule — rejected.</li></ul>
 <hr>
 <h2>Consequences</h2>
-<ul><li><strong>No more raw shadow</strong> anywhere in the system: the ADR-046 shadow family is now</li></ul>
-<p>  complete and coherent (header, raised, card-hover, card). Build: <strong>663 defined · 178   referenced · 0 phantom</strong>.</p>
-<ul><li><code>component.card.elevated</code> now consumes a named intent, consistent with the</li></ul>
-<p>  three-level architecture (primitive → semantic → component).</p>
-<ul><li>Governance: 1 semantic token added (Design System Lead) + 1 component token repointed</li></ul>
-<p>  (Principal Designer). No primitive modified. Resolved value unchanged.</p></div><div class="lang-fr"><h2>Contexte</h2>
+<ul><li><strong>No more raw shadow</strong> anywhere in the system: the ADR-046 shadow family is now complete and coherent (header, raised, card-hover, card). Build: <strong>663 defined · 178 referenced · 0 phantom</strong>.</li><li><code>component.card.elevated</code> now consumes a named intent, consistent with the three-level architecture (primitive → semantic → component).</li><li>Governance: 1 semantic token added (Design System Lead) + 1 component token repointed (Principal Designer). No primitive modified. Resolved value unchanged.</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>L'ADR-046 a tokenisé toutes les ombres du système (<code>shadow.header</code>, <code>shadow.raised</code>, <code>shadow.card-hover</code>) <strong>sauf une</strong> : <code>component.card.elevated.shadow</code> portait encore une valeur <code>rgba</code> <strong>brute</strong> (<code>0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06)</code>). C'était le <strong>résidu assumé</strong> d'ADR-046 — la dernière ombre du système non adossée à une couche sémantique nommée.</p>
 <p>Son niveau d'élévation (ombre <strong>au repos</strong>, fine : 1–3px) n'est couvert par aucun des trois jetons d'ombre existants (<code>header</code> = en-tête fixe, <code>raised</code> = menus/popovers à 4/16px, <code>card-hover</code> = lift teinté marque au survol). Il lui fallait donc son propre jeton sémantique.</p>
 <hr>
 <h2>Décision</h2>
-<p>1. <strong>Ajout du jeton sémantique</strong> <code>shadow.card</code> :</p>
-<p>   | Jeton | Valeur | Rôle |    |-------|--------|------|    | <code>semantic.shadow.card</code> | <code>0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06)</code> | Ombre de carte au repos — élévation légère |</p>
-<p>2. <strong>Re-pointage du jeton de composant</strong> <code>component.card.elevated.shadow</code> :    la valeur brute devient une <strong>référence</strong> <code>{semantic.shadow.card}</code>.</p>
+<ol><li><strong>Ajout du jeton sémantique</strong> <code>shadow.card</code> :
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Jeton</th><th>Valeur</th><th>Rôle</th></tr></thead><tbody><tr><td><code>semantic.shadow.card</code></td><td><code>0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06)</code></td><td>Ombre de carte au repos — élévation légère</td></tr></tbody></table></div></li><li><strong>Re-pointage du jeton de composant</strong> <code>component.card.elevated.shadow</code> : la valeur brute devient une <strong>référence</strong> <code>{semantic.shadow.card}</code>.</li></ol>
 <blockquote><p><strong>Changement de valeur résolue = AUCUN.</strong> La valeur finale est strictement identique (<code>var(--agtc-component-card-elevated-shadow)</code> → <code>var(--agtc-semantic-shadow-card)</code> → même <code>rgba</code>). Refactoring d'indirection pur — <strong>zéro changement visuel</strong>.</p></blockquote>
 <hr>
 <h2>Périmètre</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Inclus</th><th>Exclu</th></tr></thead><tbody><tr><td><code>semantic.shadow.card</code> (nouveau) ; <code>component.card.elevated.shadow</code> → référence sémantique</td><td>Toute autre ombre (déjà tokenisée par ADR-046)</td></tr><tr><td>Miroir COMP + ligne d'affichage de la doc carte dans <code>site/build.js</code></td><td>Modification de la valeur d'ombre (inchangée)</td></tr></tbody></table></div>
 <hr>
 <h2>Alternatives rejetées</h2>
-<ul><li><strong>Réutiliser <code>shadow.raised</code> pour la carte au repos</strong> : <code>raised</code> (4/16px) est une élévation plus</li></ul>
-<p>  forte (menus, popovers) — sémantiquement et visuellement distincte de l'ombre de carte au repos   (1–3px). Réutiliser fausserait l'intention et changerait le visuel — rejeté.</p>
-<ul><li><strong>Laisser la valeur brute dans le composant</strong> : reconduit le résidu d'ADR-046 ; contraire à la</li></ul>
-<p>  règle « jamais de valeur brute, toujours via un sémantique » — rejeté.</p>
+<ul><li><strong>Réutiliser <code>shadow.raised</code> pour la carte au repos</strong> : <code>raised</code> (4/16px) est une élévation plus forte (menus, popovers) — sémantiquement et visuellement distincte de l'ombre de carte au repos (1–3px). Réutiliser fausserait l'intention et changerait le visuel — rejeté.</li><li><strong>Laisser la valeur brute dans le composant</strong> : reconduit le résidu d'ADR-046 ; contraire à la règle « jamais de valeur brute, toujours via un sémantique » — rejeté.</li></ul>
 <hr>
 <h2>Conséquences</h2>
-<ul><li><strong>Plus aucune ombre brute</strong> dans le système : la famille d'ombres d'ADR-046 est complète et</li></ul>
-<p>  cohérente (header, raised, card-hover, card). Build : <strong>663 défini · 178 référencé · 0 fantôme</strong>.</p>
-<ul><li><code>component.card.elevated</code> consomme désormais une intention nommée, conformément à l'architecture à</li></ul>
-<p>  trois niveaux (primitif → sémantique → composant).</p>
-<ul><li>Gouvernance : 1 jeton sémantique ajouté (Design System Lead) + 1 jeton de composant re-pointé</li></ul>
-<p>  (Principal Designer). Aucun primitif modifié. Valeur résolue inchangée.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+<ul><li><strong>Plus aucune ombre brute</strong> dans le système : la famille d'ombres d'ADR-046 est complète et cohérente (header, raised, card-hover, card). Build : <strong>663 défini · 178 référencé · 0 fantôme</strong>.</li><li><code>component.card.elevated</code> consomme désormais une intention nommée, conformément à l'architecture à trois niveaux (primitif → sémantique → composant).</li><li>Gouvernance : 1 jeton sémantique ajouté (Design System Lead) + 1 jeton de composant re-pointé (Principal Designer). Aucun primitif modifié. Valeur résolue inchangée.</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-048.html" class="agtc-button secondary">← ADR-048</a>
     <a href="adr-050.html" class="agtc-button secondary">ADR-050 →</a>
   </div></main>

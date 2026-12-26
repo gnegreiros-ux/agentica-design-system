@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-037.html#webpage","url":"https://agentica.design/decisions/adr-037.html","mainEntityOfPage":"https://agentica.design/decisions/adr-037.html","headline":"Implementing agtc-checkbox — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-037.html#webpage","url":"https://agentica.design/decisions/adr-037.html","mainEntityOfPage":"https://agentica.design/decisions/adr-037.html","headline":"Implementing agtc-checkbox — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -145,7 +145,7 @@
 <h2>Context</h2>
 <p>The ToDo app reference surfaced the only atomic DS component missing for this type of interface: the checkbox. Card, input, button, and icon already exist.</p>
 <p>Three questions guided the decisions:</p>
-<p>1. <strong>Shape</strong> — the ToDo mockup shows circles, but NN/g recommends a square. 2. <strong>Technical element</strong> — custom-styled box vs. a hidden native <code>&lt;input&gt;</code>. 3. <strong>State scope</strong> — should <code>indeterminate</code> be included as early as v1?</p>
+<ol><li><strong>Shape</strong> — the ToDo mockup shows circles, but NN/g recommends a square.</li><li><strong>Technical element</strong> — custom-styled box vs. a hidden native <code>&lt;input&gt;</code>.</li><li><strong>State scope</strong> — should <code>indeterminate</code> be included as early as v1?</li></ol>
 <hr>
 <h2>Decisions</h2>
 <h3>Decision 1 — Square shape only</h3>
@@ -175,7 +175,7 @@
 <h2>Contexte</h2>
 <p>La référence d'une ToDo app a mis en évidence le seul composant DS atomique manquant pour ce type d'interface : la case à cocher. Card, input, button et icon existent déjà.</p>
 <p>Trois questions ont guidé les décisions :</p>
-<p>1. <strong>Forme</strong> — la maquette ToDo montre des cercles, mais NN/g recommande le carré. 2. <strong>Élément technique</strong> — case stylée custom vs <code>&lt;input&gt;</code> natif masqué. 3. <strong>Périmètre des états</strong> — faut-il inclure <code>indeterminate</code> dès la v1 ?</p>
+<ol><li><strong>Forme</strong> — la maquette ToDo montre des cercles, mais NN/g recommande le carré.</li><li><strong>Élément technique</strong> — case stylée custom vs <code>&lt;input&gt;</code> natif masqué.</li><li><strong>Périmètre des états</strong> — faut-il inclure <code>indeterminate</code> dès la v1 ?</li></ol>
 <hr>
 <h2>Décisions</h2>
 <h3>Décision 1 — Forme carrée uniquement</h3>

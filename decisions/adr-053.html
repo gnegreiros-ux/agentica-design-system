@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-053.html#webpage","url":"https://agentica.design/decisions/adr-053.html","mainEntityOfPage":"https://agentica.design/decisions/adr-053.html","headline":"Mobile navigation: sidebar as a sliding drawer and contextual button in the content — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-053.html#webpage","url":"https://agentica.design/decisions/adr-053.html","mainEntityOfPage":"https://agentica.design/decisions/adr-053.html","headline":"Mobile navigation: sidebar as a sliding drawer and contextual button in the content — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -150,20 +150,14 @@
 <h3>2. Drawer-access button placed in the content, before the <code>&lt;h1&gt;</code></h3>
 <p>The <code>sidebar-toggle</code> button is rendered <strong>inside <code>&lt;main&gt;</code></strong>, right before the page title — only on pages that have a sidebar. It is never present in the header, nor on pages without a sidebar.</p>
 <p>Rationale:</p>
-<ul><li><strong>Contextual</strong>: visible only where it's useful</li><li><strong>Readability</strong>: the header stays identical on every page</li><li><strong>Logical sequence</strong>: the user sees the navigation button before the title, and can access it</li></ul>
-<p>  immediately before reading</p>
+<ul><li><strong>Contextual</strong>: visible only where it's useful</li><li><strong>Readability</strong>: the header stays identical on every page</li><li><strong>Logical sequence</strong>: the user sees the navigation button before the title, and can access it immediately before reading</li></ul>
 <p>Button style: <code>background-subtle</code> background + border + <code>panel-left</code> icon + "Navigation" label (FR/EN) — reads as an action, not just an opaque icon.</p>
 <hr>
 <h2>Rejected alternatives</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td>Button in the header (always visible)</td><td>Present on pages without a sidebar — misleading and useless</td></tr><tr><td>Sidebar above the content (initial behavior)</td><td>The user reads the navigation before the page — unnecessary cognitive load</td></tr><tr><td>Dropdown menu integrated into the mobile top-nav</td><td>Confuses primary and secondary navigation</td></tr></tbody></table></div>
 <hr>
 <h2>Consequences</h2>
-<ul><li>On desktop (> 768px): no change — the sidebar stays in flow, the button is hidden via</li></ul>
-<p>  <code>display: none</code></p>
-<ul><li>The drawer JS must be present on every page with a sidebar (injected via <code>layout()</code>)</li><li>Any new page with a sidebar automatically inherits this behavior (conditional rendering in</li></ul>
-<p>  <code>layout()</code>)</p>
-<ul><li><strong>To watch:</strong> if a page accumulates many sidebar links, consider a per-group accordion (future</li></ul>
-<p>  ADR)</p></div><div class="lang-fr"><h2>Contexte</h2>
+<ul><li>On desktop (> 768px): no change — the sidebar stays in flow, the button is hidden via <code>display: none</code></li><li>The drawer JS must be present on every page with a sidebar (injected via <code>layout()</code>)</li><li>Any new page with a sidebar automatically inherits this behavior (conditional rendering in <code>layout()</code>)</li><li><strong>To watch:</strong> if a page accumulates many sidebar links, consider a per-group accordion (future ADR)</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Sur mobile (≤ 768 px), la sidebar de navigation secondaire (Fondations, Composants, Décisions) s'affichait dans le flux normal de la page — <strong>avant le contenu</strong> — car elle précède <code>&lt;main&gt;</code> dans le DOM et le layout passe en <code>flex-direction: column</code>. Le premier élément visible était donc la liste de navigation, non le titre de page.</p>
 <p>Par ailleurs, sur les pages sans sidebar (accueil, Tokens, Agents), le bouton d'accès au drawer était présent dans le header alors qu'il n'avait aucun effet — il était contextuel mais positionné de manière globale.</p>
 <hr>
@@ -175,20 +169,14 @@
 <h3>2. Bouton d'accès au drawer placé dans le contenu, avant le <code>&lt;h1&gt;</code></h3>
 <p>Le bouton <code>sidebar-toggle</code> est rendu <strong>dans <code>&lt;main&gt;</code></strong>, juste avant le titre de page — uniquement sur les pages possédant une sidebar. Il n'est jamais présent dans le header ni sur les pages sans sidebar.</p>
 <p>Justification :</p>
-<ul><li><strong>Contextuel</strong> : visible uniquement là où il est utile</li><li><strong>Lisibilité</strong> : le header reste identique sur toutes les pages</li><li><strong>Séquence logique</strong> : l'utilisateur voit le bouton navigation avant le titre, peut y accéder</li></ul>
-<p>  immédiatement avant de lire</p>
+<ul><li><strong>Contextuel</strong> : visible uniquement là où il est utile</li><li><strong>Lisibilité</strong> : le header reste identique sur toutes les pages</li><li><strong>Séquence logique</strong> : l'utilisateur voit le bouton navigation avant le titre, peut y accéder immédiatement avant de lire</li></ul>
 <p>Style du bouton : fond <code>background-subtle</code> + bordure + icône <code>panel-left</code> + label "Navigation" (FR/EN) — lisible comme action, pas juste une icône opaque.</p>
 <hr>
 <h2>Alternatives rejetées</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Raison du rejet</th></tr></thead><tbody><tr><td>Bouton dans le header (toujours visible)</td><td>Présent sur pages sans sidebar — trompeur et inutile</td></tr><tr><td>Sidebar au-dessus du contenu (comportement initial)</td><td>L'utilisateur lit la navigation avant la page — charge cognitive inutile</td></tr><tr><td>Menu déroulant intégré au top-nav mobile</td><td>Confond navigation principale et secondaire</td></tr></tbody></table></div>
 <hr>
 <h2>Conséquences</h2>
-<ul><li>Sur desktop (> 768 px) : aucun changement — la sidebar reste dans le flux, le bouton est masqué</li></ul>
-<p>  via <code>display: none</code></p>
-<ul><li>Le JS du drawer doit être présent sur toutes les pages avec sidebar (injecté via <code>layout()</code>)</li><li>Toute nouvelle page avec sidebar hérite automatiquement du comportement (rendu conditionnel dans</li></ul>
-<p>  <code>layout()</code>)</p>
-<ul><li><strong>À surveiller :</strong> si une page accumule beaucoup de liens sidebar, envisager un accordéon par</li></ul>
-<p>  groupe (ADR futur)</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+<ul><li>Sur desktop (> 768 px) : aucun changement — la sidebar reste dans le flux, le bouton est masqué via <code>display: none</code></li><li>Le JS du drawer doit être présent sur toutes les pages avec sidebar (injecté via <code>layout()</code>)</li><li>Toute nouvelle page avec sidebar hérite automatiquement du comportement (rendu conditionnel dans <code>layout()</code>)</li><li><strong>À surveiller :</strong> si une page accumule beaucoup de liens sidebar, envisager un accordéon par groupe (ADR futur)</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-052.html" class="agtc-button secondary">← ADR-052</a>
     <a href="adr-054.html" class="agtc-button secondary">ADR-054 →</a>
   </div></main>

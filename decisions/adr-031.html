@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-031.html#webpage","url":"https://agentica.design/decisions/adr-031.html","mainEntityOfPage":"https://agentica.design/decisions/adr-031.html","headline":"agtc-button: Lit Web Component implementation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-031.html#webpage","url":"https://agentica.design/decisions/adr-031.html","mainEntityOfPage":"https://agentica.design/decisions/adr-031.html","headline":"agtc-button: Lit Web Component implementation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -209,10 +209,7 @@ button.loading .content { visibility: hidden; }</code></pre>
 <p>The spinner remains visible because it sits outside <code>.content</code> (a sibling in the shadow DOM).</p>
 <h3>10. Hybrid icon approach — properties + slots</h3>
 <p><strong>Problem:</strong> Named slots (decision 7) are ideal in a standard Web Component but create two concrete incompatibilities:</p>
-<ul><li><strong>Figma Code Connect</strong> generates flat code (<code>&lt;agtc-button icon="plus"&gt;</code>) — it can't</li></ul>
-<p>  generate nested HTML with slots.</p>
-<ul><li><strong>React < 19</strong>: in JSX, <code>slot="prefix"</code> doesn't work natively on children</li></ul>
-<p>  because JSX doesn't produce real DOM nodes before rendering.</p>
+<ul><li><strong>Figma Code Connect</strong> generates flat code (<code>&lt;agtc-button icon="plus"&gt;</code>) — it can't generate nested HTML with slots.</li><li><strong>React < 19</strong>: in JSX, <code>slot="prefix"</code> doesn't work natively on children because JSX doesn't produce real DOM nodes before rendering.</li></ul>
 <p><strong>Decision: <code>icon</code> and <code>icon-suffix</code> properties as a fallback for the named slots.</strong></p>
 <pre class="code-block"><code class="lang-javascript">// Property → Figma Code Connect, React, all frameworks
 &lt;agtc-button icon="plus"&gt;Add&lt;/agtc-button&gt;
@@ -386,10 +383,7 @@ button.loading .content { visibility: hidden; }</code></pre>
 <p>Le spinner reste visible car il est en dehors de <code>.content</code> (frère dans le shadow DOM).</p>
 <h3>10. Approche hybride icônes — propriétés + slots</h3>
 <p><strong>Problème :</strong> Les slots nommés (décision 7) sont idéaux en Web Component standard mais créent deux incompatibilités concrètes :</p>
-<ul><li><strong>Figma Code Connect</strong> génère du code plat (<code>&lt;agtc-button icon="plus"&gt;</code>) — il ne peut</li></ul>
-<p>  pas générer du HTML imbriqué avec des slots.</p>
-<ul><li><strong>React < 19</strong> : dans JSX, <code>slot="prefix"</code> ne fonctionne pas nativement sur les enfants</li></ul>
-<p>  car JSX ne produit pas de vrais nœuds DOM avant le rendu.</p>
+<ul><li><strong>Figma Code Connect</strong> génère du code plat (<code>&lt;agtc-button icon="plus"&gt;</code>) — il ne peut pas générer du HTML imbriqué avec des slots.</li><li><strong>React < 19</strong> : dans JSX, <code>slot="prefix"</code> ne fonctionne pas nativement sur les enfants car JSX ne produit pas de vrais nœuds DOM avant le rendu.</li></ul>
 <p><strong>Décision : propriétés <code>icon</code> et <code>icon-suffix</code> comme fallback des slots nommés.</strong></p>
 <pre class="code-block"><code class="lang-javascript">// Propriété → Figma Code Connect, React, tous frameworks
 &lt;agtc-button icon="plus"&gt;Ajouter&lt;/agtc-button&gt;

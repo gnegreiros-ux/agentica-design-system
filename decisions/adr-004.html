@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-004.html#webpage","url":"https://agentica.design/decisions/adr-004.html","mainEntityOfPage":"https://agentica.design/decisions/adr-004.html","headline":"Human governance: the human always has the final word — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-004.html#webpage","url":"https://agentica.design/decisions/adr-004.html","mainEntityOfPage":"https://agentica.design/decisions/adr-004.html","headline":"Human governance: the human always has the final word — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -176,18 +176,13 @@
 <hr>
 <h2>Consequences</h2>
 <p><strong>For teams:</strong></p>
-<ul><li>Agents produce work that humans evaluate — not the other way around</li><li>Every impactful decision is traceable in git, in ADRs, in TCRs</li><li>Adoption by product teams is easier: they know no agent can deploy without a</li></ul>
-<p>  human having seen the change</p>
+<ul><li>Agents produce work that humans evaluate — not the other way around</li><li>Every impactful decision is traceable in git, in ADRs, in TCRs</li><li>Adoption by product teams is easier: they know no agent can deploy without a human having seen the change</li></ul>
 <p><strong>For agents:</strong></p>
-<ul><li>Boundaries are explicit, unambiguous, verifiable in the rules</li><li>An agent that hits a boundary knows what to do: escalate, not improvise</li><li>This constraint improves output quality: the agent knows a human will review,</li></ul>
-<p>  which incentivizes documented, justified work</p>
+<ul><li>Boundaries are explicit, unambiguous, verifiable in the rules</li><li>An agent that hits a boundary knows what to do: escalate, not improvise</li><li>This constraint improves output quality: the agent knows a human will review, which incentivizes documented, justified work</li></ul>
 <p><strong>For token governance:</strong></p>
 <ul><li>The Token Change Request (TCR) is the formal approval mechanism</li><li>Any semantic token change without an approved TCR = governance violation</li><li>The history of TCRs constitutes the system's decision memory (see <code>decisions/</code>)</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Reduced velocity on changes that require approval</li><li>Intentional friction: any decision to bypass governance must be conscious and</li></ul>
-<p>  documented — never silent</p>
-<ul><li>This cost is judged lower than the cost of an accessibility, brand, or compliance</li></ul>
-<p>  incident caused by unsupervised autonomous action</p>
+<ul><li>Reduced velocity on changes that require approval</li><li>Intentional friction: any decision to bypass governance must be conscious and documented — never silent</li><li>This cost is judged lower than the cost of an accessibility, brand, or compliance incident caused by unsupervised autonomous action</li></ul>
 <hr>
 <h2>Note on the evolution of this principle</h2>
 <p>This principle isn't distrust of AI agents. It's a recognition that trust is built progressively.</p>
@@ -233,18 +228,13 @@
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les équipes :</strong></p>
-<ul><li>Les agents produisent du travail que les humains évaluent — pas l'inverse</li><li>Chaque décision impactante est traçable dans git, dans les ADRs, dans les TCRs</li><li>L'adoption par les équipes produit est facilitée : elles savent qu'aucun agent ne</li></ul>
-<p>  peut déployer sans qu'un humain ait vu le changement</p>
+<ul><li>Les agents produisent du travail que les humains évaluent — pas l'inverse</li><li>Chaque décision impactante est traçable dans git, dans les ADRs, dans les TCRs</li><li>L'adoption par les équipes produit est facilitée : elles savent qu'aucun agent ne peut déployer sans qu'un humain ait vu le changement</li></ul>
 <p><strong>Pour les agents :</strong></p>
-<ul><li>Les frontières sont explicites, non ambiguës, vérifiables dans les règles</li><li>Un agent qui atteint une frontière sait quoi faire : escalader, pas improviser</li><li>Cette contrainte améliore la qualité des sorties : l'agent sait qu'un humain va</li></ul>
-<p>  relire, ce qui l'incite à produire un travail documenté et justifié</p>
+<ul><li>Les frontières sont explicites, non ambiguës, vérifiables dans les règles</li><li>Un agent qui atteint une frontière sait quoi faire : escalader, pas improviser</li><li>Cette contrainte améliore la qualité des sorties : l'agent sait qu'un humain va relire, ce qui l'incite à produire un travail documenté et justifié</li></ul>
 <p><strong>Pour la gouvernance des tokens :</strong></p>
 <ul><li>Le Token Change Request (TCR) est le mécanisme d'approbation formel</li><li>Toute modification de token sémantique sans TCR approuvé = violation de gouvernance</li><li>L'historique des TCRs constitue la mémoire décisionnelle du système (voir <code>decisions/</code>)</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Vélocité réduite sur les changements qui nécessitent approbation</li><li>Friction intentionnelle : toute décision de contourner la gouvernance doit être</li></ul>
-<p>  consciente et documentée — jamais silencieuse</p>
-<ul><li>Ce coût est jugé inférieur au coût d'un incident d'accessibilité, de marque</li></ul>
-<p>  ou de conformité causé par une action autonome non supervisée</p>
+<ul><li>Vélocité réduite sur les changements qui nécessitent approbation</li><li>Friction intentionnelle : toute décision de contourner la gouvernance doit être consciente et documentée — jamais silencieuse</li><li>Ce coût est jugé inférieur au coût d'un incident d'accessibilité, de marque ou de conformité causé par une action autonome non supervisée</li></ul>
 <hr>
 <h2>Note sur l'évolution de ce principe</h2>
 <p>Ce principe n'est pas une méfiance envers les agents IA. C'est une reconnaissance que la confiance se construit progressivement.</p>

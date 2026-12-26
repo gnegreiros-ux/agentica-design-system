@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-026.html#webpage","url":"https://agentica.design/decisions/adr-026.html","mainEntityOfPage":"https://agentica.design/decisions/adr-026.html","headline":"Figma synchronization strategy for custom brand palettes — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-026.html#webpage","url":"https://agentica.design/decisions/adr-026.html","mainEntityOfPage":"https://agentica.design/decisions/adr-026.html","headline":"Figma synchronization strategy for custom brand palettes — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -140,7 +140,7 @@
   </dl>
 </div><div class="lang-en"><h2>Context</h2>
 <p>ADR-024 introduced two custom brand palettes (rose-coral <code>accent</code> and bordeaux <code>secondary</code>) into <code>tokens/primitives.json</code>. Unlike the Radix UI palettes already present (Teal, Blue, Red, etc.), these palettes:</p>
-<p>1. <strong>Are not on Figma Community</strong> — Tokens Studio cannot import them from an official shared file 2. <strong>Have no external reference documentation</strong> — users must understand each step from the JSON alone 3. <strong>Can evolve</strong> — the hex values are design decisions, not constants inherited from a third-party system</p>
+<ol><li><strong>Are not on Figma Community</strong> — Tokens Studio cannot import them from an official shared file</li><li><strong>Have no external reference documentation</strong> — users must understand each step from the JSON alone</li><li><strong>Can evolve</strong> — the hex values are design decisions, not constants inherited from a third-party system</li></ol>
 <p>The question raised in ADR-024's debt log:</p>
 <blockquote><p>How are custom palettes synchronized with Figma reliably, in a governed way, without creating a second source of truth?</p></blockquote>
 <hr>
@@ -159,11 +159,12 @@ Figma Variables — "Semantic" + "Component" collections</code></pre>
 <p><strong>Automatic naming in Figma</strong>:</p>
 <ul><li><code>primitive/color/accent/1</code> → Figma variable <code>accent/1</code></li><li><code>primitive/color/accent/9</code> → Figma variable <code>accent/9</code></li><li><code>primitive/color/secondary/9</code> → Figma variable <code>secondary/9</code></li><li>etc.</li></ul>
 <p><code>_readme</code> tokens (type <code>other</code>) are ignored by Tokens Studio on import — they do not generate Figma variables. They exist solely to document the JSON for agents and developers.</p>
-<p><strong>Import order</strong> (unchanged since ADR-011): 1. <code>primitives.json</code> → <code>Primitives</code> collection 2. <code>semantic.json</code> → <code>Semantic</code> collection 3. <code>component.json</code> → <code>Component</code> collection</p>
+<p><strong>Import order</strong> (unchanged since ADR-011):</p>
+<ol><li><code>primitives.json</code> → <code>Primitives</code> collection</li><li><code>semantic.json</code> → <code>Semantic</code> collection</li><li><code>component.json</code> → <code>Component</code> collection</li></ol>
 <hr>
 <h3>When custom values change</h3>
 <p>Any modification of a custom palette's hex values follows the standard process:</p>
-<p>1. Open a <code>token(primitives)</code> PR on a <code>token/brand-palette-update</code> branch 2. Modify the values in <code>tokens/primitives.json</code> 3. Mandatory approval from the <strong>Principal Designer</strong> (governance rule ADR-001, ADR-004) 4. Merge → the Tokens Studio sync pipeline detects the change on the next pull from Figma</p>
+<ol><li>Open a <code>token(primitives)</code> PR on a <code>token/brand-palette-update</code> branch</li><li>Modify the values in <code>tokens/primitives.json</code></li><li>Mandatory approval from the <strong>Principal Designer</strong> (governance rule ADR-001, ADR-004)</li><li>Merge → the Tokens Studio sync pipeline detects the change on the next pull from Figma</li></ol>
 <p>Designers <strong>do not modify</strong> values directly in Figma. If a hue doesn't work, they open an issue / submit a PR — not a local Figma variable edit.</p>
 <hr>
 <h3>Documenting steps in Figma</h3>
@@ -205,7 +206,7 @@ Figma Variables — "Semantic" + "Component" collections</code></pre>
 <p><strong>Debt resolved:</strong></p>
 <ul><li>The debt documented in ADR-024 ("a separate ADR must document the Figma sync strategy for custom palettes") is resolved by this ADR.</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>ADR-024 a introduit deux palettes de marque custom (<code>accent</code> rose-corail et <code>secondary</code> bordeaux) dans <code>tokens/primitives.json</code>. Contrairement aux palettes Radix UI déjà présentes (Teal, Blue, Red, etc.), ces palettes :</p>
-<p>1. <strong>Ne sont pas dans Figma Community</strong> — Tokens Studio ne peut pas les importer depuis un fichier partagé officiel 2. <strong>N'ont pas de documentation de référence externe</strong> — les utilisateurs doivent comprendre chaque step depuis le JSON seul 3. <strong>Peuvent évoluer</strong> — les valeurs hex sont décisions de design, pas des constantes issues d'un système tiers</p>
+<ol><li><strong>Ne sont pas dans Figma Community</strong> — Tokens Studio ne peut pas les importer depuis un fichier partagé officiel</li><li><strong>N'ont pas de documentation de référence externe</strong> — les utilisateurs doivent comprendre chaque step depuis le JSON seul</li><li><strong>Peuvent évoluer</strong> — les valeurs hex sont décisions de design, pas des constantes issues d'un système tiers</li></ol>
 <p>La question soulevée dans la dette d'ADR-024 :</p>
 <blockquote><p>Comment les palettes custom sont-elles synchronisées avec Figma de manière fiable, gouvernée, et sans créer une seconde source de vérité ?</p></blockquote>
 <hr>
@@ -224,11 +225,12 @@ Variables Figma — Collection "Semantic" + "Component"</code></pre>
 <p><strong>Nommage automatique dans Figma</strong> :</p>
 <ul><li><code>primitive/color/accent/1</code> → variable Figma <code>accent/1</code></li><li><code>primitive/color/accent/9</code> → variable Figma <code>accent/9</code></li><li><code>primitive/color/secondary/9</code> → variable Figma <code>secondary/9</code></li><li>etc.</li></ul>
 <p>Les tokens <code>_readme</code> (type <code>other</code>) sont ignorés par Tokens Studio à l'import — ils ne génèrent pas de variables Figma. Ils servent exclusivement à la documentation du JSON pour les agents et développeurs.</p>
-<p><strong>Import order</strong> (inchangé depuis ADR-011) : 1. <code>primitives.json</code> → Collection <code>Primitives</code> 2. <code>semantic.json</code> → Collection <code>Semantic</code> 3. <code>component.json</code> → Collection <code>Component</code></p>
+<p><strong>Import order</strong> (inchangé depuis ADR-011) :</p>
+<ol><li><code>primitives.json</code> → Collection <code>Primitives</code></li><li><code>semantic.json</code> → Collection <code>Semantic</code></li><li><code>component.json</code> → Collection <code>Component</code></li></ol>
 <hr>
 <h3>Quand les valeurs custom changent</h3>
 <p>Toute modification des valeurs hex d'une palette custom suit le processus standard :</p>
-<p>1. Ouvrir une PR de type <code>token(primitives)</code> sur une branche <code>token/brand-palette-update</code> 2. Modifier les valeurs dans <code>tokens/primitives.json</code> 3. Approbation obligatoire du <strong>Principal Designer</strong> (règle gouvernance ADR-001, ADR-004) 4. Merge → le pipeline de sync Tokens Studio détecte le changement au prochain pull depuis Figma</p>
+<ol><li>Ouvrir une PR de type <code>token(primitives)</code> sur une branche <code>token/brand-palette-update</code></li><li>Modifier les valeurs dans <code>tokens/primitives.json</code></li><li>Approbation obligatoire du <strong>Principal Designer</strong> (règle gouvernance ADR-001, ADR-004)</li><li>Merge → le pipeline de sync Tokens Studio détecte le changement au prochain pull depuis Figma</li></ol>
 <p>Les designers <strong>ne modifient pas</strong> les valeurs directement dans Figma. Si une teinte ne convient pas, ils ouvrent une issue / soumettent une PR — pas une modification locale de variable Figma.</p>
 <hr>
 <h3>Documentation des steps dans Figma</h3>
