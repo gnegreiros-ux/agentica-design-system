@@ -17,34 +17,29 @@ StyleDictionary.registerParser({
 // not tokens, and cause "Property Value Collision" warnings when SD merges all files.
 const ROOT_META_KEYS = new Set(['$schema', '$metadata', '_note']);
 
-// ─── DENSITY MATH: compute the floor()/ceil() spacing formulas (ADR-025) ────
-// floor({space} * {factor} / {grid-unit}) * {grid-unit}, or the ceil() equivalent.
-// CSS has neither function: a browser drops the declaration and the spacing becomes 0.
-// Computed in the parser, not in a value transform: `outputReferences` would otherwise
-// replace digits of the result with var(). site/build.js computes the same formula.
-const DENSITY_FORMULA = /^(floor|ceil)\(\{([^}]+)\}\s*\*\s*\{([^}]+)\}\s*\/\s*\{([^}]+)\}\)\s*\*\s*\{([^}]+)\}$/;
+// ─── SHADOWS: write a DTCG shadow object as a CSS box-shadow (ADR-120) ──────
+// { color, offsetX, offsetY, blur, spread } → "0 2px 4px rgba(0,0,0,0.10)".
+// Resolved in the parser, not in a value transform: `outputReferences` would otherwise
+// replace digits of the result with var(). site/build.js writes the same value.
 const lightTokens = Object.assign({}, ...['primitives', 'semantic']
   .map(name => JSON.parse(fs.readFileSync(`tokens/${name}.json`, 'utf8'))));
 
-function literalValue(ref) {
-  const value = ref.split('.').reduce((node, key) => node?.[key], lightTokens)?.$value;
-  const alias = /^\{([^}]+)\}$/.exec(value);
-  return alias ? literalValue(alias[1]) : value;
+function literalValue(value) {
+  const ref = /^\{([^}]+)\}$/.exec(value)?.[1];
+  if (!ref) return value;
+  const target = ref.split('.').reduce((node, key) => node?.[key], lightTokens)?.$value;
+  // Fail the build rather than publish a value no browser can read.
+  if (target === undefined) throw new Error(`Cannot resolve "${value}" in a shadow`);
+  return literalValue(target);
 }
 
-function computeDensity(formula) {
-  const [, rounding, ...refs] = DENSITY_FORMULA.exec(formula) ?? [];
-  const [base, factor, divisor, multiplier] = refs.map(ref => parseFloat(literalValue(ref)));
-  const result = Math[rounding]?.(base * factor / divisor) * multiplier;
-  // Fail the build rather than publish a value no browser can read. The grid unit is in px,
-  // so the base has to be too.
-  if (!Number.isFinite(result) || !literalValue(refs[0]).endsWith('px')) {
-    throw new Error(`Cannot compute the density formula "${formula}"`);
-  }
-  return `${result}px`;
+function shadowToCss({ color, offsetX, offsetY, blur, spread }) {
+  const lengths = [offsetX, offsetY, blur, spread].map(literalValue).map(l => (l === '0px' ? '0' : l));
+  if (lengths[3] === '0') lengths.pop();
+  return [...lengths, literalValue(color)].join(' ');
 }
 
-const isDensityFormula = value => typeof value === 'string' && /^(floor|ceil)\(/.test(value);
+const isShadow = value => typeof value === 'object' && value !== null && 'offsetX' in value;
 
 function normalize(obj, depth = 0) {
   if (Array.isArray(obj)) return obj.map(o => normalize(o, depth));
@@ -53,7 +48,7 @@ function normalize(obj, depth = 0) {
   for (const [k, v] of Object.entries(obj)) {
     if (depth === 0 && ROOT_META_KEYS.has(k)) continue;
     const nk = k === '$value' ? 'value' : k === '$type' ? 'type' : k;
-    out[nk] = nk === 'value' && isDensityFormula(v) ? computeDensity(v) : normalize(v, depth + 1);
+    out[nk] = nk === 'value' && isShadow(v) ? shadowToCss(v) : normalize(v, depth + 1);
   }
   return out;
 }

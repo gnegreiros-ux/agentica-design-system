@@ -38,6 +38,11 @@ This system follows the **DTCG format** as the token interoperability standard:
 > uses the same Radix family in both modes. Blocking in CI: `scripts/audit-tokens.js` check 7
 > and `tests/governance/tokens-radix-exact-values.spec.js`.
 
+> **Every semantic token cites a primitive (ADR-120):** no raw value and no calculation, whatever
+> the type. A shadow is a DTCG object whose fields each cite a primitive. Spacing, radius and width
+> primitives belong to closed scales (`guidelines/foundations/spacing.md`): a value outside them
+> needs a new ADR. Blocking in CI: `scripts/audit-tokens.js` checks 7 and 8.
+
 > Any evolution of the `tokens/*.json` file format must remain **DTCG-compliant**.
 > In case of divergence between a local habit and the standard, the
 > designtokens.org standard prevails. Decision: **ADR-052**.
@@ -52,7 +57,7 @@ Primitive tokens   →   Semantic tokens   →   Component tokens
 ```
 
 ### Level 1 — Primitives (`tokens/primitives.json`, `tokens/primitives.dark.json`)
-- Physical values: colors, spacing, radii, font sizes.
+- Physical values: colors, spacing, radii, widths, font sizes.
 - **Very stable.** Rarely changed.
 - **Never used directly in components.** Always through a semantic token.
 

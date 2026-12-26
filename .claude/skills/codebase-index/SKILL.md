@@ -59,7 +59,7 @@ button.primary
   └── semantic.color.action.primary
         └── primitive.color.blue.700
   └── semantic.radius.control
-        └── primitive.radius.md
+        └── primitive.radius.sm
   └── semantic.space.control.padding-x
         └── primitive.space.4
 ```

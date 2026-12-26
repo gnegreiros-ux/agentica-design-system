@@ -365,18 +365,36 @@
     },
     "shadow": {
       "header": {
-        "$value": "0 2px 24px rgba(0,0,0,0.50)",
-        "$type": "other",
-        "$description": "Fixed header shadow dark — same geometry as light, opacity ×4 so the separation stays visible on a dark background (issue #210)."
+        "$value": {
+          "color": "{primitive.color.black.7}",
+          "offsetX": "{primitive.space.none}",
+          "offsetY": "{primitive.space.0}",
+          "blur": "{primitive.space.6}",
+          "spread": "{primitive.space.none}"
+        },
+        "$type": "shadow",
+        "$description": "Fixed header shadow dark — same geometry as light, opacity ×5 so the separation stays visible on a dark background (issue #210)."
       },
       "raised": {
-        "$value": "0 4px 16px rgba(0,0,0,0.50)",
-        "$type": "other",
+        "$value": {
+          "color": "{primitive.color.black.7}",
+          "offsetX": "{primitive.space.none}",
+          "offsetY": "{primitive.space.1}",
+          "blur": "{primitive.space.4}",
+          "spread": "{primitive.space.none}"
+        },
+        "$type": "shadow",
         "$description": "Raised-element shadow dark — dropdown menus, mobile nav. Same geometry as light, opacity ×5; pairs with background.surface-raised (issue #210)."
       },
       "card": {
-        "$value": "0 1px 3px rgba(0,0,0,0.50), 0 1px 2px rgba(0,0,0,0.40)",
-        "$type": "other",
+        "$value": {
+          "color": "{primitive.color.black.7}",
+          "offsetX": "{primitive.space.none}",
+          "offsetY": "{primitive.space.0}",
+          "blur": "{primitive.space.1}",
+          "spread": "{primitive.space.none}"
+        },
+        "$type": "shadow",
         "$description": "Resting card shadow dark — same geometry as light, opacity ×5 (issue #210)."
       }
     }

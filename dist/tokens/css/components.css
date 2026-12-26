@@ -9,8 +9,6 @@
   --agtc-component-card-padding-none: 0px;
   --agtc-component-card-flat-border: transparent;
   --agtc-component-card-elevated-border: transparent;
-  --agtc-component-badge-sm-radius: 9999px;
-  --agtc-component-badge-md-radius: 9999px;
   --agtc-component-badge-info-border: transparent;
   --agtc-component-badge-danger-border: transparent;
   --agtc-component-badge-warning-border: transparent;
@@ -115,7 +113,7 @@
   --agtc-component-radio-default-border-hover: var(--agtc-semantic-color-action-primary);
   --agtc-component-radio-default-border: var(--agtc-semantic-color-border-control);
   --agtc-component-radio-default-background: var(--agtc-semantic-color-background-surface);
-  --agtc-component-checkbox-default-radius: var(--agtc-semantic-radius-control);
+  --agtc-component-checkbox-default-radius: var(--agtc-semantic-radius-control-inner);
   --agtc-component-checkbox-default-label: var(--agtc-semantic-color-text-primary);
   --agtc-component-checkbox-default-check: var(--agtc-semantic-color-text-on-action);
   --agtc-component-checkbox-default-fill-hover: var(--agtc-semantic-color-action-primary-hover);
@@ -149,9 +147,11 @@
   --agtc-component-badge-sm-font-size: var(--agtc-semantic-typography-detail-size);
   --agtc-component-badge-sm-padding-y: var(--agtc-semantic-space-component-padding-2xs);
   --agtc-component-badge-sm-padding-x: var(--agtc-semantic-space-component-padding-sm);
+  --agtc-component-badge-sm-radius: var(--agtc-semantic-radius-pill);
   --agtc-component-badge-md-font-size: var(--agtc-semantic-typography-label-size);
   --agtc-component-badge-md-padding-y: var(--agtc-semantic-space-component-padding-xs);
   --agtc-component-badge-md-padding-x: var(--agtc-semantic-space-component-padding-md);
+  --agtc-component-badge-md-radius: var(--agtc-semantic-radius-pill);
   --agtc-component-badge-info-text: var(--agtc-semantic-color-feedback-info-text);
   --agtc-component-badge-info-background: var(--agtc-semantic-color-feedback-info-subtle);
   --agtc-component-badge-danger-text: var(--agtc-semantic-color-feedback-danger);

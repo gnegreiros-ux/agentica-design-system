@@ -14,11 +14,14 @@
  *      has no fallback (issue 208)
  *   6. Dark-mode shadow parity — every non-deprecated semantic.shadow.* token has a
  *      variant in semantic.dark.json (issue 210)
- *   7. Literal colors in the semantic layer — every color of semantic.json and
- *      semantic.dark.json cites a primitive by name (ADR-114). That each primitive is
- *      an exact Radix value is checked against @radix-ui/colors in
+ *   7. Raw values in the semantic layer — every token of semantic.json and
+ *      semantic.dark.json cites a primitive by name, with no value and no calculation
+ *      (colors: ADR-114, every type: ADR-120). That each color primitive is an exact
+ *      Radix value is checked against @radix-ui/colors in
  *      tests/governance/tokens-radix-exact-values.spec.js: this script runs in CI
  *      without npm install, so it cannot read the package.
+ *   8. Closed scales — every spacing, radius and width primitive is one of the values
+ *      ADR-120 allows. A new value needs a new ADR.
  *
  * Usage:
  *   node scripts/audit-tokens.js
@@ -271,22 +274,29 @@ function auditDarkShadowParity(semantic, semanticDark) {
   return missing;
 }
 
-// A literal color in the semantic layer is a color nobody can trace to the palette: that
-// is how hand-tuned values accumulated in dark mode. Every semantic color must cite a
-// primitive by name, in both themes (ADR-114). Shadows are not color tokens ($type
-// "shadow") and keep their literal alpha blacks.
-function auditSemanticColorLiterals(semantic, semanticDark) {
-  section('7. Literal colors in the semantic layer (every color cites a primitive)');
+// The references a token value holds: one for "{a.b}", one per field for a shadow object
+// (ADR-120). `null` stands for anything that is not a plain reference.
+function citedReferences(value) {
+  const fields = value && typeof value === 'object' ? Object.values(value) : [value];
+  return fields.map(field => /^\{([^{}]+)\}$/.exec(field)?.[1] ?? null);
+}
+
+// A raw value in the semantic layer is a value nobody can trace to a scale: that is how
+// hand-tuned colors, shadows and radii accumulated. Every semantic token must cite a
+// primitive by name, in both themes, with no calculation (ADR-114, ADR-120). Deprecated
+// tokens are skipped, as in check 6: they wait for a major version.
+function auditSemanticLiterals(semantic, semanticDark) {
+  section('7. Raw values in the semantic layer (every token cites a primitive)');
   const literals = [];
   let checked = 0;
   function walk(node, file, pathParts) {
     for (const [key, value] of Object.entries(node)) {
-      if (key.startsWith('$') || !value || typeof value !== 'object') continue;
+      if (key.startsWith('$') || key.startsWith('_') || !value || typeof value !== 'object') continue;
       const parts = [...pathParts, key];
       if (value.$value === undefined) { walk(value, file, parts); continue; }
-      if (value.$type !== 'color') continue;
+      if (value.$deprecated) continue;
       checked++;
-      if (!/^\{primitive\..+\}$/.test(value.$value)) {
+      if (!citedReferences(value.$value).every(ref => ref?.startsWith('primitive.'))) {
         literals.push({ file, token: parts.join('.'), value: value.$value });
       }
     }
@@ -295,11 +305,42 @@ function auditSemanticColorLiterals(semantic, semanticDark) {
   walk(semanticDark, 'semantic.dark.json', []);
 
   if (literals.length === 0) {
-    ok(`Every semantic color cites a primitive (${checked} checked, light and dark)`);
+    ok(`Every semantic token cites a primitive (${checked} checked, light and dark, deprecated ones skipped)`);
   } else {
-    literals.forEach(l => error(`Literal color in ${l.file}: ${l.token}  →  "${l.value}"`));
+    literals.forEach(l => error(`Raw value in ${l.file}: ${l.token}  →  ${JSON.stringify(l.value)}`));
   }
   return literals;
+}
+
+// The values ADR-120 allows, in px. The lists are the rule: a value that is a multiple of
+// 4 but is not listed still needs a new ADR.
+const CLOSED_SCALES = {
+  space:  [0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64, 80, 96, 120],
+  radius: [2, 4, 8, 10000],
+  width:  [480, 600, 640, 720, 960, 1200, 1280],
+};
+
+function auditClosedScales(primitives) {
+  section('8. Closed scales (spacing, radius and width primitives)');
+  const outside = [];
+  let checked = 0;
+  for (const [scale, allowed] of Object.entries(CLOSED_SCALES)) {
+    const allowedValues = allowed.map(px => `${px}px`);
+    for (const [step, token] of Object.entries(primitives.primitive?.[scale] ?? {})) {
+      if (token?.$value === undefined || step.startsWith('_')) continue;
+      checked++;
+      if (!allowedValues.includes(token.$value)) {
+        outside.push({ token: `primitive.${scale}.${step}`, value: token.$value, allowed: allowedValues });
+      }
+    }
+  }
+
+  if (outside.length === 0) {
+    ok(`Every spacing, radius and width primitive belongs to its scale (${checked} checked)`);
+  } else {
+    outside.forEach(o => error(`Outside its scale (ADR-120): ${o.token} = ${o.value}  →  allowed: ${o.allowed.join(', ')}`));
+  }
+  return outside;
 }
 
 // Documented, human-approved fallback shapes where a literal color sits next to its
@@ -417,10 +458,8 @@ function auditTokenStructure(primitives, primitivesDark, semantic, semanticDark,
   function checkRefs(obj, layer) {
     for (const [key, value] of Object.entries(obj)) {
       if (key.startsWith('$')) continue;
-      if (value && typeof value === 'object' && typeof value.$value === 'string') {
-        const ref = value.$value.match(/^\{(.+)\}$/);
-        if (ref) {
-          const refKey = ref[1];
+      if (value && typeof value === 'object' && value.$value !== undefined) {
+        for (const refKey of citedReferences(value.$value).filter(Boolean)) {
           const isDefined = layer === 'semantic'
             ? primitiveKeys.some(k => k === refKey)
             : (semanticKeys.some(k => k === refKey) || refKey === 'transparent');
@@ -456,7 +495,8 @@ function generateReport(results) {
       phantomTokens:    results.phantoms.length,
       undefinedComponentVars: results.undefinedVars.length,
       darkShadowGaps:   results.darkShadowGaps.length,
-      semanticColorLiterals: results.semanticColorLiterals.length,
+      semanticLiterals: results.semanticLiterals.length,
+      outsideScales:    results.outsideScales.length,
       hardcodedErrors:  results.violations.filter(v => v.severity === 'error').length,
       hardcodedWarnings:results.violations.filter(v => v.severity === 'warning').length,
       structureIssues:  results.structureIssues.length,
@@ -550,14 +590,15 @@ function main() {
   const phantoms       = auditPhantomTokens(semantic, sourceFiles);
   const undefinedVars  = auditUndefinedComponentVars(primitives, semantic, component, sourceFiles);
   const darkShadowGaps = auditDarkShadowParity(semantic, semanticDark);
-  const semanticColorLiterals = auditSemanticColorLiterals(semantic, semanticDark);
+  const semanticLiterals = auditSemanticLiterals(semantic, semanticDark);
+  const outsideScales  = auditClosedScales(primitives);
   const violations     = auditHardcodedValues(sourceFiles);
   const structureIssues = auditTokenStructure(primitives, primitivesDark, semantic, semanticDark, component);
 
   // Summary
   section('Summary');
   const criticalCount = phantoms.length + undefinedVars.length + darkShadowGaps.length +
-    semanticColorLiterals.length +
+    semanticLiterals.length + outsideScales.length +
     violations.filter(v => v.severity === 'error').length +
     structureIssues.length;
   const warnCount = orphaned.length +
@@ -573,7 +614,7 @@ function main() {
 
   // JSON report
   if (CONFIG.fixReport) {
-    generateReport({ orphaned, phantoms, undefinedVars, darkShadowGaps, semanticColorLiterals, violations, structureIssues });
+    generateReport({ orphaned, phantoms, undefinedVars, darkShadowGaps, semanticLiterals, outsideScales, violations, structureIssues });
   }
 
   // CI mode — exit 1 on critical violations. process.exitCode, not

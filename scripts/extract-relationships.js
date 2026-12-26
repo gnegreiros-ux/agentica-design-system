@@ -71,8 +71,11 @@ function extractTokenEdges() {
   // Alias edges only make sense between leaves (a group node has no $value to alias).
   for (const tree of Object.values(trees)) {
     for (const leaf of flattenTokens(tree)) {
-      const ref = aliasRef(leaf.value);
-      if (ref) edges.push({ type: 'depends-on', from: leaf.key, to: ref });
+      // A shadow is an object with one reference per field (ADR-120).
+      const fields = typeof leaf.value === 'object' ? Object.values(leaf.value) : [leaf.value];
+      for (const ref of new Set(fields.map(aliasRef).filter(Boolean))) {
+        edges.push({ type: 'depends-on', from: leaf.key, to: ref });
+      }
     }
   }
 

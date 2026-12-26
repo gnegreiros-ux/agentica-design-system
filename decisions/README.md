@@ -181,6 +181,7 @@ decisions that were already settled.
 | [ADR-117](ADR-117-marketing-typeface-special-gothic.md) | Special Gothic for marketing pages, Atkinson Hyperlegible for the product; page titles up to 104px, new tokens `marketing.typography.family` and `hero` | 2026-12-25 | ✅ Active |
 | [ADR-118](ADR-118-illustrations-drawn-in-code.md) | Isometric illustrations drawn in code, with 22 tokens under `color.illustration` in light and dark (replaces ADR-051) | 2026-12-25 | ✅ Active |
 | [ADR-119](ADR-119-every-page-light-and-dark.md) | Every page in light and in dark, home included; no page forces a theme (amends ADR-058 for the home page) | 2026-12-25 | ✅ Active |
+| [ADR-120](ADR-120-closed-token-scales.md) | Every semantic token cites a primitive, with no raw value or calculation; closed scales for spacing, radii (2, 4, 8, 10000px) and widths; shadows as DTCG objects | 2026-12-26 | 🔶 Proposed |
 
 ---
 

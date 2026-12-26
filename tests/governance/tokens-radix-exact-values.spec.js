@@ -4,7 +4,7 @@
 //
 // Two guards:
 //   1. each color primitive equals its step in the @radix-ui/colors package;
-//   2. scripts/audit-tokens.js check 7 rejects a literal color in the semantic layer.
+//   2. scripts/audit-tokens.js check 7 rejects a raw color in the semantic layer.
 
 import { test, expect } from '@playwright/test';
 import * as radix from '@radix-ui/colors';
@@ -76,7 +76,7 @@ function runAuditWith(mutate) {
       return { threw, output };
     }
     // Bounded retry, workaround for #118 (see support/run-with-truncation-retry.mjs). // audit-ignore: issue number, not a color
-    return runWithTruncationRetry(runOnce, 'Literal colors in the semantic layer');
+    return runWithTruncationRetry(runOnce, 'Raw values in the semantic layer');
   } finally {
     rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -110,7 +110,7 @@ for (const [file, theme] of [['semantic.json', 'light'], ['semantic.dark.json', 
     });
 
     expect(threw, 'audit-tokens.js --ci must exit non-zero on a literal semantic color (ADR-114)').toBe(true);
-    expect(output).toContain(`Literal color in ${file}: semantic.color.text.primary`);
+    expect(output).toContain(`Raw value in ${file}: semantic.color.text.primary`);
   });
 }
 

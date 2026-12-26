@@ -2087,10 +2087,15 @@
       }
     },
     "space": {
+      "none": {
+        "$value": "0px",
+        "$type": "dimension",
+        "$description": "No distance (space.0 is the 2px half-step)"
+      },
       "0": {
         "$value": "2px",
         "$type": "dimension",
-        "$description": "4px × 0.5 — sub-grid half-step, reserved for compact components (e.g. badge.sm)"
+        "$description": "4px × 0.5 — the only half-step of the scale (ADR-120): compact components (e.g. badge.sm) and shadow offsets"
       },
       "1": {
         "$value": "4px",
@@ -2121,6 +2126,11 @@
         "$value": "24px",
         "$type": "dimension",
         "$description": "4px × 6"
+      },
+      "7": {
+        "$value": "28px",
+        "$type": "dimension",
+        "$description": "4px × 7 — comfortable density"
       },
       "8": {
         "$value": "32px",
@@ -2156,16 +2166,43 @@
         "$value": "120px",
         "$type": "dimension",
         "$description": "4px × 30 — respiration hero marketing"
-      },
+      }
+    },
+    "width": {
       "120": {
         "$value": "480px",
         "$type": "dimension",
-        "$description": "4px × 120 — single-line control max-width ceiling (ADR-094)"
+        "$description": "40px × 12 — single-line control ceiling (ADR-094)"
+      },
+      "150": {
+        "$value": "600px",
+        "$type": "dimension",
+        "$description": "40px × 15 — closing call to action"
       },
       "160": {
         "$value": "640px",
         "$type": "dimension",
-        "$description": "4px × 160 — multi-line control max-width ceiling, ~70ch at body size (ADR-094)"
+        "$description": "40px × 16 — multi-line control ceiling, ~70ch at body size (ADR-094)"
+      },
+      "180": {
+        "$value": "720px",
+        "$type": "dimension",
+        "$description": "40px × 18 — introduction text column"
+      },
+      "240": {
+        "$value": "960px",
+        "$type": "dimension",
+        "$description": "40px × 24 — documentation page"
+      },
+      "300": {
+        "$value": "1200px",
+        "$type": "dimension",
+        "$description": "40px × 30 — standard page section"
+      },
+      "320": {
+        "$value": "1280px",
+        "$type": "dimension",
+        "$description": "40px × 32 — wide page section"
       }
     },
     "fontSize": {
@@ -2329,17 +2366,22 @@
       "xs": {
         "$value": "2px",
         "$type": "dimension",
-        "$description": "Extra-small radius — focus-ring corner softening on inline/small elements (text links, icon-only buttons)"
+        "$description": "Extra-small radius — small parts (checkbox, segment) and focus-ring corners"
       },
       "sm": {
-        "$value": "6px",
+        "$value": "4px",
         "$type": "dimension",
         "$description": "Small radius — interactive controls (buttons, inputs)"
       },
       "md": {
-        "$value": "10px",
+        "$value": "8px",
         "$type": "dimension",
-        "$description": "Rayon moyen — cartes, panneaux"
+        "$description": "Medium radius — cards, panels"
+      },
+      "full": {
+        "$value": "10000px",
+        "$type": "dimension",
+        "$description": "Fully round — larger than any element, so the browser draws a pill or a circle. A multiple of 4, like the rest of the scale"
       }
     },
     "fontFamily": {
@@ -2405,7 +2447,7 @@
     },
     "density": {
       "_readme": {
-        "$value": "Density factors for spacing. See ADR-025. Used via math tokens in semantic.json with floor/ceil to guarantee 4px alignment (Sam's math equations technique, ADR-025).",
+        "$value": "Density factors of ADR-025. Only the deprecated semantic.space.density.factor.* tokens still cite them: the density spacings cite a spacing step directly (ADR-120).",
         "$type": "other"
       },
       "factor": {
@@ -2424,11 +2466,6 @@
           "$type": "number",
           "$description": "Compact density — dashboards, data tables, pro tools (−25%)"
         }
-      },
-      "grid-unit": {
-        "$value": "4",
-        "$type": "number",
-        "$description": "Grid divisor for floor/ceil rounding. floor(value * factor / grid-unit) * grid-unit guarantees a multiple of 4px. See ADR-020 and ADR-025."
       }
     }
   }
