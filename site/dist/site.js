@@ -1,22 +1,24 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ── Theme toggle ─────────────────────────────────────────
-  const prefersDark = window.matchMedia('(prefers-color-scheme:dark)').matches;
-  const savedTheme = localStorage.getItem('agtc-theme') || (prefersDark ? 'dark' : 'light');
-  // Home page — always dark mode (toggle hidden)
-  const isHome = document.documentElement.dataset.page === 'home';
-  document.documentElement.setAttribute('data-theme', isHome ? 'dark' : savedTheme);
+  const root = document.documentElement;
 
-  document.querySelectorAll('[data-theme-toggle], .theme-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('agtc-theme', next);
-      window.agtcTrack?.('theme_change');
-      btn.setAttribute('aria-label', next === 'dark' ? 'Basculer en thème clair / Switch to light theme' : 'Basculer en thème sombre / Switch to dark theme');
-      if (btn.classList.contains('theme-btn')) btn.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
-    });
+  // ── Theme ────────────────────────────────────────────────
+  // Set in <head> before the first paint; this only changes it (ADR-119).
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const setTheme = theme => {
+    root.dataset.theme = theme;
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  };
+  setTheme(root.dataset.theme);
+  themeToggle.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    localStorage.setItem('agtc-theme', root.dataset.theme);
+    window.agtcTrack?.('theme_change');
+  });
+  // Without a choice, the page keeps following the device.
+  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('agtc-theme')) setTheme(e.matches ? 'dark' : 'light');
   });
 
   // ── Animated counters — stat-band only (functional, not decorative) ──
@@ -67,53 +69,24 @@ document.addEventListener('DOMContentLoaded', () => {
       el.setAttribute('placeholder', lang === 'fr' ? el.dataset.placeholderFr : el.dataset.placeholderEn);
     });
   }
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
-  const savedLang = urlLang || sessionStorage.getItem('agtc-lang') || 'en';
-  document.documentElement.setAttribute('data-lang', savedLang);
-  syncLiveLabels(savedLang);
-  // Language toggle — consumes the .agtc-segmented control (ADR-044).
-  // .lang-switch button selector: targets the header switcher (not <html data-lang>
-  // nor the segmented demos on the component page).
-  document.querySelectorAll('.lang-switch button').forEach(btn => {
-    btn.setAttribute('aria-current', btn.dataset.lang === savedLang ? 'true' : 'false');
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      document.documentElement.setAttribute('data-lang', lang);
-      sessionStorage.setItem('agtc-lang', lang);
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState({}, '', url.toString());
-      window.agtcTrack?.('language_change');
-      document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-current', b.dataset.lang === lang ? 'true' : 'false'));
-      // Update copy button labels when language switches
-      document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = lang === 'en' ? 'Copy' : 'Copier'; });
-      syncLiveLabels(lang);
-      buildToc();
-    });
-  });
-
-  // ── Language toggle .lang-btn (Redesign/site.css) ───────────────────────
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    const on = btn.dataset.lang === savedLang;
-    btn.classList.toggle('active', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      document.documentElement.setAttribute('data-lang', lang);
-      sessionStorage.setItem('agtc-lang', lang);
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState({}, '', url.toString());
-      window.agtcTrack?.('language_change');
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        const a = b.dataset.lang === lang;
-        b.classList.toggle('active', a);
-        b.setAttribute('aria-pressed', a ? 'true' : 'false');
-      });
-      document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = lang === 'en' ? 'Copy' : 'Copier'; });
-      syncLiveLabels(lang);
-      buildToc();
-    });
+  // One button, written in the language it leads to.
+  const langButton = document.querySelector('.lang-switch button');
+  const showLang = lang => {
+    root.lang = root.dataset.lang = lang;
+    langButton.lang = langButton.dataset.lang = lang === 'fr' ? 'en' : 'fr';
+    langButton.textContent = lang === 'fr' ? 'English' : 'Français';
+    syncLiveLabels(lang);
+  };
+  showLang(root.dataset.lang);
+  langButton.addEventListener('click', () => {
+    showLang(langButton.dataset.lang);
+    sessionStorage.setItem('agtc-lang', root.lang);
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', root.lang);
+    history.replaceState({}, '', url.toString());
+    window.agtcTrack?.('language_change');
+    document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = root.lang === 'en' ? 'Copy' : 'Copier'; });
+    buildToc();
   });
 
   // ── Sidebar drawer (mobile) ──────────────────────────────
@@ -147,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Active sidebar links ──────────────────────────────────
-  // Note: agtc-top-nav handles aria-current="page" internally (ADR-060).
   const p = window.location.pathname;
   document.querySelectorAll('.sidebar a').forEach(a => {
     if (p.endsWith(a.getAttribute('href')?.split('/').pop() || '')) {
@@ -323,56 +295,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const setBackToTopState = () => {
       const visible = window.scrollY > window.innerHeight;
       backToTop.classList.toggle('is-visible', visible);
-      backToTop.setAttribute('tabindex', visible ? '0' : '-1');
     };
     backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', setBackToTopState, { passive: true });
     setBackToTopState();
   }
 
-  // ── Megapanel Documentation (V2) ─────────────────────────────────────────
-  const docsTrigger = document.querySelector('[data-docs-trigger]');
-  const docsPanel   = document.querySelector('[data-docs-panel]');
-  if (docsTrigger && docsPanel) {
-    const closeDocs = () => {
-      docsTrigger.setAttribute('aria-expanded', 'false');
-      docsPanel.classList.remove('is-open');
-      docsPanel.hidden = true;
-    };
-    const openDocs = () => {
-      docsTrigger.setAttribute('aria-expanded', 'true');
-      docsPanel.hidden = false;
-      requestAnimationFrame(() => docsPanel.classList.add('is-open'));
-    };
-    docsTrigger.addEventListener('click', () => {
-      closeDocs(); // ferme le panel et laisse le href naviguer vers documentation.html
-    });
-    docsTrigger.addEventListener('mouseenter', openDocs);
-    docsPanel.addEventListener('mouseenter', openDocs);
-    document.addEventListener('pointerdown', e => {
-      if (!docsPanel.contains(e.target) && !docsTrigger.contains(e.target)) closeDocs();
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeDocs(); docsTrigger.focus(); }
-    });
-  }
-
-  // ── Mobile menu ───────────────────────────────────────────────────────────
-  const v2MenuToggle = document.querySelector('[data-menu-toggle]');
-  const v2MainNav    = document.querySelector('[data-main-nav]');
-  if (v2MenuToggle && v2MainNav) {
-    v2MenuToggle.addEventListener('click', () => {
-      const isOpen = v2MenuToggle.getAttribute('aria-expanded') === 'true';
-      v2MenuToggle.setAttribute('aria-expanded', String(!isOpen));
-      v2MainNav.classList.toggle('is-open', !isOpen);
-    });
-    v2MainNav.addEventListener('click', e => {
-      if (e.target.closest('a')) {
-        v2MenuToggle.setAttribute('aria-expanded', 'false');
-        v2MainNav.classList.remove('is-open');
-      }
-    });
-  }
+  // ── Menu on a small screen ────────────────────────────────────────────────
+  // Full page below the header: what it covers is inert, so the focus stays in sight.
+  const menuToggle = document.querySelector('[data-menu-toggle]');
+  const mainNav = document.querySelector('[data-main-nav]');
+  const setMenu = open => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    mainNav.classList.toggle('is-open', open);
+    for (let el = document.querySelector('.site-header').nextElementSibling; el; el = el.nextElementSibling) el.inert = open;
+  };
+  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    setMenu(false);
+    menuToggle.focus();
+  });
+  window.matchMedia('(min-width:981px)').addEventListener('change', () => setMenu(false));
 
   // ── Scroll reveal V2 ([data-reveal] → .is-visible) ───────────────────────
   const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));

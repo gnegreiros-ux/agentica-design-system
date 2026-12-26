@@ -829,8 +829,7 @@
   --agtc-space-9:96px; --agtc-space-10:128px;
   --agtc-header-height:64px;
   /* Dimensions structurelles du site — tokens site-only */
-  --agtc-site-header-padding-x:24px;
-  --agtc-site-sidebar-width:236px;
+  --agtc-site-sidebar-width:200px;
   --agtc-site-toc-width:208px;
   --agtc-content-max:var(--agtc-semantic-layout-container-default, 1200px); /* alias — ADR-096 */
   --agtc-shadow-glow:0 0 0 1px rgba(13,155,138,.20),0 12px 32px -8px rgba(13,155,138,.30);
