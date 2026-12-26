@@ -5,7 +5,7 @@
  * Design system team — internal use
  *
  * Repository policy: all content is English-only, except two explicitly bilingual
- * zones — the public site (site/build.js, site/contenu.md) and the historical
+ * zones — the public site (site/build.js, site/contenu.md, site/marketing/) and the historical
  * ADR log (decisions/ADR-*.md, French preserved after a `<!-- FR -->` marker).
  * Everything else (root docs, guidelines/, governance/, .claude/skills/, scripts/,
  * .github/, component code, starter-kit/, tokens/*.json) must be English-only.
@@ -51,6 +51,11 @@ const SCAN_EXTENSIONS = new Set(['.md', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.
 const EXCLUDED_FILES = new Set([
   'site/build.js',
   'site/contenu.md',
+  // The nine marketing pages, their script and the short decision titles: FR and EN side by side.
+  'site/marketing/pages.js',
+  'site/marketing/marketing.js',
+  'site/marketing/decision-text.js',
+  'site/marketing/decision-titles.json',
   // Genuinely bilingual accessibility-audit tool — titleFr/descFr paired with
   // titleEn/descEn throughout, same convention as site/build.js.
   'site/audit-lib.js',

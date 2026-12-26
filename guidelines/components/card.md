@@ -97,9 +97,9 @@ slotted HTML tags directly — `<h1>`–`<h6>` for the title (size + weight + li
 `<p>` for the body (size + weight + line-height), `<small>` for the meta/secondary label
 (size + weight). No custom class or named slot is needed for these three roles.
 
-**Rule:** use `component.card.typography.marketing.*` only on pages with `data-context="marketing"` (`index.html`, `get-started.html`, `agents/index.html`). Never apply these tokens on a component documentation page.
+**Rule:** use `component.card.typography.marketing.*` only on pages with `data-context="marketing"`. Never apply these tokens on a component documentation page.
 
-Marketing overrides are applied via `[data-context="marketing"] .card-title { font-size: var(--agtc-component-card-typography-marketing-title-size) }` in `siteCSS()` — the tokens cascade automatically without modifying the Web Component.
+A marketing page that uses cards applies them in its own stylesheet: `[data-context="marketing"] .card-title { font-size: var(--agtc-component-card-typography-marketing-title-size) }`. The Web Component does not change. The marketing pages of this site have no card.
 
 ---
 

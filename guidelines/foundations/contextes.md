@@ -26,9 +26,6 @@ The two contexts formalize a difference in intent:
 | **Hierarchy** | Repeatable, predictable | Editorial, unique |
 | **Themes** | Light and dark | Light and dark |
 
-> **Until the new pages ship:** the marketing pages online keep Atkinson Hyperlegible and a 60px
-> bold title (ADR-117).
-
 ---
 
 ## Declaration — how to activate each mode
@@ -72,7 +69,7 @@ letter-spacing: var(--agtc-semantic-typography-letter-spacing-tighter);
 
 /* Section title */
 font-size: var(--agtc-semantic-marketing-typography-display-size);        /* 60px */
-font-weight: var(--agtc-semantic-marketing-typography-display-weight);    /* bold today, regular with the new pages */
+font-weight: var(--agtc-semantic-marketing-typography-display-weight);    /* regular */
 line-height: var(--agtc-semantic-marketing-typography-display-line-height); /* display */
 
 /* Eyebrow label */

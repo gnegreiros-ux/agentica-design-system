@@ -1,30 +1,30 @@
 {
   "index.html": {
-    "hash": "a92e5cbce2235544",
+    "hash": "e9d986dc61573711",
     "lastmod": "2026-12-26"
   },
   "get-started.html": {
-    "hash": "d240e2d8d9353361",
+    "hash": "2a4faf32556b9052",
     "lastmod": "2026-12-26"
   },
   "pourquoi.html": {
-    "hash": "6cc29e45a677ee74",
+    "hash": "a65b902b1312f68f",
     "lastmod": "2026-12-26"
   },
   "architecture.html": {
-    "hash": "9491599b5d76cbf6",
+    "hash": "38213b692d2e8e20",
     "lastmod": "2026-12-26"
   },
   "qualite.html": {
-    "hash": "5c01eaef6720c4f9",
+    "hash": "3397b8341a824aeb",
     "lastmod": "2026-12-26"
   },
   "ia.html": {
-    "hash": "e1a55bc784d6e294",
+    "hash": "c577d6543bf8ce9c",
     "lastmod": "2026-12-26"
   },
   "documentation.html": {
-    "hash": "cce762c9df136621",
+    "hash": "1982f01e1cdf36be",
     "lastmod": "2026-12-26"
   },
   "continuite.html": {
@@ -32,7 +32,7 @@
     "lastmod": "2026-12-26"
   },
   "resources.html": {
-    "hash": "7a3253c5527d65cb",
+    "hash": "45f959aafbb969b8",
     "lastmod": "2026-12-26"
   },
   "foundations/index.html": {
@@ -56,7 +56,7 @@
     "lastmod": "2026-12-26"
   },
   "foundations/contextes.html": {
-    "hash": "1beb0d76c428563e",
+    "hash": "fd7a7d363b9c8692",
     "lastmod": "2026-12-26"
   },
   "components/index.html": {
@@ -132,7 +132,7 @@
     "lastmod": "2026-12-26"
   },
   "tokens/index.html": {
-    "hash": "48c15b60902812bd",
+    "hash": "c327a55f1099a435",
     "lastmod": "2026-12-26"
   },
   "decisions/index.html": {
@@ -140,7 +140,7 @@
     "lastmod": "2026-12-26"
   },
   "agents/index.html": {
-    "hash": "e814769835ffdede",
+    "hash": "98644d8718aa4bfc",
     "lastmod": "2026-12-26"
   },
   "pipelines/index.html": {
@@ -148,7 +148,7 @@
     "lastmod": "2026-12-26"
   },
   "changelog.html": {
-    "hash": "2249659efd213a88",
+    "hash": "ad0f02e5c59b9858",
     "lastmod": "2026-12-26"
   },
   "privacy.html": {

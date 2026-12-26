@@ -97,6 +97,10 @@ const EXCLUDED_FUNCTIONAL_SPECS = [
     reason: 'Bilingual-rendering check (ADR-070/071/075) across the whole production site — same push-to-main-only matrix, not a governance-suite concern.',
   },
   {
+    path: 'tests/functional/marketing.spec.js',
+    reason: 'Production-site interaction test (demos of the marketing pages) — same push-to-main-only matrix.',
+  },
+  {
     path: 'tests/functional/nav.spec.js',
     reason: 'Production-site header test (menu, theme, language) — same push-to-main-only matrix.',
   },

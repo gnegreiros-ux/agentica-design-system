@@ -47,7 +47,6 @@ const pages = fs.existsSync(DIST) ? listPages(DIST) : [];
 // An HTML-comment marker (the source-file `lang-audit-ignore` convention used by
 // scripts/audit-language.js) doesn't work here — comments never reach innerText.
 const KNOWN_EXCEPTIONS = {
-  'agents/index.html': ['Interdit —'], // naming-rule code example: bilingual comment in one line, by design
   'changelog.html': ['Domaine'], // quoting the literal GitHub Projects custom field name
   'decisions/adr-030.html': ['Densité'], // historical bug quote (the bug this ADR fixed)
   'decisions/adr-055.html': ['Copié', 'critères'], // quoting the site's bilingual UI strings

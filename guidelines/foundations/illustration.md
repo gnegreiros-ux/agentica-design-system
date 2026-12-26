@@ -1,8 +1,8 @@
 # Foundation — Illustration
 
 > How Agentica illustrations are drawn: isometric volumes, built in code, colored by tokens.
-> **Status:** ✅ Approved (human, 2026-12-25) — ADR-118. The current site keeps its images until
-> the new pages ship.
+> **Status:** ✅ Approved (human, 2026-12-25) — ADR-118. The drawings of the site are in
+> `site/marketing/drawings.js`.
 > **Type:** guideline
 > **Logical path:** guidelines/foundations/illustration.md
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/tokens-system.md

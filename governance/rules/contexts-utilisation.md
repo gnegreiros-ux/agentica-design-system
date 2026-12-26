@@ -61,9 +61,8 @@ When in doubt: if the page contains component or token documentation → Product
 - Layout: controlled asymmetry — editorial hierarchy
 - Variation: controlled — max 3 sizes per section
 
-> **Until the new pages ship (ADR-117):** the marketing pages online keep Atkinson Hyperlegible and
-> a page title in `display` (60px, bold). Do not mix the two states on one page: a page moves to
-> the font, the `hero` title and the regular weight together.
+> **Where they live:** the nine marketing pages of the site are written in `site/marketing/pages.js`
+> and styled by `site/marketing/marketing.css`. The other pages never load that stylesheet.
 
 **Allowed tokens:** all `semantic.*` tokens + `semantic.marketing.*`
 

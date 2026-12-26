@@ -245,6 +245,8 @@ jobs:
               # site/build.js writes the tokens the components read on the site.
               # It also holds the consent code checked above.
               - 'site/build.js'
+              # The home and documentation pages checked by accessibility.spec.js.
+              - 'site/marketing/**'
               # Decision page guard (tests/governance/site-decision-pages.spec.js): a new
               # decision may use a Markdown form that site/build.js does not know.
               - 'decisions/**'

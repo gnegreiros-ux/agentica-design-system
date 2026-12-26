@@ -1,0 +1,137 @@
+import { test, expect } from '@playwright/test';
+
+// The nine marketing pages (site/marketing/): their demos show a rule at work, so a demo that no
+// longer works makes the page say something false.
+
+const visible = (page, selector) =>
+  page.locator(selector).evaluateAll(all => all.filter(el => el.checkVisibility()).map(el => el.innerText.trim()));
+// Both languages are in the page: compare the text on screen, not the hidden one.
+const shown = { useInnerText: true };
+const segment = (page, label) => page.locator('main agtc-segmented').getByText(label, { exact: true });
+
+test.describe('Home', () => {
+  test('the slider goes from the first decision to the latest, in both languages', async ({ page }) => {
+    await page.goto('/');
+    const slider = page.locator('.weave input');
+    const title = page.locator('.weave [data-text=title]:visible');
+
+    await slider.focus();
+    await page.keyboard.press('Home');
+    await expect(slider).toHaveAttribute('aria-valuetext', /^Decision 001, .+, May \d+, 2026$/);
+    await expect(title).toHaveAttribute('href', 'decisions/adr-001.html');
+
+    await page.click('.lang-switch button');
+    await expect(slider).toHaveAttribute('aria-valuetext', /^Décision 001, .+ mai 2026$/); // lang-audit-ignore: French interface text under test
+    await slider.focus();
+    await page.keyboard.press('End');
+    await expect(title).not.toHaveAttribute('href', 'decisions/adr-001.html');
+  });
+
+  test('the critical button asks for confirmation before it deletes', async ({ page }) => {
+    await page.goto('/');
+    const button = page.locator('.rules agtc-button[variant=critical]');
+
+    await button.click();
+    await expect(button).not.toContainText('Folder deleted', shown);
+    // The component ignores a double click: the second one counts only after a pause (ADR-005).
+    await page.waitForTimeout(700);
+    await button.click();
+    await expect(button).toContainText('Folder deleted', shown);
+    await expect(button).toContainText('Delete the folder', { ...shown, timeout: 5000 });
+  });
+});
+
+test('Why: the button without the rule deletes in one click', async ({ page }) => {
+  await page.goto('/pourquoi.html');
+  const button = page.locator('[data-no-rule]');
+  await button.click();
+  await expect(button).toHaveText('Folder deleted', shown);
+  await expect(button).toHaveText('Delete the folder', { ...shown, timeout: 5000 });
+});
+
+test('Architecture: another hue changes the demo and nothing else', async ({ page }) => {
+  await page.goto('/architecture.html');
+  const color = selector => page.locator(selector).first()
+    .evaluate(el => getComputedStyle(el.shadowRoot.querySelector('button')).backgroundColor);
+  const [trial, table] = ['.trial .live agtc-button', '.rules agtc-button'];
+  const before = await color(trial);
+
+  await segment(page, 'Crimson 11').click();
+  await expect.poll(() => color(trial)).not.toBe(before);
+  expect(await color(table)).toBe(before);
+  expect((await visible(page, '.chain')).join()).toContain('crimson.11');
+});
+
+test('Quality: the contrast check answers for the chosen gray, in both themes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/qualite.html');
+  const answer = async () => (await visible(page, '[data-answer]')).join();
+  expect(await answer()).toMatch(/^\d+\.\d+ to 1\. The check passes/);
+
+  const inLight = await answer();
+  await page.click('[data-theme-toggle]');
+  await expect.poll(answer).not.toBe(inLight);
+  await page.click('[data-theme-toggle]');
+
+  await page.locator('.grays button').nth(8).click();
+  expect(await answer()).toContain('The check fails');
+  await expect(page.locator('.grays [aria-pressed=true]')).toHaveCount(1);
+});
+
+test('AI: the choice stays when the language changes', async ({ page }) => {
+  await page.goto('/ia.html');
+  await segment(page, 'Error').click();
+  await page.click('.lang-switch button');
+  const intentions = await visible(page, '.intention');
+  expect(intentions).toHaveLength(1);
+  expect(intentions[0]).toContain('color.feedback.danger');
+});
+
+test('Get started: each environment shows its own three steps', async ({ page }) => {
+  await page.goto('/get-started.html');
+  for (const [label, text] of [['Angular', 'angular.json'], ['Vue', 'isCustomElement'], ['React', 'React 19'], ['HTML', 'link']]) {
+    await segment(page, label).click();
+    await expect.poll(async () => (await visible(page, '[data-for=environment]')).join('\n').replace(/\u00a0/g, ' ')).toContain(text);
+    expect(await visible(page, '[data-for=environment]')).toHaveLength(3);
+  }
+});
+
+test('Documentation: the search finds pages and decisions in either language', async ({ page }) => {
+  await page.goto('/documentation.html');
+  const field = page.locator('#find input');
+
+  await field.fill('couleur');
+  await expect(page.locator('#found li:visible').filter({ hasText: 'Color' }).first()).toBeVisible();
+  await expect(page.locator('#shelves')).toBeHidden();
+
+  await field.fill('decision 005');
+  await expect(page.locator('#found a').first()).toHaveAttribute('href', 'decisions/adr-005.html');
+
+  await field.fill('zzzz');
+  await expect(page.locator('#found')).toContainText('No page found');
+
+  await field.fill('');
+  await expect(page.locator('#shelves')).toBeVisible();
+});
+
+test('Figma library: the variant shows on both sides', async ({ page }) => {
+  await page.goto('/resources.html');
+  await segment(page, 'Critical').click();
+  const pairs = await visible(page, '.pair');
+  expect(pairs).toHaveLength(1);
+  expect(pairs[0]).toContain('variant="critical"');
+});
+
+// Drawings take their colors from custom properties: a name that no rule defines paints black.
+test('every color a drawing asks for exists', async ({ page }) => {
+  for (const path of ['/', '/pourquoi.html', '/architecture.html', '/qualite.html', '/ia.html', '/documentation.html', '/resources.html']) {
+    await page.goto(path);
+    await expect(page.locator('.drawing svg').first()).toBeAttached();
+    const missing = await page.locator('.drawing svg').evaluateAll(all => all.flatMap(svg => {
+      const style = getComputedStyle(svg);
+      const names = new Set([...svg.innerHTML.matchAll(/var\((--[\w-]+)/g)].map(match => match[1]));
+      return [...names].filter(name => !style.getPropertyValue(name).trim());
+    }));
+    expect(missing, path).toEqual([]);
+  }
+});

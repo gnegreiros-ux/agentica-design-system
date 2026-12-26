@@ -153,10 +153,10 @@ test.describe('Audience measurement — events', () => {
     await page.goto(`${SITE}/get-started.html`);
     const block = text => page.locator('pre.code-block', { hasText: text }).first().locator('.code-copy');
     await block('npm install @agentica-ds').click();
-    await block('--agtc-semantic-color-action-primary').click();
+    await block('data-theme').click();
     expect(await events(page)).toMatchObject([
       { event: 'install_copy', event_params: { code_language: 'bash' } },
-      { event: 'code_copy', event_params: { code_language: 'css' } },
+      { event: 'code_copy', event_params: { code_language: 'html' } },
     ]);
   });
 

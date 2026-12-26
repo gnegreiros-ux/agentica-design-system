@@ -3,12 +3,12 @@ import { test, expect } from '@playwright/test';
 test.describe('Docs sidebar — functional tests', () => {
   // --- Structure and presence ---
 
-  test('sidebar — present on documentation pages', async ({ page }) => {
-    await page.goto('/documentation.html');
+  test('sidebar — present on the foundations index', async ({ page }) => {
+    await page.goto('/foundations/index.html');
     await expect(page.locator('.sidebar')).toBeVisible();
   });
 
-  test('sidebar — present on foundations pages', async ({ page }) => {
+  test('sidebar — present on a foundation page', async ({ page }) => {
     await page.goto('/foundations/color.html');
     await expect(page.locator('.sidebar')).toBeVisible();
   });
@@ -18,9 +18,11 @@ test.describe('Docs sidebar — functional tests', () => {
     await expect(page.locator('.sidebar')).toBeVisible();
   });
 
-  test('sidebar — absent on the home page (marketing page)', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.sidebar')).not.toBeAttached();
+  test('sidebar — absent on marketing pages', async ({ page }) => {
+    for (const path of ['/', '/documentation.html']) {
+      await page.goto(path);
+      await expect(page.locator('.sidebar')).not.toBeAttached();
+    }
   });
 
   // --- Active link ---
@@ -37,13 +39,13 @@ test.describe('Docs sidebar — functional tests', () => {
   // --- Navigation from the sidebar ---
 
   test('sidebar — navigation to a component page', async ({ page }) => {
-    await page.goto('/documentation.html');
-    await page.locator('.sidebar a[href*="components"]').first().click();
-    await expect(page).toHaveURL(/components/);
+    await page.goto('/components/button.html');
+    await page.locator('.sidebar a[href*="badge"]').first().click();
+    await expect(page).toHaveURL(/components\/badge/);
   });
 
   test('sidebar — navigation to foundations', async ({ page }) => {
-    await page.goto('/documentation.html');
+    await page.goto('/foundations/index.html');
     await page.locator('.sidebar a[href*="foundations"]').first().click();
     await expect(page).toHaveURL(/foundations/);
   });
@@ -51,9 +53,9 @@ test.describe('Docs sidebar — functional tests', () => {
   // --- Layout with-sidebar ---
 
   test('layout with-sidebar — main content visible next to the sidebar', async ({ page }) => {
-    await page.goto('/documentation.html');
+    await page.goto('/foundations/index.html');
     const sidebar = page.locator('.sidebar');
-    const content = page.locator('.page-content');
+    const content = page.locator('main.content');
 
     await expect(sidebar).toBeVisible();
     await expect(content).toBeVisible();
@@ -75,7 +77,7 @@ test.describe('Docs sidebar — functional tests', () => {
 
   test('sidebar — mobile behavior 375px', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/documentation.html');
+    await page.goto('/foundations/index.html');
     // On mobile the sidebar can be hidden or overlay the content — it must stay in the DOM
     await expect(page.locator('.sidebar')).toBeAttached();
   });

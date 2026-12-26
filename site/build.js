@@ -13,6 +13,7 @@ const DEC_DIR    = path.join(ROOT, 'decisions');
 const { execSync, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const { runAudit, MANUAL_CHECKS } = require('./audit-lib');
+const { buildMarketing, PAGES: MARKETING_PAGES, SOURCES: MARKETING_SOURCES } = require('./marketing/pages.js');
 
 const ensureDir = (d) => { if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true }); };
 
@@ -183,10 +184,6 @@ function icon(name, size = 24, color = 'currentColor', strokeWidth = 1.5) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${children}</svg>`;
 }
 
-function storybookIcon(size = 18) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>`;
-}
-
 // ─── TOKEN DATA ────────────────────────────────────────────────────────────
 const primitives       = readJson(path.join(TOKENS_DIR, 'primitives.json'));
 // Radix dark scales: merged in so that {primitive.color-dark.*} references resolve (ADR-114).
@@ -287,6 +284,20 @@ function componentTokenRows(names) {
     const { reference, value } = componentToken(name);
     return `<tr class="token-row"><td><code>--agtc-component-${name}</code></td><td><code>${reference}</code></td><td class="mono-sm">${value}</td></tr>`;
   }).join('');
+}
+
+// What the marketing pages say about the tokens is counted here, never typed.
+function marketingTokens() {
+  const names = data => Object.keys(flattenTokens(data, String)).length;
+  const slate = scale => Object.fromEntries(Object.entries(scale.slate).filter(([step]) => /^\d+$/.test(step)).map(([step, token]) => [step, token.$value]));
+  return {
+    light: SEM,
+    dark: { ...SEM, ...SEM_DARK },
+    gray: { light: slate(primitives.primitive.color), dark: slate(primitives.primitive['color-dark']) },
+    count: { primitive: names(primitives.primitive), semantic: names(semanticData.semantic), component: names(componentData), dark: names(semanticDarkData.semantic) },
+    readers: token => Object.keys(COMP_SOURCE).filter(name => COMP_SOURCE[name] === `{${token}}`),
+    manualChecks: MANUAL_CHECKS.length,
+  };
 }
 
 // ─── PIPELINES DATA ──────────────────────────────────────────────────────────
@@ -646,7 +657,6 @@ function siteCSS() { return `
 /* Google Fonts chargé via <link> dans <head> (non bloquant) — pas d'@import */
 :root{--agtc-font-mono:var(--agtc-semantic-typography-mono-family)}
 
-
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 
@@ -674,10 +684,6 @@ body{
 .stat-band .stat-num{font-size:var(--agtc-font-size-display);font-weight:var(--agtc-semantic-fontWeight-display);display:block;letter-spacing:var(--agtc-tracking-snug);color:var(--agtc-semantic-color-text-on-dark)}
 .stat-text{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px;display:block}
 .stat-band .stat-text{color:rgba(255,255,255,.72)}
-
-.home-section{padding:var(--agtc-space-9,96px) var(--agtc-space-5,24px);max-width:var(--agtc-content-max,1200px);margin:0 auto}
-.home-section h2{font-size:var(--agtc-semantic-typography-heading-3-size);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-snug);margin-bottom:8px}
-.home-section > p{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-bottom:32px;line-height:1.7}
 
 /* ── NAV CARDS ───────────────────────────────────────────── */
 .nav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--agtc-space-4)}
@@ -710,93 +716,11 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 .pipeline-tag{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin-bottom:6px}
 .pipeline-title{font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:6px}
 .pipeline-desc{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.5}
-.pipeline-example{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-action-primary-text);margin-top:10px;background:var(--agtc-semantic-color-background-surface);padding:var(--agtc-semantic-space-component-padding-sm) var(--agtc-semantic-space-control-gap);border-radius:var(--agtc-semantic-radius-control);border:1px solid var(--agtc-semantic-color-border-default)}
-
-/* ── ILLUSTRATIONS ───────────────────────────────────────── */
-.illus-block{margin:var(--agtc-space-6) 0 24px;border-radius:var(--agtc-semantic-radius-card);overflow:hidden;line-height:0}
-.illus-block svg{display:block;width:100%;height:auto}
-.illus-lazy[data-svg]{aspect-ratio:800/420;width:100%;background:var(--agtc-semantic-color-background-subtle);display:block}
-.illus-dark-row{background:var(--agtc-semantic-color-brand-secondary);width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:var(--agtc-space-8,64px) 0;line-height:0}
-.illus-dark-row .illus-block{margin:0;border-radius:0;max-width:var(--agtc-content-max,1200px);margin-left:auto;margin-right:auto}
-
-/* ── SECTION FOND SECONDAIRE (bronze) ─────────────────────── */
-.section-secondary{background:var(--agtc-semantic-color-brand-secondary);padding:var(--agtc-space-9) var(--agtc-space-5);position:relative;overflow:hidden}
-.section-secondary .si-inner{max-width:var(--agtc-content-max,1200px);margin:0 auto;position:relative}
-.section-secondary h2{font-size:var(--agtc-semantic-typography-heading-3-size);color:var(--agtc-semantic-color-text-on-dark);border-top:none;padding-top:0;margin-top:0}
-.section-secondary .eyebrow{color:rgba(255,255,255,.55)}
-.section-secondary .si-inner>p{color:rgba(255,255,255,.75)}
-.section-secondary .illus-block{border-radius:0;margin:var(--agtc-space-8,64px) calc(-1 * var(--agtc-space-5,24px));width:calc(100% + 2*var(--agtc-space-5,24px));max-width:none}
-.section-secondary .context-card{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.12)}
-.section-secondary .context-card-accent{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.22)}
-.section-secondary .context-title{color:var(--agtc-semantic-color-text-on-dark)}
-.section-secondary .context-desc{color:rgba(255,255,255,.75)}
-.section-secondary .context-badge{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.7)}
-.section-secondary .context-badge-accent{color:rgba(255,255,255,.9)}
-.section-secondary .context-attr{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.7)}
-.section-secondary .context-attr em{color:rgba(255,255,255,.45)}
-.section-secondary .cta-btn{border-color:rgba(255,255,255,.3);color:var(--agtc-semantic-color-text-on-dark)}
-.section-secondary .cta-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
-.section-secondary .pipeline{border-color:rgba(255,255,255,.12)}
-.section-secondary .pipeline-step{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.1)}
-.section-secondary .pipeline-step+.pipeline-step{border-left-color:rgba(255,255,255,.12)}
-.section-secondary .pipeline-step:first-child{background:rgba(0,0,0,.28)}
-.section-secondary .pipeline-step:last-child{border-left:3px solid var(--agtc-semantic-color-brand-primary)}
-.section-secondary .pipeline-tag{color:rgba(255,255,255,.7)}
-.section-secondary .pipeline-title{color:rgba(255,255,255,.95)}
-.section-secondary .pipeline-desc{color:rgba(255,255,255,.75)}
-.section-secondary .pipeline-example{background:rgba(0,0,0,.2);border-color:rgba(255,255,255,.15);color:var(--agtc-semantic-color-brand-primary)}
-/* Stat-band & CTA sur fond secondaire */
-.section-secondary .stat-text{color:rgba(255,255,255,.72)}
-.section-secondary .cta-final h2{color:var(--agtc-semantic-color-text-on-dark)}
-.section-secondary .cta-final p{color:rgba(255,255,255,.75)}
-/* Stack — spécificité renforcée pour override les règles de base */
-.section-secondary .stack-flow .stack-node,.section-secondary .stack-flow .stack-node:last-child{background:rgba(0,0,0,.18)!important;border-right-color:rgba(255,255,255,.1)!important}
-.section-secondary .stack-flow .stack-node-icon{color:var(--agtc-semantic-color-brand-primary)!important}
-.section-secondary .stack-flow .stack-node-label{color:rgba(255,255,255,.92)!important}
-.section-secondary .stack-flow .stack-node-sub{color:rgba(255,255,255,.72)!important}
-
-/* ── DEUX CONTEXTES CARDS ─────────────────────────────────── */
-.contexts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--agtc-semantic-space-layout-component);margin:var(--agtc-space-5) 0 32px}
-.context-card{padding:var(--agtc-semantic-space-comfortable-layout-component);border-radius:var(--agtc-semantic-radius-card);display:flex;flex-direction:column;gap:var(--agtc-space-3);border:1px solid var(--agtc-semantic-color-border-default)}
-.context-badge{display:inline-block;font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);padding:var(--agtc-semantic-space-component-padding-xs) 10px;border-radius:var(--agtc-semantic-radius-control);background:var(--agtc-semantic-color-background-subtle);border:1px solid var(--agtc-semantic-color-border-default);width:fit-content}
-.context-badge-accent{color:var(--agtc-semantic-color-brand-accent-text);background:var(--agtc-semantic-color-brand-accent-subtle);border-color:var(--agtc-semantic-color-brand-accent)}
-.context-title{font-size:var(--agtc-semantic-typography-heading-4-size,18px);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-brand-secondary-text);line-height:1.3}
-.context-desc{font-size:var(--agtc-semantic-typography-body-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.6}
-.context-attr{display:inline-block;font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);padding:var(--agtc-space-1) 10px;border-radius:var(--agtc-semantic-radius-control);background:var(--agtc-semantic-color-background-subtle);border:1px solid var(--agtc-semantic-color-border-default);color:var(--agtc-semantic-color-text-secondary);margin-top:4px}
-.context-attr em{color:var(--agtc-semantic-color-text-tertiary,var(--agtc-semantic-color-text-secondary));font-style:italic}
-.context-card-accent{border-color:var(--agtc-semantic-color-brand-accent);background:var(--agtc-semantic-color-brand-accent-subtle,var(--agtc-semantic-color-background-subtle))}
-.context-card-accent .context-title{color:var(--agtc-semantic-color-brand-accent-text)}
-.context-card-accent .context-attr{background:var(--agtc-semantic-color-background-default,var(--agtc-semantic-color-background-surface));border-color:var(--agtc-semantic-color-brand-accent);color:var(--agtc-semantic-color-brand-accent-text)}
-
-/* ── DARK ILLUSTRATION SECTIONS ──────────────────────────── */
-.home-section-ink{background:var(--agtc-semantic-color-illustration-ink);overflow-x:hidden}
-.home-section-ink .home-section h2{
-  color:var(--agtc-semantic-color-text-on-dark);
-  border-top:none;margin-top:0;padding-top:0;
-}
-.home-section-ink .home-section>p{color:var(--agtc-semantic-color-text-on-dark-secondary)}
-.home-section-ink .illus-block{border-radius:0;margin-left:-72px;margin-right:-72px;margin-top:64px;margin-bottom:0}
-/* Principle cards : verre sombre sur fond ink */
-.home-section-ink .principle-card{background:var(--agtc-surface-glass);border-color:var(--agtc-surface-glass-border)}
-.home-section-ink .principle-title{color:var(--agtc-semantic-color-text-on-dark)}
-.home-section-ink .principle-desc{color:var(--agtc-semantic-color-text-on-dark-secondary)}
 
 /* ── THÈME LIGHT [data-theme="light"] ────────────────────── */
-/* Les sections .home-section-ink restent toujours sombres (illustration-ink).
-   Seules les principle-cards s'adaptent au thème light. */
-[data-theme="light"] .home-section-ink .principle-card{background:var(--agtc-component-card-default-background);border-color:var(--agtc-component-card-default-border)}
-[data-theme="light"] .home-section-ink .principle-title{color:var(--agtc-semantic-color-text-primary)}
-[data-theme="light"] .home-section-ink .principle-desc{color:var(--agtc-semantic-color-text-secondary)}
-
-/* ── PRINCIPLE CARDS ─────────────────────────────────────── */
-.principle-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--agtc-space-4);margin:var(--agtc-space-5) 0}
-.principle-card{background:var(--agtc-component-card-default-background);border:1px solid var(--agtc-component-card-default-border);border-radius:var(--agtc-component-card-default-radius);padding:var(--agtc-component-card-default-padding)}
-.principle-num{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:8px}
-.principle-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-text-primary);margin-bottom:6px}
-.principle-desc{font-size:var(--agtc-component-card-typography-body-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.55}
 
 /* ── TYPOGRAPHY ─────────────────────────────────────────── */
-h1:not(.hero h1){font-size:var(--agtc-semantic-typography-heading-2-size);font-weight:var(--agtc-semantic-fontWeight-display);line-height:1.0;letter-spacing:var(--agtc-tracking-tight);margin-bottom:10px}
+body h1:not(.page-title){font-size:var(--agtc-semantic-typography-heading-2-size);font-weight:var(--agtc-semantic-fontWeight-display);line-height:1.0;letter-spacing:var(--agtc-tracking-tight);margin-bottom:10px}
 .page-lead{font-size:var(--agtc-semantic-typography-heading-5-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.65;margin-bottom:48px;max-width:580px}
 h2{font-size:var(--agtc-semantic-typography-heading-5-size);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-heading);margin-top:56px;margin-bottom:16px;padding-top:48px;border-top:1px solid var(--agtc-semantic-color-border-default)}
 h2.first{margin-top:32px;padding-top:0;border-top:none}
@@ -808,7 +732,7 @@ pre.code-block{background:var(--agtc-component-code-block-default-background);bo
 pre.code-block code{background:none;color:var(--agtc-component-code-block-default-text);font-family:var(--agtc-semantic-typography-mono-family);font-size:var(--agtc-component-code-block-default-font-size);padding:0;border-radius:0}
 pre.code-block .code-lang{position:absolute;top:12px;left:18px;color:var(--agtc-component-code-block-default-meta-text);font-size:var(--agtc-semantic-typography-detail-size);text-transform:uppercase;letter-spacing:var(--agtc-tracking-wider);font-weight:var(--agtc-semantic-typography-label-weight);font-family:var(--agtc-semantic-typography-mono-family)}
 pre.code-block.has-lang{padding-top:38px}
-.code-copy{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);background:var(--agtc-component-code-block-default-copy-background);color:var(--agtc-component-code-block-default-copy-text);border:none;border-radius:var(--agtc-semantic-radius-control);padding:var(--agtc-space-1) 10px;font-size:var(--agtc-semantic-typography-detail-size);font-family:inherit;cursor:pointer}
+.code-copy{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);background:var(--agtc-component-code-block-default-copy-background);color:var(--agtc-component-code-block-default-copy-text);border:none;border-radius:var(--agtc-semantic-radius-control);padding:var(--agtc-space-1) 10px;font-size:var(--agtc-semantic-typography-detail-size);font-family:inherit;cursor:pointer;min-height:24px}
 .code-copy:hover{background:var(--agtc-component-code-block-default-copy-background-hover)}
 .code-copy:focus-visible{outline:2px solid var(--agtc-component-code-block-default-border-focus);outline-offset:2px}
 
@@ -834,13 +758,7 @@ tr:hover td{background:var(--agtc-component-table-default-row-hover)}
 td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-all}
 
 /* ── COLOR SYSTEM ───────────────────────────────────────── */
-.semantic-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--agtc-space-3);margin:var(--agtc-space-5) 0}
-.color-token{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-space-4);display:flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-lg)}
 .color-swatch{width:44px;height:44px;display:inline-block;border-radius:var(--agtc-semantic-radius-control);border:1px solid var(--agtc-semantic-color-border-swatch);flex-shrink:0}
-.color-info{}
-.color-name{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:3px}
-.color-value{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)}
-.color-intent{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px}
 
 .palette-section{margin:var(--agtc-semantic-space-comfortable-layout-section) 0}
 .palette-scale-name{font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:capitalize;color:var(--agtc-semantic-color-text-primary);margin-bottom:8px}
@@ -853,10 +771,6 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 .space-item{display:flex;align-items:center;gap:var(--agtc-space-3)}
 .space-bar{background:var(--agtc-semantic-color-viz-scale-bar);border-radius:var(--agtc-semantic-radius-control-tight);height:20px;min-width:4px;flex-shrink:0}
 .space-label{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);min-width:72px}
-
-/* ── TYPOGRAPHY ─────────────────────────────────────────── */
-.type-specimen{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-space-5);margin:var(--agtc-space-3) 0}
-.type-spec-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin-bottom:12px}
 
 /* ── COMPONENT DEMOS ────────────────────────────────────── */
 .demo-box{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-semantic-space-comfortable-layout-section);margin:var(--agtc-space-5) 0}
@@ -881,11 +795,7 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 .agtc-button.secondary:hover:not(:disabled){background:var(--agtc-component-button-secondary-background-hover)}
 .agtc-button.ghost{background:var(--agtc-component-button-ghost-background);color:var(--agtc-component-button-ghost-text);border-color:transparent}
 .agtc-button.ghost:hover:not(:disabled){background:var(--agtc-component-button-ghost-background-hover)}
-.agtc-button.critical{background:var(--agtc-component-button-critical-background);color:var(--agtc-component-button-critical-text);border-color:var(--agtc-component-button-critical-border)}
-.agtc-button.critical:hover:not(:disabled){background:var(--agtc-component-button-critical-background-hover);color:var(--agtc-component-button-critical-border)}
 .agtc-button.icon-only{padding:var(--agtc-component-button-primary-padding-y)}
-
-.variant-tag{display:inline-flex;align-items:center;font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-wider);padding:var(--agtc-semantic-space-component-padding-2xs) 8px;border-radius:var(--agtc-semantic-radius-control);background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-text-secondary)}
 
 /* ── TOKEN EXPLORER ─────────────────────────────────────── */
 .token-search-status{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);min-height:1.2em;margin:-8px 0 8px}
@@ -897,16 +807,6 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
   color:var(--agtc-semantic-color-text-primary);font-family:inherit;margin-bottom:20px;
 }
 .explorer-search:focus,.explorer-search:focus-visible{outline:none;border-color:var(--agtc-semantic-color-border-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--agtc-semantic-color-border-focus) 25%,transparent)}
-.explorer-tabs{display:flex;gap:var(--agtc-semantic-space-component-padding-2xs);border-bottom:2px solid var(--agtc-semantic-color-border-default);margin-bottom:20px}
-.exp-tab{
-  padding:var(--agtc-space-2) 20px;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);color:var(--agtc-semantic-color-text-secondary);
-  border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;
-  margin-bottom:-2px;font-family:inherit;transition:color .1s;
-}
-.exp-tab.active{color:var(--agtc-semantic-color-action-primary-text);border-bottom-color:var(--agtc-semantic-color-action-primary)}
-.exp-tab:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:2px;border-radius:var(--agtc-semantic-radius-control)}
-.exp-panel{display:none}
-.exp-panel.active{display:block}
 .token-row td:first-child code{color:var(--agtc-semantic-color-action-primary-text)}
 .token-table{table-layout:fixed}
 .token-table td{overflow-wrap:break-word;word-break:break-word}
@@ -916,7 +816,6 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 /* ── UTILITY CLASSES ─────────────────────────────────────── */
 .mono-sm{font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size)}
 .demo-col{display:flex;flex-direction:column;align-items:flex-start;gap:var(--agtc-space-3)}
-.prop-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:6px;color:var(--agtc-semantic-color-text-secondary)}
 
 /* ── agtc-table (classe — moitié light DOM du mix, ADR-040) ─────────────── */
 .agtc-table{
@@ -949,22 +848,8 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 
 /* ── agtc-banner (classe — moitié light DOM du mix, ADR-042) ────────────── */
 .agtc-banner{display:flex;align-items:flex-start;gap:var(--agtc-space-3);padding:var(--agtc-component-banner-padding-y) var(--agtc-component-banner-padding-x);border:1px solid var(--agtc-semantic-color-border-default);border-left-width:3px;border-radius:0 var(--agtc-component-banner-radius) var(--agtc-component-banner-radius) 0;margin:var(--agtc-semantic-space-layout-component) 0}
-.agtc-banner .banner-icon{flex-shrink:0;line-height:0;padding-top:1px}
-.agtc-banner .banner-content{flex:1;min-width:0}
-.agtc-banner .banner-content strong{display:block;color:var(--agtc-component-banner-heading-text);font-weight:var(--agtc-semantic-typography-label-weight);font-size:var(--agtc-semantic-typography-label-size);margin-bottom:3px}
-.agtc-banner .banner-content>span{display:block;color:var(--agtc-component-banner-body-text);font-size:var(--agtc-semantic-typography-label-size);line-height:1.55}
-.agtc-banner.neutral{background:var(--agtc-component-banner-neutral-background);border-left-color:var(--agtc-component-banner-neutral-accent)}
-.agtc-banner.neutral .banner-icon{color:var(--agtc-component-banner-neutral-accent)}
 .agtc-banner.brand{background:var(--agtc-component-banner-brand-background);border-left-color:var(--agtc-component-banner-brand-accent)}
-.agtc-banner.brand .banner-icon{color:var(--agtc-component-banner-brand-accent)}
-.agtc-banner.info{background:var(--agtc-component-banner-info-background);border-left-color:var(--agtc-component-banner-info-accent)}
-.agtc-banner.info .banner-icon{color:var(--agtc-component-banner-info-accent)}
 .agtc-banner.success{background:var(--agtc-component-banner-success-background);border-left-color:var(--agtc-component-banner-success-accent)}
-.agtc-banner.success .banner-icon{color:var(--agtc-component-banner-success-accent)}
-.agtc-banner.warning{background:var(--agtc-component-banner-warning-background);border-left-color:var(--agtc-component-banner-warning-accent)}
-.agtc-banner.warning .banner-icon{color:var(--agtc-component-banner-warning-accent)}
-.agtc-banner.danger{background:var(--agtc-component-banner-danger-background);border-left-color:var(--agtc-component-banner-danger-accent)}
-.agtc-banner.danger .banner-icon{color:var(--agtc-component-banner-danger-accent)}
 
 /* ── Utilitaire d'accessibilité ────────────────────────────────────────── */
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -973,8 +858,6 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 .agtc-link{color:var(--agtc-component-link-default-text);text-decoration:underline;text-underline-offset:2px;border-radius:var(--agtc-semantic-radius-control-tight)}
 .agtc-link:hover{color:var(--agtc-component-link-default-text-hover)}
 .agtc-link:focus-visible{outline:2px solid var(--agtc-component-link-default-border-focus);outline-offset:2px}
-.agtc-link.underline-hover,.agtc-link.underline-none{text-decoration:none}
-.agtc-link.underline-hover:hover{text-decoration:underline}
 
 /* ── agtc-segmented (classe — moitié light DOM du mix, ADR-044) ─────────── */
 .agtc-segmented{display:inline-flex;gap:var(--agtc-semantic-space-component-padding-2xs);padding:var(--agtc-semantic-space-component-padding-2xs);background:var(--agtc-component-segmented-default-track-background);border-radius:var(--agtc-component-segmented-default-radius)}
@@ -991,12 +874,8 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 /* ── agtc-badge (classe — moitié light DOM du mix, ADR-034 ; dogfooding cat. A) ── */
 .agtc-badge{display:inline-flex;align-items:center;gap:var(--agtc-space-1);font-weight:var(--agtc-semantic-typography-label-weight);line-height:1;white-space:nowrap;border:1px solid transparent;padding:var(--agtc-component-badge-md-padding-y) var(--agtc-component-badge-md-padding-x);border-radius:var(--agtc-component-badge-md-radius);font-size:var(--agtc-component-badge-md-font-size)}
 .agtc-badge.sm{padding:var(--agtc-component-badge-sm-padding-y) var(--agtc-component-badge-sm-padding-x);font-size:var(--agtc-component-badge-sm-font-size)}
-.agtc-badge.neutral{background:var(--agtc-component-badge-neutral-background);color:var(--agtc-component-badge-neutral-text);border-color:var(--agtc-component-badge-neutral-border)}
 .agtc-badge.brand{background:var(--agtc-component-badge-brand-background);color:var(--agtc-component-badge-brand-text)}
 .agtc-badge.success{background:var(--agtc-component-badge-success-background);color:var(--agtc-component-badge-success-text)}
-.agtc-badge.warning{background:var(--agtc-component-badge-warning-background);color:var(--agtc-component-badge-warning-text)}
-.agtc-badge.danger{background:var(--agtc-component-badge-danger-background);color:var(--agtc-component-badge-danger-text)}
-.agtc-badge.info{background:var(--agtc-component-badge-info-background);color:var(--agtc-component-badge-info-text)}
 /* ── ADR HEADER — redesign scannable (sans doublon) ───────── */
 .adr-header{margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid var(--agtc-semantic-color-border-default)}
 .adr-header-eyebrow{display:flex;align-items:center;gap:var(--agtc-space-2);margin-bottom:14px;flex-wrap:wrap}
@@ -1008,28 +887,10 @@ td code{color:var(--agtc-semantic-color-action-primary-text);word-break:break-al
 .adr-meta-item dt{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);color:var(--agtc-semantic-color-text-secondary);white-space:nowrap}
 .adr-meta-item dd{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-primary);margin:0}
 
-/* ── AGENTS ──────────────────────────────────────────────── */
-.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--agtc-space-4);margin:var(--agtc-space-5) 0}
-.agent-card{padding:var(--agtc-space-5)}
-.agent-type{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin-bottom:6px}
-.agent-name{font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:8px}
-.agent-desc{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.5}
-.rules-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--agtc-space-4);margin:var(--agtc-semantic-space-layout-component) 0}
-.rule-can,.rule-cannot{padding:var(--agtc-semantic-space-layout-component);border-radius:var(--agtc-semantic-radius-card);border:1px solid}
-.rule-can{background:var(--agtc-semantic-color-feedback-success-subtle);border-color:var(--agtc-semantic-color-feedback-success-border)}
-.rule-cannot{background:var(--agtc-semantic-color-feedback-danger-subtle);border-color:var(--agtc-semantic-color-feedback-danger-border)}
-.rule-can h3{color:var(--agtc-semantic-color-feedback-success);margin-top:0;font-size:var(--agtc-semantic-typography-label-size)}
-.rule-cannot h3{color:var(--agtc-semantic-color-feedback-danger);margin-top:0;font-size:var(--agtc-semantic-typography-label-size)}
-.rule-can li{color:var(--agtc-semantic-color-feedback-success);font-size:var(--agtc-semantic-typography-label-size)}
-.rule-cannot li{color:var(--agtc-semantic-color-feedback-danger);font-size:var(--agtc-semantic-typography-label-size)}
-
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media(max-width:768px){
-  .home-section{padding:var(--agtc-space-7,48px) var(--agtc-space-4,16px)}
-  .home-section-ink .illus-block{margin-left:-20px;margin-right:-20px;margin-top:64px;margin-bottom:0}
   .pipeline{flex-direction:column}
   .pipeline-step+.pipeline-step{border-left:none;border-top:1px solid var(--agtc-semantic-color-border-default)}
-  .rules-split{grid-template-columns:1fr}
   .nav-grid{grid-template-columns:repeat(2,1fr)}
 }
 
@@ -1054,10 +915,6 @@ a:hover{color:var(--agtc-component-link-default-text-hover);text-decoration-thic
 .token-tile{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-space-5);text-align:center}
 .token-tile-count{font-size:var(--agtc-semantic-typography-heading-1-size);font-weight:var(--agtc-semantic-fontWeight-display);color:var(--agtc-semantic-color-action-primary);letter-spacing:var(--agtc-tracking-snug);display:block}
 .token-tile-label{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-top:6px;display:block}
-
-/* ── INFO CARDS ──────────────────────────────────────────── */
-.info-card{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-semantic-space-layout-component)}
-.info-card-icon{color:var(--agtc-semantic-color-action-primary);margin-bottom:8px}
 
 /* ── AUDIT PAGE ──────────────────────────────────────────── */
 .audit-hero{display:flex;flex-direction:column;align-items:center;gap:var(--agtc-space-4);text-align:center;padding:var(--agtc-space-6) 32px 28px;border-bottom:1px solid var(--agtc-semantic-color-border-default);margin-bottom:28px}
@@ -1096,38 +953,15 @@ a:hover{color:var(--agtc-component-link-default-text-hover);text-decoration-thic
 .audit-manual-body span{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)}
 .audit-method{background:var(--agtc-semantic-color-background-subtle);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-semantic-space-layout-component) 24px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.6}
 @media(max-width:640px){.audit-cards{grid-template-columns:1fr 1fr}}
-.info-card-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-brand-secondary-text);margin-bottom:4px}
-.info-card-body{font-size:var(--agtc-component-card-typography-body-size);color:var(--agtc-semantic-color-text-secondary)}
 /* ── INFOBOX (callout informationnel de doc — consomme feedback.info-*) ───── */
 .infobox{display:flex;gap:var(--agtc-space-3);align-items:flex-start;padding:var(--agtc-space-4) 20px;margin:var(--agtc-space-5) 0;border-radius:var(--agtc-semantic-radius-card);background:var(--agtc-semantic-color-feedback-info-subtle);border:1px solid var(--agtc-semantic-color-feedback-info-border)}
 .infobox-icon{color:var(--agtc-semantic-color-feedback-info);flex-shrink:0;line-height:0;margin-top:1px}
 .infobox-body{font-size:var(--agtc-semantic-typography-label-size);line-height:1.6;color:var(--agtc-semantic-color-text-primary)}
 .infobox-body a{color:var(--agtc-semantic-color-text-primary);text-decoration:underline;font-weight:var(--agtc-semantic-typography-label-weight)}
 
-/* ── TOOL CARDS ──────────────────────────────────────────── */
-.tool-card{background:var(--agtc-component-card-default-background);border:1px solid var(--agtc-component-card-default-border);border-radius:var(--agtc-component-card-default-radius);padding:var(--agtc-space-4);display:flex;gap:var(--agtc-space-3);align-items:flex-start}
-.tool-card-icon{color:var(--agtc-semantic-color-action-primary);flex-shrink:0;margin-top:0}
-.tool-card-name{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-text-primary)}
-.tool-card-role{color:var(--agtc-semantic-color-text-secondary);font-weight:var(--agtc-semantic-typography-body-weight)}
-.tool-card-desc{font-size:var(--agtc-component-card-typography-title-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px}
-
-/* ── STANDARDS BAND ──────────────────────────────────────── */
-.standards-band{display:flex;gap:var(--agtc-semantic-space-layout-component);align-items:center;background:var(--agtc-component-card-default-background);border:1px solid var(--agtc-component-card-default-border);border-radius:var(--agtc-component-card-default-radius);padding:var(--agtc-space-5)}
-.standards-logo{flex-shrink:0;display:flex;color:var(--agtc-semantic-color-text-primary);text-decoration:none}
-.standards-logo svg{display:block;height:56px;width:56px}
-.standards-title{font-size:var(--agtc-semantic-typography-body-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:4px}
-.standards-band p{margin:0;font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary)}
-@media (max-width:560px){.standards-band{flex-direction:column;align-items:flex-start}}
-
 /* ── VENDOR LOGOS (frameworks / plateformes / outils) ────── */
 .vendor-logo{height:20px;width:20px;flex-shrink:0;display:inline-block;vertical-align:middle;object-fit:contain}
 .platform-cell{display:flex;align-items:center;gap:var(--agtc-space-2)}
-.platform-logos-grid{display:flex;flex-wrap:wrap;gap:var(--agtc-space-5);margin:var(--agtc-semantic-space-comfortable-layout-component) 0;align-items:center;justify-content:center}
-.platform-logo-item{display:flex;flex-direction:column;align-items:center;gap:var(--agtc-space-2);opacity:.85;transition:opacity .15s}
-.platform-logo-item:hover{opacity:1}
-.platform-logo-item img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(var(--agtc-drop-shadow-sm))}
-.platform-logo-label{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-on-dark-muted);text-align:center;white-space:nowrap}
-.tool-card-icon :is(svg,img){width:var(--agtc-semantic-icon-size-nav);height:var(--agtc-semantic-icon-size-nav)}
 
 /* ── STEP CARDS ──────────────────────────────────────────── */
 .step-card{background:var(--agtc-component-card-default-background);border:1px solid var(--agtc-component-card-default-border);border-radius:var(--agtc-component-card-default-radius);padding:var(--agtc-space-4)}
@@ -1151,59 +985,11 @@ a:hover{color:var(--agtc-component-link-default-text-hover);text-decoration-thic
 .lh-demo-card{flex:1;min-width:160px;padding:var(--agtc-space-4);background:var(--agtc-semantic-color-background-subtle);border-radius:var(--agtc-semantic-radius-control);border:1px solid var(--agtc-semantic-color-border-default)}
 .lh-demo-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);color:var(--agtc-semantic-color-text-secondary);margin-bottom:8px}
 
-/* ── GENERIC GRIDS ───────────────────────────────────────── */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--agtc-space-3);margin:var(--agtc-space-5) 0}
-.grid-auto-220{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--agtc-space-3);margin-top:24px}
-
-/* ── QUICKSTART BLOCK (accent-bordered, precedes the numbered steps) ────── */
-.quickstart-block{margin:var(--agtc-space-6) 0;padding:var(--agtc-space-5);background:var(--agtc-semantic-color-background-subtle);border:1px solid var(--agtc-semantic-color-border-default);border-left:4px solid var(--agtc-semantic-color-action-primary);border-radius:var(--agtc-semantic-radius-card)}
-.quickstart-block .code-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-secondary);margin:0 0 var(--agtc-space-3)}
-
 /* ── NUMBERED STEP LIST (visual hierarchy for sequential how-to content) ── */
-.step-list{list-style:none;margin:var(--agtc-space-5) 0;padding:0;display:flex;flex-direction:column;gap:var(--agtc-space-5)}
 .step{display:flex;align-items:flex-start;gap:var(--agtc-space-5);padding:var(--agtc-space-5);background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card)}
-.step-num{flex-shrink:0;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--agtc-semantic-color-background-subtle);color:var(--agtc-semantic-color-action-primary-text);font-weight:var(--agtc-semantic-fontWeight-bold);font-size:1rem}
-.step-body{flex:1;min-width:0}
-.step-body>strong{display:block;font-size:var(--agtc-semantic-typography-heading-5-size);margin-bottom:var(--agtc-space-2);color:var(--agtc-semantic-color-text-primary)}
-.step-body .code-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-secondary);margin:var(--agtc-space-4) 0 var(--agtc-space-1)}
-.step-body .code-label:first-child{margin-top:var(--agtc-space-2)}
-.step-substep{margin-top:var(--agtc-space-5);padding-left:var(--agtc-space-4);border-left:3px solid var(--agtc-semantic-color-border-default)}
-.step-substep-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-overline);color:var(--agtc-semantic-color-text-secondary);margin:0 0 6px}
-
-/* ── FRAMEWORK TABS PANELS ──────────────────────────────── */
-.framework-panel{padding:var(--agtc-space-1) 0}
-.framework-panel-head{display:flex;align-items:center;gap:var(--agtc-space-2);margin-bottom:var(--agtc-space-3);color:var(--agtc-semantic-color-action-primary-text)}
-.framework-panel-head strong{font-size:var(--agtc-semantic-typography-heading-5-size);color:var(--agtc-semantic-color-text-primary)}
-.framework-panel .code-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-secondary);margin:var(--agtc-space-4) 0 var(--agtc-space-1)}
-.framework-panel .code-label:first-of-type{margin-top:0}
 
 /* ── BANNER responsive (le contribution-banner consomme .agtc-banner — ADR-042) ── */
 @media(max-width:768px){.agtc-banner{flex-wrap:wrap}}
-
-/* ── AUDIENCE CARDS ──────────────────────────────────────── */
-.audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--agtc-space-3);margin:var(--agtc-semantic-space-comfortable-layout-component) 0}
-.audience-card{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-semantic-space-layout-component)}
-.audience-icon{color:var(--agtc-semantic-color-action-primary);margin-bottom:10px}
-.audience-label{font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-loose);color:var(--agtc-semantic-color-text-secondary);margin-bottom:4px}
-.audience-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-text-primary);margin-bottom:8px}
-.audience-desc{font-size:var(--agtc-component-card-typography-body-size);color:var(--agtc-semantic-color-text-secondary);line-height:1.55}
-
-/* ── KPI BAND ────────────────────────────────────────────── */
-.kpi-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--agtc-space-3);margin:var(--agtc-semantic-space-comfortable-layout-component) 0}
-.kpi-card{background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-component-card-default-padding)}
-.kpi-num{font-size:var(--agtc-semantic-typography-heading-2-size);font-weight:var(--agtc-semantic-fontWeight-display);color:var(--agtc-semantic-color-action-primary);letter-spacing:var(--agtc-tracking-snug);display:block;margin-bottom:4px}
-.kpi-label{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-primary);font-weight:var(--agtc-semantic-typography-label-weight);margin-bottom:6px;display:block}
-.kpi-source{font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)}
-.kpi-source a{color:var(--agtc-semantic-color-action-primary-text);font-size:var(--agtc-semantic-typography-detail-size)}
-
-/* ── TECH STACK PIPELINE ─────────────────────────────────── */
-.stack-flow{display:flex;align-items:stretch;gap:0;margin:var(--agtc-semantic-space-comfortable-layout-component) 0;overflow-x:auto;border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);overflow:hidden}
-.stack-node{flex:1;min-width:100px;padding:var(--agtc-space-4) 12px;background:var(--agtc-semantic-color-background-surface);text-align:center;border-right:1px solid var(--agtc-semantic-color-border-default);position:relative}
-.stack-node:last-child{border-right:none;background:var(--agtc-semantic-color-background-subtle)}
-.stack-node-icon{color:var(--agtc-semantic-color-action-primary);margin-bottom:8px;display:flex;justify-content:center}
-.stack-node-icon :is(svg,img){width:var(--agtc-semantic-icon-size-control);height:var(--agtc-semantic-icon-size-control)}
-.stack-node-title{font-size:var(--agtc-component-card-typography-title-size);font-weight:var(--agtc-component-card-typography-title-weight);color:var(--agtc-semantic-color-text-primary)}
-.stack-node-sub{font-size:var(--agtc-component-card-typography-title-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px}
 
 /* ── RESPONSIVE (additions) ──────────────────────────────── */
 /* ── CHANGELOG TIMELINE ──────────────────────────────────── */
@@ -1231,211 +1017,18 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
 @media(max-width:768px){
   .dos-donts{grid-template-columns:1fr}
   .token-tiles{grid-template-columns:1fr}
-  .agent-grid{grid-template-columns:1fr}
-  .stack-flow{flex-direction:column}
-  .stack-node{border-right:none;border-bottom:1px solid var(--agtc-semantic-color-border-default)}
 }
 
 /* ── MARKETING CONTEXT (data-context="marketing") — ADR-057 ─── */
-/* Activated on pages that convice/onboard: home, get-started, agents.
-   All values reference semantic.marketing.* tokens — no hard-coded values. */
-[data-context="marketing"] .hero-eyebrow{
-  font-size:var(--agtc-semantic-marketing-typography-eyebrow-size);
-  font-weight:var(--agtc-semantic-marketing-typography-eyebrow-weight);
-  letter-spacing:var(--agtc-tracking-eyebrow);text-transform:uppercase;
-  color:var(--agtc-semantic-color-action-primary-text);
-}
-[data-context="marketing"] .hero-title{
-  font-size:clamp(2.625rem,6.5vw,var(--agtc-semantic-marketing-typography-display-size));
-  font-weight:var(--agtc-semantic-marketing-typography-display-weight);
-  line-height:var(--agtc-semantic-marketing-typography-display-line-height);
-}
-[data-context="marketing"] .marketing-section{
-  padding-top:var(--agtc-semantic-marketing-space-section-breathing);
-  padding-bottom:var(--agtc-semantic-marketing-space-section-breathing);
-}
-[data-context="marketing"] .marketing-hero{
-  padding-top:var(--agtc-semantic-marketing-space-hero-gap);
-  padding-bottom:var(--agtc-semantic-marketing-space-hero-gap);
-}
-[data-context="marketing"] .home-section h2{
-  font-size:var(--agtc-semantic-typography-heading-1-size);
-  line-height:var(--agtc-semantic-typography-heading-1-line-height);
-  letter-spacing:var(--agtc-tracking-tighter);
-}
-[data-context="marketing"] .home-section > p{
-  font-size:var(--agtc-semantic-typography-body-size);
-  line-height:var(--agtc-line-height-text,1.6);
-}
 /* ── CARD TYPOGRAPHY — surcharges contexte Marketing (ADR-057) ── */
-/* Titres de cards génériques → body-size (16px) minimum */
-[data-context="marketing"] .nav-card-title,
-[data-context="marketing"] .info-card-title,
-[data-context="marketing"] .principle-title,
-[data-context="marketing"] .step-card-title{
-  font-size:var(--agtc-component-card-typography-marketing-title-size);
-  font-weight:var(--agtc-component-card-typography-marketing-title-weight);
-}
-/* Titre de carte prominente (audience/persona) → heading-5 (20px) */
-[data-context="marketing"] .audience-title{
-  font-size:var(--agtc-component-card-typography-marketing-hero-title-size);
-  font-weight:var(--agtc-component-card-typography-marketing-hero-title-weight);
-}
-/* Corps de cards → body-size (16px) en marketing */
-[data-context="marketing"] .nav-card-desc,
-[data-context="marketing"] .info-card-body,
-[data-context="marketing"] .principle-desc,
-[data-context="marketing"] .audience-desc{
-  font-size:var(--agtc-component-card-typography-marketing-body-size);
-}
-/* Méta/rôle → label-size (14px) en marketing (step-card-body, tool-card-role/desc) */
-[data-context="marketing"] .step-card-body,
-[data-context="marketing"] .tool-card-role,
-[data-context="marketing"] .tool-card-desc{
-  font-size:var(--agtc-component-card-typography-marketing-meta-size);
-}
-/* Espacement comfortable (28px) en contexte marketing pour tous les conteneurs card-like */
-[data-context="marketing"] .principle-card,
-[data-context="marketing"] .step-card,
-[data-context="marketing"] .nav-card,
-[data-context="marketing"] .info-card,
-[data-context="marketing"] .tool-card,
-[data-context="marketing"] .audience-card,
-[data-context="marketing"] .kpi-card{
-  padding:var(--agtc-semantic-space-comfortable-layout-component);
-}
 /* Icônes de card — 32px en contexte Marketing (semantic.icon.size.feature / strokeWidth.feature, ADR-091) */
-/* tool-card-icon exclus : cartes compactes horizontales → icon-size-nav (24px) dans tous contextes */
-[data-context="marketing"] .audience-icon svg,
-[data-context="marketing"] .info-card-icon svg,
-[data-context="marketing"] .nav-card-icon svg{
-  width:var(--agtc-semantic-icon-size-feature);
-  height:var(--agtc-semantic-icon-size-feature);
-  stroke-width:var(--agtc-semantic-icon-strokeWidth-feature);
-}
 
 /* ── SECTION-SECONDARY en contexte Marketing — uniformisation des niveaux ── */
-/* heading-1-size pour tous les h2, même espacement que home-section */
-[data-context="marketing"] .section-secondary h2{
-  font-size:var(--agtc-semantic-typography-heading-1-size);
-  line-height:var(--agtc-semantic-typography-heading-1-line-height);
-  letter-spacing:var(--agtc-tracking-tighter);
-}
-[data-context="marketing"] .section-secondary{
-  padding-top:var(--agtc-semantic-marketing-space-section-breathing,96px);
-  padding-bottom:var(--agtc-semantic-marketing-space-section-breathing,96px);
-}
-[data-context="marketing"] .home-section{
-  padding-top:var(--agtc-semantic-marketing-space-section-breathing,96px);
-  padding-bottom:var(--agtc-semantic-marketing-space-section-breathing,96px);
-}
-/* ── HERO — aurora background ────────────────────────────── */
-.hero{
-  position:relative;overflow:hidden;
-  padding-top:calc(var(--agtc-header-height,64px) + var(--agtc-space-6,32px));
-  padding-bottom:var(--agtc-space-7,48px);
-  background:var(--agtc-semantic-color-background-inverse);
-  color:var(--agtc-semantic-color-text-on-dark);
-  isolation:isolate;
-}
-.hero::before{
-  content:"";position:absolute;inset:0;z-index:0;
-  background:var(--agtc-gradient-aurora);
-  animation:auroraDrift 18s ease-in-out infinite;
-  pointer-events:none;
-}
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:0;
-  background-image:linear-gradient(var(--agtc-surface-grid) 1px,transparent 1px),
-    linear-gradient(90deg,var(--agtc-surface-grid) 1px,transparent 1px);
-  background-size:48px 48px;opacity:.5;pointer-events:none;
-}
-.hero-inner{position:relative;z-index:1;max-width:var(--agtc-content-max,1200px);margin:0 auto;padding:0 var(--agtc-space-6,32px)}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:var(--agtc-space-2,8px);
-  padding:var(--agtc-space-1,4px) var(--agtc-space-3,12px);
-  border:1px solid var(--agtc-surface-glass-border);
-  border-radius:var(--agtc-semantic-radius-pill);
-  font-size:var(--agtc-font-size-label,.875rem);
-  color:var(--agtc-semantic-color-text-on-dark-muted);
-  background:var(--agtc-surface-glass);
-  margin-bottom:var(--agtc-space-5,24px);
-}
-.hero-badge .pulse{
-  width:8px;height:8px;border-radius:50%;
-  background:var(--agtc-semantic-color-brand-accent);
-  animation:pulse 2s ease-in-out infinite;
-}
-.hero-eyebrow{
-  font-size:var(--agtc-font-size-label,.875rem);font-weight:var(--agtc-semantic-typography-label-weight);
-  letter-spacing:var(--agtc-tracking-eyebrow);text-transform:uppercase;
-  color:var(--agtc-semantic-color-action-primary-text);
-  margin-bottom:var(--agtc-space-3,12px);
-}
-.hero-title{
-  font-size:var(--agtc-font-size-display,clamp(2.5rem,5vw,3.5rem));
-  font-weight:var(--agtc-semantic-fontWeight-display);letter-spacing:var(--agtc-tracking-tighter);
-  line-height:var(--agtc-line-height-heading,1.05);
-  color:var(--agtc-semantic-color-text-on-dark);
-  margin:0 0 var(--agtc-space-5,24px);
-}
-.hero-title .grad{
-  background:var(--agtc-gradient-text);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.hero-title .verb{color:var(--agtc-semantic-color-action-primary);font-style:normal}
-.hero-formula{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-on-dark-muted);opacity:.85;margin-bottom:var(--agtc-space-3);letter-spacing:.01em}
-.hero-tagline{
-  font-size:var(--agtc-font-size-h5,1.25rem);
-  color:var(--agtc-semantic-color-text-on-dark-muted);
-  line-height:var(--agtc-line-height-text,1.6);
-  max-width:580px;margin-bottom:var(--agtc-space-7,48px);
-}
-/* ── LAYER STACK — 3D isometric token layers ─────────────── */
-.layer-stack{
-  perspective:1400px;position:relative;
-  height:420px;display:block;
-}
-.layer-plane{
-  position:absolute;left:50%;top:50%;width:330px;
-  background:var(--agtc-surface-glass-hover);
-  border:1px solid var(--agtc-surface-glass-border);
-  border-radius:var(--agtc-semantic-radius-md,8px);
-  padding:var(--agtc-space-4,16px) var(--agtc-space-5,24px);
-  /* rgba(0,0,0,.6) : ombre décorative 3D sur fond sombre — pas de token équivalent */
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-}
-.layer-plane.l1{transform:translate(-50%,-50%) translate(-86px,96px) rotateX(52deg) rotateZ(-32deg)}
-.layer-plane.l2{transform:translate(-50%,-50%) rotateX(52deg) rotateZ(-32deg)}
-.layer-plane.l3{transform:translate(-50%,-50%) translate(86px,-96px) rotateX(52deg) rotateZ(-32deg);border-color:var(--agtc-surface-accent-border)}
-.pl-tag{font-size:var(--agtc-font-size-detail,.75rem);font-weight:var(--agtc-semantic-typography-label-weight);letter-spacing:var(--agtc-tracking-overline);text-transform:uppercase;color:var(--agtc-semantic-color-text-on-dark-muted);margin-bottom:var(--agtc-space-1,4px)}
-.pl-title{font-size:var(--agtc-font-size-label,.875rem);font-weight:var(--agtc-semantic-typography-label-weight);color:var(--agtc-semantic-color-text-on-dark);margin-bottom:var(--agtc-space-1,4px)}
-.pl-code{font-size:var(--agtc-font-size-detail,.75rem);font-family:var(--agtc-font-mono,monospace);color:var(--agtc-semantic-color-text-on-dark-muted)}
 
 /* ── ANIMATIONS ───────────────────────────────────────────── */
-@keyframes auroraDrift{
-  0%,100%{transform:translate(0,0) scale(1)}
-  50%{transform:translate(-3%,2%) scale(1.04)}
-}
-@keyframes planeFloat{
-  0%,100%{transform:perspective(600px) rotateX(12deg) rotateY(-8deg) translateZ(0)}
-  50%{transform:perspective(600px) rotateX(8deg) rotateY(-5deg) translateZ(12px)}
-}
 @keyframes pulse{
   0%,100%{opacity:1;transform:scale(1)}
   50%{opacity:.6;transform:scale(.85)}
-}
-
-/* ── REDUCED MOTION ───────────────────────────────────────── */
-@media(prefers-reduced-motion:reduce){
-  .hero::before,.layer-plane,.hero-badge .pulse,.illus-ambient{animation:none!important}
-}
-
-/* ── HERO — responsive ───────────────────────────────────── */
-@media(max-width:768px){
-  .hero{padding-top:calc(var(--agtc-header-height,64px) + var(--agtc-space-7,48px));padding-bottom:var(--agtc-space-7,48px)}
-  .layer-stack{display:none}
 }
 
 /* ══ REDESIGN PHASE 1 — classes issues de Redesign/site.css ══════════════════
@@ -1447,93 +1040,6 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
 .card-surface::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--agtc-semantic-color-action-primary);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .card-surface:hover::after{transform:scaleX(1)}
 
-/* ── Section inverse (sections sombres marketing) ────────── */
-.section-dark{background:var(--agtc-semantic-color-background-inverse);color:var(--agtc-semantic-color-text-on-dark);padding:var(--agtc-space-9) var(--agtc-space-5);position:relative;overflow:hidden}
-.section-dark .si-inner{max-width:var(--agtc-content-max);margin:0 auto;position:relative}
-.section-dark h2{color:var(--agtc-semantic-color-text-on-dark)}
-.section-dark .si-inner > p{color:var(--agtc-semantic-color-text-on-dark-muted)}
-
-/* ── Eyebrow label ───────────────────────────────────────── */
-.eyebrow{display:inline-block;font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-eyebrow);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:var(--agtc-space-3)}
-
-/* ── Audience section ────────────────────────────────────── */
-.audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--agtc-space-4);margin:var(--agtc-space-6) 0}
-.audience-card{padding:var(--agtc-space-6)}
-.audience-icon{width:46px;height:46px;border-radius:var(--agtc-semantic-radius-card);display:flex;align-items:center;justify-content:center;color:var(--agtc-semantic-color-action-primary);background:var(--agtc-semantic-color-background-subtle);margin-bottom:var(--agtc-space-4)}
-.audience-title{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:var(--agtc-space-2)}
-.audience-desc{font-size:var(--agtc-font-size-label);color:var(--agtc-semantic-color-text-secondary);line-height:1.6}
-
-/* ── KPI cards ───────────────────────────────────────────── */
-.kpi-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--agtc-space-4);margin:var(--agtc-space-6) 0}
-.kpi-card{padding:var(--agtc-space-6)}
-.kpi-num{font-size:var(--agtc-font-size-display);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-tighter);display:block;margin-bottom:var(--agtc-space-1);color:var(--agtc-semantic-color-brand-accent);white-space:nowrap}
-.kpi-label{font-size:var(--agtc-font-size-body);color:var(--agtc-semantic-color-brand-secondary-text);font-weight:var(--agtc-semantic-fontWeight-bold);margin-bottom:var(--agtc-space-2);display:block}
-.kpi-source{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary);line-height:1.5}
-.kpi-source a{color:var(--agtc-semantic-color-action-primary-text)}
-
-/* ── Principle card ──────────────────────────────────────── */
-.principle-icon{width:48px;height:48px;border-radius:var(--agtc-semantic-radius-card);display:flex;align-items:center;justify-content:center;color:var(--agtc-semantic-color-text-on-action);background:var(--agtc-semantic-color-action-primary);margin-bottom:var(--agtc-space-4);box-shadow:var(--agtc-semantic-shadow-raised)}
-
-/* ── Mini cards ──────────────────────────────────────────── */
-.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--agtc-space-4);margin:var(--agtc-space-6) 0}
-.mini-card{padding:var(--agtc-space-5)}
-.mini-card .mc-icon{color:var(--agtc-semantic-color-action-primary);margin-bottom:var(--agtc-space-3);display:flex}
-.mini-card .mc-title{font-weight:var(--agtc-semantic-fontWeight-bold);font-size:var(--agtc-font-size-body);color:var(--agtc-semantic-color-text-primary);margin-bottom:var(--agtc-space-1)}
-.mini-card .mc-desc{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary);line-height:1.55}
-
-/* ── Principe fondamental ─────────────────────────────────── */
-.pf-section{padding:var(--agtc-space-9) var(--agtc-space-5)}
-.pf-section h2{color:var(--agtc-semantic-color-text-primary);margin-bottom:var(--agtc-space-6)}
-.pf-frow{display:flex;align-items:stretch;width:100%}
-.pf-fcell{flex:1;padding:clamp(18px,2.2vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:var(--agtc-space-2);position:relative}
-.pf-fcell:not(:last-child)::after{content:'→';position:absolute;right:-16px;top:50%;transform:translateY(-50%);font-size:1.8rem;color:var(--agtc-semantic-color-text-on-dark);padding:var(--agtc-space-1);z-index:2}
-.pf-cell-human{background:var(--agtc-semantic-color-brand-primary)}
-.pf-cell-agent{background:var(--agtc-semantic-color-brand-accent)}
-.pf-cell-system{background:var(--agtc-semantic-color-brand-secondary)}
-/* Défaut : texte foncé (teal + crimson) */
-.pf-fi{line-height:1;color:var(--agtc-semantic-color-text-primary);margin-bottom:4px}.pf-fi svg{width:40px;height:40px}
-.pf-fr{font-size:1.1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--agtc-semantic-color-text-primary)}
-.pf-fv{font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:700;line-height:1.1}
-.pf-fv-white{color:var(--agtc-semantic-color-text-primary)}.pf-fv-teal{color:var(--agtc-semantic-color-text-primary)}.pf-fv-green{color:var(--agtc-semantic-color-text-primary)}
-.pf-fd{font-size:clamp(.95rem,1.1vw,1rem);line-height:1.55;max-width:21ch;color:var(--agtc-semantic-color-text-primary)}
-/* Override bronze : texte blanc (12.37:1) */
-.pf-cell-system .pf-fi{color:var(--agtc-semantic-color-text-on-dark)}
-.pf-cell-system .pf-fr{color:var(--agtc-semantic-color-text-on-dark-secondary)}
-.pf-cell-system .pf-fv{color:var(--agtc-semantic-color-text-on-dark)}
-.pf-cell-system .pf-fd{color:var(--agtc-semantic-color-text-on-dark-muted)}
-.pf-tagline{margin-top:1.6em;font-size:1.1rem;color:var(--agtc-semantic-color-text-secondary)}
-@media(max-width:768px){
-  .pf-frow{flex-direction:column}
-  .pf-fcell:not(:last-child)::after{display:none}
-}
-
-/* ── Stack nodes ─────────────────────────────────────────── */
-.stack-node{flex:1;min-width:110px;padding:var(--agtc-space-5) var(--agtc-space-3);text-align:center;background:var(--agtc-semantic-color-background-surface);border-right:1px solid var(--agtc-semantic-color-border-default)}
-.stack-node:last-child{border-right:none;background:var(--agtc-semantic-color-background-subtle)}
-.stack-node-icon{color:var(--agtc-semantic-color-action-primary);margin-bottom:var(--agtc-space-2);display:flex;justify-content:center}
-.stack-node-label{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary)}
-.stack-node-sub{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary);margin-top:3px}
-
-/* ── CTA final ───────────────────────────────────────────── */
-.cta-final{text-align:center}
-.cta-final .cta-actions{display:flex;gap:var(--agtc-space-3);justify-content:center;flex-wrap:wrap;margin-top:var(--agtc-space-6)}
-
-/* ── Brand band ──────────────────────────────────────────── */
-.brand-band{position:relative;width:100%;height:160px;overflow:hidden;background:var(--agtc-semantic-color-background-inverse)}
-.brand-band svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.brand-band .shape-plum{fill:var(--agtc-semantic-color-brand-secondary)}
-.brand-band .shape-accent{fill:var(--agtc-semantic-color-brand-accent)}
-.brand-band .shape-slate{fill:var(--agtc-semantic-color-brand-tertiary)}
-.brand-band .shape-surface{fill:var(--agtc-semantic-color-background-page)}
-.brand-band .shape-teal{fill:var(--agtc-semantic-color-brand-primary)}
-.brand-band .shape{opacity:.96;transition:transform .9s cubic-bezier(.22,1,.36,1)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .brand-band:hover .drift-a{transform:translateX(14px)}
-  .brand-band:hover .drift-b{transform:translateX(-18px)}
-  .brand-band:hover .drift-c{transform:translateY(-10px)}
-}
-@media(max-width:768px){.brand-band{height:110px}}
-
 /* ── Contribution banner ─────────────────────────────────── */
 .contrib-banner{display:flex;align-items:center;gap:var(--agtc-space-6);background:var(--agtc-semantic-color-brand-primary-subtle);border:1px solid var(--agtc-semantic-color-brand-primary);border-radius:var(--agtc-semantic-radius-card);padding:var(--agtc-space-7) var(--agtc-space-7);margin-top:var(--agtc-space-7);flex-wrap:wrap}
 .contrib-banner-icon{flex-shrink:0;color:var(--agtc-semantic-color-text-primary);display:flex;align-items:center;justify-content:center}
@@ -1542,424 +1048,16 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
 .contrib-banner-desc{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary);line-height:1.55;margin:0}
 @media(max-width:640px){.contrib-banner{flex-direction:column;align-items:flex-start}}
 
-/* ── Mobile — header tools ───────────────────────────────── */
-@media(max-width:768px){
-  .header-tools{margin-left:auto}
-}
-
-/* ── Reveal au défilement ────────────────────────────────── */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-/* ══ REDESIGN PHASE 3 — hero 3D + home layout ═══════════════════════════════ */
-/* ── Layer link (connector entre les planes) ─────────────────────────────── */
-.layer-link{position:absolute;left:50%;top:50%;width:2px;height:120px;background:linear-gradient(var(--agtc-semantic-color-brand-primary),transparent);transform:translate(-50%,-50%) rotate(34deg);z-index:-1;opacity:.5}
-/* ── CTA final paragraph max-width ──────────────────────────────────────── */
-.cta-final > p{max-width:560px;margin:0 auto}
-/* ── Home section h2 top margin reset ───────────────────────────────────── */
-.home-section h2{margin-top:0}
-
-/* ══ REDESIGN — sections narratives (feature/redesign) ══════════════════════
-   Classes préfixées rd- dédiées à la refonte narrative.
-   Toutes passent par les tokens sémantiques existants.                       */
-
-/* ── REDESIGN — ambiance continue (prompt.md : "une seule atmosphère") ──────
-   Pas d'alternance dark/light. Sections séparées par un border discret +
-   surfaces subtiles. Tous les tokens passent par semantic.marketing.* ou
-   semantic.* — jamais de valeur en dur. ADR-057, ADR-058. */
-.rd-section{width:100%;overflow:hidden;border-top:1px solid var(--agtc-semantic-color-border-default)}
-.rd-section-alt{background:var(--agtc-semantic-color-background-subtle)}
-.rd-inner{max-width:var(--agtc-semantic-layout-container-wide);margin:0 auto;padding:var(--agtc-semantic-marketing-space-section-breathing) clamp(1.5rem,5vw,5rem)}
-.rd-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.rd-grid-rev{direction:rtl}.rd-grid-rev > *{direction:ltr}
-@media(max-width:860px){.rd-grid,.rd-grid-rev{grid-template-columns:1fr;gap:3rem;direction:ltr}}
-
-.rd-eyebrow{display:block;font-size:var(--agtc-semantic-marketing-typography-eyebrow-size);font-weight:var(--agtc-semantic-marketing-typography-eyebrow-weight);text-transform:uppercase;letter-spacing:var(--agtc-tracking-eyebrow);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:1rem}
-.rd-h2{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:var(--agtc-semantic-fontWeight-bold);line-height:1.05;letter-spacing:var(--agtc-tracking-tighter);margin:0 0 1.75rem;color:var(--agtc-semantic-color-text-primary)}
-.rd-lead{font-size:clamp(1.0625rem,1.8vw,1.25rem);line-height:1.7;color:var(--agtc-semantic-color-text-secondary);max-width:52ch;margin-bottom:2rem}
-
-/* Hero stats — inside dark .hero section, donc tokens on-dark */
-.rd-hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--agtc-surface-glass-border)}
-.rd-stat-num{display:block;font-size:var(--agtc-font-size-h3,1.75rem);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary);line-height:1}
-.rd-stat-label{display:block;font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-on-dark-muted);margin-top:.25rem}
-
-/* agtc-button.ghost sur fond .hero sombre — token glass, même logique que .cta-btn-secondary */
-.hero .agtc-button.ghost{color:var(--agtc-surface-glass-ghost-text);border-color:var(--agtc-surface-glass-border)}
-.hero .agtc-button.ghost:hover:not(:disabled){background:var(--agtc-surface-glass)}
-
-.rd-illus{display:flex;align-items:center;justify-content:center;overflow:visible}
-.rd-illus img{width:100%;max-width:660px;height:auto;display:block}
-
-/* ── PHASE 2.1 — sections continues · bleed · fondu images ──────────────────
-   "Les images doivent toujours se fondre avec le fond de la section."
-   Solution : TOUTES les sections rd-* passent sur fond inverse (dark).
-   Le token remapping via CSS custom properties cascade automatiquement dans
-   tous les enfants (cartes, textes, bordures, Web Components). ADR-057, ADR-058.
-
-   Ambiance continue : une seule atmosphère sombre sur l'ensemble de la page.
-   Les illustrations (fond sombre isométrique) se fondent dans le fond de section. */
-
-/* ── Toutes sections rd-* = fond inverse. Token remapping en cascade. ─── */
-[data-context="marketing"] .rd-section,
-[data-context="marketing"] .rd-section-alt{
-  background:var(--agtc-semantic-color-background-inverse);
-  color:var(--agtc-semantic-color-text-on-dark);
-  /* Remap tokens sémantiques — enfants (cartes, textes, boutons) héritent automatiquement */
-  --agtc-semantic-color-text-primary:var(--agtc-semantic-color-text-on-dark);
-  --agtc-semantic-color-text-secondary:var(--agtc-semantic-color-text-on-dark-muted);
-  --agtc-semantic-color-background-surface:var(--agtc-surface-glass);
-  --agtc-semantic-color-background-subtle:var(--agtc-surface-glass);
-  --agtc-semantic-color-border-default:var(--agtc-surface-glass-border);
-}
-/* rd-section-alt : légère variation via glass overlay */
-[data-context="marketing"] .rd-section-alt{
-  background:color-mix(in srgb,var(--agtc-semantic-color-background-inverse) 94%,white 6%);
-}
-@supports not (color:color-mix(in srgb,black 0%,white 0%)){
-  [data-context="marketing"] .rd-section-alt{background:var(--agtc-semantic-color-background-inverse)}
-}
-
-/* Blend architectural — illustrations fusionnées comme background-image.
-   mix-blend-mode:screen → pixels sombres du PNG disparaissent dans le fond sombre.
-   Seul le contenu lumineux (teal, circuits, highlights) reste visible.
-   mask-image conserve le fondu de bord. */
-.rd-illus img,.rd-illus-center img{
-  mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 45%,transparent 90%);
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 45%,transparent 90%);
-}
-
-/* Full-width S5 : screen blend + fondu de bord */
-.rd-illus-full img{
-  mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,black 48%,transparent 90%);
-  mask-image:radial-gradient(ellipse 85% 80% at 50% 50%,black 48%,transparent 90%);
-}
-
-/* Hero cinematic — marketing context
-   Illustration sortie du flux, position absolute bord droit.
-   Texte contraint à 46% gauche (hero-content-w), z-index au-dessus de l'image. */
-[data-context="marketing"] .hero{
-  min-height:88vh;display:flex;align-items:center;
-}
-[data-context="marketing"] .hero-inner{width:100%;padding-top:0;padding-bottom:0}
-/* Container texte hero — même glassmorphism que rd-cinematic-body */
-[data-context="marketing"] .hero-content-w{
-  width:46%;max-width:560px;
-  padding:clamp(2rem,4vw,3rem) clamp(1.5rem,2.5vw,2.5rem);
-  background:var(--agtc-semantic-color-overlay-scrim);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  border-radius:16px; /* audit-ignore: deliberate marketing-hero glassmorphism radius, larger than semantic.radius.card by design */
-}
-/* L'image absolute doit passer au-dessus de l'aurora (z-index:0) mais sous le texte */
-[data-context="marketing"] .hero .hero-illus-wrap{z-index:1}
-[data-context="marketing"] .hero-inner{position:relative;z-index:2}
-@media(max-width:860px){
-  [data-context="marketing"] .hero{min-height:auto;flex-direction:column;align-items:stretch;padding-top:calc(var(--agtc-header-height,64px) + 2rem)}
-  [data-context="marketing"] .hero .hero-illus-wrap{position:relative;inset:auto;height:260px;flex-shrink:0;justify-content:center}
-  [data-context="marketing"] .hero .hero-illus-wrap img{height:100%;width:auto;mask-image:none;-webkit-mask-image:none}
-  [data-context="marketing"] .hero .rd-bg-fade{display:none}
-  [data-context="marketing"] .hero-content-w{width:100%;max-width:none}
-}
-
-/* Une seule histoire — sections sans bordures, flux naturel */
-.rd-section{overflow:visible;border-top:none}
-
-/* Protection contre le scroll horizontal du bleed */
-.rd-wrap{overflow-x:hidden}
-
-/* Bleed architectural : illustration sort de sa colonne */
-.rd-illus-bleed-r img{width:135%;max-width:none !important}
-.rd-illus-bleed-l img{width:135%;max-width:none !important;margin-left:-35%}
-
-/* Séparation entre zones : très légère via .rd-section-alt uniquement */
-.rd-section-alt{position:relative}
-
-/* La section wow et alt n'ont pas besoin de border non plus */
-.rd-section-wow{border-top:none}
-.rd-illus-placeholder{aspect-ratio:4/3;width:100%;max-width:520px;background:var(--agtc-semantic-color-background-subtle);border:2px dashed var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-font-size-detail);text-align:center;padding:1.5rem}
-.rd-illus-placeholder strong{display:block;font-size:var(--agtc-font-size-label);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary)}
-
-.rd-list{list-style:none;padding:0;margin:1.5rem 0;display:grid;gap:.75rem}
-.rd-list li{display:flex;align-items:baseline;gap:.75rem;font-size:var(--agtc-semantic-typography-body-size);color:var(--agtc-semantic-color-text-primary)}
-.rd-list.dash li::before{content:"—";color:var(--agtc-semantic-color-action-primary);font-weight:700;flex-shrink:0}
-.rd-list.check li::before{content:"✓";color:var(--agtc-semantic-color-action-primary);font-weight:700;flex-shrink:0}
-.rd-list.arrow li::before{content:"→";color:var(--agtc-semantic-color-action-primary);font-weight:700;flex-shrink:0}
-.rd-list.dot li::before{content:"◆";color:var(--agtc-semantic-color-action-primary);font-size:.5rem;flex-shrink:0;align-self:center}
-.rd-list li.no::before{content:"✗";color:var(--agtc-semantic-color-feedback-danger);font-weight:700;flex-shrink:0}
-
-.rd-dual{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0}
-.rd-dual-card{padding:1.5rem;border-radius:var(--agtc-semantic-radius-card);background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default)}
-.rd-dual-title{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:1rem}
-.rd-quote{font-size:var(--agtc-font-size-body);font-style:italic;color:var(--agtc-semantic-color-text-secondary);border-left:3px solid var(--agtc-semantic-color-action-primary);padding-left:1.5rem;margin:2rem 0 0;max-width:52ch}
-
-.rd-stack{display:grid;gap:1rem}
-.rd-stack-card{padding:1.25rem 1.5rem;border-radius:var(--agtc-semantic-radius-card);background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);display:grid;grid-template-columns:auto 1fr;gap:.75rem 1rem;align-items:start;transition:border-color .18s}
-.rd-stack-card:hover{border-color:var(--agtc-semantic-color-action-primary)}
-.rd-stack-num{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary-text);grid-row:1/3;padding-top:.15rem}
-.rd-stack-title{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary)}
-.rd-stack-desc{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary)}
-
-.rd-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem;margin-top:2rem}
-.rd-role-grid-compact{grid-template-columns:repeat(2,1fr);margin-top:1.25rem}
-@media(max-width:600px){.rd-role-grid-compact{grid-template-columns:1fr}}
-.rd-role-card{padding:1.5rem;background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);transition:border-color .18s}
-.rd-role-card:hover{border-color:var(--agtc-semantic-color-action-primary)}
-.rd-role-name{font-size:var(--agtc-font-size-label);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-.rd-role-name::before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--agtc-semantic-color-action-primary);flex-shrink:0}
-.rd-role-items{list-style:none;padding:0;margin:0;display:grid;gap:.375rem}
-.rd-role-items li{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary)}
-
-.rd-statement{font-size:clamp(1.25rem,2.5vw,1.875rem);font-style:normal;font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary);border-left:none;padding-left:0;margin-top:3rem;line-height:1.25;letter-spacing:var(--agtc-tracking-tighter)}
-
-.rd-cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.rd-doc-nav{text-align:center;padding:var(--agtc-space-8,64px) clamp(1.5rem,5vw,5rem);border-top:1px solid var(--agtc-semantic-color-border-default)}
-.rd-doc-nav a{color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-font-size-detail)}
-.rd-doc-nav a:visited{color:${SEM['color-text-secondary']};color:var(--agtc-semantic-color-text-secondary)}
-.rd-doc-nav a:hover{color:var(--agtc-semantic-color-action-primary-text)}
-
-@media(max-width:640px){.rd-dual{grid-template-columns:1fr}.rd-hero-stats{gap:1.25rem}}
-
-/* ── PHASE 2 — rythme, compositions dynamiques, halos de profondeur ─────────
-   Sections wow (fond inverse), asymétriques, centrées. Halos via rgba()
-   — profondeur atmosphérique, pas gradient de marque. ADR-057, ADR-058.
-   Un seul aurora (hero) conforme règle 1 gradient/page. */
-
-/* Hero pleine hauteur sur pages marketing */
-[data-context="marketing"] .hero{min-height:90svh;display:flex;align-items:center}
-[data-context="marketing"] .hero .hero-inner{width:100%;padding-top:2rem;padding-bottom:2rem}
-
-/* Sections marketing : 96px → 144px (×1.5) — plus d'air éditorial */
-[data-context="marketing"] .rd-section>.rd-inner,
-[data-context="marketing"] .rd-section-alt>.rd-inner,
-[data-context="marketing"] .rd-section-wow>.rd-inner{
-  padding-top:calc(var(--agtc-semantic-marketing-space-section-breathing)*1.5);
-  padding-bottom:calc(var(--agtc-semantic-marketing-space-section-breathing)*1.5);
-}
-
-/* Sections monumentales — ×2 section-breathing (≈ 192px) — override la règle ×1.5 ci-dessus */
-.rd-section-monument>.rd-inner{
-  padding-top:calc(var(--agtc-semantic-marketing-space-section-breathing)*2);
-  padding-bottom:calc(var(--agtc-semantic-marketing-space-section-breathing)*2);
-}
-
-/* Section "wow" — fond inverse, PAS d'aurora (quota 1 gradient = hero) */
-.rd-section-wow{
-  background:var(--agtc-semantic-color-background-inverse);
-  color:var(--agtc-semantic-color-text-on-dark);
-}
-.rd-section-wow .rd-h2{color:var(--agtc-semantic-color-text-on-dark)}
-.rd-section-wow .rd-eyebrow{color:var(--agtc-semantic-color-action-primary-text)}
-.rd-section-wow .rd-lead{color:var(--agtc-semantic-color-text-on-dark-muted)}
-.rd-section-wow .rd-narrative{color:var(--agtc-semantic-color-text-on-dark-muted)}
-.rd-section-wow .rd-dual-card{background:var(--agtc-surface-glass);border-color:var(--agtc-surface-glass-border)}
-.rd-section-wow .rd-dual-title{color:var(--agtc-semantic-color-text-on-dark)}
-.rd-section-wow .rd-list li{color:var(--agtc-semantic-color-text-on-dark-muted)}
-.rd-section-wow .rd-statement{color:var(--agtc-semantic-color-text-on-dark-muted)}
-.rd-section-wow .rd-quote{color:var(--agtc-semantic-color-text-on-dark-muted);border-left-color:var(--agtc-semantic-color-action-primary)}
-.rd-section-wow .rd-token-card{background:var(--agtc-surface-glass);border-color:var(--agtc-surface-glass-border)}
-.rd-section-wow .rd-token-title{color:var(--agtc-semantic-color-text-on-dark)}
-.rd-section-wow .rd-token-desc{color:var(--agtc-semantic-color-text-on-dark-muted)}
-
-/* Grilles asymétriques 40/60 et 60/40 */
-.rd-grid-40-60{display:grid;grid-template-columns:2fr 3fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.rd-grid-60-40{display:grid;grid-template-columns:3fr 2fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-@media(max-width:860px){.rd-grid-40-60,.rd-grid-60-40{grid-template-columns:1fr}}
-
-/* Section centrée — pauses narratives */
-.rd-center{text-align:center}
-.rd-center .rd-h2{max-width:22ch;margin-left:auto;margin-right:auto}
-.rd-center .rd-lead{margin-left:auto;margin-right:auto;max-width:56ch}
-.rd-center .rd-eyebrow{display:flex;justify-content:center}
-.rd-center .rd-quote{text-align:center;border-left:none;padding-left:0;margin-left:auto;margin-right:auto;font-size:clamp(1.5rem,3vw,2.5rem);font-style:normal;font-weight:var(--agtc-semantic-fontWeight-bold);line-height:1.2;max-width:28ch}
-
-/* Illustration pleine largeur (S5) */
-.rd-illus-full{width:100%;margin:3rem 0}
-.rd-illus-full img{width:100%;height:auto;display:block}
-
-/* Illustration centrée (S3) */
-.rd-illus-center{display:flex;justify-content:center;margin-bottom:5rem;overflow:visible}
-.rd-illus-center img{width:100%;max-width:920px;height:auto;display:block}
-
-/* Halos de profondeur — rgba() uniquement, pas de token gradient de marque */
-.rd-halo{position:relative}
-.rd-halo::before{content:"";position:absolute;inset:-35%;background:radial-gradient(ellipse 82% 82% at 50% 50%,${tint('color.teal.9', '.30')} 0%,transparent 70%);pointer-events:none;z-index:0}
-.rd-halo>*{position:relative;z-index:1}
-.rd-halo-pink::before{background:radial-gradient(ellipse 82% 82% at 50% 50%,${tint('color.crimson.9', '.24')} 0%,transparent 70%)}
-.rd-halo-violet::before{background:radial-gradient(ellipse 82% 82% at 50% 50%,${tint('color.violet.9', '.22')} 0%,transparent 70%)}
-
-/* Texte narratif — plus grand que body standard */
-.rd-narrative{font-size:clamp(1.125rem,2vw,1.375rem);line-height:1.8;color:var(--agtc-semantic-color-text-primary);max-width:60ch}
-
-/* ── rd-cinematic : illustration absolue collée au bord — pattern VP ─────────
-   L'image flotte en position:absolute (droite ou gauche).
-   La lisibilité est assurée par le glassmorphism du container texte seul.
-   Inspiré de gnegreiros-ux.github.io/depot/index-vp.html */
-.rd-cinematic{position:relative;overflow:hidden;min-height:72vh;display:flex;align-items:center}
-.rd-bg-wrap{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center}
-.rd-bg-r{justify-content:flex-end}
-.rd-bg-l{justify-content:flex-start}
-.rd-bg-wrap img{height:82%;width:auto;max-height:82vh;display:block;mix-blend-mode:screen;opacity:.92;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 6%,black 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,black 6%,black 94%,transparent 100%)}
-/* bg-fade : vignette douce aux seuls bords latéraux de l'image.
-   N'est plus un scrim plein — ne couvre pas la zone de texte.
-   Laisse l'image visible à travers le glassmorphism du container. */
-.rd-bg-fade{
-  position:absolute;inset:0;
-  background:linear-gradient(to right,
-    var(--agtc-semantic-color-background-inverse) 0%,
-    var(--agtc-semantic-color-background-inverse) 2%,
-    transparent 30%,
-    transparent 62%,
-    var(--agtc-semantic-color-overlay-subtle) 82%,
-    var(--agtc-semantic-color-overlay-medium) 100%
-  );
-}
-.rd-bg-fade.rd-bg-fade-l{
-  background:linear-gradient(to left,
-    var(--agtc-semantic-color-background-inverse) 0%,
-    var(--agtc-semantic-color-background-inverse) 2%,
-    transparent 30%,
-    transparent 62%,
-    var(--agtc-semantic-color-overlay-subtle) 82%,
-    var(--agtc-semantic-color-overlay-medium) 100%
-  );
-}
-.rd-cinematic-inner{position:relative;z-index:2;width:100%;max-width:var(--agtc-semantic-layout-container-wide);margin:0 auto;padding:0 clamp(1rem,3vw,3rem);display:flex}
-/* Container texte — glassmorphism : fond sombre semi-transparent + verre dépoli.
-   overlay.scrim = noir à 60 % (Radix blackA 8) → image visible à 40 % à travers le verre.
-   backdrop-filter:blur uniformise le fond derrière → contraste texte prévisible. */
-.rd-cinematic-body{
-  width:46%;max-width:580px;
-  padding:clamp(2rem,4vw,3.5rem) clamp(1.5rem,2.5vw,2.5rem);
-  background:var(--agtc-semantic-color-overlay-scrim);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  border-radius:16px; /* audit-ignore: deliberate marketing-hero glassmorphism radius, larger than semantic.radius.card by design */
-}
-.rd-cinematic-body-r{margin-left:auto}
-.rd-cinematic-tall{min-height:85vh}
-.rd-cinematic-body-wide{width:52%;max-width:640px}
-@media(max-width:860px){
-  .rd-cinematic{min-height:auto;flex-direction:column}
-  .rd-cinematic-tall{min-height:auto}
-  .rd-bg-wrap{position:relative;inset:auto;height:260px;width:100%;flex-shrink:0}
-  .rd-bg-wrap img{width:100%;height:100%;object-fit:contain;mask-image:none;-webkit-mask-image:none}
-  .rd-bg-fade{display:none}
-  .rd-cinematic-inner{display:block;padding:0 clamp(1rem,5vw,2rem)}
-  .rd-cinematic-body,.rd-cinematic-body-r,.rd-cinematic-body-wide{width:100%;max-width:none;margin:0;border-radius:var(--agtc-semantic-radius-card)}
-}
-
-/* ── rd-split : illustration collée au bord — pas de max-width sur la colonne illus ──
-   Remplace rd-inner+rd-grid pour les sections avec illustration de bord.
-   La colonne texte reste en max-width ; la colonne illus touche le bord de la section. */
-.rd-split{display:grid;align-items:center;width:100%}
-.rd-split-text-l{grid-template-columns:5fr 7fr}
-.rd-split-text-r{grid-template-columns:7fr 5fr}
-
-/* Texte — centré dans sa colonne, max-width pour la lisibilité */
-.rd-split-body{
-  display:flex;flex-direction:column;justify-content:center;
-  max-width:560px;
-  padding:calc(var(--agtc-semantic-marketing-space-section-breathing)*1.5) clamp(2rem,4vw,4rem);
-}
-.rd-split-text-l .rd-split-body{margin-left:auto}
-.rd-split-text-r .rd-split-body{margin-right:auto}
-
-/* Illustration — remplit toute sa colonne jusqu'au bord sans contrainte */
-.rd-split-illus{
-  position:relative;
-  align-self:stretch;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  min-height:480px;
-}
-/* L'image déborde légèrement sa colonne — clipping naturel par overflow:hidden */
-.rd-split-illus img{
-  width:115%;
-  height:auto;
-  display:block;
-  mix-blend-mode:screen;
-  -webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 42%,transparent 88%);
-  mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 42%,transparent 88%);
-  max-width:none !important;
-}
-/* Halo dans le split — fonctionne malgré overflow:hidden car il est en inset */
-.rd-split-illus.rd-halo::before{inset:-10%}
-
-@media(max-width:860px){
-  .rd-split-text-l,.rd-split-text-r{grid-template-columns:1fr}
-  .rd-split-text-r .rd-split-illus{order:-1}
-  .rd-split-illus{min-height:280px}
-  .rd-split-body{max-width:none;margin:0;padding:2.5rem clamp(1.5rem,5vw,2.5rem)}
-}
-
-/* Token flow — 4 cartes horizontales sous illustration S5 */
-.rd-token-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
-@media(max-width:900px){.rd-token-flow{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){.rd-token-flow{grid-template-columns:1fr}}
-.rd-token-card{padding:1.5rem;background:var(--agtc-semantic-color-background-surface);border:1px solid var(--agtc-semantic-color-border-default);border-radius:var(--agtc-semantic-radius-card);transition:border-color .18s}
-.rd-token-card:hover{border-color:var(--agtc-semantic-color-action-primary)}
-.rd-token-num{font-size:var(--agtc-font-size-detail);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-action-primary-text);margin-bottom:.5rem}
-.rd-token-title{font-size:var(--agtc-font-size-body);font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary);margin-bottom:.375rem}
-.rd-token-desc{font-size:var(--agtc-font-size-detail);color:var(--agtc-semantic-color-text-secondary)}
-
-/* Placeholder dans sections sombres (S7) */
-.rd-section-wow .rd-illus-placeholder{background:var(--agtc-surface-glass);border-color:var(--agtc-surface-glass-border);color:var(--agtc-semantic-color-text-on-dark-muted)}
-.rd-section-wow .rd-illus-placeholder strong{color:var(--agtc-semantic-color-text-on-dark)}
-
-/* Illustration simple (ni full ni center) utilisée dans rd-grid-* */
-.rd-illus img{width:100%;height:auto;display:block}
-
-/* ═══════════════════════════════════════════════════════════
-   REDESIGN V2 — styles adoptés depuis Codex (ADR-06x)
-   Namespace classes site : sémantique, sans préfixe de version — voir governance/rules/code-style.md
-   ═══════════════════════════════════════════════════════ */
-
-/* Variables V2 — dans :root pour accessibilité globale */
+/* ── AI brief, and link buttons shared by the whole site ──────────── */
 :root {
-  --site-bg: var(--agtc-semantic-color-background-page);
-  --site-bg-soft: var(--agtc-semantic-color-background-surface);
   --site-surface: color-mix(in srgb, var(--agtc-semantic-color-background-surface) 74%, transparent);
-  --site-surface-strong: color-mix(in srgb, var(--agtc-semantic-color-background-inverse) 86%, transparent);
   --site-line: var(--agtc-surface-glass-border);
   --site-text: var(--agtc-semantic-color-text-on-dark);
   --site-muted: var(--agtc-semantic-color-text-on-dark-muted);
-  --site-faint: var(--agtc-semantic-color-text-on-dark-muted);
   --site-teal: var(--agtc-semantic-color-action-primary);
-  --site-rose: var(--agtc-semantic-color-brand-accent);
-  --site-violet: var(--agtc-primitive-color-violet-9, #6e56cf); /* audit-ignore: documentation-site accent color; no semantic violet token exists yet (structural fix tracked in GitHub Projects), so this primitive reference is a reviewed, temporary exception to Rule 4 */
   --site-radius: var(--agtc-semantic-radius-card, 16px);
-  --site-shell: min(var(--agtc-content-max, 1200px), calc(100vw - 48px));
 }
 
-.page main{overflow:hidden}
-
-/* Sections V2 */
-.site-section{position:relative;padding-block:var(--agtc-semantic-marketing-space-section-breathing,96px)}
-.site-section::before{
-  content:"";position:absolute;inset:12% auto auto 50%;
-  width:min(52vw,620px);aspect-ratio:1;border-radius:var(--agtc-semantic-radius-pill);
-  background:radial-gradient(circle,color-mix(in srgb,var(--agtc-semantic-color-action-primary) 24%,transparent),transparent 66%);
-  filter:blur(6px);transform:translateX(-50%);pointer-events:none;
-}
-.shell{position:relative;width:var(--site-shell);margin-inline:auto}
-
-.hero{
-  position:relative;overflow:hidden;
-  min-height:100svh;display:grid;align-items:center;
-  padding-top:calc(var(--agtc-header-height,64px) + 1rem);
-  padding-bottom:var(--agtc-semantic-marketing-space-hero-gap,120px);
-}
-.hero-grid,.final-grid,.immersive-grid,.quality-grid{
-  display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);
-  align-items:center;gap:clamp(2rem,5vw,5rem);
-}
-.copy{max-width:660px}
-.copy-narrow{max-width:550px}
 .kicker{
   margin:0 0 1rem;
   color:color-mix(in srgb,var(--site-teal) 72%,white);
@@ -1967,24 +1065,8 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
   font-weight:var(--agtc-semantic-marketing-typography-eyebrow-weight);
   letter-spacing:var(--agtc-tracking-eyebrow);text-transform:uppercase;
 }
-.page .copy h1,.page .copy h2,.page .section-heading h2{
-  margin:0;max-width:780px;color:var(--site-text);
-  font-weight:var(--agtc-semantic-marketing-typography-display-weight);
-  letter-spacing:var(--agtc-tracking-tighter);
-  line-height:var(--agtc-semantic-marketing-typography-display-line-height);
-}
-.page .copy h1{font-size:clamp(var(--agtc-semantic-typography-hero-size),5vw,var(--agtc-semantic-marketing-typography-display-size))}
-.page .copy h2,.page .section-heading h2{
-  font-size:var(--agtc-semantic-typography-heading-1-size);
-  line-height:var(--agtc-semantic-typography-heading-1-line-height);
-}
-.copy p,.section-heading p{
-  margin:1.35rem 0 0;color:var(--site-muted);
-  font-size:var(--agtc-font-size-h5,1.25rem);line-height:var(--agtc-line-height-text,1.6);
-}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;align-items:center}
 
-/* Boutons V2 */
 .cta-btn{
   display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-control-gap,8px);min-height:44px;
   padding:var(--agtc-component-button-primary-padding-y,11px) var(--agtc-component-button-primary-padding-x,24px);
@@ -2013,177 +1095,20 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
   background:var(--agtc-surface-glass,rgba(255,255,255,.08));
 }
 .cta-btn-secondary:hover,.cta-btn-secondary:focus-visible{background:var(--agtc-surface-glass-hover,rgba(255,255,255,.12))}
-.cta-btn-ghost{
-  color:var(--agtc-surface-glass-ghost-text,var(--agtc-semantic-color-text-on-dark-secondary));
-  border-color:transparent;background:transparent;
-}
-.cta-btn-ghost:hover,.cta-btn-ghost:focus-visible{background:var(--agtc-surface-glass,rgba(255,255,255,.08))}
 
-/* Illustrations — each figure now wraps agtc-image (decorative, fit=contain)
-   instead of a bare img; shadow DOM handles width/height/object-fit
-   internally, so no descendant img rule is needed here anymore. */
-.illus{position:relative;margin:0;line-height:0}
-.illus-hero{
-  position:absolute;right:0;top:50%;transform:translateY(-50%);
-  width:55%;height:auto;max-width:none;overflow:visible;margin:0;
-  z-index:0;
-}
-/* Texte limité à 40% du shell — image part de 45vw vers la droite */
-.hero .shell{position:static}
-.hero .hero-grid{grid-template-columns:1fr}
-.hero .copy{position:relative;z-index:1;max-width:min(460px,40%)}
-/* Texte-40% / Image-60% + bleed vers le bord */
-.overlap,.overlap-reverse{
-  display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,.4fr);align-items:center;gap:2rem;
-}
-.overlap-reverse{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr)}
-.illus-feature{width:min(100%,740px)}
-/* Bleed — images du côté droit : du centre vers le bord droit du viewport */
-.overlap > figure:last-child,
-.immersive-grid > figure:last-child,
-.final-grid > figure:last-child{width:50vw;max-width:none;margin-right:calc(-1 * (100vw - var(--site-shell)) / 2)}
-/* Bleed — images du côté gauche : du bord gauche du viewport vers le centre */
-.split > figure:first-child,
-.overlap > figure:first-child{width:50vw;max-width:none;margin-left:calc(-1 * (100vw - var(--site-shell)) / 2)}
-/* Le texte reste toujours au-dessus — z-index compense le léger débordement dans la colonne */
-.overlap > .copy,
-.split > .copy,
-.immersive-grid > .copy,
-.final-grid > .copy{position:relative;z-index:1}
-.immersive{
-  padding-block:var(--agtc-semantic-marketing-space-section-breathing,96px);
-  background:radial-gradient(circle at 78% 48%,${tint('color.crimson.9', '.2')},transparent 30rem),linear-gradient(135deg,rgba(255,255,255,.04),transparent);
-}
-.illus-ambient{width:min(100%,720px);justify-self:end;animation:float-illus 8s ease-in-out infinite}
-.split{
-  display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,.4fr);
-  align-items:center;gap:clamp(2rem,6vw,6rem);
-}
-.section-heading{max-width:var(--agtc-semantic-layout-container-intro);margin-bottom:3rem}
-
-/* Cards rôles */
-.role-grid{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:1px /* audit-ignore: hairline grid-divider technique, not a spacing decision */;border:1px solid var(--site-line);background:var(--site-line);
-}
-.role-card{
-  position:relative;min-height:235px;padding:1.5rem;
-  background:${tint('color-dark.slate.1', '.78')};overflow:hidden;
-}
-.role-card::after{
-  content:"";position:absolute;inset:auto 0 0;height:3px;
-  background:linear-gradient(90deg,var(--site-teal),var(--site-rose),var(--site-violet));
-  transform:scaleX(.16);transform-origin:left;transition:transform .28s ease;
-}
-.role-card:hover::after,.role-card:focus-within::after{transform:scaleX(1)}
-.role-card h3{
-  margin:0 0 .75rem;color:var(--site-text);
-  font-size:var(--agtc-component-card-typography-marketing-title-size);
-  font-weight:var(--agtc-component-card-typography-marketing-title-weight);
-}
-.role-card p{
-  margin:0;color:var(--site-muted);
-  font-size:var(--agtc-component-card-typography-marketing-body-size);
-  line-height:var(--agtc-line-height-text,1.6);
-}
-
-/* Section qualité */
-.quality{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015))}
-.signal-stack{display:grid;gap:.6rem}
-.signal-stack > span{
-  display:flex;align-items:center;padding:.9rem 1.1rem;
-  background:var(--site-surface);border:1px solid var(--site-line);
-  border-radius:var(--agtc-semantic-radius-card,16px);
-  color:var(--site-text);font-size:.95rem;font-weight:500;
-}
-.human-control{overflow-x:clip;background:var(--agtc-semantic-color-background-inverse)}
-
-/* Section finale */
-.section-final{
-  min-height:92svh;display:grid;align-items:center;
-  background:radial-gradient(circle at 18% 28%,${tint('color.cyan.9', '.22')},transparent 30rem),
-             radial-gradient(circle at 82% 62%,${tint('color.crimson.9', '.2')},transparent 30rem);
-}
-.illus-brand{width:min(100%,680px);justify-self:end}
-
-/* Reveal scrolling */
-[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-[data-reveal].is-visible{opacity:1;transform:translateY(0)}
-@keyframes float-illus{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-
-/* Pages secondaires */
-.page-top-pad{padding-top:calc(var(--agtc-header-height,64px) + var(--agtc-space-7,48px))}
-.simple-hero{padding-block:var(--agtc-semantic-marketing-space-hero-gap,120px)}
-.editorial-grid,.doc-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:1.25rem;border:none;background:transparent;
-}
-.editorial-block,.doc-block{
-  padding:var(--agtc-semantic-space-comfortable-layout-component,28px);
-  background:var(--site-surface);
-  border:1px solid var(--site-line);
-  border-radius:var(--site-radius);
-}
-.editorial-block h2,.doc-block h2{
-  margin:0 0 .8rem;color:var(--site-text);
-  border-top:none;padding-top:0;margin-top:0;
-  font-size:var(--agtc-component-card-typography-marketing-hero-title-size);
-  font-weight:var(--agtc-component-card-typography-marketing-hero-title-weight);
-  line-height:var(--agtc-semantic-typography-heading-5-line-height);
-}
-.editorial-block p,.doc-block p{
-  margin:0;color:var(--site-muted);
-  font-size:var(--agtc-component-card-typography-marketing-body-size);
-  line-height:var(--agtc-line-height-text,1.6);
-}
-.doc-block ul{display:grid;gap:.55rem;margin:1.1rem 0 0;padding:0;list-style:none}
-.doc-block a{color:var(--site-text);text-decoration-color:rgba(255,255,255,.25);text-underline-offset:.18em}
-.section-anchor{display:block;position:relative;top:-96px;height:0}
-
-
-/* ── LIGHT MODE — surcharges v2 ────────────────────────────────────────────
-   Les variables --v2-* sont définies dans :root avec les valeurs dark (défaut).
+/* ── LIGHT MODE ────────────────────────────────────────────
+   Les variables --site-* sont définies dans :root avec les valeurs dark (défaut).
    Ce bloc les réassigne aux équivalents sémantiques light mode.
    ──────────────────────────────────────────────────────────────────────── */
 [data-theme="light"] {
   --site-text: var(--agtc-semantic-color-text-primary);
   --site-muted: var(--agtc-semantic-color-text-secondary);
-  --site-faint: var(--agtc-semantic-color-text-disabled);
   --site-surface: var(--agtc-semantic-color-background-subtle);
-  --site-surface-strong: var(--agtc-semantic-color-background-surface);
   --site-line: var(--agtc-semantic-color-border-default);
 }
 
 /* Kicker — action-primary direct pour lisibilité sur fond clair (contraste ≥ 4.5:1) */
 [data-theme="light"] .kicker{color:var(--agtc-semantic-color-action-primary-text)}
-
-/* Role cards — fond surface + ombre légère en light mode */
-[data-theme="light"] .role-card{
-  background:var(--agtc-semantic-color-background-surface);
-  box-shadow:var(--agtc-semantic-shadow-card);
-}
-
-/* Doc/editorial blocks — contraste sur fond page light (slate.3 sur slate.1 = ΔL minime) */
-[data-theme="light"] .doc-block,
-[data-theme="light"] .editorial-block{
-  background:var(--agtc-semantic-color-background-surface);
-  box-shadow:var(--agtc-semantic-shadow-card);
-}
-
-/* Section qualité — gradient semi-transparent inversé */
-[data-theme="light"] .quality{background:linear-gradient(180deg,rgba(0,0,0,.015),transparent)}
-
-/* Section immersive — dégradé light */
-[data-theme="light"] .immersive{
-  background:
-    radial-gradient(circle at 78% 48%,${tint('color.teal.9', '.08')},transparent 30rem),
-    radial-gradient(circle at 30% 20%,${tint('color.crimson.9', '.06')},transparent 20rem);
-}
-
-/* Section finale — dégradé subtil */
-[data-theme="light"] .section-final{
-  background:linear-gradient(180deg,var(--agtc-semantic-color-background-subtle),var(--agtc-semantic-color-background-page));
-}
 
 /* Bouton secondaire — variante light */
 [data-theme="light"] .cta-btn-secondary{
@@ -2193,14 +1118,6 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
 }
 [data-theme="light"] .cta-btn-secondary:hover,
 [data-theme="light"] .cta-btn-secondary:focus-visible{background:var(--agtc-semantic-color-background-subtle)}
-
-/* Bouton ghost — variante light */
-[data-theme="light"] .cta-btn-ghost{color:var(--agtc-semantic-color-text-secondary)}
-[data-theme="light"] .cta-btn-ghost:hover,
-[data-theme="light"] .cta-btn-ghost:focus-visible{background:var(--agtc-semantic-color-background-subtle)}
-
-/* Lien doc-block — underline visible sur fond clair */
-[data-theme="light"] .doc-block a{text-decoration-color:rgba(0,0,0,.15)}
 
 /* ── Page AI Brief ────────────────────────────────────────────────────────── */
 .ai-brief{max-width:900px;margin-inline:auto}
@@ -2239,81 +1156,8 @@ details[open] .changelog-chevron{transform:rotate(180deg)}
   .ai-qa-grid{grid-template-columns:1fr}
   .ai-brief-header{flex-direction:column;align-items:flex-start}
 }
-/* Cards rôles — hauteur uniforme */
-.role-grid{align-items:stretch}
-.role-card{display:flex;flex-direction:column;justify-content:flex-start}
 
-/* Border-bottom animation cards — couleur principale */
-.role-card::after{background:var(--agtc-semantic-color-action-primary)}
-body[data-context="marketing"] .role-card::after{
-  background:linear-gradient(90deg,var(--agtc-semantic-color-action-primary),var(--agtc-semantic-color-brand-accent))
-}
-
-/* Icônes dans les blocs éditoriaux des sous-pages */
-.editorial-icon{
-  display:flex;align-items:center;justify-content:center;
-  width:2.5rem;height:2.5rem;border-radius:var(--agtc-semantic-radius-card);
-  background:${tint('color.teal.9', '.12')};color:var(--agtc-semantic-color-action-primary-text);
-  margin-bottom:1rem;flex-shrink:0;
-}
-.editorial-block h2{font-size:1.1rem;font-weight:700;margin-bottom:.6rem;color:var(--site-text);border-top:none;padding-top:0;margin-top:0}
-
-.page-content{flex:1;overflow:hidden;background:var(--agtc-semantic-color-background-page)}
-.page-content .site-section{padding-top:var(--agtc-semantic-marketing-space-section-breathing,96px)}
-.page-content .simple-hero{padding-top:3rem}
-/* h2 in the .content docs layout carries a decorative top rule (long-article look) —
-   neutralized here so h2 reads as a plain section title inside shell bands. */
-.page-content .site-section h2{border-top:none;padding-top:0;margin-top:0}
-/* Alternating background band — breaks the single-tone "long article" look on
-   content-heavy marketing pages (get-started.html) without a second gradient
-   (contexts-utilisation.md: max 1 gradient element per page). */
-.section-tint{background:var(--agtc-semantic-color-background-subtle)}
-/* .platform-logo-label is tuned for a dark band (text-on-dark-muted, see
-   .section-secondary usage) — override for the light .section-tint reuse. */
-.section-tint .platform-logo-label{color:var(--agtc-semantic-color-text-secondary)}
-
-/* Stats hero (réutilisées depuis rd-*) */
-.hero-stats{
-  display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.5rem;
-  padding-top:2rem;border-top:1px solid var(--site-line);
-}
-.hero-stats>div{text-align:center}
 .stat-num{display:block;font-size:var(--agtc-semantic-typography-heading-2-size,2rem);font-weight:var(--agtc-semantic-fontWeight-bold,700);color:var(--site-text)}
-.stat-label{display:block;font-size:var(--agtc-semantic-typography-detail-size);color:var(--site-muted);margin-top:.25rem}
-
-/* Responsive */
-@media(max-width:980px){
-  :root{--site-shell:min(100vw - 32px,760px)}
-  .hero-grid,.final-grid,.immersive-grid,.quality-grid,
-  .overlap,.overlap-reverse,.split{grid-template-columns:1fr}
-  .illus,.illus-hero,.illus-feature,.illus-ambient,.illus-brand{
-    width:min(100%,760px);margin-left:0;margin-right:0;justify-self:center;
-  }
-  /* Annuler le bleed sur mobile — sélecteurs contextuels */
-  .overlap > figure:last-child,
-  .immersive-grid > figure:last-child,
-  .final-grid > figure:last-child,
-  .split > figure:first-child,
-  .overlap > figure:first-child{width:min(100%,760px);max-width:initial;margin-right:0;margin-left:0}
-  /* Hero — remettre l'image dans le flux en mobile */
-  .hero .shell{position:relative}
-  .hero .copy{max-width:100%}
-  .illus-hero{position:static;width:min(100%,760px);height:auto;overflow:visible;margin-inline:auto}
-  .illus-hero img{height:auto;object-fit:contain;filter:none}
-  .role-grid,.editorial-grid,.doc-grid{
-    grid-template-columns:1fr;
-  }
-  .editorial-block,.doc-block{background:var(--agtc-semantic-color-background-surface)}
-  .editorial-icon{background:color-mix(in srgb,var(--site-teal) 20%,var(--agtc-semantic-color-background-surface))}
-  .role-card{min-height:170px}
-}
-@media(max-width:560px){
-  .site-section{padding-block:var(--agtc-semantic-marketing-space-section-breathing,96px)}
-  .hero{
-    padding-top:calc(var(--agtc-header-height,64px) + var(--agtc-space-7,48px));
-    padding-bottom:var(--agtc-space-7,48px);
-  }
-}
 
 /* ── CONSENT BAR (site/analytics/README.md) ──────────────────────────────────────────────────
    --consent-bar-height is set by site.js while the bar is open: the page gets that
@@ -2338,7 +1182,6 @@ body{padding-bottom:var(--consent-bar-height,0px)}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  [data-reveal]{opacity:1;transform:none}
 }
 `; }
 
@@ -2347,12 +1190,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const root = document.documentElement;
 
+  // Drawings and demos that read colors or words listen to this.
+  const displayChanged = () => document.dispatchEvent(new Event('displaychange'));
+
   // ── Theme ────────────────────────────────────────────────
   // Set in <head> before the first paint; this only changes it (ADR-119).
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const setTheme = theme => {
     root.dataset.theme = theme;
     themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    displayChanged();
   };
   setTheme(root.dataset.theme);
   themeToggle.addEventListener('click', () => {
@@ -2412,6 +1259,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-placeholder-fr]').forEach(el => {
       el.setAttribute('placeholder', lang === 'fr' ? el.dataset.placeholderFr : el.dataset.placeholderEn);
     });
+    document.querySelectorAll('[data-confirm-fr]').forEach(el => {
+      el.setAttribute('confirm-label', lang === 'fr' ? el.dataset.confirmFr : el.dataset.confirmEn);
+    });
   }
   // One button, written in the language it leads to.
   const langButton = document.querySelector('.lang-switch button');
@@ -2420,6 +1270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     langButton.lang = langButton.dataset.lang = lang === 'fr' ? 'en' : 'fr';
     langButton.textContent = lang === 'fr' ? 'English' : 'Français';
     syncLiveLabels(lang);
+    displayChanged();
   };
   showLang(root.dataset.lang);
   langButton.addEventListener('click', () => {
@@ -2662,38 +1513,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.matchMedia('(min-width:981px)').addEventListener('change', () => setMenu(false));
 
-  // ── Scroll reveal V2 ([data-reveal] → .is-visible) ───────────────────────
-  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (revealItems.length) {
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); }
-        });
-      }, { threshold: 0.16 });
-      revealItems.forEach(el => revealObs.observe(el));
-    } else {
-      revealItems.forEach(el => el.classList.add('is-visible'));
-    }
-  }
-
-  // ── Lazy-load of SVG illustrations (P1 perf — outside the initial HTML) ──
-  // SVGs are loaded and injected inline → CSS custom properties (dark mode) preserved.
-  const lazyIllusEls = document.querySelectorAll('.illus-lazy[data-svg]');
-  if (lazyIllusEls.length && 'IntersectionObserver' in window) {
-    const illusObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        fetch(el.dataset.svg)
-          .then(r => r.ok ? r.text() : '')
-          .then(svg => { if (svg) { el.innerHTML = svg; el.removeAttribute('data-svg'); } })
-          .catch(() => {});
-        illusObs.unobserve(el);
-      });
-    }, { rootMargin: '400px' });
-    lazyIllusEls.forEach(el => illusObs.observe(el));
-  }
 });
 `; }
 
@@ -2970,8 +1789,6 @@ ${unvisited(['.sidebar a', '.toc a'], 'color-text-secondary')}
   border-left-color:var(--agtc-semantic-color-action-primary);
 }
 .content{flex:1;min-width:0;max-width:var(--agtc-semantic-layout-container-docs);padding-block:var(--agtc-space-7) var(--agtc-space-9)}
-.page-content{flex:1;min-width:0}
-.page-content .shell{width:100%}
 .sidebar-toggle{
   display:none;align-items:center;gap:var(--agtc-semantic-space-control-gap);
   margin-bottom:var(--agtc-space-5);
@@ -3051,7 +1868,6 @@ ${unvisited(['.site-nav a:not([aria-current])'], 'color-text-primary')}
   }
   .sidebar.open{visibility:visible;transform:none;transition:transform .28s cubic-bezier(.4,0,.2,1)}
   .sidebar-toggle{display:inline-flex}
-  .page-content>.sidebar-toggle{margin-top:var(--agtc-space-6)}
   .content{padding-block:var(--agtc-space-6) var(--agtc-space-8)}
   .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -3158,7 +1974,7 @@ function siteFooter(base) {
 </footer>`;
 }
 
-function layout({ title, pageTitle, depth = 0, sidebar = null, body, fullWidth = false, context = '' }) {
+function layout({ title, pageTitle, depth = 0, sidebar = null, body, fullWidth = false, context = '', styles = [], scripts = [] }) {
   const docTitle = esc(stripCodeSpans(pageTitle || `${title} — Agentica`));
   const base = depth > 0 ? '../' : '';
   const marketing = context === 'marketing';
@@ -3167,8 +1983,6 @@ function layout({ title, pageTitle, depth = 0, sidebar = null, body, fullWidth =
     ? `<aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire">${sidebar}</aside>`
     : '';
   const tocHtml = !fullWidth ? `<nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>` : '';
-  // Pages with a sidebar → always .layout (flex). home-layout is reserved for the sidebar-less home page.
-  const outerClass = (fullWidth && !sidebar) ? 'home-layout' : 'layout';
 
   return `<!DOCTYPE html>
 <html lang="en" data-lang="en" data-theme="light">
@@ -3236,19 +2050,19 @@ function layout({ title, pageTitle, depth = 0, sidebar = null, body, fullWidth =
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700${marketing ? '&family=Special+Gothic:wght@400..700' : ''}&display=swap">
 <script>${firstPaintJS}</script>
 <link rel="stylesheet" href="${base}tokens.css">
-<link rel="stylesheet" href="${base}site.css">
+<link rel="stylesheet" href="${base}site.css">${styles.map(file => `\n<link rel="stylesheet" href="${base}${file}">`).join('')}
 <script src="${base}components/agtc.js" defer></script>
 </head>
-<body${marketing ? ' class="page"' : ''}${context ? ` data-context="${context}"` : ''}>
+<body${context ? ` data-context="${context}"` : ''}>
 <a class="skip-link" href="#main-content">
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
 </a>
 ${siteHeader(base)}
 ${sidebar ? `<div class="sidebar-overlay" aria-hidden="true"></div>` : ''}
-<div class="${outerClass}"${marketing ? ' data-context="marketing"' : ''}>
+<div${fullWidth ? '' : ' class="layout"'}>
   ${sidebarHtml}
-  <main class="${!fullWidth ? 'content' : sidebar ? 'page-content' : ''}" id="main-content" tabindex="-1">${sidebar ? `<button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden>${icon('panel-left', 20)}<span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>` : ''}${body}</main>
+  <main${fullWidth ? '' : ' class="content"'} id="main-content" tabindex="-1">${sidebar ? `<button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden>${icon('panel-left', 20)}<span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>` : ''}${body}</main>
   ${tocHtml}
 </div>
 <button class="back-to-top" type="button" data-back-to-top>
@@ -3256,7 +2070,7 @@ ${sidebar ? `<div class="sidebar-overlay" aria-hidden="true"></div>` : ''}
   <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
 </button>
 ${siteFooter(base)}
-<script src="${base}site.js"></script>
+<script src="${base}site.js"></script>${scripts.map(file => `\n<script src="${base}${file}" defer></script>`).join('')}
 </body>
 
 </html>`
@@ -3284,8 +2098,7 @@ function sidebarFoundations(base, current) {
   return `<div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></span>${links}</div>`;
 }
 
-// Single source of truth for the documented component pages — used by the sidebar
-// AND by the home page stat (avoids reusing the component-TOKEN count, a different number).
+// Single source of truth for the documented component pages: the sidebar and the Documentation page.
 const COMPONENT_PAGES = [
   ['button.html','Button'],
   ['icon.html',  'Icon'],
@@ -3335,10 +2148,6 @@ function sidebarTokens(base, current) {
   return `<div class="sidebar-group"><span class="sidebar-label">Tokens</span>${links}</div>`;
 }
 
-function sidebarAgents(base) {
-  return `<div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Agents IA</span><span class="lang-en">AI Agents</span></span><a href="${base}agents/index.html"><span class="lang-fr">Vue d'ensemble</span><span class="lang-en">Overview</span></a><a href="${base}agents/index.html#types"><span class="lang-fr">Types d'agents</span><span class="lang-en">Agent types</span></a><a href="${base}agents/index.html#actions"><span class="lang-fr">Ce qu'ils peuvent faire</span><span class="lang-en">What they can do</span></a><a href="${base}agents/index.html#lecture"><span class="lang-fr">Ordre de lecture</span><span class="lang-en">Reading order</span></a><a href="${base}agents/index.html#escalade"><span class="lang-fr">Règle d'escalade</span><span class="lang-en">Escalation rule</span></a><a href="${base}agents/index.html#skills"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></a></div>`;
-}
-
 function sidebarPipelines(base, current) {
   const link = (p) => `<a href="${base}pipelines/${p.id}.html"${current === p.id + '.html' ? ' class="active"' : ''}><span class="lang-fr">${p.title_fr}</span><span class="lang-en">${p.title_en}</span></a>`;
   const orchestrator = PIPELINES.filter(p => p.status === 'orchestrator');
@@ -3383,791 +2192,6 @@ function contributionBanner() {
     <span class="lang-en">View on GitHub</span>
   </a>
 </div>`;
-}
-
-// ─── PAGE: HOME ────────────────────────────────────────────────────────────
-function countAllTokens(obj) {
-  let n = 0;
-  for (const [k, v] of Object.entries(obj || {})) {
-    if (k.startsWith('$') || k === '_readme') continue;
-    if (v && typeof v === 'object' && ('$value' in v || 'value' in v)) n++;
-    else if (v && typeof v === 'object') n += countAllTokens(v);
-  }
-  return n;
-}
-
-function buildHome(adrs) {
-  const semCount    = Object.keys(SEM).length;
-  const compCount   = Object.keys(COMP).length;
-  const primCount   = countAllTokens(primitives.primitive || primitives);
-  const totalTokens = primCount + semCount + compCount;
-
-  const body = `
-<!-- S1 — HERO -->
-<section class="site-section hero" id="accueil">
-  <div class="shell hero-grid">
-    <div class="copy">
-      <p class="kicker"><span class="lang-fr">Système de décisions</span><span class="lang-en">Decision system</span></p>
-      <h1>
-        <span class="lang-fr">Le système de décisions pour les humains et les agents IA</span>
-        <span class="lang-en">The decision system for humans and AI agents</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Agentica transforme les décisions UX, UI, accessibilité, architecture et gouvernance en connaissances structurées, durables et compréhensibles par les humains comme par les agents IA.</span>
-        <span class="lang-en">Agentica turns UX, UI, accessibility, architecture and governance decisions into structured, durable knowledge that humans and AI agents can understand.</span>
-      </p>
-      <div class="hero-actions">
-        <a class="cta-btn cta-btn-primary" href="pourquoi.html">
-          <span class="lang-fr">Découvrir la vision</span>
-          <span class="lang-en">Discover the vision</span>
-        </a>
-        <a class="cta-btn cta-btn-secondary" href="documentation.html">
-          <span class="lang-fr">Explorer la documentation</span>
-          <span class="lang-en">Explore the documentation</span>
-        </a>
-      </div>
-      <div class="hero-stats" role="list" aria-label="System statistics / Statistiques du système">
-        <div role="listitem"><span class="stat-num">${Math.floor(totalTokens/100)*100}+</span><span class="stat-label">tokens</span></div>
-        <div role="listitem"><span class="stat-num">${Math.floor(adrs.length/10)*10}+</span><span class="stat-label">ADRs</span></div>
-        <div role="listitem"><span class="stat-num">${COMPONENT_PAGES.length}</span><span class="stat-label"><span class="lang-fr">composants (WIP)</span><span class="lang-en">components (WIP)</span></span></div>
-        <div role="listitem"><span class="stat-num">10</span><span class="stat-label"><span class="lang-fr">gates qualité</span><span class="lang-en">quality gates</span></span></div>
-      </div>
-    </div>
-    <figure class="illus illus-hero" aria-hidden="true">
-      <agtc-image src="img/IMG-HERO-SYSTEM.png" decorative fit="contain" width="768" height="512" priority></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- S2 — LE PROBLÈME -->
-<section class="site-section problem" id="pourquoi" data-reveal>
-  <div class="shell overlap overlap-reverse">
-    <div class="copy copy-narrow">
-      <p class="kicker"><span class="lang-fr">Le problème</span><span class="lang-en">The problem</span></p>
-      <h2>
-        <span class="lang-fr">Les équipes accumulent des décisions invisibles</span>
-        <span class="lang-en">Teams accumulate invisible decisions</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Les décisions se dispersent entre Figma, GitHub, Storybook, Slack et Confluence. La dette UX s'accumule en silence. La documentation devient obsolète. Les experts deviennent indispensables. L'IA reste inaccessible.</span>
-        <span class="lang-en">Decisions scatter across Figma, GitHub, Storybook, Slack and Confluence. UX debt accumulates in silence. Documentation becomes outdated. Experts become indispensable. AI remains out of reach.</span>
-      </p>
-    </div>
-    <figure class="illus illus-feature" aria-hidden="true">
-      <agtc-image src="img/IMG-CONTEXT-on-dark.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- S3 — HUMAINS ET AGENTS IA -->
-<section class="site-section immersive" data-reveal>
-  <div class="shell immersive-grid">
-    <div class="copy">
-      <p class="kicker"><span class="lang-fr">Humains et agents IA</span><span class="lang-en">Humans and AI agents</span></p>
-      <h2>
-        <span class="lang-fr">Conçu pour les humains. Prêt pour les agents IA.</span>
-        <span class="lang-en">Designed for humans. Ready for AI agents.</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Les humains comprennent, décident, approuvent et gouvernent. Les agents détectent, analysent, proposent et automatisent. Le dernier mot reste toujours humain.</span>
-        <span class="lang-en">Humans understand, decide, approve and govern. Agents detect, analyze, propose and automate. Humans always keep the final word.</span>
-      </p>
-    </div>
-    <figure class="illus illus-ambient" aria-hidden="true">
-      <agtc-image src="img/IMG-HUMANS-AI.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- S4 — LES CONNAISSANCES -->
-<section class="site-section" data-reveal>
-  <div class="shell split">
-    <figure class="illus" aria-hidden="true">
-      <agtc-image src="img/IMG-KNOWLEDGE-ASSETS.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-    <div class="copy">
-      <p class="kicker"><span class="lang-fr">Les connaissances</span><span class="lang-en">Knowledge</span></p>
-      <h2>
-        <span class="lang-fr">Les connaissances sont un actif stratégique</span>
-        <span class="lang-en">Knowledge is a strategic asset</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Les frameworks évoluent. Les outils changent. Les technologies disparaissent. Les connaissances doivent survivre. Agentica les structure pour qu'elles restent lisibles demain — par les humains et les agents IA.</span>
-        <span class="lang-en">Frameworks evolve. Tools change. Technologies disappear. Knowledge must survive. Agentica structures it to remain readable tomorrow — by humans and AI agents alike.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- S5 — SOURCE UNIQUE DE VÉRITÉ -->
-<section class="site-section single-source" id="architecture" data-reveal>
-  <div class="shell overlap overlap-reverse">
-    <div class="copy copy-narrow">
-      <p class="kicker"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></p>
-      <h2>
-        <span class="lang-fr">Une seule source de vérité</span>
-        <span class="lang-en">One single source of truth</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Une même source alimente les fondations, les contrats sémantiques, les composants et les applications. Quatre niveaux. Une seule chaîne de décisions.</span>
-        <span class="lang-en">One source feeds foundations, semantic contracts, components and applications. Four levels. One decision chain.</span>
-      </p>
-    </div>
-    <figure class="illus illus-feature" aria-hidden="true">
-      <agtc-image src="img/IMG-SINGLE-SOURCE.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- S6 — VALEUR PAR RÔLE -->
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="section-heading">
-      <p class="kicker"><span class="lang-fr">Pour chaque rôle</span><span class="lang-en">For every role</span></p>
-      <h2>
-        <span class="lang-fr">Une valeur différente pour chaque rôle</span>
-        <span class="lang-en">Different value for every role</span>
-      </h2>
-    </div>
-    <div class="role-grid">
-      <article class="role-card">
-        <h3><span class="lang-fr">Organisation</span><span class="lang-en">Organization</span></h3>
-        <p><span class="lang-fr">Une mémoire commune des décisions, lisible et gouvernable.</span><span class="lang-en">A shared decision memory, readable and governable.</span></p>
-      </article>
-      <article class="role-card">
-        <h3><span class="lang-fr">Gestionnaires</span><span class="lang-en">Managers</span></h3>
-        <p><span class="lang-fr">Des arbitrages visibles, traçables et reliés à la valeur.</span><span class="lang-en">Visible trade-offs, traceable and tied to value.</span></p>
-      </article>
-      <article class="role-card">
-        <h3><span class="lang-fr">Responsables produit</span><span class="lang-en">Product leads</span></h3>
-        <p><span class="lang-fr">Des choix produit connectés aux preuves et aux contraintes.</span><span class="lang-en">Product choices connected to evidence and constraints.</span></p>
-      </article>
-      <article class="role-card">
-        <h3><span class="lang-fr">Designers</span><span class="lang-en">Designers</span></h3>
-        <p><span class="lang-fr">Des intentions de design préservées au-delà des écrans.</span><span class="lang-en">Design intentions preserved beyond the screens.</span></p>
-      </article>
-      <article class="role-card">
-        <h3><span class="lang-fr">Développeurs</span><span class="lang-en">Developers</span></h3>
-        <p><span class="lang-fr">Des contrats explicites pour construire sans interpréter au hasard.</span><span class="lang-en">Explicit contracts to build without guessing.</span></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- S7 — QUALITÉ -->
-<section class="site-section quality" id="qualite" data-reveal>
-  <div class="shell quality-grid">
-    <div class="copy">
-      <p class="kicker"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></p>
-      <h2>
-        <span class="lang-fr">La qualité est une propriété du système</span>
-        <span class="lang-en">Quality is built into the system</span>
-      </h2>
-      <p>
-        <span class="lang-fr">L'accessibilité, les régressions visuelles, la documentation, les ADRs et la cohérence ne sont pas ajoutées après coup. Elles font partie du système. Rien n'entre sans contrôle.</span>
-        <span class="lang-en">Accessibility, visual regressions, documentation, ADRs and consistency are not added after the fact. They are part of the system. Nothing enters without control.</span>
-      </p>
-    </div>
-    <div class="signal-stack" aria-hidden="true">
-      <span><span class="lang-fr">Accessibilité WCAG 2.1</span><span class="lang-en">WCAG 2.1 Accessibility</span></span>
-      <span><span class="lang-fr">Régressions visuelles</span><span class="lang-en">Visual regressions</span></span>
-      <span><span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span></span>
-      <span>ADRs</span>
-      <span><span class="lang-fr">Cohérence tokens</span><span class="lang-en">Token consistency</span></span>
-    </div>
-  </div>
-</section>
-
-<!-- S8 — MÉMOIRE DES DÉCISIONS -->
-<section class="site-section" data-reveal>
-  <div class="shell overlap overlap-reverse">
-    <div class="copy">
-      <p class="kicker"><span class="lang-fr">Traçabilité</span><span class="lang-en">Traceability</span></p>
-      <h2>
-        <span class="lang-fr">Chaque décision possède une mémoire</span>
-        <span class="lang-en">Every decision has a memory</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Derrière chaque bouton, chaque couleur, chaque règle d'accessibilité se cache une décision. Agentica en préserve le contexte, les alternatives et les compromis — afin que personne ne réinvente ce qui a déjà été résolu.</span>
-        <span class="lang-en">Behind every button, every color, every accessibility rule lies a decision. Agentica preserves its context, alternatives and trade-offs — so nobody reinvents what has already been resolved.</span>
-      </p>
-      <div class="hero-actions">
-        <a class="cta-btn cta-btn-secondary" href="decisions/index.html">
-          <span class="lang-fr">Voir les ${adrs.length} ADRs →</span>
-          <span class="lang-en">View all ${adrs.length} ADRs →</span>
-        </a>
-      </div>
-    </div>
-    <figure class="illus" aria-hidden="true">
-      <agtc-image src="img/IMG-CONTRACTS.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- S9 — CONTRÔLE HUMAIN -->
-<section class="site-section human-control" id="ia" data-reveal>
-  <div class="shell overlap">
-    <figure class="illus illus-feature" aria-hidden="true">
-      <agtc-image src="img/IMG-HUMAN-LOOP.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-    <div class="copy copy-narrow">
-      <p class="kicker"><span class="lang-fr">Intelligence artificielle</span><span class="lang-en">Artificial intelligence</span></p>
-      <h2>
-        <span class="lang-fr">Automatiser sans abandonner le contrôle</span>
-        <span class="lang-en">Automate without giving up control</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Les agents peuvent générer, détecter, documenter et proposer. Ils ne peuvent pas approuver, déployer ou contourner la gouvernance.</span>
-        <span class="lang-en">Agents can generate, detect, document and propose. They cannot approve, deploy or bypass governance.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- S10 — DURABILITÉ -->
-<section class="site-section durability" data-reveal>
-  <div class="shell overlap overlap-reverse">
-    <div class="copy">
-      <p class="kicker"><span class="lang-fr">Durabilité</span><span class="lang-en">Durability</span></p>
-      <h2>
-        <span class="lang-fr">Construire pour aujourd'hui. Préserver pour demain.</span>
-        <span class="lang-en">Build for today. Preserve for tomorrow.</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Agentica repose sur les standards ouverts du W3C. Ses composants sont des Web Components natifs, portables, indépendants des frameworks. Ses décisions survivent aux outils.</span>
-        <span class="lang-en">Agentica is built on W3C open standards. Its components are native Web Components — portable, framework-independent. Its decisions outlive the tools.</span>
-      </p>
-      <p>
-        <span class="lang-fr">Zéro dépendance cachée. Zéro verrouillage. Agentica fonctionne avec des agents IA — jamais à cause d'eux. Le jour où ils s'arrêtent, votre système de design continue de tourner : documenté, scripté et testé pour le prouver.</span>
-        <span class="lang-en">Zero hidden dependency. Zero lock-in. Agentica runs with AI agents — never because of them. The day they stop, your design system keeps running: documented, scripted and tested to prove it.</span>
-      </p>
-      <div class="hero-actions">
-        <a class="cta-btn cta-btn-secondary" href="continuite.html"><span class="lang-fr">Voir le plan de continuité →</span><span class="lang-en">View the continuity plan →</span></a>
-      </div>
-    </div>
-    <figure class="illus" aria-hidden="true">
-      <agtc-image src="img/IMG-DURABILITY.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- S11 — APPEL FINAL -->
-<section class="site-section section-final" data-reveal>
-  <div class="shell final-grid">
-    <div class="copy">
-      <p class="kicker">Agentica</p>
-      <h2>
-        <span class="lang-fr">Prêt à explorer Agentica ?</span>
-        <span class="lang-en">Ready to explore Agentica?</span>
-      </h2>
-      <p>
-        <span class="lang-fr">Transformez les décisions en connaissances durables, lisibles par les humains et les agents IA.</span>
-        <span class="lang-en">Turn decisions into durable knowledge that humans and AI agents can read.</span>
-      </p>
-      <div class="hero-actions">
-        <a class="cta-btn cta-btn-primary" href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-        <a class="cta-btn cta-btn-secondary" href="components/index.html"><span class="lang-fr">Explorer les composants</span><span class="lang-en">Explore components</span></a>
-        <a class="cta-btn cta-btn-ghost" href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub →</a>
-      </div>
-    </div>
-    <figure class="illus illus-brand" aria-hidden="true">
-      <agtc-image src="img/IMG-AGENTICA.png" decorative fit="contain" width="768" height="512"></agtc-image>
-    </figure>
-  </div>
-</section>
-
-<!-- Navigation documentation — SEO et agents -->
-<nav class="doc-nav" aria-label="Documentation" style="display:none">
-  <a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-  <a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-  <a href="tokens/index.html">Tokens</a>
-  <a href="decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-  <a href="agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI Agents</span></a>
-  <a href="pipelines/index.html">Pipelines</a>
-</nav>
-
-`;
-
-  write(path.join(DIST, 'index.html'), layout({ title: 'Home', pageTitle: 'Agentica — The decision system for humans and AI agents', depth: 0, fullWidth: true, context: 'marketing', body }));
-}
-
-// ─── PAGES SECONDAIRES V2 ────────────────────────────────────────────────────
-
-function sidebarSite(base, current) {
-  const links = [
-    ['pourquoi.html', '<span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span>'],
-    ['architecture.html', '<span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span>'],
-    ['qualite.html', '<span class="lang-fr">Qualité</span><span class="lang-en">Quality</span>'],
-    ['ia.html', '<span class="lang-fr">IA</span><span class="lang-en">AI</span>'],
-  ];
-  const docLinks = [
-    ['documentation.html', 'Documentation'],
-    ['foundations/index.html', '<span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span>'],
-    ['components/index.html', '<span class="lang-fr">Composants</span><span class="lang-en">Components</span>'],
-    ['tokens/index.html', 'Tokens'],
-    ['decisions/index.html', '<span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span>'],
-    ['agents/index.html', '<span class="lang-fr">Agents</span><span class="lang-en">Agents</span>'],
-    ['continuite.html', '<span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span>'],
-    ['resources.html', '<span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span>'],
-  ];
-  const a = (href, label) => `<a href="${base}${href}"${current === href ? ' class="active" aria-current="page"' : ''}>${label}</a>`;
-  // Returns only the inner content — layout() adds the <aside> (same as sidebarFoundations/sidebarComponents)
-  return `<div class="sidebar-group"><span class="sidebar-label">Agentica</span>${links.map(([href, label]) => a(href, label)).join('')}</div><div class="sidebar-group"><span class="sidebar-label">Documentation</span>${docLinks.map(([href, label]) => a(href, label)).join('')}</div>`;
-}
-
-function buildPourquoi() {
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Notre vision</span><span class="lang-en">Our vision</span></p>
-      <h1>
-        <span class="lang-fr">Pourquoi Agentica existe</span>
-        <span class="lang-en">Why Agentica exists</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Les produits numériques accumulent des milliers de décisions invisibles. Agentica rend ces décisions explicites, durables et lisibles — par les humains comme par les agents IA.</span>
-        <span class="lang-en">Digital products accumulate thousands of invisible decisions. Agentica makes those decisions explicit, durable and readable — by humans and AI agents alike.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="editorial-grid">
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('book-open', 20)}</div>
-        <h2><span class="lang-fr">Les connaissances se perdent</span><span class="lang-en">Knowledge gets lost</span></h2>
-        <p><span class="lang-fr">Les décisions de design, d'architecture et d'accessibilité se dispersent dans Figma, GitHub, Slack et la mémoire des experts. Lorsque les équipes changent, les décisions disparaissent.</span><span class="lang-en">Design, architecture and accessibility decisions scatter across Figma, GitHub, Slack and expert memory. When teams change, decisions disappear.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('bot', 20)}</div>
-        <h2><span class="lang-fr">Les agents IA improvisent</span><span class="lang-en">AI agents improvise</span></h2>
-        <p><span class="lang-fr">Sans source structurée, les agents IA inventent, réinventent et contredisent. Ils ne peuvent pas appliquer des décisions qu'ils ne comprennent pas. Agentica leur donne une source de vérité.</span><span class="lang-en">Without a structured source, AI agents invent, reinvent and contradict. They cannot apply decisions they don't understand. Agentica gives them a source of truth.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('users', 20)}</div>
-        <h2><span class="lang-fr">Le contrôle reste humain</span><span class="lang-en">Control stays human</span></h2>
-        <p><span class="lang-fr">Les agents observent, analysent et proposent. Les humains décident, approuvent et gouvernent. Ce n'est pas un système autonome. C'est un système de gouvernance augmentée.</span><span class="lang-en">Agents observe, analyze and propose. Humans decide, approve and govern. This is not an autonomous system. It is an augmented governance system.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('shield-check', 20)}</div>
-        <h2><span class="lang-fr">La qualité est structurelle</span><span class="lang-en">Quality is structural</span></h2>
-        <p><span class="lang-fr">Accessibilité, régressions visuelles, cohérence des tokens et des ADRs — ces vérifications ne sont pas optionnelles. Elles font partie du système, déclenchées automatiquement à chaque changement.</span><span class="lang-en">Accessibility, visual regressions, token and ADR consistency — these checks are not optional. They are part of the system, triggered automatically with every change.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('server', 20)}</div>
-        <h2><span class="lang-fr">Le système survit sans agent IA</span><span class="lang-en">The system survives without AI agents</span></h2>
-        <p><span class="lang-fr">Les tokens, les contrats de composants et les règles de gouvernance sont des fichiers versionnés dans Git — jamais enfermés dans une conversation avec un agent. Un plan de continuité documenté et scripté couvre chaque flux critique.</span><span class="lang-en">Tokens, component contracts and governance rules are versioned files in Git — never locked inside an agent conversation. A documented, scripted continuity plan covers every critical workflow.</span></p>
-        <div class="hero-actions" style="margin-top:1rem">
-          <a class="cta-btn cta-btn-secondary" href="continuite.html"><span class="lang-fr">Voir le plan de continuité →</span><span class="lang-en">View the continuity plan →</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-final" data-reveal>
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker"><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></p>
-    <h2><span class="lang-fr">Commencer avec Agentica</span><span class="lang-en">Get started with Agentica</span></h2>
-    <div class="hero-actions" style="justify-content:center;margin-top:2rem">
-      <a class="cta-btn cta-btn-primary" href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-      <a class="cta-btn cta-btn-secondary" href="architecture.html"><span class="lang-fr">Architecture →</span><span class="lang-en">Architecture →</span></a>
-    </div>
-  </div>
-</section>
-`;
-  write(path.join(DIST, 'pourquoi.html'), layout({ title: 'Why', pageTitle: 'Why Agentica — The decision system', depth: 0, fullWidth: true, context: 'marketing', sidebar: sidebarSite('', 'pourquoi.html'), body }));
-}
-
-function buildArchitecture() {
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></p>
-      <h1>
-        <span class="lang-fr">Une seule source de vérité</span>
-        <span class="lang-en">One single source of truth</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Un même système de tokens en trois niveaux alimente les composants, la documentation, Figma, Storybook et les agents IA. Aucune divergence. Aucune interprétation libre.</span>
-        <span class="lang-en">One three-level token system feeds components, documentation, Figma, Storybook and AI agents. No divergence. No free interpretation.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="editorial-grid">
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('layers', 20)}</div>
-        <h2><span class="lang-fr">Niveau 1 — Primitifs</span><span class="lang-en">Level 1 — Primitives</span></h2>
-        <p><span class="lang-fr">Les valeurs physiques brutes : couleurs, espacements, rayons, tailles de police. Jamais utilisés directement dans les composants. Toujours via un token sémantique.</span><span class="lang-en">Raw physical values: colors, spacings, radius, font sizes. Never used directly in components. Always through a semantic token.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('code', 20)}</div>
-        <h2><span class="lang-fr">Niveau 2 — Sémantiques</span><span class="lang-en">Level 2 — Semantic</span></h2>
-        <p><span class="lang-fr">Les intentions UX : <code>color.action.primary</code>, <code>space.control.padding</code>. Ce que les agents doivent utiliser pour comprendre la fonction, pas la valeur brute.</span><span class="lang-en">UX intentions: <code>color.action.primary</code>, <code>space.control.padding</code>. What agents must use to understand function, not raw value.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('settings', 20)}</div>
-        <h2><span class="lang-fr">Niveau 3 — Composants</span><span class="lang-en">Level 3 — Components</span></h2>
-        <p><span class="lang-fr">Les contrats institutionnels : décisions comportementales spécifiques à chaque composant. Toute modification requiert une approbation humaine explicite.</span><span class="lang-en">Institutional contracts: behavioral decisions specific to each component. Every change requires explicit human approval.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('git-branch', 20)}</div>
-        <h2><span class="lang-fr">ADRs — Mémoire des décisions</span><span class="lang-en">ADRs — Decision memory</span></h2>
-        <p><span class="lang-fr">Chaque décision d'architecture est documentée dans un ADR (Architecture Decision Record) : contexte, alternatives explorées, compromis acceptés. Rien ne disparaît.</span><span class="lang-en">Every architecture decision is documented in an ADR (Architecture Decision Record): context, alternatives explored, trade-offs accepted. Nothing disappears.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-final" data-reveal>
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker">Tokens</p>
-    <h2><span class="lang-fr">Explorer le système de tokens</span><span class="lang-en">Explore the token system</span></h2>
-    <div class="hero-actions" style="justify-content:center;margin-top:2rem">
-      <a class="cta-btn cta-btn-primary" href="tokens/index.html">Tokens</a>
-      <a class="cta-btn cta-btn-secondary" href="decisions/index.html"><span class="lang-fr">Voir les ADRs →</span><span class="lang-en">View ADRs →</span></a>
-    </div>
-  </div>
-</section>
-`;
-  write(path.join(DIST, 'architecture.html'), layout({ title: 'Architecture', pageTitle: 'Architecture — Single source of truth', depth: 0, fullWidth: true, context: 'marketing', sidebar: sidebarSite('', 'architecture.html'), body }));
-}
-
-function buildQualite() {
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></p>
-      <h1>
-        <span class="lang-fr">La qualité est une propriété du système</span>
-        <span class="lang-en">Quality is a system property</span>
-      </h1>
-      <p>
-        <span class="lang-fr">L'accessibilité, la cohérence visuelle, la documentation et la gouvernance des ADRs ne sont pas ajoutées après coup. Elles font partie du flux de travail. Rien n'entre sans contrôle.</span>
-        <span class="lang-en">Accessibility, visual consistency, documentation and ADR governance are not added after the fact. They are part of the workflow. Nothing enters without control.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="editorial-grid">
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('shield-check', 20)}</div>
-        <h2><span class="lang-fr">Accessibilité WCAG 2.1 AA</span><span class="lang-en">WCAG 2.1 AA Accessibility</span></h2>
-        <p><span class="lang-fr">Chaque composant est testé automatiquement avec axe-core avant chaque commit. Ratio de contraste, navigation clavier, attributs ARIA — non contournables.</span><span class="lang-en">Every component is automatically tested with axe-core before each commit. Contrast ratio, keyboard navigation, ARIA attributes — non-negotiable.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('eye', 20)}</div>
-        <h2><span class="lang-fr">Régressions visuelles</span><span class="lang-en">Visual regressions</span></h2>
-        <p><span class="lang-fr">Chromatic capture l'apparence de chaque composant dans chaque état. Toute déviation visuelle non approuvée bloque le déploiement.</span><span class="lang-en">Chromatic captures every component's appearance in every state. Any unapproved visual deviation blocks deployment.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('layers', 20)}</div>
-        <h2><span class="lang-fr">Cohérence des tokens</span><span class="lang-en">Token consistency</span></h2>
-        <p><span class="lang-fr">Aucune valeur codée en dur dans les composants. Chaque couleur, espacement et rayon passe par un token sémantique. Les variables fantômes sont détectées automatiquement.</span><span class="lang-en">No hardcoded values in components. Every color, spacing and radius goes through a semantic token. Ghost variables are automatically detected.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('file-text', 20)}</div>
-        <h2><span class="lang-fr">Documentation obligatoire</span><span class="lang-en">Mandatory documentation</span></h2>
-        <p><span class="lang-fr">Aucun composant ne peut être publié sans sa guideline, sa Storybook story et ses patterns UX approuvés. La documentation est un gate, pas un bonus.</span><span class="lang-en">No component can be published without its guideline, Storybook story and approved UX patterns. Documentation is a gate, not a bonus.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('life-buoy', 20)}</div>
-        <h2><span class="lang-fr">La gouvernance résiste aux pannes d'agent</span><span class="lang-en">Governance survives agent outages</span></h2>
-        <p><span class="lang-fr">Le quality gate, l'audit d'accessibilité et la revue Figma ont chacun un équivalent manuel documenté. Le contrôle qualité ne dépend jamais d'un agent IA disponible.</span><span class="lang-en">The quality gate, accessibility audit and Figma review each have a documented manual equivalent. Quality control never depends on an available AI agent.</span></p>
-        <div class="hero-actions" style="margin-top:1rem">
-          <a class="cta-btn cta-btn-secondary" href="continuite.html"><span class="lang-fr">Voir le plan de continuité →</span><span class="lang-en">View the continuity plan →</span></a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-final" data-reveal>
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker">Audit</p>
-    <h2><span class="lang-fr">Voir l'audit du système</span><span class="lang-en">View the system audit</span></h2>
-    <div class="hero-actions" style="justify-content:center;margin-top:2rem">
-      <a class="cta-btn cta-btn-primary" href="audit.html">Audit</a>
-      <a class="cta-btn cta-btn-secondary" href="components/index.html"><span class="lang-fr">Composants →</span><span class="lang-en">Components →</span></a>
-    </div>
-  </div>
-</section>
-`;
-  write(path.join(DIST, 'qualite.html'), layout({ title: 'Quality', pageTitle: 'Quality — A structural property of the system', depth: 0, fullWidth: true, context: 'marketing', sidebar: sidebarSite('', 'qualite.html'), body }));
-}
-
-function buildIA() {
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Intelligence artificielle</span><span class="lang-en">Artificial intelligence</span></p>
-      <h1>
-        <span class="lang-fr">Automatiser sans abandonner le contrôle</span>
-        <span class="lang-en">Automate without giving up control</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Les agents IA peuvent générer, détecter, documenter et proposer. Ils ne peuvent pas approuver, déployer ou contourner la gouvernance. Le dernier mot reste toujours humain.</span>
-        <span class="lang-en">AI agents can generate, detect, document and propose. They cannot approve, deploy or bypass governance. The final word always remains human.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="editorial-grid">
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('zap', 20)}</div>
-        <h2><span class="lang-fr">Ce que les agents peuvent faire</span><span class="lang-en">What agents can do</span></h2>
-        <p><span class="lang-fr">Générer des composants depuis les tokens, détecter les violations d'accessibilité, documenter les décisions, proposer des corrections, analyser la cohérence du système.</span><span class="lang-en">Generate components from tokens, detect accessibility violations, document decisions, propose fixes, analyze system consistency.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('lock', 20)}</div>
-        <h2><span class="lang-fr">Ce que les agents ne peuvent pas faire</span><span class="lang-en">What agents cannot do</span></h2>
-        <p><span class="lang-fr">Approuver une PR, déployer en production, modifier un token de composant, créer un ADR — toutes ces actions nécessitent une approbation humaine explicite.</span><span class="lang-en">Approve a PR, deploy to production, modify a component token, create an ADR — all these actions require explicit human approval.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('brain', 20)}</div>
-        <h2><span class="lang-fr">Les agents comprennent l'intention</span><span class="lang-en">Agents understand intent</span></h2>
-        <p><span class="lang-fr">Un agent comprend <code>color.action.primary</code> comme une intention UX. Il ne comprend pas <code>#3B82F6</code> comme une intention — c'est juste une valeur. Les tokens sémantiques rendent le système lisible par machine.</span><span class="lang-en">An agent understands <code>color.action.primary</code> as a UX intent. It doesn't understand <code>#3B82F6</code> as an intent — it's just a value. Semantic tokens make the system machine-readable.</span></p> <!-- audit-ignore: illustrative example hex in prose, not applied styling -->
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('network', 20)}</div>
-        <h2><span class="lang-fr">Orchestration multi-agents</span><span class="lang-en">Multi-agent orchestration</span></h2>
-        <p><span class="lang-fr">Agentica définit des skills, des pipelines et des règles pour orchestrer plusieurs agents en parallèle : tokens, WCAG, patterns UX, documentation, ADRs — chaque gate est exécuté automatiquement.</span><span class="lang-en">Agentica defines skills, pipelines and rules to orchestrate multiple agents in parallel: tokens, WCAG, UX patterns, documentation, ADRs — each gate runs automatically.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon('puzzle', 20)}</div>
-        <h2><span class="lang-fr">Interopérabilité IA</span><span class="lang-en">AI interoperability</span> <agtc-badge variant="brand" size="sm"><span class="lang-fr">Bêta</span><span class="lang-en">Beta</span></agtc-badge></h2>
-        <p><span class="lang-fr">Agentica n'est pas construit pour un seul outil. <code>AGENTS.md</code> est la source de vérité de gouvernance, lue nativement par Codex, GitHub Copilot et (via un import) Gemini CLI — chacun avec sa propre parité de compétences et de rappels automatiques, vérifiée par un garde-fou CI. Voir <a href="agents/index.html#autres-outils">la comparaison par outil</a>.</span><span class="lang-en">Agentica isn't built for one tool alone. <code>AGENTS.md</code> is the governance source of truth, read natively by Codex, GitHub Copilot, and (via an import) Gemini CLI — each with its own skill and reminder parity, checked by a CI gate. See <a href="agents/index.html#autres-outils">the per-tool comparison</a>.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-final" data-reveal>
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></p>
-    <h2><span class="lang-fr">Explorer les agents IA</span><span class="lang-en">Explore AI agents</span></h2>
-    <div class="hero-actions" style="justify-content:center;margin-top:2rem">
-      <a class="cta-btn cta-btn-primary" href="agents/index.html"><span class="lang-fr">Documentation agents</span><span class="lang-en">Agent documentation</span></a>
-      <a class="cta-btn cta-btn-secondary" href="pipelines/index.html">Pipelines →</a>
-    </div>
-  </div>
-</section>
-`;
-  write(path.join(DIST, 'ia.html'), layout({ title: 'AI', pageTitle: 'Artificial intelligence — Human control in Agentica', depth: 0, fullWidth: true, context: 'marketing', sidebar: sidebarSite('', 'ia.html'), body }));
-}
-
-function buildDocumentation() {
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span></p>
-      <h1>
-        <span class="lang-fr">Explorer Agentica</span>
-        <span class="lang-en">Explore Agentica</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Tout ce que vous devez savoir pour comprendre, construire avec et contribuer au système de design agentique.</span>
-        <span class="lang-en">Everything you need to understand, build with and contribute to the agentic design system.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="doc-grid">
-      <div class="doc-block">
-        <div class="editorial-icon">${icon('book-open', 20)}</div>
-        <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
-        <p><span class="lang-fr">Les fondements conceptuels du système.</span><span class="lang-en">The conceptual foundations of the system.</span></p>
-        <ul>
-          <li><a href="pourquoi.html"><span class="lang-fr">Pourquoi Agentica</span><span class="lang-en">Why Agentica</span></a></li>
-          <li><a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li>
-          <li><a href="ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a></li>
-          <li><a href="architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a></li>
-        </ul>
-      </div>
-      <div class="doc-block">
-        <div class="editorial-icon">${icon('hammer', 20)}</div>
-        <h2><span class="lang-fr">Construire</span><span class="lang-en">Build</span></h2>
-        <p><span class="lang-fr">Guides pratiques pour démarrer et contribuer.</span><span class="lang-en">Practical guides to get started and contribute.</span></p>
-        <ul>
-          <li><a href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a></li>
-          <li><a href="foundations/index.html"><span class="lang-fr">Guides de fondations</span><span class="lang-en">Foundation guides</span></a></li>
-          <li><a href="components/index.html"><span class="lang-fr">Exemples de composants</span><span class="lang-en">Component examples</span></a></li>
-          <li><a href="continuite.html"><span class="lang-fr">Continuité sans agents IA</span><span class="lang-en">Continuity without AI agents</span></a></li>
-          <li><a href="changelog.html"><span class="lang-fr">Changelog</span><span class="lang-en">Changelog</span></a></li>
-        </ul>
-      </div>
-      <div class="doc-block">
-        <div class="editorial-icon">${icon('file-text', 20)}</div>
-        <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
-        <p><span class="lang-fr">La documentation complète du système.</span><span class="lang-en">Complete system reference.</span></p>
-        <ul>
-          <li><a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li>
-          <li><a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a></li>
-          <li><a href="tokens/index.html">Tokens</a></li>
-          <li><a href="decisions/index.html"><span class="lang-fr">Décisions (ADRs)</span><span class="lang-en">Decisions (ADRs)</span></a></li>
-          <li><a href="agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI Agents</span></a></li>
-          <li><a href="pipelines/index.html">Pipelines</a></li>
-        </ul>
-      </div>
-      <div class="doc-block">
-        <div class="editorial-icon">${icon('compass', 20)}</div>
-        <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
-        <p><span class="lang-fr">Les outils et ressources du système.</span><span class="lang-en">System tools and resources.</span></p>
-        <ul>
-          <li><a href="resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></li>
-          <li><a href="${STORYBOOK_URL}" target="_blank" rel="noopener noreferrer">Storybook</a></li>
-          <li><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="audit.html">Audit</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-`;
-  write(path.join(DIST, 'documentation.html'), layout({ title: 'Documentation', pageTitle: 'Documentation — Agentica Portal', depth: 0, fullWidth: true, context: 'marketing', sidebar: sidebarSite('', 'documentation.html'), body }));
-}
-
-// ─── PAGE: RESOURCES (Figma design kit) ─────────────────────────────────────
-function buildResources() {
-  const REPO = 'https://github.com/gnegreiros-ux/agentica-design-system';
-
-  const features = [
-    ['layers', 'Trois niveaux de tokens, vraiment liés', 'Three token levels, actually wired up',
-      'Primitif → sémantique → composant : les mêmes tokens que le code, bindés à de vraies Variables Figma — jamais une couleur ou un espacement codé en dur.',
-      'Primitive → semantic → component: the same tokens as the code, bound to real Figma Variables — never a hardcoded color or spacing value.'],
-    ['component', 'Composants qui matchent le code, variante pour variante', 'Components that match the code, variant for variant',
-      'Chaque ComponentSet expose exactement les mêmes variantes, états et propriétés que son équivalent <code>agtc-*</code> — jamais plus, jamais moins.',
-      'Every ComponentSet exposes exactly the same variants, states and properties as its <code>agtc-*</code> counterpart — never more, never less.'],
-    ['moon-star', 'Mode sombre natif', 'Dark mode built in',
-      'Chaque composant existe en light et en dark, sur les mêmes Variables — pas un thème rapporté après coup.',
-      'Every component exists in light and dark, on the same Variables — not a theme bolted on afterward.'],
-    ['shield-check', 'Accessible par défaut', 'Accessible by default',
-      'Contrastes vérifiés, focus visible à deux couleurs, structure lisible aux lecteurs d\'écran — WCAG 2.2 AA de base, pas une option.',
-      'Verified contrast, two-color visible focus, screen-reader-legible structure — WCAG 2.2 AA by default, not an option.'],
-    ['git-branch', 'Gouverné, jamais improvisé', 'Governed, never improvised',
-      'Le code fait foi ; Figma est audité en continu contre lui (§22). Une dérive visuelle est un bug, pas une nouvelle référence.',
-      'Code is the source of truth; Figma is continuously audited against it (§22). A visual drift is a bug, not a new reference.'],
-    ['heart', 'Gratuit et ouvert', 'Free and open',
-      'Publié sous licence Creative Commons CC BY 4.0 — cohérente avec l\'Apache License 2.0 du code : attribution requise, aucune restriction d\'usage ou de modification.',
-      'Published under a CC BY 4.0 Creative Commons license — consistent with the code\'s Apache License 2.0: attribution required, no restriction on reuse or modification.'],
-  ].map(([iconName, titleFr, titleEn, fr, en]) => `
-      <div class="editorial-block">
-        <div class="editorial-icon">${icon(iconName, 20)}</div>
-        <h2><span class="lang-fr">${titleFr}</span><span class="lang-en">${titleEn}</span></h2>
-        <p><span class="lang-fr">${fr}</span><span class="lang-en">${en}</span></p>
-      </div>`).join('');
-
-  const steps = [
-    ['1', 'Dupliquer le fichier', 'Duplicate the file',
-      'Ouvrez la librairie sur Figma Community et cliquez « Duplicate » — vous obtenez votre propre copie éditable, indépendante du fichier source.',
-      'Open the library on Figma Community and click "Duplicate" — you get your own editable copy, independent from the source file.'],
-    ['2', 'Lier les Variables à votre projet', 'Link the Variables to your project',
-      'Activez la librairie dans vos autres fichiers Figma (icône bibliothèque) pour consommer ses composants et Variables par instance, comme un package npm.',
-      'Enable the library in your other Figma files (library icon) to consume its components and Variables by instance, the same way you\'d consume an npm package.'],
-    ['3', 'Suivre les contrats de composants', 'Follow the component contracts',
-      'Chaque composant documente ses règles d\'usage dans <code>guidelines/components/*.md</code> — les mêmes règles que celles que le code applique.',
-      'Every component documents its usage rules in <code>guidelines/components/*.md</code> — the same rules the code itself follows.'],
-  ].map(([num, titleFr, titleEn, fr, en]) => `
-      <li class="step">
-        <span class="step-num">${num}</span>
-        <div class="step-body">
-          <strong><span class="lang-fr">${titleFr}</span><span class="lang-en">${titleEn}</span></strong>
-          <p><span class="lang-fr">${fr}</span><span class="lang-en">${en}</span></p>
-        </div>
-      </li>`).join('');
-
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Kit de design</span><span class="lang-en">Design kit</span></p>
-      <h1>
-        <span class="lang-fr">La librairie Figma Agentica</span>
-        <span class="lang-en">The Agentica Figma library</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Chaque token, chaque composant, chaque état — construits pour refléter le code exactement. Dupliquez-la, liez les Variables à votre fichier, et concevez à partir de la même source de vérité que celle utilisée par vos équipes d'ingénierie.</span>
-        <span class="lang-en">Every token, every component, every state — built to mirror the code exactly. Duplicate it, wire the Variables into your file, and design from the same source of truth your engineers ship from.</span>
-      </p>
-      <div class="hero-actions">
-        <a href="${FIGMA_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-          ${icon('figma', 16)} <span class="lang-fr">Ouvrir dans Figma Community ↗</span><span class="lang-en">Open in Figma Community ↗</span>
-        </a>
-        <a href="#comment-ca-marche" class="cta-btn cta-btn-secondary"><span class="lang-fr">Comment ça marche ↓</span><span class="lang-en">How it works ↓</span></a>
-      </div>
-      <p style="margin-top:.9rem;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)">
-        <span class="lang-fr">Dépend d'<a href="${FIGMA_LUCIDE_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer">Agentica | Lucide Icons ↗</a>, publiée séparément (3 449 icônes).</span>
-        <span class="lang-en">Depends on <a href="${FIGMA_LUCIDE_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer">Agentica | Lucide Icons ↗</a>, published separately (3,449 icons).</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="editorial-grid">${features}</div>
-  </div>
-</section>
-
-<section class="site-section section-tint" id="comment-ca-marche">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></p>
-    <h2><span class="lang-fr">De Figma Community à votre fichier</span><span class="lang-en">From Figma Community to your file</span></h2>
-    <ol class="step-list">${steps}</ol>
-  </div>
-</section>
-
-<section class="site-section">
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-intro)">
-    <agtc-banner variant="info">
-      <strong><span class="lang-fr">Le code fait foi, jamais l'inverse</span><span class="lang-en">Code is the source of truth, never the reverse</span></strong>
-      <span>
-        <span class="lang-fr">La librairie Figma représente le code — elle ne l'invente jamais. En cas d'écart, c'est Figma qui est corrigé. Licence CC BY 4.0 (attribution requise), cohérente avec l'<a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0 du code</a>.</span>
-        <span class="lang-en">The Figma library represents the code — it never invents it. When they diverge, Figma is what gets fixed. CC BY 4.0 license (attribution required), consistent with the code's <a href="${REPO}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</span>
-      </span>
-    </agtc-banner>
-  </div>
-</section>
-
-<section class="site-section section-final">
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker"><span class="lang-fr">Prêt à concevoir</span><span class="lang-en">Ready to design</span></p>
-    <h2><span class="lang-fr">Concevez avec les mêmes décisions que le code</span><span class="lang-en">Design with the same decisions as the code</span></h2>
-    <div class="hero-actions" style="justify-content:center">
-      <a href="${FIGMA_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-        ${icon('figma', 16)} <span class="lang-fr">Ouvrir dans Figma Community ↗</span><span class="lang-en">Open in Figma Community ↗</span>
-      </a>
-      <a href="components/index.html" class="cta-btn cta-btn-secondary">
-        <span class="lang-fr">Explorer les composants</span><span class="lang-en">Explore components</span>
-      </a>
-      <a href="${REPO}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-ghost">
-        ${icon('github', 16)} <span class="lang-fr">Code source</span><span class="lang-en">Source code</span>
-      </a>
-    </div>
-  </div>
-</section>
-`;
-  write(path.join(DIST, 'resources.html'), layout({ title: 'Resources', pageTitle: 'Figma library — Agentica design kit', depth: 0, fullWidth: true, context: 'marketing', sidebar: sidebarSite('', 'resources.html'), body }));
 }
 
 // ─── PAGE: CONTINUITÉ SANS AGENTS IA ────────────────────────────────────────
@@ -7424,171 +5448,6 @@ function buildADR(adr, adrs) {
   }));
 }
 
-// ─── PAGE: AGENTS ───────────────────────────────────────────────────────────
-function buildAgents() {
-  const agentTypes = [
-    ['Designer Agent','Figma','<span class="lang-fr">Détecte les dérives dans Figma : instances détachées, descriptions manquantes, espacements et tokens incohérents.</span><span class="lang-en">Detects drift in Figma: detached instances, missing descriptions, inconsistent spacing and tokens.</span>'],
-    ['Developer Agent','Code','<span class="lang-fr">Détecte les mauvais usages de tokens dans le code, génère les Web Components, ouvre des PRs de correction.</span><span class="lang-en">Detects bad token usage in code, generates Web Components, opens fix PRs.</span>'],
-    ['QA Agent','Tests','<span class="lang-fr">Exécute les tests d\'accessibilité, de régression visuelle, de conformité des tokens avant tout merge.</span><span class="lang-en">Runs accessibility, visual regression, and token compliance tests before every merge.</span>'],
-    ['Documentation Agent','Docs','<span class="lang-fr">Génère des changelogs, guides de migration, notes d\'accessibilité, mises à jour des guidelines.</span><span class="lang-en">Generates changelogs, migration guides, accessibility notes, and guideline updates.</span>'],
-  ];
-
-  const readingOrder = [
-    ['AGENTS.md','<span class="lang-fr">Routeur d\'agents — première lecture obligatoire</span><span class="lang-en">Agent router — mandatory first read</span>'],
-    ['DESIGN.md','<span class="lang-fr">Contrat de marque portable</span><span class="lang-en">Portable brand contract</span>'],
-    ['governance/rules/foundation.md','<span class="lang-fr">Les 4 règles non négociables</span><span class="lang-en">The 4 non-negotiable rules</span>'],
-    ['governance/rules/project-overview.md','<span class="lang-fr">Contexte général</span><span class="lang-en">General context</span>'],
-    ['governance/rules/tokens-system.md','<span class="lang-fr">Règles des tokens</span><span class="lang-en">Token rules</span>'],
-    ['governance/rules/development.md','<span class="lang-fr">Règles de développement</span><span class="lang-en">Development rules</span>'],
-    ['guidelines/components/button.md','<span class="lang-fr">Contrat du composant concerné</span><span class="lang-en">Contract for the relevant component</span>'],
-    ['governance/instructions/session-spec.md','<span class="lang-fr">Quick reference pour la session</span><span class="lang-en">Session quick reference</span>'],
-  ];
-
-  const agentIcons = [icon('pen-tool',24), icon('code-2',24), icon('shield-check',24), icon('book-open',24)];
-
-  const body = `
-<h1><span class="lang-fr">Pour les agents IA</span><span class="lang-en">For AI agents</span></h1>
-<p class="page-lead">
-  <span class="lang-fr">Ce système de design est conçu pour être compris et utilisé par des agents IA. Les agents observent, analysent, proposent. Les humains approuvent, décident, déploient.</span>
-  <span class="lang-en">This design system is built to be understood and used by AI agents. Agents observe, analyze, propose. Humans approve, decide, deploy.</span>
-</p>
-
-<blockquote><p>
-  <span class="lang-fr">Le dernier mot est toujours humain.</span>
-  <span class="lang-en">The final decision is always human.</span>
-</p></blockquote>
-
-<h2 class="first" id="types"><span class="lang-fr">Types d'agents</span><span class="lang-en">Agent types</span></h2>
-<p>
-  <span class="lang-fr">Quatre rôles dans l'ordre du pipeline de production — de la conception au déploiement.</span>
-  <span class="lang-en">Four roles in production pipeline order — from design to deployment.</span>
-</p>
-<div class="agent-grid">
-${agentTypes.map(([name, type, desc], i) => `
-<div class="agent-card card-surface">
-  <div style="color:var(--agtc-semantic-color-action-primary);margin-bottom:10px">${agentIcons[i]}</div>
-  <div class="agent-type">Agent ${type}</div>
-  <div class="agent-name">${name}</div>
-  <div class="agent-desc">${desc}</div>
-</div>`).join('')}
-</div>
-
-<h2 id="actions"><span class="lang-fr">Ce que les agents peuvent faire</span><span class="lang-en">What agents can do</span></h2>
-<div class="rules-split">
-  <div class="rule-can">
-    <h3><span class='icon-ok'>${icon('circle-check', 16)}</span> <span class="lang-fr">Autorisé</span><span class="lang-en">Allowed</span></h3>
-    <ul>
-      <li><span class="lang-fr">Lire tous les fichiers du dépôt</span><span class="lang-en">Read all files in the repository</span></li>
-      <li><span class="lang-fr">Générer du code respectant les contrats</span><span class="lang-en">Generate code following the contracts</span></li>
-      <li><span class="lang-fr">Détecter les dérives de tokens</span><span class="lang-en">Detect token drift</span></li>
-      <li><span class="lang-fr">Proposer des corrections</span><span class="lang-en">Propose fixes</span></li>
-      <li><span class="lang-fr">Créer une branche <code>fix/</code> ou <code>docs/</code></span><span class="lang-en">Create a <code>fix/</code> or <code>docs/</code> branch</span></li>
-      <li><span class="lang-fr">Faire des commits sur une branche feature</span><span class="lang-en">Commit on a feature branch</span></li>
-      <li><span class="lang-fr">Ouvrir une PR avec description complète</span><span class="lang-en">Open a PR with full description</span></li>
-    </ul>
-  </div>
-  <div class="rule-cannot">
-    <h3><span class='icon-no'>${icon('circle-x', 16)}</span> <span class="lang-fr">Interdit</span><span class="lang-en">Forbidden</span></h3>
-    <ul>
-      <li><span class="lang-fr">Merger une PR sans approbation humaine</span><span class="lang-en">Merge a PR without human approval</span></li>
-      <li><span class="lang-fr">Pusher directement sur <code>main</code> ou <code>develop</code></span><span class="lang-en">Push directly to <code>main</code> or <code>develop</code></span></li>
-      <li><span class="lang-fr">Modifier <code>tokens/component.json</code> sans approbation explicite</span><span class="lang-en">Modify <code>tokens/component.json</code> without explicit approval</span></li>
-      <li><span class="lang-fr">Inventer des variantes ou tokens non définis</span><span class="lang-en">Invent undefined variants or tokens</span></li>
-      <li><span class="lang-fr">Utiliser des valeurs en dur (hex, px, etc.)</span><span class="lang-en">Use hardcoded values (hex, px, etc.)</span></li>
-      <li><span class="lang-fr">Ignorer les règles d'accessibilité</span><span class="lang-en">Ignore accessibility rules</span></li>
-    </ul>
-  </div>
-</div>
-
-<h2 id="lecture"><span class="lang-fr">Ordre de lecture obligatoire</span><span class="lang-en">Mandatory reading order</span></h2>
-<p>
-  <span class="lang-fr">Avant toute action dans ce dépôt, un agent doit lire dans cet ordre :</span>
-  <span class="lang-en">Before any action in this repository, an agent must read in this order:</span>
-</p>
-<table>
-  <thead><tr><th><span class="lang-fr">Fichier</span><span class="lang-en">File</span></th><th><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th></tr></thead>
-  <tbody>${readingOrder.map(([f,r]) => `<tr><td><code>${f}</code></td><td>${r}</td></tr>`).join('')}</tbody>
-</table>
-
-<h2 id="escalade"><span class="lang-fr">Règle d'escalade</span><span class="lang-en">Escalation rule</span></h2>
-<p>
-  <span class="lang-fr">Toute modification touchant les tokens sémantiques ou de composant déclenche une escalade automatique vers un humain. Les agents ne peuvent pas approuver leurs propres modifications sur ces tokens.</span>
-  <span class="lang-en">Any change to semantic or component tokens triggers automatic escalation to a human. Agents cannot approve their own modifications to these tokens.</span>
-</p>
-
-<h2><span class="lang-fr">Règle de nommage — rappel</span><span class="lang-en">Naming rule — reminder</span></h2>
-<pre class="code-block"><code class="lang-css">/* ✅ Correct — intention lisible par un agent / intent readable by an agent */
-color: var(--agtc-component-button-primary-background);
-
-/* ❌ Interdit — valeur brute, aucune intention / raw value, no intent */
-color: #0d74ce; /* audit-ignore: anti-pattern example, shown on purpose */
-
-/* ❌ Interdit — token primitif utilisé directement / primitive token used directly */
-color: var(--agtc-primitive-color-blue-11); /* audit-ignore: anti-pattern example, shown on purpose */</code></pre>
-
-<h2 id="skills"><span class="lang-fr">Compétences (Skills)</span><span class="lang-en">Skills</span></h2>
-<table>
-  <thead><tr><th>Skill</th><th><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th></tr></thead>
-  <tbody>
-    <tr><td><code>.claude/skills/ai-ds-composer/SKILL.md</code></td><td><span class="lang-fr">Compose des interfaces depuis du langage naturel en respectant les contrats</span><span class="lang-en">Composes interfaces from natural language following the contracts</span></td></tr>
-    <tr><td><code>.claude/skills/ai-component-metadata/SKILL.md</code></td><td><span class="lang-fr">Génère les métadonnées de composant</span><span class="lang-en">Generates component metadata</span></td></tr>
-    <tr><td><code>.claude/skills/codebase-index/SKILL.md</code></td><td><span class="lang-fr">Index du dépôt pour navigation rapide</span><span class="lang-en">Repository index for fast navigation</span></td></tr>
-  </tbody>
-</table>
-
-<h2 id="autres-outils"><span class="lang-fr">Utiliser Agentica avec un autre outil IA</span><span class="lang-en">Using Agentica with another AI tool</span> <agtc-badge variant="brand" size="sm"><span class="lang-fr">Bêta</span><span class="lang-en">Beta</span></agtc-badge></h2>
-<p>
-  <span class="lang-fr">Ce système de design n'est pas construit uniquement pour Claude Code. <code>AGENTS.md</code>, à la racine du dépôt, est le point d'entrée unique de gouvernance — lu nativement par la plupart des outils IA de développement. Chaque outil a ensuite son propre mécanisme pour les compétences (Skills) et les automatismes ; voici ce qui existe aujourd'hui pour Codex, GitHub Copilot et Gemini CLI.</span>
-  <span class="lang-en">This design system isn't built for Claude Code alone. <code>AGENTS.md</code>, at the repo root, is the single governance entry point — read natively by most AI coding tools. Each tool then has its own mechanism for skills and automation; here's what exists today for Codex, GitHub Copilot, and Gemini CLI.</span>
-</p>
-<p>
-  <span class="lang-fr"><strong>Pourquoi bêta :</strong> les portages Codex et Copilot (<code>.agents/skills/</code>) n'ont pas encore été essayés dans une vraie session de ces outils — construits contre leurs docs officielles, pas testés en conditions réelles. Les hooks Gemini (<code>.gemini/hooks/*.js</code>) sont testés uniquement en local contre des payloads simulés : le nom exact des champs qu'ils lisent est la meilleure estimation possible à partir de la documentation de Gemini CLI, pas une certitude confirmée en session réelle. Si un de ces mécanismes ne se déclenche pas comme attendu chez toi, ouvre une issue.</span>
-  <span class="lang-en"><strong>Why beta:</strong> the Codex and Copilot ports (<code>.agents/skills/</code>) haven't yet been tried in a real session of either tool — built against their official docs, not tested in real conditions. The Gemini hooks (<code>.gemini/hooks/*.js</code>) are tested only locally against simulated payloads: the exact field names they read are the best available estimate from Gemini CLI's docs, not something confirmed in a real session. If one of these doesn't fire as expected for you, please open an issue.</span>
-</p>
-
-<table>
-  <thead><tr>
-    <th><span class="lang-fr">Outil</span><span class="lang-en">Tool</span></th>
-    <th><span class="lang-fr">Lit <code>AGENTS.md</code> ?</span><span class="lang-en">Reads <code>AGENTS.md</code>?</span></th>
-    <th><span class="lang-fr">Compétences (Skills)</span><span class="lang-en">Skills</span></th>
-    <th><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></th>
-  </tr></thead>
-  <tbody>
-    <tr>
-      <td>Codex CLI</td>
-      <td><span class="lang-fr">Nativement, à la racine et imbriqué</span><span class="lang-en">Natively, root and nested</span></td>
-      <td><code>.agents/skills/</code> <span class="lang-fr">— chargées automatiquement, aucune installation</span><span class="lang-en">— auto-loaded, no install step</span></td>
-      <td><span class="lang-fr">Aucun — Codex n'a pas de système de hooks</span><span class="lang-en">None — Codex has no hooks system</span></td>
-    </tr>
-    <tr>
-      <td>GitHub Copilot <span class="lang-fr">(CLI et agent de codage)</span><span class="lang-en">(CLI and coding agent)</span></td>
-      <td><span class="lang-fr">Nativement, plus <code>.github/copilot-instructions.md</code></span><span class="lang-en">Natively, plus <code>.github/copilot-instructions.md</code></span></td>
-      <td><code>.agents/skills/</code> <span class="lang-fr">— même format que Codex, chargé automatiquement</span><span class="lang-en">— same format as Codex, auto-loaded</span></td>
-      <td><span class="lang-fr">Aucun — pas de système de hooks non plus</span><span class="lang-en">None — no hooks system either</span></td>
-    </tr>
-    <tr>
-      <td>Gemini CLI</td>
-      <td><span class="lang-fr">Pas nativement — via l'import <code>@AGENTS.md</code> dans <code>GEMINI.md</code></span><span class="lang-en">Not natively — via the <code>@AGENTS.md</code> import in <code>GEMINI.md</code></span></td>
-      <td><span class="lang-fr">Non empaqueté — le format d'extension de Gemini exige une installation explicite, donc ne suit pas le dépôt automatiquement</span><span class="lang-en">Not packaged — Gemini's extension format requires an explicit install step, so it doesn't travel with the repo automatically</span></td>
-      <td><code>.gemini/settings.json</code> <span class="lang-fr">— rappel ADR et rappel revue de patterns UX, natifs</span><span class="lang-en">— ADR and UX-pattern-review reminders, native</span></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>
-  <span class="lang-fr">Cette parité n'est ni automatique ni garantie — <code>governance/ai-skills-reference.md</code> documente ce que chaque compétence Claude Code automatise et comment le reproduire ; <code>governance/tool-parity/</code> garde, pour chaque outil déjà intégré, une attestation signée par un humain listant explicitement ce qui est remplacé et ce qui est une absence acceptée. Un check CI (<code>tool-parity</code>) bloque toute config d'outil IA sans cette attestation.</span>
-  <span class="lang-en">This parity is neither automatic nor guaranteed — <code>governance/ai-skills-reference.md</code> documents what each Claude Code skill automates and how to reproduce it; <code>governance/tool-parity/</code> keeps, for every tool already integrated, a human-signed attestation explicitly listing what's replaced and what's an accepted absence. A CI check (<code>tool-parity</code>) blocks any AI-tool config that lacks that attestation.</span>
-</p>
-`;
-
-  write(path.join(DIST, 'agents/index.html'), layout({
-    title: 'For AI Agents', depth: 1,
-    sidebar: null,
-    context: 'marketing',
-    body: body + contributionBanner()
-  }));
-}
-
 // ─── PAGE: PIPELINES (index) ─────────────────────────────────────────────────
 function buildPipelinesIndex() {
   const activePipelines   = PIPELINES.filter(p => p.status === 'active').sort((a,b) => a.order - b.order);
@@ -7771,6 +5630,9 @@ function sitemapSources(pagePath, adrs) {
     const adr = adrs.find(a => a.slug === adrMatch[1]);
     if (!adr) throw new Error(`sitemap: no ADR data found for page "${pagePath}"`);
     return [...BASE_SITEMAP_SOURCES, `decisions/${adr.file}`];
+  }
+  if (MARKETING_PAGES.includes(pagePath)) {
+    return [...BASE_SITEMAP_SOURCES, 'tokens/component.json', ...MARKETING_SOURCES, ...adrs.map(a => `decisions/${a.file}`)];
   }
   if (COMPONENT_GUIDELINE_SOURCE[pagePath]) {
     return [...BASE_SITEMAP_SOURCES, `guidelines/components/${COMPONENT_GUIDELINE_SOURCE[pagePath]}.md`];
@@ -7991,432 +5853,6 @@ function loadADRs() {
   }).sort((a,b) => a.num - b.num);
 }
 
-// ─── PAGE: GET STARTED ───────────────────────────────────────────────────────
-// Serves the site's 3 goals: promote (adoption path), document
-// (how to consume the tokens/components), living example (built 100% with
-// dogfooded components: agtc-banner, code-block, info-card, tables, button).
-function buildGetStarted() {
-  const REPO = 'https://github.com/gnegreiros-ux/agentica-design-system';
-
-  const installCode = esc(`npm install @agentica-ds/tokens @agentica-ds/components lit
-npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
-
-# angular/ios/android outputs aren't published to npm yet — clone the repo
-# and use dist/tokens/{angular,ios,android}/ for those platforms:
-# git clone ${REPO}.git`);
-
-  const fontCode = esc(`import '@fontsource/atkinson-hyperlegible/400.css';
-import '@fontsource/atkinson-hyperlegible/700.css';
-import '@fontsource/atkinson-hyperlegible-mono/400.css';
-import '@fontsource/atkinson-hyperlegible-mono/700.css';`);
-
-  const cssCode = esc(`/* Bundler (Vite, Webpack, esbuild…) */
-import '@agentica-ds/tokens/css';
-import '@agentica-ds/tokens/css/dark'; /* dark mode support */`);
-
-  const cssHtmlCode = esc(`<!-- Plain HTML, no bundler -->
-<link rel="stylesheet" href="node_modules/@agentica-ds/tokens/css/all.css">
-<link rel="stylesheet" href="node_modules/@agentica-ds/tokens/css/dark.css">`);
-
-  const cssUseCode = esc(`/* Consume by INTENT — never hardcode values */
-.cta {
-  background: var(--agtc-semantic-color-action-primary);
-  color:      var(--agtc-semantic-color-text-on-action);
-  padding:    var(--agtc-semantic-space-control-padding-y)
-              var(--agtc-semantic-space-control-padding-x);
-  border-radius: var(--agtc-semantic-radius-control);
-}`);
-
-  const darkHtmlCode = esc(`<!-- Dark mode active by default — JS toggle or system preference -->
-<html data-theme="dark">
-
-<!-- Light mode active by default -->
-<html data-theme="light">`);
-
-  const darkJsCode = esc(`// Read the stored preference or the system preference
-const stored = localStorage.getItem('agtc-theme');
-const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-document.documentElement.setAttribute('data-theme', stored ?? preferred);
-
-// Toggle on click
-toggleBtn.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('agtc-theme', next);
-});`);
-
-  const darkOnDarkCode = esc(`/* Component with an always-dark background (glassmorphism, overlay):
-   use text.on-dark, NOT text.primary */
-.card-glass .title {
-  color: var(--agtc-semantic-color-text-on-dark);          /* ✅ */
-  /* color: var(--agtc-semantic-color-text-primary); */    /* ❌ contraste insuffisant */
-}`);
-
-  const wcCode = esc(`// Everything at once (barrel)
-import '@agentica-ds/components';
-
-// Or one component at a time (tree-shaking)
-import '@agentica-ds/components/agtc-button.js';`);
-
-  const wcHtmlCode = esc(`<agtc-button variant="primary">Save</agtc-button>
-<agtc-button variant="critical">Delete folder</agtc-button>`);
-
-  const ngCode = esc(`// angular.json → projects.<app>.architect.build.options.styles
-"styles": [
-  "node_modules/@agentica-ds/tokens/css/all.css",
-  "node_modules/@agentica-ds/tokens/css/dark.css",
-  "src/styles.css"
-]
-
-// main.ts — registers the agtc-* custom elements
-import '@agentica-ds/components';
-
-// any standalone component using them (NgModule: put it in the module's schemas)
-@Component({
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: \`<agtc-button variant="primary" (agtc-click)="save()">Save</agtc-button>\`,
-})
-export class SaveBar {}`);
-
-  const ngScssCode = esc(`// theme.scss — Material M3 theme generated from the same tokens
-// (clone-only — dist/tokens/angular/, not published to npm)
-@use "dist/tokens/angular/m3-theme" as *;
-@use "@angular/material" as mat;
-
-$theme: mat.define-theme((
-  color: (primary: $agtc-primary-palette, theme-type: light),
-));`);
-
-  const vueCode = esc(`// vite.config.js
-export default {
-  plugins: [
-    vue({
-      template: {
-        compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('agtc-'),
-        },
-      },
-    }),
-  ],
-};`);
-
-  const reactCode = esc(`// React 19+ — native, no wrapper needed
-<agtc-button variant="primary">Save</agtc-button>
-
-// React < 19 — simple (string/boolean) attributes work natively;
-// complex properties (objects, arrays) need a ref + property assignment
-const tableRef = useRef(null);
-useEffect(() => {
-  if (tableRef.current) tableRef.current.columns = myColumns;
-}, [myColumns]);
-
-<agtc-table ref={tableRef}></agtc-table>`);
-
-  // logoFile: file name (no extension) inside integrations/ (brand color)
-  const platforms = [
-    ['css',      'css',        '@agentica-ds/tokens/css',      'npm',   'CSS',          'Variables CSS (custom properties)',       'CSS custom properties'],
-    ['js',       'javascript', '@agentica-ds/tokens/js',       'npm',   'JavaScript',   'Exports ES6',                              'ES6 exports'],
-    ['tailwind', 'tailwind',   '@agentica-ds/tokens/tailwind', 'npm',   'Tailwind CSS', 'Extension de configuration',              'Config extension'],
-    ['angular',  'angular',    'dist/tokens/angular/',         'clone', 'Angular',      'SCSS Material M3',                         'Material M3 SCSS'],
-    ['ios',      'swift',      'dist/tokens/ios/',             'clone', 'Swift (iOS)',  'Swift',                                    'Swift'],
-    ['android',  'android',    'dist/tokens/android/',         'clone', 'Android',      'XML (couleurs + dimensions)',              'XML (colors + dimensions)'],
-  ];
-  const sourceBadge = source => source === 'npm'
-    ? `<agtc-badge variant="success" size="sm">npm</agtc-badge>`
-    : `<agtc-badge variant="neutral" size="sm"><span class="lang-fr">clone</span><span class="lang-en">clone</span></agtc-badge>`;
-  const platformRows = platforms.map(([id, logoFile, file, source, label, fr, en]) => {
-    const logoImg = `<img class="vendor-logo" src="integrations/${logoFile}.svg" alt="${label}" width="20" height="20" loading="lazy">`;
-    return `<tr><td><span class="platform-cell">${logoImg}<code>${id}</code></span></td><td><code>${file}</code></td><td>${sourceBadge(source)}</td><td><span class="lang-fr">${fr}</span><span class="lang-en">${en}</span></td></tr>`;
-  }).join('');
-  // Showcase strip — same data, bigger logos, no detail (the table above/below carries the detail)
-  const platformLogoItems = platforms.map(([id, logoFile, file, source, label]) =>
-    `<div class="platform-logo-item"><img src="integrations/${logoFile}.svg" alt="" width="40" height="40" loading="lazy"><span class="platform-logo-label">${label}</span>${sourceBadge(source)}</div>`
-  ).join('');
-
-  const frameworkPanelHead = (logoFile, label) => `<div class="framework-panel-head"><img class="vendor-logo" src="integrations/${logoFile}.svg" alt="" width="24" height="24" loading="lazy"><strong>${label}</strong></div>`;
-  const frameworkPanelHeadIcon = (iconName, label) => `<div class="framework-panel-head">${icon(iconName, 20)}<strong>${label}</strong></div>`;
-
-  const body = `
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></p>
-      <h1><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></h1>
-      <p>
-        <span class="lang-fr">Adopter Agentica, c'est consommer des décisions — pas des valeurs. Trois niveaux de tokens, 18 composants, six plateformes de sortie, le tout auditable WCAG 2.2.</span>
-        <span class="lang-en">Adopting Agentica means consuming decisions — not values. Three token levels, 18 components, six output platforms, all WCAG 2.2 auditable.</span>
-      </p>
-      <div class="hero-actions">
-        <a href="#steps" class="cta-btn cta-btn-primary"><span class="lang-fr">Voir les 3 étapes ↓</span><span class="lang-en">See the 3 steps ↓</span></a>
-        <a href="${REPO}/tree/main/framework-examples" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-secondary"><span class="lang-fr">Voir les exemples →</span><span class="lang-en">See the examples →</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-tint">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Démarrage rapide</span><span class="lang-en">Quickstart</span></p>
-    <agtc-banner variant="info">
-      <strong><span class="lang-fr">Disponible sur npm</span><span class="lang-en">Available on npm</span></strong>
-      <span>
-        <span class="lang-fr"><code>@agentica-ds/tokens</code> et <code>@agentica-ds/components</code> sont publiés sur le registre npm public.</span>
-        <span class="lang-en"><code>@agentica-ds/tokens</code> and <code>@agentica-ds/components</code> are published on the public npm registry.</span>
-      </span>
-    </agtc-banner>
-    <div class="quickstart-block">
-      <p class="code-label"><span class="lang-fr">Le code complet, sans explication (le détail de chaque étape suit plus bas)</span><span class="lang-en">The full code, no explanation (the detailed walkthrough follows below)</span></p>
-      <pre class="code-block"><code class="lang-bash">${esc('npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono')}</code></pre>
-      <pre class="code-block"><code class="lang-js">${fontCode}
-${esc(`
-import '@agentica-ds/tokens/css';
-import '@agentica-ds/components';`)}</code></pre>
-      <pre class="code-block"><code class="lang-html">${esc('<agtc-button variant="primary">Save</agtc-button>')}</code></pre>
-    </div>
-  </div>
-</section>
-
-<section class="site-section">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Ce que vous obtenez</span><span class="lang-en">What you get</span></p>
-    <h2 class="first"><span class="lang-fr">Trois niveaux, un contrat</span><span class="lang-en">Three levels, one contract</span></h2>
-    <div class="grid-3">
-      <div class="info-card">
-        <div class="info-card-icon">${icon('layers', 20)}</div>
-        <div class="info-card-title"><span class="lang-fr">Tokens à 3 niveaux</span><span class="lang-en">3-level tokens</span></div>
-        <div class="info-card-body"><span class="lang-fr">Primitif → sémantique → composant. Les valeurs sont séparées des intentions — lisibles par les humains et les agents.</span><span class="lang-en">Primitive → semantic → component. Values are separated from intentions — readable by humans and agents.</span></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-icon">${icon('component', 20)}</div>
-        <div class="info-card-title"><span class="lang-fr">18 composants</span><span class="lang-en">18 components</span></div>
-        <div class="info-card-body"><span class="lang-fr">Web Components framework-agnostic (Lit), ou classes CSS. Chaque composant est un contrat, pas une suggestion.</span><span class="lang-en">Framework-agnostic Web Components (Lit), or CSS classes. Each component is a contract, not a suggestion.</span></div>
-      </div>
-      <div class="info-card">
-        <div class="info-card-icon">${icon('share-2', 20)}</div>
-        <div class="info-card-title"><span class="lang-fr">6 plateformes</span><span class="lang-en">6 platforms</span></div>
-        <div class="info-card-body"><span class="lang-fr">CSS, JS, Tailwind, Angular, iOS, Android — une seule source de vérité, compilée partout.</span><span class="lang-en">CSS, JS, Tailwind, Angular, iOS, Android — one source of truth, compiled everywhere.</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-tint" id="steps">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Trois étapes</span><span class="lang-en">Three steps</span></p>
-    <h2><span class="lang-fr">De zéro à intégré</span><span class="lang-en">From zero to integrated</span></h2>
-    <ol class="step-list">
-  <li class="step">
-    <span class="step-num" aria-hidden="true">1</span>
-    <div class="step-body">
-      <strong><span class="lang-fr">Installer</span><span class="lang-en">Install</span></strong>
-      <p>
-        <span class="lang-fr">Les paquets sont publiés sur le registre npm public. <code>lit</code> est une dépendance pair des composants.</span>
-        <span class="lang-en">The packages are published on the public npm registry. <code>lit</code> is a peer dependency of the components.</span>
-      </p>
-      <pre class="code-block"><code class="lang-bash">${installCode}</code></pre>
-    </div>
-  </li>
-  <li class="step">
-    <span class="step-num" aria-hidden="true">2</span>
-    <div class="step-body">
-      <strong><span class="lang-fr">Importer et consommer les variables CSS</span><span class="lang-en">Import and consume the CSS variables</span></strong>
-      <p>
-        <span class="lang-fr">Chargez la feuille de tokens, puis référencez les variables sémantiques par leur <strong>intention</strong>. C'est l'approche que ce site lui-même utilise.</span>
-        <span class="lang-en">Load the token sheet, then reference semantic variables by their <strong>intent</strong>. This is the approach this very site uses.</span>
-      </p>
-      <p class="code-label"><span class="lang-fr">Avec un bundler</span><span class="lang-en">With a bundler</span></p>
-      <pre class="code-block"><code class="lang-js">${cssCode}</code></pre>
-      <p class="code-label"><span class="lang-fr">Sans bundler (HTML pur)</span><span class="lang-en">No bundler (plain HTML)</span></p>
-      <pre class="code-block"><code class="lang-html">${cssHtmlCode}</code></pre>
-      <p class="code-label"><span class="lang-fr">Puis, dans les deux cas — utilisation par intention</span><span class="lang-en">Then, either way — usage by intent</span></p>
-      <pre class="code-block"><code class="lang-css">${cssUseCode}</code></pre>
-
-      <div class="step-substep" id="fonts">
-        <strong><span class="lang-fr">Charger les polices</span><span class="lang-en">Load the fonts</span></strong>
-        <p>
-          <span class="lang-fr">Les tokens typographiques référencent <strong>Atkinson Hyperlegible</strong> et <strong>Atkinson Hyperlegible Mono</strong>. Les paquets ne livrent pas les fichiers de police : sans eux, le texte s'affiche avec la police système.</span>
-          <span class="lang-en">The typography tokens reference <strong>Atkinson Hyperlegible</strong> and <strong>Atkinson Hyperlegible Mono</strong>. The packages do not ship the font files: without them, text renders in the system font.</span>
-        </p>
-        <pre class="code-block"><code class="lang-js">${fontCode}</code></pre>
-      </div>
-
-      <div class="step-substep" id="dark-mode">
-        <p class="step-substep-label"><span class="lang-fr">Optionnel</span><span class="lang-en">Optional</span></p>
-        <strong><span class="lang-fr">Mode sombre (dark mode)</span><span class="lang-en">Dark mode</span></strong>
-        <p>
-          <span class="lang-fr">Chargez <code>dark.css</code> après <code>all.css</code> (déjà fait ci-dessus si vous avez suivi l'exemple bundler). Ce fichier contient les 38 tokens qui changent de valeur en mode sombre, sous le sélecteur <code>[data-theme="dark"]</code>. Ajoutez ensuite l'attribut sur <code>&lt;html&gt;</code> et pilotez-le avec un toggle JS.</span>
-          <span class="lang-en">Load <code>dark.css</code> after <code>all.css</code> (already done above if you followed the bundler example). This file contains the 38 tokens that change value in dark mode, under the <code>[data-theme="dark"]</code> selector. Then add the attribute on <code>&lt;html&gt;</code> and drive it with a JS toggle.</span>
-        </p>
-        <pre class="code-block"><code class="lang-html">${darkHtmlCode}</code></pre>
-        <pre class="code-block"><code class="lang-js">${darkJsCode}</code></pre>
-        <agtc-banner variant="info" icon="lightbulb">
-          <strong><span class="lang-fr">Composants à fond toujours sombre</span><span class="lang-en">Always-dark background components</span></strong>
-          <span>
-            <span class="lang-fr">Les composants glassmorphism ou overlay qui restent sombres quel que soit le thème de la page (ex: cartes hero, modales sombres) doivent utiliser <code>text.on-dark</code> — et <strong>jamais</strong> <code>text.primary</code>. <code>text.primary</code> est adaptatif (sombre en light, clair en dark) : sur un fond fixement sombre, le contraste peut tomber à 1.12:1.</span>
-            <span class="lang-en">Glassmorphism or overlay components that stay dark regardless of page theme (e.g. hero cards, dark modals) must use <code>text.on-dark</code> — <strong>never</strong> <code>text.primary</code>. <code>text.primary</code> is adaptive (dark in light mode, light in dark mode): on a fixed dark background, contrast can drop to 1.12:1.</span>
-          </span>
-        </agtc-banner>
-        <pre class="code-block"><code class="lang-css">${darkOnDarkCode}</code></pre>
-      </div>
-    </div>
-  </li>
-  <li class="step">
-    <span class="step-num" aria-hidden="true">3</span>
-    <div class="step-body">
-      <strong><span class="lang-fr">Utiliser les Web Components</span><span class="lang-en">Use the Web Components</span></strong>
-      <p>
-        <span class="lang-fr">Montez les Web Components <code>agtc-*</code>. Ils portent les contrats comportementaux — par exemple, <code>critical</code> exige une confirmation.</span>
-        <span class="lang-en">Mount the <code>agtc-*</code> Web Components. They carry behavioural contracts — e.g. <code>critical</code> requires confirmation.</span>
-      </p>
-      <p class="code-label"><span class="lang-fr">Import</span><span class="lang-en">Import</span></p>
-      <pre class="code-block"><code class="lang-js">${wcCode}</code></pre>
-      <p class="code-label"><span class="lang-fr">Utilisation</span><span class="lang-en">Usage</span></p>
-      <pre class="code-block"><code class="lang-html">${wcHtmlCode}</code></pre>
-    </div>
-  </li>
-</ol>
-
-<agtc-banner variant="brand" icon="shield-check">
-  <strong><span class="lang-fr">La règle d'or</span><span class="lang-en">The golden rule</span></strong>
-  <span>
-    <span class="lang-fr">Jamais de valeur en dur. Toujours via un token sémantique. Cette indirection est ce qui rend vos décisions applicables par des agents IA — sans interprétation. <a href="tokens/index.html">Voir les trois niveaux →</a></span>
-    <span class="lang-en">Never a hardcoded value. Always through a semantic token. This indirection is what makes your decisions applicable by AI agents — without interpretation. <a href="tokens/index.html">See the three levels →</a></span>
-  </span>
-</agtc-banner>
-  </div>
-</section>
-
-<section class="site-section">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Frameworks</span><span class="lang-en">Frameworks</span></p>
-    <h2><span class="lang-fr">Intégration par framework</span><span class="lang-en">Framework integration</span></h2>
-    <p>
-      <span class="lang-fr"><strong>Optionnel</strong> — uniquement si vous utilisez Angular, Vue ou React. Les composants sont des Web Components natifs ; sinon, passez directement aux <a href="#plateformes">plateformes de sortie</a>.</span>
-      <span class="lang-en"><strong>Optional</strong> — only if you use Angular, Vue, or React. Components are native Web Components; otherwise, skip straight to <a href="#plateformes">output platforms</a>.</span>
-    </p>
-
-    <agtc-tabs id="framework-tabs" label="Choix du framework / Framework choice" selected="angular">
-      <div slot="angular" class="framework-panel">
-        ${frameworkPanelHead('angular', 'Angular')}
-        <p><span class="lang-fr"><strong>Configuration requise :</strong> ajoutez <code>CUSTOM_ELEMENTS_SCHEMA</code> au module (ou aux <code>schemas</code> d'un composant standalone). Le binding de propriétés et d'événements est ensuite natif.</span>
-        <span class="lang-en"><strong>Required configuration:</strong> add <code>CUSTOM_ELEMENTS_SCHEMA</code> to the module (or to a standalone component's <code>schemas</code>). Property and event binding is then native.</span></p>
-        <pre class="code-block"><code class="lang-js">${ngCode}</code></pre>
-        <p>
-          <span class="lang-fr">Une application Angular complète (standalone, sans zone, signals, sans Angular Material), testée en CI sur Angular 21 et 22, est dans <a href="${REPO}/tree/main/framework-examples/angular-app" target="_blank" rel="noopener noreferrer"><code>framework-examples/angular-app</code></a>. Son README mesure la friction réelle : <code>ngModel</code> ne fonctionne qu'avec <code>agtc-input</code>, les événements arrivent en <code>Event</code> brut, et l'import global pèse environ 570 ko de plus qu'un import composant par composant.</span>
-          <span class="lang-en">A complete Angular app (standalone, zoneless, signals, no Angular Material), tested in CI on Angular 21 and 22, lives in <a href="${REPO}/tree/main/framework-examples/angular-app" target="_blank" rel="noopener noreferrer"><code>framework-examples/angular-app</code></a>. Its README measures the real friction: <code>ngModel</code> only works with <code>agtc-input</code>, events arrive as a plain <code>Event</code>, and the global import costs about 570 kB more than importing components one by one.</span>
-        </p>
-        <p>
-          <span class="lang-fr">Le pipeline Style Dictionary génère aussi un thème Material Angular M3 à partir des mêmes tokens — clone-only, pas publié sur npm (voir le tableau des plateformes de sortie plus bas).</span>
-          <span class="lang-en">The Style Dictionary pipeline also generates a Material Angular M3 theme from the same tokens — clone-only, not published to npm (see the output-platforms table below).</span>
-        </p>
-        <pre class="code-block"><code class="lang-css">${ngScssCode}</code></pre>
-      </div>
-      <div slot="vue" class="framework-panel">
-        ${frameworkPanelHead('vue', 'Vue')}
-        <p><span class="lang-fr"><strong>Configuration requise :</strong> déclarez le préfixe <code>agtc-</code> comme élément personnalisé dans la config du compilateur, pour que Vue ne tente pas de le résoudre comme un composant Vue.</span>
-        <span class="lang-en"><strong>Required configuration:</strong> declare the <code>agtc-</code> prefix as a custom element in the compiler config, so Vue doesn't try to resolve it as a Vue component.</span></p>
-        <pre class="code-block"><code class="lang-js">${vueCode}</code></pre>
-      </div>
-      <div slot="react" class="framework-panel">
-        ${frameworkPanelHead('react', 'React')}
-        <p><span class="lang-fr"><strong>Configuration requise :</strong> aucune en React 19+ (support natif). Avant 19, les attributs simples fonctionnent déjà nativement — seules les propriétés complexes (objets, tableaux) nécessitent une assignation via <code>ref</code>.</span>
-        <span class="lang-en"><strong>Required configuration:</strong> none on React 19+ (native support). Before 19, simple attributes already work natively — only complex properties (objects, arrays) need a <code>ref</code>-based assignment.</span></p>
-        <pre class="code-block"><code class="lang-jsx">${reactCode}</code></pre>
-      </div>
-      <div slot="vanilla" class="framework-panel">
-        ${frameworkPanelHeadIcon('code', 'Vanilla / Other')}
-        <p><span class="lang-fr"><strong>Configuration requise :</strong> aucune — import direct, comportement natif du navigateur.</span>
-        <span class="lang-en"><strong>Required configuration:</strong> none — direct import, native browser behavior.</span></p>
-      </div>
-    </agtc-tabs>
-    <script>
-      (function () {
-        var el = document.getElementById('framework-tabs');
-        if (el) {
-          el.tabs = [
-            { value: 'angular', label: 'Angular' },
-            { value: 'vue', label: 'Vue' },
-            { value: 'react', label: 'React' },
-            { value: 'vanilla', label: 'Vanilla / Other' },
-          ];
-        }
-      })();
-    </script>
-  </div>
-</section>
-
-<section class="site-section section-tint" id="plateformes">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Plateformes de sortie</span><span class="lang-en">Output platforms</span></p>
-    <h2><span class="lang-fr">Une source, six cibles</span><span class="lang-en">One source, six targets</span></h2>
-    <p>
-      <span class="lang-fr">Une source JSON, compilée par Style Dictionary vers six cibles. <code>css</code>, <code>js</code> et <code>tailwind</code> sont publiés sur npm — ce sont les seuls formats qu'un projet JS/web installe via un gestionnaire de paquets. <code>angular</code>, <code>ios</code> et <code>android</code> restent clone-only : ce sont des sorties pour des écosystèmes qui ne consomment pas npm (Swift Package Manager, Gradle) — les publier sur npm ne les rendrait pas plus faciles à utiliser.</span>
-      <span class="lang-en">One JSON source, compiled by Style Dictionary to six targets. <code>css</code>, <code>js</code>, and <code>tailwind</code> are published to npm — the only formats a JS/web project installs via a package manager. <code>angular</code>, <code>ios</code>, and <code>android</code> stay clone-only: these are outputs for ecosystems that don't consume npm (Swift Package Manager, Gradle) — publishing them to npm wouldn't make them any easier to use.</span>
-    </p>
-    <div class="platform-logos-grid">${platformLogoItems}</div>
-    <div class="table-wrap" tabindex="0"><table>
-      <thead><tr>
-        <th><span class="lang-fr">Plateforme</span><span class="lang-en">Platform</span></th>
-        <th><span class="lang-fr">Import</span><span class="lang-en">Import</span></th>
-        <th><span class="lang-fr">Source</span><span class="lang-en">Source</span></th>
-        <th><span class="lang-fr">Format</span><span class="lang-en">Format</span></th>
-      </tr></thead>
-      <tbody>${platformRows}</tbody>
-    </table></div>
-  </div>
-</section>
-
-<section class="site-section" id="figma">
-  <div class="shell">
-    <p class="kicker"><span class="lang-fr">Outillage design</span><span class="lang-en">Design tooling</span></p>
-    <h2><span class="lang-fr">Concevoir dans Figma, construire en code</span><span class="lang-en">Design in Figma, build in code</span></h2>
-    <p>
-      <span class="lang-fr">La librairie Figma Agentica reflète exactement les mêmes tokens et composants que ce guide — pas une réinterprétation visuelle séparée. Dupliquez-la pour concevoir avec la même source de vérité que celle utilisée par le code.</span>
-      <span class="lang-en">The Agentica Figma library mirrors exactly the same tokens and components as this guide — not a separate visual reinterpretation. Duplicate it to design from the same source of truth the code ships from.</span>
-    </p>
-    <div class="hero-actions">
-      <a href="${FIGMA_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-        ${icon('figma', 16)} <span class="lang-fr">Ouvrir dans Figma Community ↗</span><span class="lang-en">Open in Figma Community ↗</span>
-      </a>
-      <a href="resources.html" class="cta-btn cta-btn-secondary"><span class="lang-fr">En savoir plus →</span><span class="lang-en">Learn more →</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="site-section section-final">
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></p>
-    <h2><span class="lang-fr">Pour les agents IA</span><span class="lang-en">For AI agents</span></h2>
-    <p>
-      <span class="lang-fr">Agentica n'est pas qu'une bibliothèque visuelle : c'est un jeu de règles lisibles par machine. Un agent lit les contrats de composants, les règles de gouvernance et les ADRs pour appliquer vos décisions sans improviser — et escalade vers un humain quand c'est requis.</span>
-      <span class="lang-en">Agentica is more than a visual library: it is a machine-readable rule set. An agent reads component contracts, governance rules and ADRs to apply your decisions without improvising — and escalates to a human when required.</span>
-    </p>
-    <div class="hero-actions" style="justify-content:center">
-      <a href="agents/index.html" class="cta-btn cta-btn-primary">
-        <span class="lang-fr">Documentation agents →</span><span class="lang-en">Agent documentation →</span>
-      </a>
-      <a href="components/index.html" class="cta-btn cta-btn-secondary">
-        <span class="lang-fr">Explorer les composants</span><span class="lang-en">Explore components</span>
-      </a>
-      <a href="${REPO}" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-ghost">
-        ${icon('github', 16)} <span class="lang-fr">Code source</span><span class="lang-en">Source code</span>
-      </a>
-    </div>
-  </div>
-</section>
-`;
-
-  write(path.join(DIST, 'get-started.html'), layout({
-    title: 'Get started',
-    pageTitle: 'Get started with Agentica',
-    depth: 0,
-    sidebar: sidebarSite('', 'get-started.html'),
-    fullWidth: true,
-    context: 'marketing',
-    body,
-  }));
-}
-
 // ─── PAGE: CHANGELOG ────────────────────────────────────────────────────────
 function buildChangelog() {
   // Chaque version : [id, version, date, badge?, sections:[{titleFr,titleEn,items:[{fr,en}]}]]
@@ -8424,6 +5860,13 @@ function buildChangelog() {
     {
       id: 'unreleased', ver: 'Unreleased', date: '',
       sections: [
+        { fr:'Pages de présentation', en:'Marketing pages', items:[
+          {fr:'Neuf pages refaites : accueil, Pourquoi, Architecture, Qualité, IA, Démarrer, Documentation, Librairie Figma et Agents IA ; chaque choix montré renvoie à la décision qui l\'explique',en:'Nine pages redone: home, Why, Architecture, Quality, AI, Get started, Documentation, Figma library and AI agents; each choice shown links to the decision that explains it'},
+          {fr:'L\'accueil montre toutes les décisions et leurs liens ; un curseur les parcourt dans l\'ordre des dates',en:'The home page shows every decision and its links; a slider goes through them by date'},
+          {fr:'Illustrations dessinées en code, en clair comme en sombre, à la place de 4,9 Mo d\'images (ADR-118)',en:'Illustrations drawn in code, in light and dark, in place of 4.9 MB of images (ADR-118)'},
+          {fr:'Special Gothic pour ces pages ; Atkinson Hyperlegible reste la police du produit et de la documentation (ADR-117)',en:'Special Gothic for these pages; Atkinson Hyperlegible stays the typeface of the product and the documentation (ADR-117)'},
+          {fr:'Recherche dans toutes les pages et les décisions, depuis la page Documentation',en:'Search across all pages and decisions, from the Documentation page'},
+        ]},
         { fr:'Cadre du site', en:'Site frame', items:[
           {fr:'Nouvel en-tête, nouvelles listes latérales et nouveau pied de page, sur toutes les pages ; le menu mène directement aux fondations, aux tokens, aux composants et aux décisions',en:'New header, side lists and footer on every page; the menu leads straight to foundations, tokens, components and decisions'},
           {fr:'Chaque page suit le thème choisi, ou celui de l\'appareil, dès le premier affichage, page d\'accueil comprise (ADR-119)',en:'Every page follows the chosen theme, or the theme of the device, from the first paint, home page included (ADR-119)'},
@@ -8870,10 +6313,24 @@ ${contributionBanner()}
 }
 
 // ─── PAGE: AUDIT ────────────────────────────────────────────────────────────
-function buildAudit() {
-  const auditFile = path.join(DIST, 'audit.html');
-  // Exclude audit.html itself from the analysis (it doesn't exist yet at this stage)
-  const r = runAudit({ excludeFile: auditFile });
+// audit.html itself is left out: it does not exist yet, or dates from the previous build.
+const AUDIT_FILE = path.join(DIST, 'audit.html');
+
+// The Quality page quotes the audit. Written before the sitemap hashes the page.
+function writeAuditFigures(r) {
+  const quality = path.join(DIST, 'qualite.html');
+  const thousands = separator => String(r.totalPassed).replace(/\B(?=(\d{3})+$)/g, separator);
+  const n = r.totalViolations;
+  const figures = {
+    PAGES: r.pageCount, CHECKS_FR: thousands('&nbsp;'), CHECKS_EN: thousands(','),
+    RESULT_FR: n ? `${n}&nbsp;violation${n > 1 ? 's' : ''}` : 'aucune violation',
+    RESULT_EN: n ? `${n}&nbsp;violation${n > 1 ? 's' : ''}` : 'no violation',
+  };
+  write(quality, Object.entries(figures).reduce((html, [key, value]) => html.split(`__AUDIT_${key}__`).join(value), read(quality)));
+}
+
+function buildAudit(r) {
+  const auditFile = AUDIT_FILE;
   const auditDate = auditSourcesDate();
 
   const dateStr = auditDate.toLocaleDateString('fr-CA', {
@@ -9482,7 +6939,6 @@ function build() {
   const logoSrc = path.join(__dirname, '..', 'Brand', 'logo', 'Logo Agentica - teal.svg');
   if (fs.existsSync(logoSrc)) fs.copyFileSync(logoSrc, path.join(DIST, 'logo.svg'));
 
-  // SVG illustrations — copied to dist/img/ and lazy-loaded (P1 perf)
   ensureDir(path.join(DIST, 'img'));
 
   // Full color-white logo (symbol + wordmark) for the header and footer
@@ -9492,27 +6948,11 @@ function build() {
   const logoColor = path.join(__dirname, '..', 'Brand', 'logo', 'Logo Agentica - color.svg');
   if (fs.existsSync(logoColor)) fs.copyFileSync(logoColor, path.join(DIST, 'img', 'logo-color.svg'));
 
-  // Old SVG diagrams (pipeline-tokens, human-last-word, multi-platform): replaced
-  // by the PNG illustrations below — remove orphaned copies if present.
-  ['pipeline-tokens.svg', 'human-last-word.svg', 'multi-platform.svg'].forEach(f => {
-    const orphan = path.join(DIST, 'img', f);
-    if (fs.existsSync(orphan)) fs.rmSync(orphan);
-  });
-
-  // PNG illustrations (narrative redesign) — source: Brand/illustrations/
-  // Only IMG-*.png files go to dist/img (brand posters stay in Brand/).
-  const illusSrc = path.join(__dirname, '..', 'Brand', 'illustrations');
-  if (fs.existsSync(illusSrc)) {
-    const brandPngs = new Set(
-      fs.readdirSync(illusSrc).filter(f => f.startsWith('IMG-') && f.endsWith('.png'))
-    );
-    // Copy the new illustrations
-    brandPngs.forEach(f => fs.copyFileSync(path.join(illusSrc, f), path.join(DIST, 'img', f)));
-    // Remove orphans (IMG-*.png in dist that no longer exist in Brand/illustrations)
-    fs.readdirSync(path.join(DIST, 'img'))
-      .filter(f => f.startsWith('IMG-') && f.endsWith('.png') && !brandPngs.has(f))
-      .forEach(f => fs.rmSync(path.join(DIST, 'img', f)));
-  }
+  // The only photo-like illustration a page shows: the example of the Image component. The drawings of the
+  // marketing pages are written in code (ADR-118); their source images stay in Brand/illustrations/.
+  const pageImages = ['IMG-AGENTICA.png'];
+  fs.readdirSync(path.join(DIST, 'img')).filter(f => f.startsWith('IMG-') && !pageImages.includes(f)).forEach(f => fs.rmSync(path.join(DIST, 'img', f)));
+  pageImages.forEach(f => fs.copyFileSync(path.join(ROOT, 'Brand', 'illustrations', f), path.join(DIST, 'img', f)));
 
   // Integration logos (frameworks / platforms / tools) from Brand/integrations/
   // Shown in their official brand colors → copied as-is, served via <img>.
@@ -9526,16 +6966,13 @@ function build() {
   }
 
   const adrs = loadADRs();
-  buildHome(adrs);
-  buildPourquoi();
-  buildArchitecture();
-  buildQualite();
-  buildIA();
-  buildDocumentation();
-  buildResources();
+  buildMarketing({
+    root: ROOT, dist: DIST, write, layout, l2, esc, icon, adrs, pipelines: PIPELINES, components: COMPONENT_PAGES,
+    urls: { storybook: STORYBOOK_URL, github: GITHUB_URL, figma: FIGMA_COMMUNITY_URL, figmaIcons: FIGMA_LUCIDE_COMMUNITY_URL },
+    tokens: marketingTokens(),
+  });
   buildContinuite();
   buildPrivacy();
-  buildGetStarted();
   buildChangelog();
   buildFoundationsIndex();
   buildColor();
@@ -9564,12 +7001,13 @@ function build() {
   buildTokens();
   buildDecisionsIndex(adrs);
   adrs.forEach(adr => buildADR(adr, adrs));
-  buildAgents();
   buildPipelinesIndex();
   PIPELINES.forEach(p => buildPipelinePage(p));
   buildAiBrief();
+  const audit = runAudit({ excludeFile: AUDIT_FILE });  // after every page: it reads them all
+  writeAuditFigures(audit);
   buildRobotsAndSitemap(adrs);
-  buildAudit();  // must be called last — analyzes the pages already generated
+  buildAudit(audit);
 
   validateCssVars();  // garde-fou : aucune var(--agtc-…) orpheline dans la sortie
 
@@ -9586,6 +7024,7 @@ if (process.argv.includes('--watch')) {
       path.join(ROOT, 'tokens'),
       path.join(ROOT, 'decisions'),
       path.join(ROOT, 'guidelines'),
+      path.join(ROOT, 'site', 'marketing'),
     ];
     console.log('Watching for changes… (Ctrl+C to stop)\n');
     chokidar.watch(watched, { ignoreInitial: true }).on('change', (fp) => {

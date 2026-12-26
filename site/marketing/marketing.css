@@ -1,0 +1,365 @@
+/* Marketing pages: home, Why, Architecture, Quality, AI, Get started, Documentation,
+   Figma library, AI agents. Loaded after site.css, on these pages only (ADR-057).
+   Text: Special Gothic, two weights, 16px at least, three sizes per section (ADR-117).
+   The frame (header, footer, menu) is in site.css. */
+body[data-context="marketing"]{
+  --column-gap:clamp(var(--agtc-space-5),5vw,var(--agtc-semantic-space-layout-page-gutter));
+  --line:1px solid var(--agtc-semantic-color-border-strong);
+  --medium:var(--agtc-semantic-typography-heading-5-weight);
+}
+
+/* ── Text ── */
+main :is(h1,h2,h3,p,ul,ol,dl,dd){margin:0;padding:0}
+main h2{border:0}
+main :is(ul,ol){list-style:none}
+main :is(p,li,dd){line-height:var(--agtc-semantic-typography-body-line-height);color:var(--agtc-semantic-color-text-secondary);text-wrap:pretty}
+main h1.page-title{
+  font-size:clamp(2.75rem,min(5.7vw,10vh),var(--agtc-semantic-marketing-typography-hero-size));
+  font-weight:var(--agtc-semantic-marketing-typography-hero-weight);
+  line-height:var(--agtc-semantic-marketing-typography-hero-line-height);
+  letter-spacing:var(--agtc-tracking-tighter);text-wrap:balance;
+}
+main h2{
+  font-size:clamp(2rem,3.9vw,var(--agtc-semantic-marketing-typography-display-size));
+  font-weight:var(--agtc-semantic-marketing-typography-display-weight);
+  line-height:var(--agtc-semantic-marketing-typography-display-line-height);
+  letter-spacing:var(--agtc-tracking-tighter);text-wrap:balance;
+}
+main :is(h3,dt){
+  color:var(--agtc-semantic-color-text-primary);
+  font-size:var(--agtc-semantic-typography-heading-5-size);font-weight:var(--medium);
+  line-height:var(--agtc-semantic-typography-heading-5-line-height);
+  letter-spacing:var(--agtc-tracking-heading);text-wrap:balance;
+}
+main .lead{font-size:var(--agtc-semantic-typography-heading-5-size);max-width:46ch}
+main :is(h2,h3)+p,main p+p{margin-top:var(--agtc-space-3)}
+main section>h2+.lead,.aside h2+.lead{margin-top:var(--agtc-space-5);max-width:56ch}
+main :not(pre)>code{background:none;padding:0;color:inherit;font-size:var(--agtc-semantic-typography-body-size);overflow-wrap:break-word}
+main a{text-underline-offset:.25em}
+.ref{display:inline-block;padding-block:var(--agtc-space-1);white-space:nowrap}
+:is(p,dd) .ref{padding-block:0}
+
+/* ── Sections ── */
+main section{padding:var(--agtc-semantic-marketing-space-section-breathing) var(--site-gutter) 0}
+.title-and-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--agtc-space-5) var(--column-gap);align-items:end}
+.aside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--agtc-space-6) var(--column-gap);align-items:start}
+.closing{
+  display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--agtc-space-6) var(--agtc-space-7);
+  padding-bottom:var(--agtc-semantic-marketing-space-section-breathing);
+}
+main .closing h2{max-width:16ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--agtc-space-3) var(--agtc-space-5)}
+.actions a:not(.cta-btn){padding-block:var(--agtc-space-3)}
+.after-title{margin-top:var(--agtc-space-7)}
+
+/* ── Openings ── */
+.opening{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--agtc-space-5) var(--column-gap);align-items:end;
+  padding:clamp(var(--agtc-space-7),12vh,var(--agtc-semantic-marketing-space-hero-gap)) var(--site-gutter) 0;
+}
+/* The title sits in the empty corner of its drawing. */
+.opening-drawn{position:relative;padding:clamp(var(--agtc-space-6),6vh,var(--agtc-space-8)) var(--site-gutter) 0}
+.opening-drawn>div{position:relative;z-index:1}
+.opening-drawn .lead{margin-top:var(--agtc-space-5);max-width:34ch}
+.opening-drawn .actions{margin-top:var(--agtc-space-6)}
+@media(min-width:1101px){
+  /* The drawing fits in the window: the title and the drawing are read together. */
+  .opening-drawn .drawing{max-width:calc(max(560px,100vh - var(--agtc-space-9))*1.5);margin-left:auto}
+  .title-above>div{width:min(44%,600px)}
+  .title-above .drawing{margin-top:clamp(-330px,-21vw,-230px)}
+  .title-below{display:grid}
+  .title-below>*{grid-area:1/1}
+  .title-below>div{align-self:end;width:min(48%,680px);padding-bottom:var(--agtc-space-6)}
+  .title-below .drawing{justify-self:end}
+}
+
+/* ── Rules table: a row is a rule, read from left to right ── */
+main .table-wrap[data-rules]{container-type:inline-size;overflow:visible;margin:var(--agtc-space-7) 0 0}
+main .rules{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:var(--agtc-semantic-typography-body-size)}
+main .rules :is(th,td){
+  padding:var(--agtc-space-5) var(--agtc-space-5) var(--agtc-space-5) 0;border:0;background:none;
+  vertical-align:top;font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:normal;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:break-word;
+}
+main .rules code{word-break:normal}
+main .rules :is(th,td):last-child{padding-right:0}
+main .rules thead th{padding-top:0;padding-bottom:var(--agtc-space-3);color:var(--agtc-semantic-color-text-secondary)}
+main .rules tbody tr{border-top:var(--line);background:none}
+main .rules tbody tr:last-child{border-bottom:var(--line)}
+main .rules .strong{color:var(--agtc-semantic-color-text-primary)}
+.cell-name{display:none}
+@container(max-width:860px){
+  main .rules,main .rules :is(tbody,tr,th,td){display:block;width:100%}
+  main .rules thead{display:none}
+  main .rules tbody tr{padding-block:var(--agtc-space-5)}
+  main .rules :is(th,td){padding:0}
+  main .rules td{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 var(--agtc-space-4);margin-top:var(--agtc-space-4)}
+  main .rules td>*{grid-column:2;justify-self:start}
+  main .rules .cell-name{display:block;grid-area:1/1;color:var(--agtc-semantic-color-text-secondary)}
+}
+@container(max-width:420px){
+  main .rules td{display:block}
+  main .rules .cell-name{margin-bottom:var(--agtc-space-1)}
+}
+
+/* ── Lists ── */
+.lines li{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--agtc-space-5);margin:0;
+  padding-block:var(--agtc-space-3);border-top:var(--line);
+  color:var(--agtc-semantic-color-text-primary);font-size:var(--agtc-semantic-typography-body-size);
+}
+.lines li:last-child{border-bottom:var(--line)}
+.lines li>:is(span,code):last-child{color:var(--agtc-semantic-color-text-secondary)}
+.marks{margin-top:var(--agtc-space-4)}
+.marks li,.marked{display:flex;gap:var(--agtc-space-2);align-items:start;margin:0;padding-block:var(--agtc-space-1)}
+main .rules .marked{padding:0}
+.marks svg,.marked svg{flex:none;margin-top:.15em}
+
+/* Two columns to compare */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--agtc-space-7);border-block:var(--line)}
+.compare>div{padding:var(--agtc-space-5) var(--agtc-space-7) var(--agtc-space-6) 0}
+.compare>div+div{padding-inline:var(--agtc-space-7) 0;border-left:var(--line)}
+.compare .specimen{display:flex;align-items:center;min-height:44px;margin-block:var(--agtc-space-5)}
+main .compare>div>code{display:block;color:var(--agtc-semantic-color-text-primary)}
+
+/* Three or four columns */
+.columns{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:var(--agtc-space-6) var(--agtc-space-7);margin-top:var(--agtc-space-7)}
+.columns{--count:3}.columns.four{--count:4}
+.columns>*{margin:0;padding-top:var(--agtc-space-4);border-top:var(--line)}
+.columns :is(p,dd){margin-top:var(--agtc-space-2);max-width:40ch}
+ol.columns,.steps{counter-reset:step}
+ol.columns h3::before,.steps h3::before{counter-increment:step;content:counter(step) ". "}
+
+/* Steps: the text on the left, the code on the right */
+.steps{margin-top:var(--agtc-space-5)}
+.steps>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--agtc-space-4) var(--column-gap);margin:0;padding-block:var(--agtc-space-5) var(--agtc-space-6);border-top:var(--line)}
+.steps>li:last-child{border-bottom:var(--line)}
+.steps h3+*{margin-top:var(--agtc-space-2)}
+.steps .result{display:flex;flex-wrap:wrap;gap:var(--agtc-space-3);margin-top:var(--agtc-space-5)}
+main pre.code-block{margin:0}
+main pre.code-block+pre.code-block,main pre.code-block+.note{margin-top:var(--agtc-space-3)}
+
+/* A choice: the segmented control, then what it changes */
+.choice{max-width:100%;min-height:48px;padding:var(--agtc-space-1);margin:calc(var(--agtc-space-1)*-1);overflow-x:auto}
+.framed{margin-top:var(--agtc-space-7);padding-block:var(--agtc-space-5) var(--agtc-space-6);border-block:var(--line)}
+
+.swatch{
+  display:inline-block;flex:none;width:var(--agtc-space-6);height:var(--agtc-space-6);
+  border:1px solid var(--agtc-semantic-color-border-strong);border-radius:var(--agtc-semantic-radius-control-tight);
+}
+:root[data-theme="dark"] .on-light,:root:not([data-theme="dark"]) .on-dark{display:none}
+.focus-shown{
+  display:inline-block;border-radius:var(--agtc-semantic-radius-control);
+  outline:2.5px solid var(--agtc-semantic-color-border-focus);outline-offset:2px;margin:var(--agtc-space-1);
+}
+.scale{display:flex;align-items:flex-end;gap:var(--agtc-space-2)}
+.scale i{width:var(--agtc-space-3);background:var(--agtc-semantic-color-text-primary)}
+
+/* ── Drawings (ADR-118) ──
+   drawings.js writes the SVG. Its place is kept, so nothing moves when it arrives. */
+.drawing{
+  display:block;width:100%;aspect-ratio:var(--ratio);margin:0;
+  --p1:var(--agtc-semantic-color-illustration-volume-base-top);--p2:var(--agtc-semantic-color-illustration-volume-base-left);
+  --p3:var(--agtc-semantic-color-illustration-volume-base-right);--pe:var(--agtc-semantic-color-illustration-volume-base-edge);
+  --s1:var(--agtc-semantic-color-illustration-volume-brand-top);--s2:var(--agtc-semantic-color-illustration-volume-brand-left);
+  --s3:var(--agtc-semantic-color-illustration-volume-brand-right);--se:var(--agtc-semantic-color-illustration-volume-brand-edge);
+  --c1:var(--agtc-semantic-color-illustration-volume-accent-top);--c2:var(--agtc-semantic-color-illustration-volume-accent-left);
+  --c3:var(--agtc-semantic-color-illustration-volume-accent-right);--ce:var(--agtc-semantic-color-illustration-volume-accent-edge);
+  --g1:var(--agtc-semantic-color-illustration-volume-neutral-top);--g2:var(--agtc-semantic-color-illustration-volume-neutral-left);
+  --g3:var(--agtc-semantic-color-illustration-volume-neutral-right);--ge:var(--agtc-semantic-color-illustration-volume-neutral-edge);
+  --w1:var(--agtc-semantic-color-illustration-volume-paper-top);--w2:var(--agtc-semantic-color-illustration-volume-paper-left);
+  --w3:var(--agtc-semantic-color-illustration-volume-paper-right);--we:var(--agtc-semantic-color-illustration-volume-paper-edge);
+  --q1:var(--agtc-semantic-color-background-surface);--q2:var(--q1);--q3:var(--q1);--qe:var(--agtc-semantic-color-border-control);
+  --z1:var(--agtc-semantic-color-background-page);--z2:var(--agtc-semantic-color-border-default);--z3:var(--agtc-semantic-color-border-strong);--ze:var(--z3);
+  --thread:var(--agtc-semantic-color-illustration-brand);--thread-accent:var(--agtc-semantic-color-illustration-accent);
+  --l:var(--pe);--ic:var(--agtc-semantic-color-illustration-icon);--on:var(--agtc-semantic-color-illustration-icon-on-brand);
+}
+.scene{padding-inline:var(--site-gutter)}
+.wide-drawing{max-width:var(--agtc-semantic-layout-container-default);margin:var(--agtc-space-6) auto 0}
+.drawing svg{display:block;width:100%;height:100%;overflow:visible}
+.drawing :is(path,circle,rect,line,polyline,ellipse,polygon){vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* Materials: p base, s brand, c accent, g neutral, w paper, q screen, z ground. 1 is the top face, e the edge. */
+.drawing .p1{fill:var(--p1);stroke:var(--pe)}.drawing .pe{stroke:var(--pe)}
+.drawing .s1{fill:var(--s1);stroke:var(--se)}.drawing .se{stroke:var(--se)}
+.drawing .c1{fill:var(--c1);stroke:var(--ce)}.drawing .ce{stroke:var(--ce)}
+.drawing .g1{fill:var(--g1);stroke:var(--ge)}.drawing .ge{stroke:var(--ge)}
+.drawing .q1{fill:var(--q1);stroke:var(--qe)}.drawing .qe{stroke:var(--qe)}
+.drawing .w1{fill:var(--w1);stroke:var(--we)}.drawing .we{stroke:var(--we)}
+.drawing .z1{fill:var(--z1);stroke:var(--ze)}.drawing .ze{stroke:var(--ze)}
+/* Threads (t), dots on a thread (o), roots (r), lines on a face (l, m, k) */
+.drawing .t{stroke:var(--thread)}.drawing .t1{stroke:var(--ic)}.drawing .t2{stroke:var(--l)}.drawing .tc{stroke:var(--thread-accent)}
+.drawing .o{stroke:var(--thread);stroke-width:1.6}.drawing .o1{stroke-width:2.4}.drawing .o2{stroke:var(--se);stroke-width:3.2}
+.drawing .oc{stroke:var(--thread-accent);stroke-width:1.8}.drawing .oc.o2{stroke-width:3}.drawing .oz{stroke:var(--ze);stroke-width:1.4}
+.drawing .r{stroke:var(--ic);stroke-width:1}.drawing .r1{stroke:var(--thread);stroke-width:2}.drawing .r2{stroke:var(--l)}
+.drawing .l{stroke:var(--l);stroke-width:1.5}.drawing .m{stroke:var(--ic);stroke-width:1.8}.drawing .k{stroke:var(--thread-accent);stroke-width:1.8}.drawing .wl{stroke:var(--we)}
+.drawing .b{fill:var(--s2)}.drawing .b2{fill:var(--p3)}.drawing .k2{fill:var(--thread-accent)}
+/* Icons: on a base face (i), on a brand face (on), refused (red), linked (net) */
+.drawing .i *{stroke:var(--ic);stroke-width:1.6}.drawing .on *{stroke:var(--on);stroke-width:2.2}
+.drawing .red *{stroke:var(--agtc-semantic-color-brand-accent-text);stroke-width:2.4}.drawing .net *{stroke:var(--ic);stroke-width:2.4}
+.drawing .ps circle{fill:var(--p3)}.drawing .ss circle{fill:var(--s3)}
+.drawing .pf circle{fill:var(--p1);stroke:var(--ic);stroke-width:1.4}.drawing .sf circle{fill:var(--s2);stroke:var(--se)}
+/* A person: the outline goes under the edges, then the face covers it. */
+.drawing .ar{stroke-width:2.2}.drawing .tr{fill:var(--c);stroke:var(--c);stroke-width:.5}
+.drawing .fk{fill:var(--thread-accent)}.drawing .fk2{fill:var(--c1)}.drawing .f{fill:var(--s2)}.drawing .f1{fill:var(--s1)}.drawing .f2{fill:var(--ic)}
+
+/* ── Home ── */
+.weave{
+  position:relative;display:grid;grid-template:auto 1fr/minmax(0,1fr);overflow:hidden;
+  min-height:calc(100svh - var(--agtc-header-height));padding:0 var(--site-gutter) var(--agtc-space-7);
+}
+.weave canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+/* Size and place of the circle. The pointer goes to the canvas. */
+.weave-box{position:absolute;left:47%;right:max(1%,calc(var(--site-gutter) - var(--agtc-space-8)));top:var(--agtc-space-4);bottom:var(--agtc-space-4);pointer-events:none}
+.weave-text,.weave-decision{position:relative;z-index:1;width:46%;pointer-events:none}
+.weave :is(.actions a,.weave-decision>*){pointer-events:auto}
+.weave-text{padding-top:clamp(var(--agtc-space-5),7vh,var(--agtc-space-8))}
+.weave-text .lead{margin-top:var(--agtc-space-5);max-width:min(46ch,38vw)}
+.weave-text .actions{margin-top:var(--agtc-space-5)}
+.weave-decision{align-self:end;max-width:430px;margin-top:var(--agtc-space-6)}
+.weave-decision .summary{min-height:8.5em}
+.weave-decision .number,.weave-decision .when{display:block;color:var(--agtc-semantic-color-action-primary-text);font-weight:var(--medium);font-variant-numeric:tabular-nums}
+.weave-decision strong{display:block;color:var(--agtc-semantic-color-text-primary);font-size:var(--agtc-semantic-typography-heading-5-size);font-weight:var(--medium);line-height:var(--agtc-semantic-typography-heading-5-line-height);letter-spacing:var(--agtc-tracking-heading)}
+.weave-decision strong a{color:inherit}
+.weave-decision .summary p{display:flex;gap:var(--agtc-space-2);margin-top:var(--agtc-space-2)}
+.weave-decision .summary p+p{margin-top:0}
+.weave-decision .summary svg{flex:none;margin-top:.3em}
+.weave-decision b{font-weight:var(--medium)}
+.weave-decision .before{color:var(--agtc-semantic-color-action-primary-text)}
+.weave-decision .after{color:var(--agtc-semantic-color-brand-accent-text)}
+.weave-decision .when{position:relative;left:calc(var(--at)*100%);width:max-content;margin-top:var(--agtc-space-3);transform:translateX(calc(var(--at)*-100%))}
+.weave-decision input{
+  display:block;appearance:none;width:100%;height:var(--agtc-space-6);margin:0;cursor:ew-resize;
+  background:linear-gradient(var(--agtc-semantic-color-border-control),var(--agtc-semantic-color-border-control)) 50%/100% 1px no-repeat;
+}
+.weave-decision input:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:0}
+.weave-decision input::-webkit-slider-thumb{appearance:none;width:var(--agtc-space-1);height:var(--agtc-space-5);border-radius:var(--agtc-semantic-radius-control-tight);background:var(--agtc-semantic-color-action-primary)}
+.weave-decision input::-moz-range-thumb{width:var(--agtc-space-1);height:var(--agtc-space-5);border:0;border-radius:var(--agtc-semantic-radius-control-tight);background:var(--agtc-semantic-color-action-primary)}
+.weave-ends{display:flex;justify-content:space-between;gap:var(--agtc-space-3);color:var(--agtc-semantic-color-text-secondary)}
+.weave-ends>:last-child{text-align:right}
+/* A low window: the circle, the decision and its dates stay visible together. */
+@media(min-width:861px) and (max-height:820px){
+  .weave{padding-bottom:var(--agtc-space-5)}
+  .weave-text{padding-top:var(--agtc-space-5)}
+  main .weave-text h1.page-title{font-size:clamp(2.5rem,min(5.7vw,8.2vh),var(--agtc-semantic-marketing-typography-hero-size))}
+  .weave-text :is(.lead,.actions){margin-top:var(--agtc-space-4)}
+  .weave-decision{margin-top:var(--agtc-space-3)}
+  .weave-decision .summary{min-height:7.6em}
+  .weave-decision .when{margin-top:0}
+}
+.beside{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--agtc-space-6) var(--column-gap);align-items:center}
+.reasons{margin-top:var(--agtc-space-6)}
+.reasons.in-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--column-gap)}
+.reasons div{position:relative;padding:var(--agtc-space-5) 0 var(--agtc-space-5) var(--agtc-space-7);border-top:var(--line)}
+.reasons svg{position:absolute;left:0;top:var(--agtc-space-5)}
+.reasons dd{max-width:54ch;margin-top:var(--agtc-space-2)}
+
+/* ── Why: the four teals, in the order they were decided ── */
+/* The outer columns start on the page margin: --site-gutter counts in %, so it is counted here on the whole band. */
+main .teals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--agtc-space-7);container-type:inline-size}
+.teals li{
+  --edge:max(clamp(var(--agtc-semantic-space-layout-component),4vw,var(--agtc-space-8)),calc((100cqw - var(--agtc-semantic-layout-container-wide))/2));
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--agtc-space-2);margin:0;
+  min-height:clamp(380px,52vh,560px);padding:var(--agtc-space-5);color:white;
+}
+.teals li:first-child{padding-left:var(--edge)}.teals li:last-child{padding-right:var(--edge)}
+.teals :is(p,a){color:inherit}
+.teals .sample{font-size:clamp(3.75rem,7vw,var(--agtc-semantic-marketing-typography-hero-size));line-height:1;letter-spacing:var(--agtc-tracking-tighter)}
+.teals .reason{margin-top:auto;padding-top:var(--agtc-space-6);font-size:var(--agtc-semantic-typography-heading-5-size);line-height:var(--agtc-semantic-typography-heading-5-line-height);max-width:24ch}
+.teals :focus-visible{outline-color:currentColor}
+/* White does not reach 4.5:1 on the first teal: that is the story it tells. */
+.teals .dark-text>:not(.sample){color:light-dark(var(--agtc-semantic-color-text-primary),var(--agtc-semantic-color-text-on-action))}
+.commands code{display:block;color:var(--agtc-semantic-color-text-primary)}
+
+/* ── Architecture: change the value once ── */
+.trial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--agtc-space-6) var(--column-gap);align-items:center}
+.trial .chain{display:flex;flex-wrap:wrap;gap:var(--agtc-space-3);align-items:center;margin-top:var(--agtc-space-5);color:var(--agtc-semantic-color-text-primary)}
+.trial .chain .swatch{background:var(--agtc-semantic-color-action-primary)}
+.trial .live{display:flex;flex-wrap:wrap;gap:var(--agtc-space-5);align-items:center}
+.trial[data-hue="crimson"]{--agtc-semantic-color-action-primary:var(--agtc-semantic-color-brand-accent-text)}
+.trial[data-hue="slate"]{--agtc-semantic-color-action-primary:var(--agtc-semantic-color-text-primary)}
+
+/* ── Quality: pick a gray ── */
+.gray-sample{font-size:clamp(2.75rem,7vw,var(--agtc-semantic-marketing-typography-hero-size));line-height:1;letter-spacing:var(--agtc-tracking-tighter)}
+.grays{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--agtc-space-2);margin-top:var(--agtc-space-6)}
+.grays button{display:grid;gap:var(--agtc-space-2);justify-items:center;padding:0;border:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.grays i{width:100%;height:var(--agtc-space-7);border:1px solid var(--agtc-semantic-color-border-strong);border-radius:var(--agtc-semantic-radius-control-tight)}
+.grays button[aria-pressed="true"]{font-weight:var(--medium)}
+.grays button[aria-pressed="true"] i{outline:2px solid var(--agtc-semantic-color-text-primary);outline-offset:2px}
+.grays button:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:var(--agtc-space-1);border-radius:var(--agtc-semantic-radius-control-tight)}
+main .gray-answer{display:flex;gap:var(--agtc-space-2);align-items:center;margin-top:var(--agtc-space-5);min-height:1.6em;color:var(--agtc-semantic-color-text-primary);font-size:var(--agtc-semantic-typography-heading-5-size);font-variant-numeric:tabular-nums}
+.gray-answer .passes{color:var(--agtc-semantic-color-feedback-success)}
+.gray-answer .fails{color:var(--agtc-semantic-color-feedback-danger)}
+.gray-answer svg{display:block}
+
+/* ── AI: read an intention ── */
+.intention{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--agtc-space-6) var(--column-gap);align-items:center;margin-top:var(--agtc-space-6)}
+.intention[hidden],[data-when][hidden]{display:none}
+.intention .raw{display:flex;align-items:center;gap:var(--agtc-space-4)}
+.intention .raw .swatch{width:var(--agtc-space-9);height:var(--agtc-space-9)}
+main .intention .raw code{font-size:clamp(1.5rem,2.4vw,2rem);color:var(--agtc-semantic-color-text-primary)}
+.intention dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 var(--agtc-space-4);padding-block:var(--agtc-space-3);border-top:var(--line)}
+.intention dl div:first-child{border-top:0}
+.intention :is(dt,dd){font-size:var(--agtc-semantic-typography-body-size);line-height:var(--agtc-semantic-typography-body-line-height);letter-spacing:normal}
+.intention dt{color:var(--agtc-semantic-color-text-secondary);font-weight:inherit}
+.intention dd{color:var(--agtc-semantic-color-text-primary)}
+.intention .ref{padding:0}
+
+/* ── Figma library: one name, two tools ── */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--agtc-space-5);align-items:center;margin-top:var(--agtc-space-6)}
+.pair[hidden]{display:none}
+.pair>:last-child{text-align:right}
+main .pair p code{font-size:clamp(1.25rem,2vw,1.75rem);color:var(--agtc-semantic-color-text-primary)}
+main .pair h3{font-size:var(--agtc-semantic-typography-body-size);font-weight:inherit;color:var(--agtc-semantic-color-text-secondary)}
+
+/* ── Documentation: every page ── */
+.find{max-width:var(--agtc-semantic-size-control-max-width);margin-top:var(--agtc-space-6)}
+.shelf{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--agtc-space-5) var(--column-gap);padding-block:var(--agtc-space-6) var(--agtc-space-7);border-top:var(--line)}
+main .shelf h2{font-size:clamp(1.75rem,2.6vw,2.5rem)}
+.shelf ul{columns:3;column-gap:var(--agtc-space-6)}
+.shelf li{break-inside:avoid;margin:0}
+:is(.shelf,.found) li a{display:inline-block;min-width:24px;padding-block:var(--agtc-space-2);color:var(--agtc-semantic-color-text-primary)}
+.found{margin-top:var(--agtc-space-5)}
+.found li{align-items:baseline;padding-block:var(--agtc-space-1)}
+
+/* ── AI agents ── */
+.reading li{display:grid;grid-template-columns:var(--agtc-space-5) minmax(0,1fr) auto;counter-increment:file}
+.reading{counter-reset:file}
+.reading li::before{content:counter(file) ".";color:var(--agtc-semantic-color-text-secondary)}
+
+/* ── Smaller screens ── */
+@media(max-width:1100px){
+  main .teals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .teals li{min-height:340px}
+  .teals li:nth-child(odd){padding-left:var(--edge)}.teals li:nth-child(even){padding-right:var(--edge)}
+  .columns.four{--count:2}
+  .shelf ul{columns:2}
+  .opening-drawn .drawing{margin-top:var(--agtc-space-5)}
+}
+@media(max-width:860px){
+  main section{padding-top:var(--agtc-space-8)}
+  main .closing{padding-bottom:var(--agtc-space-8)}
+  main h1.page-title{font-size:clamp(2.5rem,12vw,4.75rem)}
+  .opening,.title-and-text,.aside,.beside,.compare,.steps>li,.trial,.intention,.shelf,.reasons.in-two{grid-template-columns:minmax(0,1fr)}
+  .columns,.columns.four{--count:1}
+  .compare>div,.compare>div+div{padding-inline:0}
+  .compare>div+div{border-left:0;border-top:var(--line)}
+  .weave{display:block;min-height:0;padding-bottom:0}
+  .weave-text,.weave-decision{width:100%;max-width:none}
+  .weave-text .lead{max-width:46ch}
+  .weave-box{position:relative;inset:auto;width:100%;height:min(100vw,620px);margin-top:var(--agtc-space-3)}
+  .weave-decision{margin-top:var(--agtc-space-2)}
+  /* Drawings and code go edge to edge. */
+  main .drawing{width:auto;max-width:none;margin-inline:calc(var(--site-gutter)*-1)}
+}
+@media(max-width:700px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .pair>:last-child{text-align:left}
+  .grays{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .reading li{grid-template-columns:var(--agtc-space-5) minmax(0,1fr)}
+  .reading li>:last-child{grid-column:2}
+}
+@media(max-width:600px){
+  .drawing{aspect-ratio:var(--ratio-phone)}
+  main .teals{grid-template-columns:minmax(0,1fr)}
+  main .teals li{min-height:0;padding:var(--agtc-space-5) var(--edge)}
+  .shelf ul{columns:1}
+}
