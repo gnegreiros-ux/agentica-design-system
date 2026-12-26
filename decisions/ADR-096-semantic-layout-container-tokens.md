@@ -1,7 +1,7 @@
 # ADR-096 — Semantic layout container-width tokens
 
 > **Date:** 2026-09-11
-> **Status:** ✅ Active
+> **Status:** ✅ Active — "not aliased" rule and two widths replaced by [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26)
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-096-semantic-layout-container-tokens.md

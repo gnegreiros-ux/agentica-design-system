@@ -1,7 +1,7 @@
 # ADR-046 — Inverse surfaces, shadows, and decorative tokens
 
 > **Date:** 2026-06-05
-> **Status:** ✅ Active
+> **Status:** ✅ Active — shadow values replaced by [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26)
 > **Decision-makers:** Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-046-inverse-surfaces-shadows-tokens.md
@@ -136,7 +136,7 @@ hex), **code examples** (the `color: #0d74ce` anti-pattern), and `manifest.json`
 # ADR-046 — Surfaces inversées, ombres et jetons décoratifs
 
 > **Date :** 2026-06-05
-> **Statut :** ✅ Actif
+> **Statut :** ✅ Actif — valeurs des ombres remplacées par [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26)
 > **Décideurs :** Design System Lead
 > **Type:** contract
 > **Chemin logique:** decisions/ADR-046-inverse-surfaces-shadows-tokens.md

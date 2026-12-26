@@ -1,7 +1,7 @@
 # ADR-120 — Closed scales: every semantic token cites a primitive
 
 > **Date:** 2026-12-26
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-120-closed-token-scales.md
@@ -9,7 +9,8 @@
 > **Relations:** ADR-020-grille-4px.md (completed), ADR-025-densite-espacement-math-tokens.md (formulas replaced, modes and values kept), ADR-046-inverse-surfaces-shadows-tokens.md and ADR-049-card-shadow-token.md (shadow values replaced), ADR-052-dtcg-standard-conformance.md, ADR-085-audit-tokens-debt-triage.md (`radius.pill` replaced), ADR-094-control-min-max-width.md (same values, new primitive group), ADR-096-semantic-layout-container-tokens.md ("not aliased" and two widths replaced), ADR-114-all-colors-from-radix.md (same rule, for colors), VERSIONING.md, scripts/audit-tokens.js
 
 This ADR is also the Token Change Request (DESIGN.md section 5). Guilherme Negreiros chose the
-radii, the widths, the shadows and the end of the formulas on 2026-12-26.
+radii, the widths, the shadows and the end of the formulas on 2026-12-26. In force on `main`
+since #387.
 
 ---
 

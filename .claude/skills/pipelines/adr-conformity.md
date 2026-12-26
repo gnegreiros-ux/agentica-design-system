@@ -86,6 +86,12 @@
 - ✅ A new page works in both themes and is checked in both
 - ❌ A new page or section that forces a theme (the current home page is the last exception, until it is replaced)
 
+### ADR-120 — Closed token scales
+- ✅ Every semantic token cites a primitive, whatever its type, with no raw value and no calculation (`scripts/audit-tokens.js`, check 7)
+- ✅ Spacing, radius and width primitives stay on the lists of the ADR (`scripts/audit-tokens.js`, check 8)
+- ❌ A new step on a scale, even a multiple of 4, without a new decision
+- ❌ A shadow written as text instead of a DTCG object with one reference per field
+
 ---
 
 ## Partial report (example)

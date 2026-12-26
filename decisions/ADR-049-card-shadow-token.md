@@ -1,7 +1,7 @@
 # ADR-049 — Tokenizing the card's resting shadow: `semantic.shadow.card`
 
 > **Date:** 2026-06-05
-> **Status:** ✅ Active
+> **Status:** ✅ Active — shadow values replaced by [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26)
 > **Decision-makers:** Principal Designer (component token) · Design System Lead (semantic token)
 > **Type:** contract
 > **Logical path:** decisions/ADR-049-card-shadow-token.md
@@ -75,7 +75,7 @@ existing shadow tokens (`header` = fixed header, `raised` = menus/popovers at 4/
 # ADR-049 — Ombre de carte au repos tokenisée : `semantic.shadow.card`
 
 > **Date :** 2026-06-05
-> **Statut :** ✅ Actif
+> **Statut :** ✅ Actif — valeurs des ombres remplacées par [ADR-120](ADR-120-closed-token-scales.md) (2026-12-26)
 > **Décideurs :** Principal Designer (jeton de composant) · Design System Lead (jeton sémantique)
 > **Type:** contract
 > **Chemin logique:** decisions/ADR-049-card-shadow-token.md
