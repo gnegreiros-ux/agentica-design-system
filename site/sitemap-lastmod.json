@@ -136,7 +136,7 @@
     "lastmod": "2026-12-26"
   },
   "decisions/index.html": {
-    "hash": "ad8bec466f27c13a",
+    "hash": "ea292019798ed5c2",
     "lastmod": "2026-12-26"
   },
   "agents/index.html": {
@@ -356,7 +356,7 @@
     "lastmod": "2026-12-26"
   },
   "decisions/adr-051.html": {
-    "hash": "ccf31dd4a57e7f2f",
+    "hash": "2b486ae1c42fd3e1",
     "lastmod": "2026-12-26"
   },
   "decisions/adr-052.html": {
@@ -620,15 +620,15 @@
     "lastmod": "2026-12-26"
   },
   "decisions/adr-117.html": {
-    "hash": "abe4f3f6f8c1fd80",
+    "hash": "7cf2e7e08c1f3400",
     "lastmod": "2026-12-26"
   },
   "decisions/adr-118.html": {
-    "hash": "0e5c448089d4d9ae",
+    "hash": "034dca4f6a76bf88",
     "lastmod": "2026-12-26"
   },
   "decisions/adr-119.html": {
-    "hash": "492db3b423eda8b5",
+    "hash": "eba213f7417d16ed",
     "lastmod": "2026-12-26"
   },
   "pipelines/quality-gate.html": {
