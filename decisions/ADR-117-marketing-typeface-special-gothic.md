@@ -1,7 +1,7 @@
 # ADR-117 — Special Gothic for marketing pages, Atkinson Hyperlegible for the product
 
 > **Date:** 2026-12-25
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-117-marketing-typeface-special-gothic.md
@@ -10,7 +10,7 @@
 
 This ADR is also the Token Change Request for typography (DESIGN.md section 5). The request for
 the illustration colors is in ADR-118. Both parts were approved by Guilherme Negreiros on
-2026-12-25. Part A is in the token files; part B waits for the new pages.
+2026-12-25. In force on `main` since #384 for part A; part B waits for the new pages.
 
 ---
 

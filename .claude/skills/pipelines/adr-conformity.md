@@ -34,7 +34,7 @@
 - ❌ `font-family: 'Atkinson Hyperlegible'` hardcoded in code
 
 ### ADR-023 — Minor Third scale
-- ✅ Font-size only on the 9 defined steps (xs→5xl)
+- ✅ Font-size only on the 9 defined steps (xs→5xl), plus `6xl` and `9xl` for marketing titles (ADR-057, ADR-117)
 - ❌ `font-size: 15px`, `18px`, `22px` or any px value outside the scale
 
 ### ADR-027 — Pre-commit impact pipeline
@@ -70,6 +70,21 @@
 - ✅ A semantic color, light or dark, cites a primitive by name (`scripts/audit-tokens.js`, check 7)
 - ❌ A new color scale or a hand-adjusted step without a new decision
 - ❌ `feedback.warning` used for text on `feedback.warning-subtle` (4.24:1): use `feedback.warning-text`
+
+### ADR-117 — Special Gothic for marketing pages
+- ✅ New marketing page (`data-context="marketing"`): font via `semantic.marketing.typography.family`, page title via `semantic.marketing.typography.hero`
+- ❌ Special Gothic in documentation, on a component, or in a product built with Agentica
+- ❌ Code in another font than Atkinson Hyperlegible Mono, marketing pages included
+
+### ADR-118 — Illustrations drawn in code
+- ✅ New site illustration: isometric SVG drawn in code, every color a semantic token, volumes via `semantic.color.illustration.volume-*`
+- ✅ Icon on a base volume via `icon`, on a brand or accent volume via `icon-on-brand` (3:1 at least)
+- ❌ Text inside a drawing, or an icon on a paper volume
+- ❌ A new image file for a site illustration
+
+### ADR-119 — Every page in light and in dark
+- ✅ A new page works in both themes and is checked in both
+- ❌ A new page or section that forces a theme (the current home page is the last exception, until it is replaced)
 
 ---
 

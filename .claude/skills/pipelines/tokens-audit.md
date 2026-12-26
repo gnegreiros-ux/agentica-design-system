@@ -99,6 +99,7 @@ new ADR.
 ```
 xs: 0.75rem | sm: 0.875rem | base: 1rem | lg: 1.25rem | xl: 1.5rem
 2xl: 1.75rem | 3xl: 2rem | 4xl: 2.5rem | 5xl: 3rem
+6xl: 3.75rem (ADR-057) | 9xl: 6.5rem (ADR-117), marketing titles only
 ```
 Any other value is a violation.
 
