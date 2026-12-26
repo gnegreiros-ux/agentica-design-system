@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-110.html#webpage","url":"https://agentica.design/decisions/adr-110.html","mainEntityOfPage":"https://agentica.design/decisions/adr-110.html","headline":"Versioning and support policy for the published packages — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-110.html#webpage","url":"https://agentica.design/decisions/adr-110.html","mainEntityOfPage":"https://agentica.design/decisions/adr-110.html","headline":"Versioning and support policy for the published packages — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -143,15 +143,11 @@
 <h2>Decision</h2>
 <p><code>VERSIONING.md</code> is the policy: Semantic Versioning per package; an explicit public API that excludes primitive tokens and shadow DOM internals; deprecation for at least 90 days and one minor release before removal in a major; support for the latest major only, on a best-effort basis; the last two versions of the four main browser engines' products.</p>
 <h2>Rationale</h2>
-<ul><li>The public API follows the token layers: what Rule 4 forbids consuming (primitives) is</li></ul>
-<p>  not promised.</p>
-<ul><li>A single supported major and no response time are what one maintainer can keep.</li><li>A visual value change that keeps a token's intent stays minor or patch: tokens carry</li></ul>
-<p>  intent, not a pixel contract.</p>
+<ul><li>The public API follows the token layers: what Rule 4 forbids consuming (primitives) is not promised.</li><li>A single supported major and no response time are what one maintainer can keep.</li><li>A visual value change that keeps a token's intent stays minor or patch: tokens carry intent, not a pixel contract.</li></ul>
 <h2>Rejected alternatives</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td>Treat every visual change as major</td><td>Every contrast or spacing fix would force a major release.</td></tr><tr><td>Support the previous major as well</td><td>Backports have no one to carry them.</td></tr><tr><td>No deprecation delay while the user base is small</td><td>A consumer cannot plan an upgrade without one.</td></tr></tbody></table></div>
 <h2>Consequences</h2>
-<ul><li>Removing or renaming a public token, property or event now takes two releases.</li><li>The policy is applied by review; no automated check compares the public API between</li></ul>
-<p>  releases.</p><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+<ul><li>Removing or renaming a public token, property or event now takes two releases.</li><li>The policy is applied by review; no automated check compares the public API between releases.</li></ul><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-109.html" class="agtc-button secondary">← ADR-109</a>
     <a href="adr-111.html" class="agtc-button secondary">ADR-111 →</a>
   </div></main>

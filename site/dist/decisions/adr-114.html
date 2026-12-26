@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-114.html#webpage","url":"https://agentica.design/decisions/adr-114.html","mainEntityOfPage":"https://agentica.design/decisions/adr-114.html","headline":"Every color comes from Radix, unmodified — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-114.html#webpage","url":"https://agentica.design/decisions/adr-114.html","mainEntityOfPage":"https://agentica.design/decisions/adr-114.html","headline":"Every color comes from Radix, unmodified — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -142,10 +142,7 @@
 <hr>
 <h2>Context</h2>
 <p>ADR-008 chose Radix Colors as the palette. ADR-112 and ADR-113 brought success and teal back to exact Radix values. The rest had drifted:</p>
-<ul><li>84 light primitives differed from Radix 3.0.0 by a few units.</li><li>Three scales were made in-house: <code>accent</code> (rose-coral), <code>secondary</code> (burgundy) and part of</li></ul>
-<p>  <code>neutral</code>.</p>
-<ul><li>Most dark values were typed by hand, so nobody could tell which palette they came from.</li><li>Some roles changed family between themes. Information was blue in light mode and teal, the</li></ul>
-<p>  brand color, in dark mode.</p>
+<ul><li>84 light primitives differed from Radix 3.0.0 by a few units.</li><li>Three scales were made in-house: <code>accent</code> (rose-coral), <code>secondary</code> (burgundy) and part of <code>neutral</code>.</li><li>Most dark values were typed by hand, so nobody could tell which palette they came from.</li><li>Some roles changed family between themes. Information was blue in light mode and teal, the brand color, in dark mode.</li></ul>
 <hr>
 <h2>Decision</h2>
 <p><strong>Every color is a Radix step, unmodified. Each role uses one Radix family, the same in light and dark.</strong></p>
@@ -159,36 +156,19 @@
 <h3>Dark values are cited by name</h3>
 <p><code>semantic.dark.json</code> cites <code>{primitive.color-dark.&lt;family&gt;.&lt;step&gt;}</code> instead of literal values. <code>primitives.dark.json</code> gains Amber and Bronze. The build resolves these references in <code>dark.css</code>. Only two dark steps are also written as primitives, because <code>background.inverse</code> and <code>background.inverse-raised</code> are dark in both themes.</p>
 <h3>The rule is checked</h3>
-<ul><li><code>tests/governance/tokens-radix-exact-values.spec.js</code> compares every color primitive with the</li></ul>
-<p>  <code>@radix-ui/colors</code> package. The three exceptions are listed there.</p>
-<ul><li><code>scripts/audit-tokens.js</code> check 7 fails when a semantic color is a literal value.</li></ul>
+<ul><li><code>tests/governance/tokens-radix-exact-values.spec.js</code> compares every color primitive with the <code>@radix-ui/colors</code> package. The three exceptions are listed there.</li><li><code>scripts/audit-tokens.js</code> check 7 fails when a semantic color is a literal value.</li></ul>
 <hr>
 <h2>Contrast</h2>
 <p>The site has 0 contrast violations on 167 pages, in light and dark (WCAG 2.2 AA). The pairs with the least margin:</p>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Pair</th><th>Contrast</th><th>Needed</th></tr></thead><tbody><tr><td><code>border.control</code> on <code>background.surface-raised</code>, dark</td><td>3.10:1</td><td>3:1</td></tr><tr><td><code>border.control</code> on <code>background.page</code>, light</td><td>3.21:1</td><td>3:1</td></tr><tr><td><code>brand.accent-text</code> on <code>brand.accent-subtle</code>, light</td><td>4.66:1</td><td>4.5:1</td></tr></tbody></table></div>
 <p>Two limits to know:</p>
-<ul><li><strong><code>text.disabled</code> is 3.78:1 on white in light mode</strong>; it was 4.54:1. WCAG 1.4.3 exempts</li></ul>
-<p>  disabled controls, but ADR-017 kept 4.5:1 by choice. No Radix step sits between slate 10 and   slate 11, which is already the secondary text color.</p>
-<ul><li><strong><code>feedback.warning</code> is not for text on <code>feedback.warning-subtle</code></strong> (4.24:1). Use</li></ul>
-<p>  <code>feedback.warning-text</code>.</p>
+<ul><li><strong><code>text.disabled</code> is 3.78:1 on white in light mode</strong>; it was 4.54:1. WCAG 1.4.3 exempts disabled controls, but ADR-017 kept 4.5:1 by choice. No Radix step sits between slate 10 and slate 11, which is already the secondary text color.</li><li><strong><code>feedback.warning</code> is not for text on <code>feedback.warning-subtle</code></strong> (4.24:1). Use <code>feedback.warning-text</code>.</li></ul>
 <hr>
 <h2>Rejected alternatives</h2>
-<ul><li><strong>Ruby as the accent.</strong> Too close to danger. Measured color distance (OKLab × 100): 3.4 in light mode and</li></ul>
-<p>  1.6 in dark mode, against 7.9 and 4.0 for Crimson.</p>
-<ul><li><strong>Keep the in-house scales.</strong> They have no source, and each new need adds a color.</li><li><strong>Align only the steps in use.</strong> The next token could pick a step that is not aligned.</li></ul>
+<ul><li><strong>Ruby as the accent.</strong> Too close to danger. Measured color distance (OKLab × 100): 3.4 in light mode and 1.6 in dark mode, against 7.9 and 4.0 for Crimson.</li><li><strong>Keep the in-house scales.</strong> They have no source, and each new need adds a color.</li><li><strong>Align only the steps in use.</strong> The next token could pick a step that is not aligned.</li></ul>
 <hr>
 <h2>Consequences</h2>
-<ul><li><strong>npm.</strong> A minor of <code>@agentica-ds/tokens</code>: values change, names do not. The package now ships</li></ul>
-<p>  <code>tokens/primitives.dark.json</code>.</p>
-<ul><li><strong>Primitives.</strong> The <code>accent</code> and <code>secondary</code> scales and <code>neutral</code> 50, 500, 900 and 950 are</li></ul>
-<p>  removed, and the <code>white</code> scale is reversed to match Radix. Primitives are not public API   (VERSIONING.md).</p>
-<ul><li><strong>Site.</strong> Decorative glows are derived from Radix steps. Transparent whites and blacks written</li></ul>
-<p>  directly in <code>site/build.js</code> remain.</p>
-<ul><li><strong>Angular Material theme file.</strong> It is still generated, from Slate and Crimson instead of Gray</li></ul>
-<p>  and the in-house accent.</p>
-<ul><li><strong>Figma.</strong> Later, on purpose: the code is the source and comes first. Until then the Figma</li></ul>
-<p>  variables and the fallback values in <code>figma-components.md</code> keep the former colors.</p>
-<ul><li><strong>Snapshots.</strong> Light and dark pages must be regenerated in CI, once for ADR-112, 113 and 114.</li></ul><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+<ul><li><strong>npm.</strong> A minor of <code>@agentica-ds/tokens</code>: values change, names do not. The package now ships <code>tokens/primitives.dark.json</code>.</li><li><strong>Primitives.</strong> The <code>accent</code> and <code>secondary</code> scales and <code>neutral</code> 50, 500, 900 and 950 are removed, and the <code>white</code> scale is reversed to match Radix. Primitives are not public API (VERSIONING.md).</li><li><strong>Site.</strong> Decorative glows are derived from Radix steps. Transparent whites and blacks written directly in <code>site/build.js</code> remain.</li><li><strong>Angular Material theme file.</strong> It is still generated, from Slate and Crimson instead of Gray and the in-house accent.</li><li><strong>Figma.</strong> Later, on purpose: the code is the source and comes first. Until then the Figma variables and the fallback values in <code>figma-components.md</code> keep the former colors.</li><li><strong>Snapshots.</strong> Light and dark pages must be regenerated in CI, once for ADR-112, 113 and 114.</li></ul><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-113.html" class="agtc-button secondary">← ADR-113</a>
     <a href="adr-115.html" class="agtc-button secondary">ADR-115 →</a>
   </div></main>

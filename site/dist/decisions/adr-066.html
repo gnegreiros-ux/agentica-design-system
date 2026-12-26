@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-066.html#webpage","url":"https://agentica.design/decisions/adr-066.html","mainEntityOfPage":"https://agentica.design/decisions/adr-066.html","headline":"Playwright testing strategy: two distinct scopes — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-066.html#webpage","url":"https://agentica.design/decisions/adr-066.html","mainEntityOfPage":"https://agentica.design/decisions/adr-066.html","headline":"Playwright testing strategy: two distinct scopes — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -170,9 +170,7 @@
     sidebar.spec.js         ← docs sidebar, TOC, active state
 playwright.config.js</code></pre>
 <p><strong>Key configuration:</strong></p>
-<ul><li><code>baseURL: http://localhost:8080</code> — site served via <code>npx serve site/dist</code></li><li>Browsers: Chromium, Firefox, WebKit</li><li>Microsoft Docker image (<code>mcr.microsoft.com/playwright</code>) in CI — guarantees</li></ul>
-<p>  deterministic diffs between Linux CI and local macOS (avoids false-positive   typographic diffs)</p>
-<ul><li><code>reducedMotion: 'reduce'</code> — disables animations during captures</li><li><code>update_snapshots</code>: <strong>never automatic</strong> — explicit human approval required (ADR-004)</li></ul>
+<ul><li><code>baseURL: http://localhost:8080</code> — site served via <code>npx serve site/dist</code></li><li>Browsers: Chromium, Firefox, WebKit</li><li>Microsoft Docker image (<code>mcr.microsoft.com/playwright</code>) in CI — guarantees deterministic diffs between Linux CI and local macOS (avoids false-positive typographic diffs)</li><li><code>reducedMotion: 'reduce'</code> — disables animations during captures</li><li><code>update_snapshots</code>: <strong>never automatic</strong> — explicit human approval required (ADR-004)</li></ul>
 <p><strong>CI workflow (<code>.github/workflows/playwright.yml</code>):</strong></p>
 <pre class="code-block"><code class="lang-yaml">on:
   push:
@@ -185,7 +183,8 @@ playwright.config.js</code></pre>
         description: "Regenerate reference snapshots (human approval required)"</code></pre>
 <p>The <code>update_snapshots</code> flag can only be enabled manually via <code>workflow_dispatch</code>. Enabling this flag automatically on push would destroy the test's value (always green = detects nothing). This rule is aligned with the "the human always has the final word" principle (ADR-004).</p>
 <p><strong>Update reminder mechanism:</strong></p>
-<p>Three layered mechanisms: 1. <strong>pre-push git hook</strong> (<code>.githooks/pre-push</code>) — console message when <code>components/</code> or <code>tokens/</code> changed 2. <strong>CI log message</strong> — a step displayed when a diff is detected 3. *(Optional)* <strong>Automatic GitHub issue</strong> — a <code>visual-review</code> issue for teams with non-dev designers</p>
+<p>Three layered mechanisms:</p>
+<ol><li><strong>pre-push git hook</strong> (<code>.githooks/pre-push</code>) — console message when <code>components/</code> or <code>tokens/</code> changed</li><li><strong>CI log message</strong> — a step displayed when a diff is detected</li><li>*(Optional)* <strong>Automatic GitHub issue</strong> — a <code>visual-review</code> issue for teams with non-dev designers</li></ol>
 <h3>2. The DS provides a test kit for consuming teams</h3>
 <p>The DS <strong>does not test consumer products</strong> — it provides them with tools to test themselves. This kit is delivered as documentation and sample code in this repository.</p>
 <p><strong>Kit contents (to be implemented in phase 2):</strong></p>
@@ -199,19 +198,11 @@ playwright.config.js</code></pre>
 <hr>
 <h2>Consequences</h2>
 <h3>For the DS team</h3>
-<ul><li>The reference PNG snapshots are committed to <code>tests/visual/snapshots/</code> — they are</li></ul>
-<p>  part of the repository and visible via <code>git diff</code> like any other file.</p>
-<ul><li>Any intentional visual change (redesign, new token) requires a manually triggered</li></ul>
-<p>  <code>--update-snapshots</code>, followed by a snapshot-update commit.</p>
-<ul><li>The Microsoft Docker image guarantees that detected diffs are real regressions, not</li></ul>
-<p>  rendering artifacts between OSes.</p>
+<ul><li>The reference PNG snapshots are committed to <code>tests/visual/snapshots/</code> — they are part of the repository and visible via <code>git diff</code> like any other file.</li><li>Any intentional visual change (redesign, new token) requires a manually triggered <code>--update-snapshots</code>, followed by a snapshot-update commit.</li><li>The Microsoft Docker image guarantees that detected diffs are real regressions, not rendering artifacts between OSes.</li></ul>
 <h3>For product teams</h3>
 <ul><li>They are responsible for their own visual tests in their own repositories.</li><li>The DS provides them a kit (fixtures + example) to get started quickly.</li><li>The component guidelines document the expected, testable behaviors.</li></ul>
 <h3>For agents</h3>
-<ul><li><code>tests/visual/snapshots/</code> contains binary PNG files — never modify these files</li></ul>
-<p>  manually, only via <code>--update-snapshots</code>.</p>
-<ul><li>Do not add tests that test hypothetical consumer products in this repository.</li><li>The <code>playwright.yml</code> workflow must always build the site before the tests:</li></ul>
-<p>  <code>node site/build.js</code> → <code>npx playwright test</code>.</p>
+<ul><li><code>tests/visual/snapshots/</code> contains binary PNG files — never modify these files manually, only via <code>--update-snapshots</code>.</li><li>Do not add tests that test hypothetical consumer products in this repository.</li><li>The <code>playwright.yml</code> workflow must always build the site before the tests: <code>node site/build.js</code> → <code>npx playwright test</code>.</li></ul>
 <h3>Files affected / created</h3>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>File</th><th>Status</th><th>Description</th></tr></thead><tbody><tr><td><code>playwright.config.js</code></td><td>Created</td><td>Playwright configuration (multi-browser, baseURL, Docker)</td></tr><tr><td><code>tests/visual/home.spec.js</code></td><td>Created</td><td>Home page regressions</td></tr><tr><td><code>tests/visual/documentation.spec.js</code></td><td>Created</td><td>Doc pages + foundations regressions</td></tr><tr><td><code>tests/visual/components/button.spec.js</code></td><td>Created</td><td>Button page regression</td></tr><tr><td><code>tests/functional/nav.spec.js</code></td><td>To create</td><td>Navigation functional tests</td></tr><tr><td><code>tests/functional/sidebar.spec.js</code></td><td>To create</td><td>Sidebar functional tests</td></tr><tr><td><code>.github/workflows/playwright.yml</code></td><td>To create</td><td>Playwright CI workflow</td></tr><tr><td><code>.githooks/pre-push</code></td><td>To create</td><td>Local reminder hook</td></tr><tr><td><code>.github/workflows/chromatic.yml</code></td><td>Modified</td><td>Push disabled (2026-07-01)</td></tr></tbody></table></div>
 <hr>
@@ -251,9 +242,7 @@ playwright.config.js</code></pre>
     sidebar.spec.js         ← sidebar docs, TOC, état actif
 playwright.config.js</code></pre>
 <p><strong>Configuration clé :</strong></p>
-<ul><li><code>baseURL: http://localhost:8080</code> — site servi via <code>npx serve site/dist</code></li><li>Browsers : Chromium, Firefox, WebKit</li><li>Docker Microsoft (<code>mcr.microsoft.com/playwright</code>) en CI — garantit des diffs déterministes</li></ul>
-<p>  entre CI Linux et macOS local (évite les faux positifs typographiques)</p>
-<ul><li><code>reducedMotion: 'reduce'</code> — désactive les animations pendant les captures</li><li><code>update_snapshots</code> : <strong>jamais automatique</strong> — approbation humaine explicite requise (ADR-004)</li></ul>
+<ul><li><code>baseURL: http://localhost:8080</code> — site servi via <code>npx serve site/dist</code></li><li>Browsers : Chromium, Firefox, WebKit</li><li>Docker Microsoft (<code>mcr.microsoft.com/playwright</code>) en CI — garantit des diffs déterministes entre CI Linux et macOS local (évite les faux positifs typographiques)</li><li><code>reducedMotion: 'reduce'</code> — désactive les animations pendant les captures</li><li><code>update_snapshots</code> : <strong>jamais automatique</strong> — approbation humaine explicite requise (ADR-004)</li></ul>
 <p><strong>Workflow CI (<code>.github/workflows/playwright.yml</code>) :</strong></p>
 <pre class="code-block"><code class="lang-yaml">on:
   push:
@@ -266,7 +255,8 @@ playwright.config.js</code></pre>
         description: "Régénérer les snapshots de référence (approbation humaine requise)"</code></pre>
 <p>Le flag <code>update_snapshots</code> ne peut être activé que manuellement via <code>workflow_dispatch</code>. Activer ce flag automatiquement sur push détruirait la valeur du test (toujours vert = détecte rien). Règle alignée avec le principe « dernier mot toujours humain » (ADR-004).</p>
 <p><strong>Rappel pour les mises à jour :</strong></p>
-<p>Trois mécanismes en couches : 1. <strong>Hook git pre-push</strong> (<code>.githooks/pre-push</code>) — message console si <code>components/</code> ou <code>tokens/</code> ont changé 2. <strong>Message dans les logs CI</strong> — step affiché quand un diff est détecté 3. *(Optionnel)* <strong>Issue GitHub automatique</strong> — issue <code>visual-review</code> pour les équipes avec designers non-devs</p>
+<p>Trois mécanismes en couches :</p>
+<ol><li><strong>Hook git pre-push</strong> (<code>.githooks/pre-push</code>) — message console si <code>components/</code> ou <code>tokens/</code> ont changé</li><li><strong>Message dans les logs CI</strong> — step affiché quand un diff est détecté</li><li>*(Optionnel)* <strong>Issue GitHub automatique</strong> — issue <code>visual-review</code> pour les équipes avec designers non-devs</li></ol>
 <h3>2. Le DS fournit un kit de test pour les équipes consommatrices</h3>
 <p>Le DS <strong>ne teste pas les produits consommateurs</strong> — il leur fournit les outils pour se tester eux-mêmes. Ce kit est livré sous forme de documentation et de code d'exemple dans ce dépôt.</p>
 <p><strong>Contenu du kit (à implémenter en phase 2) :</strong></p>
@@ -280,19 +270,11 @@ playwright.config.js</code></pre>
 <hr>
 <h2>Conséquences</h2>
 <h3>Pour l'équipe DS</h3>
-<ul><li>Les snapshots PNG de référence sont committés dans <code>tests/visual/snapshots/</code> — ils font partie</li></ul>
-<p>  du dépôt et sont visibles via <code>git diff</code> comme tout autre fichier.</p>
-<ul><li>Tout changement visuel intentionnel (refonte, nouveau token) nécessite un <code>--update-snapshots</code></li></ul>
-<p>  déclenché manuellement, suivi d'un commit de mise à jour des snapshots.</p>
-<ul><li>L'image Docker Microsoft garantit que les diffs détectés sont des vraies régressions, pas des</li></ul>
-<p>  artefacts de rendu entre OS.</p>
+<ul><li>Les snapshots PNG de référence sont committés dans <code>tests/visual/snapshots/</code> — ils font partie du dépôt et sont visibles via <code>git diff</code> comme tout autre fichier.</li><li>Tout changement visuel intentionnel (refonte, nouveau token) nécessite un <code>--update-snapshots</code> déclenché manuellement, suivi d'un commit de mise à jour des snapshots.</li><li>L'image Docker Microsoft garantit que les diffs détectés sont des vraies régressions, pas des artefacts de rendu entre OS.</li></ul>
 <h3>Pour les équipes produit</h3>
 <ul><li>Elles sont responsables de leurs propres tests visuels dans leurs propres dépôts.</li><li>Le DS leur fournit un kit (fixtures + exemple) pour démarrer rapidement.</li><li>Les guidelines composant documentent les comportements attendus testables.</li></ul>
 <h3>Pour les agents</h3>
-<ul><li><code>tests/visual/snapshots/</code> contient des fichiers PNG binaires — ne jamais modifier ces fichiers</li></ul>
-<p>  manuellement, uniquement via <code>--update-snapshots</code>.</p>
-<ul><li>Ne pas ajouter de tests qui testent des produits consommateurs hypothétiques dans ce dépôt.</li><li>Le workflow <code>playwright.yml</code> doit toujours builder le site avant les tests :</li></ul>
-<p>  <code>node site/build.js</code> → <code>npx playwright test</code>.</p>
+<ul><li><code>tests/visual/snapshots/</code> contient des fichiers PNG binaires — ne jamais modifier ces fichiers manuellement, uniquement via <code>--update-snapshots</code>.</li><li>Ne pas ajouter de tests qui testent des produits consommateurs hypothétiques dans ce dépôt.</li><li>Le workflow <code>playwright.yml</code> doit toujours builder le site avant les tests : <code>node site/build.js</code> → <code>npx playwright test</code>.</li></ul>
 <h3>Fichiers impactés / créés</h3>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Fichier</th><th>Statut</th><th>Description</th></tr></thead><tbody><tr><td><code>playwright.config.js</code></td><td>Créé</td><td>Configuration Playwright (multi-browser, baseURL, Docker)</td></tr><tr><td><code>tests/visual/home.spec.js</code></td><td>Créé</td><td>Régressions page home</td></tr><tr><td><code>tests/visual/documentation.spec.js</code></td><td>Créé</td><td>Régressions pages doc + fondations</td></tr><tr><td><code>tests/visual/components/button.spec.js</code></td><td>Créé</td><td>Régression page button</td></tr><tr><td><code>tests/functional/nav.spec.js</code></td><td>À créer</td><td>Tests fonctionnels navigation</td></tr><tr><td><code>tests/functional/sidebar.spec.js</code></td><td>À créer</td><td>Tests fonctionnels sidebar</td></tr><tr><td><code>.github/workflows/playwright.yml</code></td><td>À créer</td><td>Workflow CI Playwright</td></tr><tr><td><code>.githooks/pre-push</code></td><td>À créer</td><td>Hook local de rappel</td></tr><tr><td><code>.github/workflows/chromatic.yml</code></td><td>Modifié</td><td>Push désactivé (2026-07-01)</td></tr></tbody></table></div>
 <hr>

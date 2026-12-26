@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-021.html#webpage","url":"https://agentica.design/decisions/adr-021.html","mainEntityOfPage":"https://agentica.design/decisions/adr-021.html","headline":"Atkinson Hyperlegible as the primary typeface — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-021.html#webpage","url":"https://agentica.design/decisions/adr-021.html","mainEntityOfPage":"https://agentica.design/decisions/adr-021.html","headline":"Atkinson Hyperlegible as the primary typeface — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -140,7 +140,8 @@
   </dl>
 </div><div class="lang-en"><h2>Context</h2>
 <p>The system used Inter (Google Fonts) as its default font — a common choice but with no documented accessibility rationale. The font was not tokenized: the value was hardcoded in <code>site/build.js</code> and was not part of the token system.</p>
-<p>Two problems needed solving: 1. No accessibility rationale existed for the typographic choice 2. Since the font was not a token, agents could not trace it or enforce it</p>
+<p>Two problems needed solving:</p>
+<ol><li>No accessibility rationale existed for the typographic choice</li><li>Since the font was not a token, agents could not trace it or enforce it</li></ol>
 <hr>
 <h2>Decision</h2>
 <h3>Font: Atkinson Hyperlegible</h3>
@@ -185,7 +186,8 @@
 <p><strong>Documented limitation:</strong></p>
 <ul><li>No 500 weight — <code>fontWeight.medium</code> rounds down to 400 in browsers</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Le système utilisait Inter (Google Fonts) comme police par défaut — choix courant mais sans justification d'accessibilité documentée. La police n'était pas tokenisée : la valeur était hardcodée dans <code>site/build.js</code> et ne faisait pas partie du système de tokens.</p>
-<p>Deux problèmes à résoudre : 1. Aucun argumentaire d'accessibilité pour le choix typographique 2. La police n'étant pas un token, les agents ne pouvaient pas la tracer ni la faire respecter</p>
+<p>Deux problèmes à résoudre :</p>
+<ol><li>Aucun argumentaire d'accessibilité pour le choix typographique</li><li>La police n'étant pas un token, les agents ne pouvaient pas la tracer ni la faire respecter</li></ol>
 <hr>
 <h2>Décision</h2>
 <h3>Police : Atkinson Hyperlegible</h3>

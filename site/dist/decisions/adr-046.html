@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-046.html#webpage","url":"https://agentica.design/decisions/adr-046.html","mainEntityOfPage":"https://agentica.design/decisions/adr-046.html","headline":"Inverse surfaces, shadows, and decorative tokens — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-046.html#webpage","url":"https://agentica.design/decisions/adr-046.html","mainEntityOfPage":"https://agentica.design/decisions/adr-046.html","headline":"Inverse surfaces, shadows, and decorative tokens — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -164,24 +164,10 @@
 <p>The SVG logo (<code>#12A594</code>), <strong>token-value displays</strong> (doc tables showing the resolved hex), <strong>code examples</strong> (the <code>color: #0d74ce</code> anti-pattern), and <code>manifest.json</code> (<code>theme_color</code>).</p>
 <hr>
 <h2>Rejected alternatives</h2>
-<ul><li><strong>Preserving the exact alpha whites</strong> (.35/.30) in the footer: perpetuates a WCAG</li></ul>
-<p>  failure — rejected in favor of the <code>on-inverse-muted</code> AA floor.</p>
-<ul><li><strong>Reusing <code>brand.secondary</code></strong> (#463239) for dark surfaces: that's a brand brown, not a</li></ul>
-<p>  neutral — unsuited to a neutral footer.</p>
-<ul><li><strong>Shadow tokens via alpha-primitive interpolation</strong>: Style Dictionary doesn't cleanly</li></ul>
-<p>  interpolate <code>rgba</code> inside a composite string; the existing <code>$type: other</code> convention is kept.</p>
-<ul><li><strong>Tokenizing the toggle demo in this batch</strong>: would create phantom variables or inflate</li></ul>
-<p>  the token surface for a single demo — deferred (see residual debt).</p>
+<ul><li><strong>Preserving the exact alpha whites</strong> (.35/.30) in the footer: perpetuates a WCAG failure — rejected in favor of the <code>on-inverse-muted</code> AA floor.</li><li><strong>Reusing <code>brand.secondary</code></strong> (#463239) for dark surfaces: that's a brand brown, not a neutral — unsuited to a neutral footer.</li><li><strong>Shadow tokens via alpha-primitive interpolation</strong>: Style Dictionary doesn't cleanly interpolate <code>rgba</code> inside a composite string; the existing <code>$type: other</code> convention is kept.</li><li><strong>Tokenizing the toggle demo in this batch</strong>: would create phantom variables or inflate the token surface for a single demo — deferred (see residual debt).</li></ul>
 <hr>
 <h2>Consequences</h2>
-<ul><li><code>site/build.js</code> no longer contains any hardcoded dark surface, shadow, or decorative</li></ul>
-<p>  border (aside from the documented toggle residual). Build: <strong>655 defined · 173   referenced · 0 phantom</strong>.</p>
-<ul><li>The <code>white.*</code> / <code>black.*</code> scales (orphaned until now) are now **consumed via the</li></ul>
-<p>  semantic layer** — ending their status as dead primitives.</p>
-<ul><li>The system now has a reusable <strong>"inverse surface"</strong> foundation (future dark mode,</li></ul>
-<p>  banners, component tooltips) and a named <strong>shadow scale</strong>.</p>
-<ul><li>Governance: 2 primitives (Principal Designer approval) + 11 semantic tokens (Design</li></ul>
-<p>  System Lead). No component token modified.</p></div><div class="lang-fr"><h2>Contexte</h2>
+<ul><li><code>site/build.js</code> no longer contains any hardcoded dark surface, shadow, or decorative border (aside from the documented toggle residual). Build: <strong>655 defined · 173 referenced · 0 phantom</strong>.</li><li>The <code>white.*</code> / <code>black.*</code> scales (orphaned until now) are now <strong>consumed via the semantic layer</strong> — ending their status as dead primitives.</li><li>The system now has a reusable <strong>"inverse surface"</strong> foundation (future dark mode, banners, component tooltips) and a named <strong>shadow scale</strong>.</li><li>Governance: 2 primitives (Principal Designer approval) + 11 semantic tokens (Design System Lead). No component token modified.</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Après la complétion de la famille <code>feedback</code> (ADR-045), il restait dans <code>site/build.js</code> une dette de couleurs en dur sans équivalent sémantique : <strong>surfaces sombres</strong> (bandeau de stats, pied de page, tooltips), <strong>textes/bordures blancs sur fond sombre</strong>, <strong>ombres</strong> (<code>box-shadow</code>) et une <strong>barre décorative</strong> de visualisation d'espacement. Aucune de ces valeurs ne pouvait être routée : le niveau sémantique n'exposait ni surface inversée, ni texte « on-inverse », ni ombre, ni jeton de visualisation.</p>
 <p>Découverte clé : les <strong>échelles d'alpha existaient déjà</strong> au niveau primitif (<code>color.white.*</code> = blanc alpha, <code>color.black.*</code> = noir alpha, façon Radix) mais n'étaient <strong>jamais consommées</strong>. Elles fournissent exactement les valeurs nécessaires aux textes/ombres sur fond sombre.</p>
 <hr>
@@ -207,24 +193,10 @@
 <p>Logo SVG (<code>#12A594</code>), <strong>affichages de valeurs de jetons</strong> (tables de doc montrant le hex résolu), <strong>exemples de code</strong> (anti-pattern <code>color: #0d74ce</code>), et <code>manifest.json</code> (<code>theme_color</code>).</p>
 <hr>
 <h2>Alternatives rejetées</h2>
-<ul><li><strong>Préserver les blancs alpha exacts</strong> (.35/.30) en pied de page : reconduit un échec WCAG —</li></ul>
-<p>  rejeté au profit du plancher AA <code>on-inverse-muted</code>.</p>
-<ul><li><strong>Réutiliser <code>brand.secondary</code></strong> (#463239) pour les surfaces sombres : c'est un brun de marque,</li></ul>
-<p>  pas un neutre — inadapté à un pied de page neutre.</p>
-<ul><li><strong>Jetons d'ombre par interpolation de primitifs alpha</strong> : Style Dictionary n'interpole pas</li></ul>
-<p>  proprement les <code>rgba</code> dans une chaîne composite ; on garde la convention <code>$type: other</code> existante.</p>
-<ul><li><strong>Tokeniser la démo toggle dans ce lot</strong> : créerait des variables fantômes ou gonflerait la</li></ul>
-<p>  surface de jetons pour une seule démo — reporté (voir résidu).</p>
+<ul><li><strong>Préserver les blancs alpha exacts</strong> (.35/.30) en pied de page : reconduit un échec WCAG — rejeté au profit du plancher AA <code>on-inverse-muted</code>.</li><li><strong>Réutiliser <code>brand.secondary</code></strong> (#463239) pour les surfaces sombres : c'est un brun de marque, pas un neutre — inadapté à un pied de page neutre.</li><li><strong>Jetons d'ombre par interpolation de primitifs alpha</strong> : Style Dictionary n'interpole pas proprement les <code>rgba</code> dans une chaîne composite ; on garde la convention <code>$type: other</code> existante.</li><li><strong>Tokeniser la démo toggle dans ce lot</strong> : créerait des variables fantômes ou gonflerait la surface de jetons pour une seule démo — reporté (voir résidu).</li></ul>
 <hr>
 <h2>Conséquences</h2>
-<ul><li><code>site/build.js</code> ne contient plus aucune surface sombre, ombre ou bordure décorative en dur</li></ul>
-<p>  (hors résidu toggle documenté). Build : <strong>655 défini · 173 référencé · 0 fantôme</strong>.</p>
-<ul><li>Les échelles <code>white.*</code> / <code>black.*</code> (jusqu'ici orphelines) sont désormais **consommées via le</li></ul>
-<p>  sémantique** — fin de leur statut de primitifs morts.</p>
-<ul><li>Le système dispose d'un socle <strong>« surface inversée »</strong> réutilisable (futur mode sombre, bandeaux,</li></ul>
-<p>  tooltips de composants) et d'une <strong>échelle d'ombres</strong> nommée.</p>
-<ul><li>Gouvernance : 2 primitifs (approbation Principal Designer) + 11 sémantiques (Design System Lead).</li></ul>
-<p>  Aucun jeton de composant modifié.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
+<ul><li><code>site/build.js</code> ne contient plus aucune surface sombre, ombre ou bordure décorative en dur (hors résidu toggle documenté). Build : <strong>655 défini · 173 référencé · 0 fantôme</strong>.</li><li>Les échelles <code>white.*</code> / <code>black.*</code> (jusqu'ici orphelines) sont désormais <strong>consommées via le sémantique</strong> — fin de leur statut de primitifs morts.</li><li>Le système dispose d'un socle <strong>« surface inversée »</strong> réutilisable (futur mode sombre, bandeaux, tooltips de composants) et d'une <strong>échelle d'ombres</strong> nommée.</li><li>Gouvernance : 2 primitifs (approbation Principal Designer) + 11 sémantiques (Design System Lead). Aucun jeton de composant modifié.</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-045.html" class="agtc-button secondary">← ADR-045</a>
     <a href="adr-047.html" class="agtc-button secondary">ADR-047 →</a>
   </div></main>

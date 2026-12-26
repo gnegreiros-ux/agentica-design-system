@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-065.html#webpage","url":"https://agentica.design/decisions/adr-065.html","mainEntityOfPage":"https://agentica.design/decisions/adr-065.html","headline":"Dual-mode dark mode: semantic.dark.json + Style Dictionary + Storybook/Chromatic — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-065.html#webpage","url":"https://agentica.design/decisions/adr-065.html","mainEntityOfPage":"https://agentica.design/decisions/adr-065.html","headline":"Dual-mode dark mode: semantic.dark.json + Style Dictionary + Storybook/Chromatic — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -139,12 +139,7 @@
 <hr>
 <h2>Context</h2>
 <p>Chromatic flagged 10 "Color contrast — Serious" accessibility violations on the <code>Feature Card : Grid</code> story (contrast 1.12). Diagnosis:</p>
-<ul><li><code>dist/tokens/css/all.css</code> contained only a single mode — <code>--agtc-semantic-color-text-primary</code></li></ul>
-<p>  always resolved to <code>#202020</code> (dark gray, light mode), regardless of the browser preference.</p>
-<ul><li>Storybook loaded <code>all.css</code> with no dark-mode override at all → components on a dark</li></ul>
-<p>  background displayed dark text (insufficient contrast).</p>
-<ul><li><code>agtc-feature-card</code> had an <strong>always-dark</strong> background (<code>rgba(12,15,25,.78)</code> —</li></ul>
-<p>  dark-only glassmorphism) but used <code>text.primary</code> instead of <code>text.on-dark</code>.</p>
+<ul><li><code>dist/tokens/css/all.css</code> contained only a single mode — <code>--agtc-semantic-color-text-primary</code> always resolved to <code>#202020</code> (dark gray, light mode), regardless of the browser preference.</li><li>Storybook loaded <code>all.css</code> with no dark-mode override at all → components on a dark background displayed dark text (insufficient contrast).</li><li><code>agtc-feature-card</code> had an <strong>always-dark</strong> background (<code>rgba(12,15,25,.78)</code> — dark-only glassmorphism) but used <code>text.primary</code> instead of <code>text.on-dark</code>.</li></ul>
 <p>Structural cause: Style Dictionary only generated a single CSS file (<code>:root { ... }</code>) with no <code>[data-theme="dark"]</code> counterpart. Dark mode was handled exclusively in <code>site/build.js</code> (Site Dictionary) — invisible to Storybook and Chromatic.</p>
 <p>Reference research conducted on the following sources: dbanks.design, Primer/GitHub, styledictionary.com, Chromatic docs, EightShapes/Nathan Curtis.</p>
 <hr>
@@ -186,8 +181,8 @@ sdDark.buildAllPlatforms();</code></pre>
 <p><code>npm run tokens</code> now produces 5 CSS files: <code>primitives.css</code> · <code>semantic.css</code> · <code>components.css</code> · <code>all.css</code> · <strong><code>dark.css</code></strong></p>
 <h3>3. Storybook — <code>@storybook/addon-themes</code> + <code>dark.css</code> import</h3>
 <p><code>.storybook/preview.js</code>:</p>
-<ul><li>Imports <code>../dist/tokens/css/dark.css</code> after <code>all.css</code></li><li>Decorates all stories with <code>withThemeByDataAttribute</code>:</li></ul>
-<p>  - <code>defaultTheme: 'dark'</code> (consistent with the site)   - <code>attributeName: 'data-theme'</code>   - Available themes: <code>light</code> / <code>dark</code></p>
+<ul><li>Imports <code>../dist/tokens/css/dark.css</code> after <code>all.css</code></li><li>Decorates all stories with <code>withThemeByDataAttribute</code>:
+<ul><li><code>defaultTheme: 'dark'</code> (consistent with the site)</li><li><code>attributeName: 'data-theme'</code></li><li>Available themes: <code>light</code> / <code>dark</code></li></ul></li></ul>
 <p><code>.storybook/main.js</code>: <code>@storybook/addon-themes</code> added to the addons.</p>
 <h3>4. Chromatic Story Modes — two snapshots per story</h3>
 <p><code>.storybook/modes.js</code> defines <code>allModes</code> (light and dark). <code>parameters.chromatic.modes: allModes</code> set globally in <code>preview.js</code> → Chromatic captures <strong>two independent snapshots per story</strong>, with separate baselines.</p>
@@ -206,17 +201,9 @@ export const allModes = {
 <hr>
 <h2>Consequences</h2>
 <h3>For product teams</h3>
-<ul><li><code>light</code> / <code>dark</code> toggle visible in the Storybook toolbar → designers and developers</li></ul>
-<p>  see components in both themes with no manual configuration.</p>
-<ul><li>Chromatic now captures <strong>two baselines</strong> per story — light and dark regressions</li></ul>
-<p>  are detected independently.</p>
+<ul><li><code>light</code> / <code>dark</code> toggle visible in the Storybook toolbar → designers and developers see components in both themes with no manual configuration.</li><li>Chromatic now captures <strong>two baselines</strong> per story — light and dark regressions are detected independently.</li></ul>
 <h3>For agents</h3>
-<ul><li><code>dist/tokens/css/dark.css</code> is the <strong>source of truth</strong> for dark overrides — never</li></ul>
-<p>  modify these values directly in <code>site/build.js</code>: modify <code>tokens/semantic.dark.json</code>   then rerun <code>npm run tokens</code>.</p>
-<ul><li>Any new token that <strong>changes value between light and dark</strong> must be added to</li></ul>
-<p>  <code>tokens/semantic.dark.json</code> with its dark value.</p>
-<ul><li>Components with a fixed dark background (glassmorphism) must use <code>text.on-dark</code>,</li></ul>
-<p>  not <code>text.primary</code>, for text.</p>
+<ul><li><code>dist/tokens/css/dark.css</code> is the <strong>source of truth</strong> for dark overrides — never modify these values directly in <code>site/build.js</code>: modify <code>tokens/semantic.dark.json</code> then rerun <code>npm run tokens</code>.</li><li>Any new token that <strong>changes value between light and dark</strong> must be added to <code>tokens/semantic.dark.json</code> with its dark value.</li><li>Components with a fixed dark background (glassmorphism) must use <code>text.on-dark</code>, not <code>text.primary</code>, for text.</li></ul>
 <h3>For design-system consumers</h3>
 <ul><li>Load <code>all.css</code> + <code>dark.css</code> to benefit from dual-mode support.</li><li>Apply <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> to activate dark mode.</li></ul>
 <h3>Files affected</h3>
@@ -227,12 +214,7 @@ export const allModes = {
 <hr>
 <h2>Contexte</h2>
 <p>Chromatic signalait 10 violations d'accessibilité « Color contrast — Serious » sur la story <code>Feature Card : Grid</code> (contraste 1.12). Diagnostic :</p>
-<ul><li><code>dist/tokens/css/all.css</code> ne contenait qu'un seul mode — <code>--agtc-semantic-color-text-primary</code></li></ul>
-<p>  résolvait toujours à <code>#202020</code> (gris sombre, mode clair), quelle que soit la préférence du navigateur.</p>
-<ul><li>Storybook chargeait <code>all.css</code> sans aucun override dark mode → les composants sur fond sombre</li></ul>
-<p>  affichaient du texte sombre (contraste insuffisant).</p>
-<ul><li><code>agtc-feature-card</code> avait un fond <strong>toujours sombre</strong> (<code>rgba(12,15,25,.78)</code> — glassmorphism dark-only)</li></ul>
-<p>  mais utilisait <code>text.primary</code> au lieu de <code>text.on-dark</code>.</p>
+<ul><li><code>dist/tokens/css/all.css</code> ne contenait qu'un seul mode — <code>--agtc-semantic-color-text-primary</code> résolvait toujours à <code>#202020</code> (gris sombre, mode clair), quelle que soit la préférence du navigateur.</li><li>Storybook chargeait <code>all.css</code> sans aucun override dark mode → les composants sur fond sombre affichaient du texte sombre (contraste insuffisant).</li><li><code>agtc-feature-card</code> avait un fond <strong>toujours sombre</strong> (<code>rgba(12,15,25,.78)</code> — glassmorphism dark-only) mais utilisait <code>text.primary</code> au lieu de <code>text.on-dark</code>.</li></ul>
 <p>Cause structurelle : Style Dictionary ne générait qu'un seul fichier CSS (<code>:root { ... }</code>) sans pendant <code>[data-theme="dark"]</code>. Le dark mode était géré exclusivement dans <code>site/build.js</code> (Site Dictionary) — invisible de Storybook et Chromatic.</p>
 <p>Recherche de référence conduite sur les sources : dbanks.design, Primer/GitHub, styledictionary.com, Chromatic docs, EightShapes/Nathan Curtis.</p>
 <hr>
@@ -274,8 +256,8 @@ sdDark.buildAllPlatforms();</code></pre>
 <p><code>npm run tokens</code> produit maintenant 5 fichiers CSS : <code>primitives.css</code> · <code>semantic.css</code> · <code>components.css</code> · <code>all.css</code> · <strong><code>dark.css</code></strong></p>
 <h3>3. Storybook — <code>@storybook/addon-themes</code> + import <code>dark.css</code></h3>
 <p><code>.storybook/preview.js</code> :</p>
-<ul><li>Importe <code>../dist/tokens/css/dark.css</code> après <code>all.css</code></li><li>Décore toutes les stories avec <code>withThemeByDataAttribute</code> :</li></ul>
-<p>  - <code>defaultTheme: 'dark'</code> (cohérent avec le site)   - <code>attributeName: 'data-theme'</code>   - Themes disponibles : <code>light</code> / <code>dark</code></p>
+<ul><li>Importe <code>../dist/tokens/css/dark.css</code> après <code>all.css</code></li><li>Décore toutes les stories avec <code>withThemeByDataAttribute</code> :
+<ul><li><code>defaultTheme: 'dark'</code> (cohérent avec le site)</li><li><code>attributeName: 'data-theme'</code></li><li>Themes disponibles : <code>light</code> / <code>dark</code></li></ul></li></ul>
 <p><code>.storybook/main.js</code> : <code>@storybook/addon-themes</code> ajouté aux addons.</p>
 <h3>4. Chromatic Story Modes — deux snapshots par story</h3>
 <p><code>.storybook/modes.js</code> définit <code>allModes</code> (light et dark). <code>parameters.chromatic.modes: allModes</code> en global dans <code>preview.js</code> → Chromatic capture <strong>deux snapshots indépendants par story</strong>, avec des baselines séparées.</p>
@@ -294,17 +276,9 @@ export const allModes = {
 <hr>
 <h2>Conséquences</h2>
 <h3>Pour les équipes produit</h3>
-<ul><li>Toggle <code>light</code> / <code>dark</code> visible dans la toolbar Storybook → les designers et développeurs</li></ul>
-<p>  voient les composants dans les deux thèmes sans configuration manuelle.</p>
-<ul><li>Chromatic capture désormais <strong>deux baselines</strong> par story — les régressions light et dark</li></ul>
-<p>  sont détectées indépendamment.</p>
+<ul><li>Toggle <code>light</code> / <code>dark</code> visible dans la toolbar Storybook → les designers et développeurs voient les composants dans les deux thèmes sans configuration manuelle.</li><li>Chromatic capture désormais <strong>deux baselines</strong> par story — les régressions light et dark sont détectées indépendamment.</li></ul>
 <h3>Pour les agents</h3>
-<ul><li><code>dist/tokens/css/dark.css</code> est la <strong>source de vérité</strong> des overrides dark — ne jamais</li></ul>
-<p>  modifier ces valeurs directement dans <code>site/build.js</code> : modifier <code>tokens/semantic.dark.json</code>   puis relancer <code>npm run tokens</code>.</p>
-<ul><li>Tout nouveau token qui <strong>change de valeur entre light et dark</strong> doit être ajouté dans</li></ul>
-<p>  <code>tokens/semantic.dark.json</code> avec sa valeur dark.</p>
-<ul><li>Les composants à fond sombre fixe (glassmorphism) doivent utiliser <code>text.on-dark</code> et non</li></ul>
-<p>  <code>text.primary</code> pour le texte.</p>
+<ul><li><code>dist/tokens/css/dark.css</code> est la <strong>source de vérité</strong> des overrides dark — ne jamais modifier ces valeurs directement dans <code>site/build.js</code> : modifier <code>tokens/semantic.dark.json</code> puis relancer <code>npm run tokens</code>.</li><li>Tout nouveau token qui <strong>change de valeur entre light et dark</strong> doit être ajouté dans <code>tokens/semantic.dark.json</code> avec sa valeur dark.</li><li>Les composants à fond sombre fixe (glassmorphism) doivent utiliser <code>text.on-dark</code> et non <code>text.primary</code> pour le texte.</li></ul>
 <h3>Pour les consommateurs du design system</h3>
 <ul><li>Charger <code>all.css</code> + <code>dark.css</code> pour bénéficier du dual-mode.</li><li>Appliquer <code>data-theme="dark"</code> sur <code>&lt;html&gt;</code> pour activer le mode sombre.</li></ul>
 <h3>Fichiers impactés</h3>

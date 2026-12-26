@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-009.html#webpage","url":"https://agentica.design/decisions/adr-009.html","mainEntityOfPage":"https://agentica.design/decisions/adr-009.html","headline":"Choosing Storybook for component documentation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-009.html#webpage","url":"https://agentica.design/decisions/adr-009.html","mainEntityOfPage":"https://agentica.design/decisions/adr-009.html","headline":"Choosing Storybook for component documentation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -152,32 +152,22 @@ export default { title: 'Components/Button', component: 'agtc-button' };
 export const Primary = { args: { variant: 'primary', label: 'Submit' } };
 export const Critical = { args: { variant: 'critical', label: 'Permanently delete' } };</code></pre>
 <p>Storybook serves three simultaneous roles in the system:</p>
-<p>1. <strong>Development canvas</strong> — every component is developed and tested in    isolation, with no dependency on a host application 2. <strong>Living documentation</strong> — stories are the source of truth for components'    actual behavior, always synchronized with the code 3. <strong>Bridge to Chromatic</strong> — Storybook is the entry point for the Chromatic    pipeline (ADR-006): every story is automatically captured for visual    regression testing</p>
+<ol><li><strong>Development canvas</strong> — every component is developed and tested in isolation, with no dependency on a host application</li><li><strong>Living documentation</strong> — stories are the source of truth for components' actual behavior, always synchronized with the code</li><li><strong>Bridge to Chromatic</strong> — Storybook is the entry point for the Chromatic pipeline (ADR-006): every story is automatically captured for visual regression testing</li></ol>
 <hr>
 <h2>Rejected alternatives</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td><strong>Static documentation (Markdown + MDX only)</strong></td><td>Describes the component without showing it. A developer has to integrate the component into their project to see whether it behaves as documented. No link between documentation and executable code.</td></tr><tr><td><strong>Styleguidist</strong></td><td>Similar to Storybook but less adopted, fewer integrations (no native Chromatic, no axe-core addon). The Storybook ecosystem is significantly richer for Web Components.</td></tr><tr><td><strong>Figma as the only preview source</strong></td><td>Figma shows the design, not the real component. A component can be visually compliant in Figma and dysfunctional in code. Storybook runs the real component in a browser.</td></tr><tr><td><strong>Internal demo page</strong></td><td>An HTML page listing the components. Not maintainable at scale, no structure for variants and states, no CI/CD integration, no accessibility addon.</td></tr><tr><td><strong>No interactive documentation</strong></td><td>Explicitly rejected: a design system with no preview canvas forces consuming teams to integrate components blindly. The integration error rate is directly tied to the quality of the interactive documentation.</td></tr></tbody></table></div>
 <hr>
 <h2>Consequences</h2>
 <p><strong>For developers:</strong></p>
-<ul><li>Every new component or variant requires a corresponding story — this is a PR</li></ul>
-<p>  rule (<code>.claude/rules/development.md</code>)</p>
-<ul><li>Development happens in Storybook first, then integration into the application</li><li>Storybook's hot reload immediately reflects CSS token changes</li></ul>
+<ul><li>Every new component or variant requires a corresponding story — this is a PR rule (<code>.claude/rules/development.md</code>)</li><li>Development happens in Storybook first, then integration into the application</li><li>Storybook's hot reload immediately reflects CSS token changes</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>The story structure is machine-readable: an agent can list every documented</li></ul>
-<p>  variant of a component by reading the <code>.stories.js</code> file</p>
-<ul><li>Story args (<code>variant</code>, <code>disabled</code>, <code>loading</code>) map directly to the properties</li></ul>
-<p>  declared in the Web Component (<code>static properties</code>) — guaranteed consistency</p>
-<ul><li>An agent can verify a story exists for every variant defined in</li></ul>
-<p>  <code>component.json</code> — a missing story = a component that isn't agent-ready (see   the <code>ai-component-metadata</code> skill)</p>
+<ul><li>The story structure is machine-readable: an agent can list every documented variant of a component by reading the <code>.stories.js</code> file</li><li>Story args (<code>variant</code>, <code>disabled</code>, <code>loading</code>) map directly to the properties declared in the Web Component (<code>static properties</code>) — guaranteed consistency</li><li>An agent can verify a story exists for every variant defined in <code>component.json</code> — a missing story = a component that isn't agent-ready (see the <code>ai-component-metadata</code> skill)</li></ul>
 <p><strong>For Chromatic (ADR-006):</strong></p>
-<ul><li>Storybook is Chromatic's mandatory entry point — no story, no visual capture</li><li>The <code>@storybook/addon-a11y</code> addon (axe-core) audits every story in real time</li></ul>
-<p>  during development, before the commit</p>
+<ul><li>Storybook is Chromatic's mandatory entry point — no story, no visual capture</li><li>The <code>@storybook/addon-a11y</code> addon (axe-core) audits every story in real time during development, before the commit</li></ul>
 <p><strong>For consuming teams:</strong></p>
 <ul><li>The published Storybook is the system's official documentation</li><li>Teams can see and interact with every variant without installing dependencies</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Every component requires a <code>.stories.js</code> file to maintain — debt accrues if</li></ul>
-<p>  stories aren't updated alongside the component</p>
-<ul><li>Storybook build added to the CI pipeline (a few extra minutes)</li></ul>
+<ul><li>Every component requires a <code>.stories.js</code> file to maintain — debt accrues if stories aren't updated alongside the component</li><li>Storybook build added to the CI pipeline (a few extra minutes)</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Foundational decision. Storybook is the de facto standard for component-based design systems (GitHub, Shopify, Atlassian, IBM all use it). Native integration with Chromatic, axe-core, and Web Components confirmed the choice.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -194,32 +184,22 @@ export default { title: 'Components/Button', component: 'agtc-button' };
 export const Primary = { args: { variant: 'primary', label: 'Soumettre' } };
 export const Critical = { args: { variant: 'critical', label: 'Supprimer définitivement' } };</code></pre>
 <p>Storybook sert trois rôles simultanés dans le système :</p>
-<p>1. <strong>Canvas de développement</strong> — chaque composant est développé et testé en isolation,    sans dépendance à une application hôte 2. <strong>Documentation vivante</strong> — les stories sont la source de vérité du comportement    réel des composants, toujours synchronisées avec le code 3. <strong>Pont vers Chromatic</strong> — Storybook est l'entrée du pipeline Chromatic (ADR-006) :    chaque story est automatiquement capturée pour les tests de régression visuelle</p>
+<ol><li><strong>Canvas de développement</strong> — chaque composant est développé et testé en isolation, sans dépendance à une application hôte</li><li><strong>Documentation vivante</strong> — les stories sont la source de vérité du comportement réel des composants, toujours synchronisées avec le code</li><li><strong>Pont vers Chromatic</strong> — Storybook est l'entrée du pipeline Chromatic (ADR-006) : chaque story est automatiquement capturée pour les tests de régression visuelle</li></ol>
 <hr>
 <h2>Alternatives rejetées</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Raison du rejet</th></tr></thead><tbody><tr><td><strong>Documentation statique (Markdown + MDX seul)</strong></td><td>Décrit le composant sans le montrer. Un développeur doit intégrer le composant dans son projet pour voir s'il se comporte comme documenté. Aucun lien entre la documentation et le code exécutable.</td></tr><tr><td><strong>Styleguidist</strong></td><td>Similaire à Storybook mais moins adopté, moins d'intégrations (pas de Chromatic natif, pas d'addon axe-core). L'écosystème Storybook est significativement plus riche pour les Web Components.</td></tr><tr><td><strong>Figma comme seule source de prévisualisation</strong></td><td>Figma montre le design, pas le composant réel. Un composant peut être visuellement conforme dans Figma et dysfonctionner dans le code. Storybook exécute le composant réel dans un navigateur.</td></tr><tr><td><strong>Page de démo interne</strong></td><td>Une page HTML qui liste les composants. Non maintenable à l'échelle, pas de structure pour les variantes et états, pas d'intégration CI/CD, pas d'addon d'accessibilité.</td></tr><tr><td><strong>Pas de documentation interactive</strong></td><td>Rejeté explicitement : un système de design sans canvas de prévisualisation force les équipes consommatrices à intégrer les composants à l'aveugle. Le taux d'erreur d'intégration est directement lié à la qualité de la documentation interactive.</td></tr></tbody></table></div>
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les développeurs :</strong></p>
-<ul><li>Chaque nouveau composant ou variante requiert une story correspondante — c'est une</li></ul>
-<p>  règle de PR (<code>.claude/rules/development.md</code>)</p>
-<ul><li>Le développement se fait dans Storybook d'abord, puis l'intégration en application</li><li>Le hot reload de Storybook affiche immédiatement les changements de tokens CSS</li></ul>
+<ul><li>Chaque nouveau composant ou variante requiert une story correspondante — c'est une règle de PR (<code>.claude/rules/development.md</code>)</li><li>Le développement se fait dans Storybook d'abord, puis l'intégration en application</li><li>Le hot reload de Storybook affiche immédiatement les changements de tokens CSS</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>La structure des stories est lisible par machine : un agent peut lister toutes</li></ul>
-<p>  les variantes documentées d'un composant en lisant le fichier <code>.stories.js</code></p>
-<ul><li>Les args des stories (<code>variant</code>, <code>disabled</code>, <code>loading</code>) correspondent directement</li></ul>
-<p>  aux propriétés déclarées dans le Web Component (<code>static properties</code>) — cohérence garantie</p>
-<ul><li>Un agent peut vérifier qu'une story existe pour chaque variante définie dans</li></ul>
-<p>  <code>component.json</code> — absence de story = composant non agent-ready (voir skill <code>ai-component-metadata</code>)</p>
+<ul><li>La structure des stories est lisible par machine : un agent peut lister toutes les variantes documentées d'un composant en lisant le fichier <code>.stories.js</code></li><li>Les args des stories (<code>variant</code>, <code>disabled</code>, <code>loading</code>) correspondent directement aux propriétés déclarées dans le Web Component (<code>static properties</code>) — cohérence garantie</li><li>Un agent peut vérifier qu'une story existe pour chaque variante définie dans <code>component.json</code> — absence de story = composant non agent-ready (voir skill <code>ai-component-metadata</code>)</li></ul>
 <p><strong>Pour Chromatic (ADR-006) :</strong></p>
-<ul><li>Storybook est l'entrée obligatoire de Chromatic — pas de story, pas de capture visuelle</li><li>L'addon <code>@storybook/addon-a11y</code> (axe-core) audite chaque story en temps réel</li></ul>
-<p>  pendant le développement, avant le commit</p>
+<ul><li>Storybook est l'entrée obligatoire de Chromatic — pas de story, pas de capture visuelle</li><li>L'addon <code>@storybook/addon-a11y</code> (axe-core) audite chaque story en temps réel pendant le développement, avant le commit</li></ul>
 <p><strong>Pour les équipes consommatrices :</strong></p>
 <ul><li>Storybook publié est la documentation officielle du système</li><li>Les équipes peuvent voir et interagir avec chaque variante sans installer les dépendances</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Chaque composant nécessite un fichier <code>.stories.js</code> à maintenir — dette si les stories</li></ul>
-<p>  ne sont pas mises à jour en même temps que le composant</p>
-<ul><li>Build Storybook ajouté au pipeline CI (quelques minutes supplémentaires)</li></ul>
+<ul><li>Chaque composant nécessite un fichier <code>.stories.js</code> à maintenir — dette si les stories ne sont pas mises à jour en même temps que le composant</li><li>Build Storybook ajouté au pipeline CI (quelques minutes supplémentaires)</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Décision fondatrice. Storybook est le standard de facto pour les design systems basés sur des composants (GitHub, Shopify, Atlassian, IBM l'utilisent tous). L'intégration native avec Chromatic, axe-core et Web Components a confirmé le choix.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

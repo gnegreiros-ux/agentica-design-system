@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-036.html#webpage","url":"https://agentica.design/decisions/adr-036.html","mainEntityOfPage":"https://agentica.design/decisions/adr-036.html","headline":"Review of reference UX patterns before publishing a component — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-036.html#webpage","url":"https://agentica.design/decisions/adr-036.html","mainEntityOfPage":"https://agentica.design/decisions/adr-036.html","headline":"Review of reference UX patterns before publishing a component — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -152,28 +152,20 @@
 <h3>The 6 propagation surfaces</h3>
 <p>Guideline (<code>guidelines/components/&lt;comp&gt;.md</code>), code (<code>components/agtc-&lt;comp&gt;.js</code>), Storybook (<code>&lt;comp&gt;.stories.js</code>), site (rebuild), component implementation ADR, construction log.</p>
 <h3>Triggers</h3>
-<ul><li>Creating a component → full review mandatory.</li><li>Relevant modification: new variant/state, validation logic, error/help display,</li></ul>
-<p>  interaction, new type.</p>
-<ul><li><strong>Not triggered</strong>: contrast/WCAG fix, typo, rename, refactor with no behavior change (same</li></ul>
-<p>  "decision vs. adjustment" distinction as the ADR-015 amendment).</p>
+<ul><li>Creating a component → full review mandatory.</li><li>Relevant modification: new variant/state, validation logic, error/help display, interaction, new type.</li><li><strong>Not triggered</strong>: contrast/WCAG fix, typo, rename, refactor with no behavior change (same "decision vs. adjustment" distinction as the ADR-015 amendment).</li></ul>
 <hr>
 <h2>Rejected alternatives</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td><strong>Versioned registry alone (no fetch)</strong></td><td>Sources evolve; a frozen registry goes stale. The hybrid approach keeps an auditable base while refreshing as needed.</td></tr><tr><td><strong>Live WebFetch alone at every review</strong></td><td>Slower, network-dependent, and with no auditable record of what was presented.</td></tr><tr><td><strong>No pipeline (manual skill only)</strong></td><td>Without a blocking safeguard in the quality-gate, the review would be forgotten — exactly the problem ADR-015 solves for ADRs.</td></tr><tr><td><strong>Hook on <code>Write</code> only</strong></td><td>The user also wants triggering on <strong>relevant modification</strong> of a component; the matcher therefore covers `Write</td><td>Edit`, asking the agent to judge relevance.</td></tr><tr><td><strong>Agent decides patterns alone</strong></td><td>Violates the "the human always has the final word" principle. The agent proposes, the human decides.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td><strong>Versioned registry alone (no fetch)</strong></td><td>Sources evolve; a frozen registry goes stale. The hybrid approach keeps an auditable base while refreshing as needed.</td></tr><tr><td><strong>Live WebFetch alone at every review</strong></td><td>Slower, network-dependent, and with no auditable record of what was presented.</td></tr><tr><td><strong>No pipeline (manual skill only)</strong></td><td>Without a blocking safeguard in the quality-gate, the review would be forgotten — exactly the problem ADR-015 solves for ADRs.</td></tr><tr><td><strong>Hook on <code>Write</code> only</strong></td><td>The user also wants triggering on <strong>relevant modification</strong> of a component; the matcher therefore covers <code>Write|Edit</code>, asking the agent to judge relevance.</td></tr><tr><td><strong>Agent decides patterns alone</strong></td><td>Violates the "the human always has the final word" principle. The agent proposes, the human decides.</td></tr></tbody></table></div>
 <hr>
 <h2>Consequences</h2>
 <p><strong>For AI agents:</strong></p>
-<ul><li>When creating/modifying a component, systematically present the patterns (with links) and</li></ul>
-<p>  wait for approval before building.</p>
-<ul><li>Propagate the decision across the 6 surfaces; the <code>ux-patterns</code> pipeline verifies this at the quality gate.</li><li>The hook is a reminder of the workflow, but the agent must <strong>judge relevance</strong> (a hook can't do that).</li></ul>
+<ul><li>When creating/modifying a component, systematically present the patterns (with links) and wait for approval before building.</li><li>Propagate the decision across the 6 surfaces; the <code>ux-patterns</code> pipeline verifies this at the quality gate.</li><li>The hook is a reminder of the workflow, but the agent must <strong>judge relevance</strong> (a hook can't do that).</li></ul>
 <p><strong>For humans:</strong></p>
-<ul><li>An explicit decision point before every component publication — arbitration on</li></ul>
-<p>  recognized patterns rather than implicit choices.</p>
-<ul><li>Full traceability: every component carries the list of applied patterns and their source.</li></ul>
+<ul><li>An explicit decision point before every component publication — arbitration on recognized patterns rather than implicit choices.</li><li>Full traceability: every component carries the list of applied patterns and their source.</li></ul>
 <p><strong>Accepted cost:</strong></p>
 <ul><li>The hook may fire on non-UX modifications (the agent then ignores the reminder).</li><li>The review adds a step before construction — accepted as a governance safeguard.</li></ul>
 <p><strong>Retroactive application:</strong></p>
-<ul><li>Already-created components (button, input, badge, card, icon) go through the review and receive</li></ul>
-<p>  their documentation across the 6 surfaces.</p>
+<ul><li>Already-created components (button, input, badge, card, icon) go through the review and receive their documentation across the 6 surfaces.</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Explicit request from the Design System Lead: have, before building each component, a presentation of the UX patterns suggested by recognized sources, in order to approve the right patterns and keep a documented trail everywhere.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -190,28 +182,20 @@
 <h3>Les 6 surfaces de propagation</h3>
 <p>Guideline (<code>guidelines/components/&lt;comp&gt;.md</code>), code (<code>components/agtc-&lt;comp&gt;.js</code>), Storybook (<code>&lt;comp&gt;.stories.js</code>), site (rebuild), ADR d'implémentation du composant, log de construction.</p>
 <h3>Déclencheurs</h3>
-<ul><li>Création d'un composant → revue complète obligatoire.</li><li>Modification pertinente : nouvelle variante/état, logique de validation, affichage erreur/aide,</li></ul>
-<p>  interaction, nouveau type.</p>
-<ul><li><strong>Non déclenché</strong> : correction de contraste/WCAG, typo, renommage, refactor sans changement de</li></ul>
-<p>  comportement (même distinction « décision vs ajustement » que l'amendement d'ADR-015).</p>
+<ul><li>Création d'un composant → revue complète obligatoire.</li><li>Modification pertinente : nouvelle variante/état, logique de validation, affichage erreur/aide, interaction, nouveau type.</li><li><strong>Non déclenché</strong> : correction de contraste/WCAG, typo, renommage, refactor sans changement de comportement (même distinction « décision vs ajustement » que l'amendement d'ADR-015).</li></ul>
 <hr>
 <h2>Alternatives rejetées</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Raison du rejet</th></tr></thead><tbody><tr><td><strong>Registre versionné seul (pas de fetch)</strong></td><td>Les sources évoluent ; un registre figé se périme. L'hybride garde une base auditable tout en rafraîchissant au besoin.</td></tr><tr><td><strong>WebFetch live seul à chaque revue</strong></td><td>Plus lent, dépendant du réseau, et sans base auditable de ce qui a été présenté.</td></tr><tr><td><strong>Pas de pipeline (skill manuel uniquement)</strong></td><td>Sans garde-fou bloquant dans le quality-gate, la revue serait oubliée — exactement le problème que résout ADR-015 pour les ADR.</td></tr><tr><td><strong>Hook sur <code>Write</code> uniquement</strong></td><td>L'utilisateur veut aussi le déclenchement sur <strong>modification</strong> pertinente d'un composant ; le matcher couvre donc `Write</td><td>Edit`, en demandant à l'agent de juger la pertinence.</td></tr><tr><td><strong>Agent décide seul des patterns</strong></td><td>Viole le principe « le dernier mot est toujours humain ». L'agent propose, l'humain tranche.</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Raison du rejet</th></tr></thead><tbody><tr><td><strong>Registre versionné seul (pas de fetch)</strong></td><td>Les sources évoluent ; un registre figé se périme. L'hybride garde une base auditable tout en rafraîchissant au besoin.</td></tr><tr><td><strong>WebFetch live seul à chaque revue</strong></td><td>Plus lent, dépendant du réseau, et sans base auditable de ce qui a été présenté.</td></tr><tr><td><strong>Pas de pipeline (skill manuel uniquement)</strong></td><td>Sans garde-fou bloquant dans le quality-gate, la revue serait oubliée — exactement le problème que résout ADR-015 pour les ADR.</td></tr><tr><td><strong>Hook sur <code>Write</code> uniquement</strong></td><td>L'utilisateur veut aussi le déclenchement sur <strong>modification</strong> pertinente d'un composant ; le matcher couvre donc <code>Write|Edit</code>, en demandant à l'agent de juger la pertinence.</td></tr><tr><td><strong>Agent décide seul des patterns</strong></td><td>Viole le principe « le dernier mot est toujours humain ». L'agent propose, l'humain tranche.</td></tr></tbody></table></div>
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>À la création/modif d'un composant, présenter systématiquement les patterns (avec liens) et</li></ul>
-<p>  attendre l'approbation avant de construire.</p>
-<ul><li>Propager la décision sur les 6 surfaces ; le pipeline <code>ux-patterns</code> le vérifie au quality-gate.</li><li>Le hook rappelle le workflow, mais l'agent doit <strong>juger la pertinence</strong> (un hook ne le peut pas).</li></ul>
+<ul><li>À la création/modif d'un composant, présenter systématiquement les patterns (avec liens) et attendre l'approbation avant de construire.</li><li>Propager la décision sur les 6 surfaces ; le pipeline <code>ux-patterns</code> le vérifie au quality-gate.</li><li>Le hook rappelle le workflow, mais l'agent doit <strong>juger la pertinence</strong> (un hook ne le peut pas).</li></ul>
 <p><strong>Pour les humains :</strong></p>
-<ul><li>Point de décision explicite avant chaque publication de composant — arbitrage sur des patterns</li></ul>
-<p>  reconnus plutôt que sur des choix implicites.</p>
-<ul><li>Traçabilité complète : chaque composant porte la liste des patterns appliqués et leur source.</li></ul>
+<ul><li>Point de décision explicite avant chaque publication de composant — arbitrage sur des patterns reconnus plutôt que sur des choix implicites.</li><li>Traçabilité complète : chaque composant porte la liste des patterns appliqués et leur source.</li></ul>
 <p><strong>Coût accepté :</strong></p>
 <ul><li>Le hook peut se déclencher sur des modifications non UX (l'agent ignore alors le rappel).</li><li>La revue ajoute une étape avant la construction — assumée comme un garde-fou de gouvernance.</li></ul>
 <p><strong>Application rétroactive :</strong></p>
-<ul><li>Les composants déjà créés (button, input, badge, card, icon) passent par la revue et reçoivent</li></ul>
-<p>  leur documentation sur les 6 surfaces.</p>
+<ul><li>Les composants déjà créés (button, input, badge, card, icon) passent par la revue et reçoivent leur documentation sur les 6 surfaces.</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Demande explicite du Design System Lead : disposer, avant la construction de chaque composant, d'une présentation des patterns UX suggérés par des sources reconnues, afin d'approuver les bons patterns et de garder une trace documentée partout.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
