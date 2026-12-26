@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-010.html#webpage","url":"https://agentica.design/decisions/adr-010.html","mainEntityOfPage":"https://agentica.design/decisions/adr-010.html","headline":"Choosing Playwright for E2E and accessibility testing — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-010.html#webpage","url":"https://agentica.design/decisions/adr-010.html","mainEntityOfPage":"https://agentica.design/decisions/adr-010.html","headline":"Choosing Playwright for E2E and accessibility testing — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -161,27 +161,15 @@ test('critical button requires confirmation before action', async ({ page }) =&g
 <hr>
 <h2>Consequences</h2>
 <p><strong>For CI/CD:</strong></p>
-<ul><li>Playwright tests run after the Storybook build — they test components within</li></ul>
-<p>  their stories to ensure the isolated context</p>
-<ul><li>The <code>--grep a11y</code> tag allows running only the accessibility tests</li></ul>
-<p>  (referenced in <code>How-to-devs.md</code>)</p>
-<ul><li>In CI mode, axe-core violations via Playwright block the merge the same way</li></ul>
-<p>  violations detected in Storybook do</p>
+<ul><li>Playwright tests run after the Storybook build — they test components within their stories to ensure the isolated context</li><li>The <code>--grep a11y</code> tag allows running only the accessibility tests (referenced in <code>How-to-devs.md</code>)</li><li>In CI mode, axe-core violations via Playwright block the merge the same way violations detected in Storybook do</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>Playwright tests are the executable contract for components' <strong>behaviors</strong></li><li>An agent that generates a <code>critical</code> button implementation with no</li></ul>
-<p>  confirmation pattern will see the corresponding Playwright test fail —   automatic feedback with no human intervention</p>
-<ul><li>Agents can read Playwright tests to understand a component's expected</li></ul>
-<p>  behaviors (a complement to the <code>.md</code> contract)</p>
+<ul><li>Playwright tests are the executable contract for components' <strong>behaviors</strong></li><li>An agent that generates a <code>critical</code> button implementation with no confirmation pattern will see the corresponding Playwright test fail — automatic feedback with no human intervention</li><li>Agents can read Playwright tests to understand a component's expected behaviors (a complement to the <code>.md</code> contract)</li></ul>
 <p><strong>For developers:</strong></p>
-<ul><li>Interaction tests partially replace behavioral documentation: the test states</li></ul>
-<p>  exactly what the component must do, not just what it must be</p>
-<ul><li>Playwright generates execution traces (screenshots + video) on failure —</li></ul>
-<p>  eases debugging without manual reproduction</p>
+<ul><li>Interaction tests partially replace behavioral documentation: the test states exactly what the component must do, not just what it must be</li><li>Playwright generates execution traces (screenshots + video) on failure — eases debugging without manual reproduction</li></ul>
 <p><strong>Scope vs. axe-core (ADR-007):</strong></p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>axe-core (Storybook)</th><th>Playwright + axe-core</th></tr></thead><tbody><tr><td><strong>Context</strong></td><td>Isolated component</td><td>Full page / journey</td></tr><tr><td><strong>Interactions</strong></td><td>Static</td><td>Dynamic (click, keyboard, focus)</td></tr><tr><td><strong>Speed</strong></td><td>Fast</td><td>Slower (real browser)</td></tr><tr><td><strong>Trigger</strong></td><td>Development + PR</td><td>PR + pre-deploy</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>axe-core (Storybook)</th><th>Playwright + axe-core</th></tr></thead><tbody><tr><td><strong>Context</strong></td><td>Isolated component</td><td>Full page / journey</td></tr><tr><td><strong>Interactions</strong></td><td>Static</td><td>Dynamic (click, keyboard, focus)</td></tr><tr><td><strong>Speed</strong></td><td>Fast</td><td>Slower (real browser)</td></tr><tr><td><strong>Trigger</strong></td><td>Development + PR</td><td>PR + pre-deploy</td></tr></tbody></table></div>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Playwright tests are the slowest in the CI pipeline (full browser rendering)</li><li>Every critical component behavior must be explicitly tested — no automatic</li></ul>
-<p>  coverage the way axe-core provides</p>
+<ul><li>Playwright tests are the slowest in the CI pipeline (full browser rendering)</li><li>Every critical component behavior must be explicitly tested — no automatic coverage the way axe-core provides</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Foundational decision. The <code>critical</code> button's confirmation pattern (ADR-005) is the flagship use case: axe-core validates that the confirmation dialog has a correct ARIA role, but only Playwright can verify it actually appears when the button is clicked.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -207,27 +195,15 @@ test('critical button requires confirmation before action', async ({ page }) =&g
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour le CI/CD :</strong></p>
-<ul><li>Tests Playwright exécutés après le build Storybook — ils testent les composants</li></ul>
-<p>  dans leurs stories pour assurer le contexte isolé</p>
-<ul><li>Le tag <code>--grep a11y</code> permet d'exécuter uniquement les tests d'accessibilité</li></ul>
-<p>  (référencé dans <code>How-to-devs.md</code>)</p>
-<ul><li>En mode CI, les violations axe-core via Playwright bloquent le merge au même titre</li></ul>
-<p>  que les violations détectées dans Storybook</p>
+<ul><li>Tests Playwright exécutés après le build Storybook — ils testent les composants dans leurs stories pour assurer le contexte isolé</li><li>Le tag <code>--grep a11y</code> permet d'exécuter uniquement les tests d'accessibilité (référencé dans <code>How-to-devs.md</code>)</li><li>En mode CI, les violations axe-core via Playwright bloquent le merge au même titre que les violations détectées dans Storybook</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Les tests Playwright sont le contrat exécutable des <strong>comportements</strong> des composants</li><li>Un agent qui génère une implémentation de bouton <code>critical</code> sans pattern de confirmation</li></ul>
-<p>  verra le test Playwright correspondant échouer — feedback automatique sans intervention humaine</p>
-<ul><li>Les agents peuvent lire les tests Playwright pour comprendre les comportements attendus</li></ul>
-<p>  d'un composant (complément du contrat <code>.md</code>)</p>
+<ul><li>Les tests Playwright sont le contrat exécutable des <strong>comportements</strong> des composants</li><li>Un agent qui génère une implémentation de bouton <code>critical</code> sans pattern de confirmation verra le test Playwright correspondant échouer — feedback automatique sans intervention humaine</li><li>Les agents peuvent lire les tests Playwright pour comprendre les comportements attendus d'un composant (complément du contrat <code>.md</code>)</li></ul>
 <p><strong>Pour les développeurs :</strong></p>
-<ul><li>Les tests d'interaction remplacent partiellement la documentation comportementale :</li></ul>
-<p>  le test dit exactement ce que le composant doit faire, pas seulement ce qu'il doit être</p>
-<ul><li>Playwright génère des traces d'exécution (screenshots + vidéo) sur échec —</li></ul>
-<p>  facilite le debug sans reproduction manuelle</p>
+<ul><li>Les tests d'interaction remplacent partiellement la documentation comportementale : le test dit exactement ce que le composant doit faire, pas seulement ce qu'il doit être</li><li>Playwright génère des traces d'exécution (screenshots + vidéo) sur échec — facilite le debug sans reproduction manuelle</li></ul>
 <p><strong>Périmètre vs axe-core (ADR-007) :</strong></p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>axe-core (Storybook)</th><th>Playwright + axe-core</th></tr></thead><tbody><tr><td><strong>Contexte</strong></td><td>Composant isolé</td><td>Page / parcours complet</td></tr><tr><td><strong>Interactions</strong></td><td>Statique</td><td>Dynamique (clic, clavier, focus)</td></tr><tr><td><strong>Vitesse</strong></td><td>Rapide</td><td>Plus lent (vrai navigateur)</td></tr><tr><td><strong>Déclenchement</strong></td><td>Développement + PR</td><td>PR + pre-deploy</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>axe-core (Storybook)</th><th>Playwright + axe-core</th></tr></thead><tbody><tr><td><strong>Contexte</strong></td><td>Composant isolé</td><td>Page / parcours complet</td></tr><tr><td><strong>Interactions</strong></td><td>Statique</td><td>Dynamique (clic, clavier, focus)</td></tr><tr><td><strong>Vitesse</strong></td><td>Rapide</td><td>Plus lent (vrai navigateur)</td></tr><tr><td><strong>Déclenchement</strong></td><td>Développement + PR</td><td>PR + pre-deploy</td></tr></tbody></table></div>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Les tests Playwright sont les plus lents du pipeline CI (rendu navigateur complet)</li><li>Chaque comportement critique d'un composant doit être explicitement testé —</li></ul>
-<p>  pas de couverture automatique comme avec axe-core</p>
+<ul><li>Les tests Playwright sont les plus lents du pipeline CI (rendu navigateur complet)</li><li>Chaque comportement critique d'un composant doit être explicitement testé — pas de couverture automatique comme avec axe-core</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Décision fondatrice. Le pattern de confirmation du bouton <code>critical</code> (ADR-005) est le cas d'usage emblématique : axe-core valide que le dialog de confirmation a un rôle ARIA correct, mais seul Playwright peut vérifier qu'il s'affiche effectivement quand le bouton est cliqué.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

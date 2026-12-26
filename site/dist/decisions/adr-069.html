@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-069.html#webpage","url":"https://agentica.design/decisions/adr-069.html","mainEntityOfPage":"https://agentica.design/decisions/adr-069.html","headline":"Migrating project tracking to GitHub Projects — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-069.html#webpage","url":"https://agentica.design/decisions/adr-069.html","mainEntityOfPage":"https://agentica.design/decisions/adr-069.html","headline":"Migrating project tracking to GitHub Projects — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -146,14 +146,7 @@
 <hr>
 <h2>Decision</h2>
 <p>Agentica's project tracking is migrated to <strong>GitHub Projects (v2)</strong> — Project #1 "Agentica — Project Management" → https://github.com/users/gnegreiros-ux/projects/1.</p>
-<ul><li><strong>Custom fields</strong>: <code>Status</code> (Backlog, In Progress, Waiting, Done, Abandoned),</li></ul>
-<p>  <code>Domain</code> (Figma, Tokens, Site, Components, Tests, Governance, Presentation),   <code>Dependency</code> (free text, e.g. <code>#12</code>), <code>ADR</code> (free text, e.g. <code>ADR-059</code>), <code>Date</code>.</p>
-<ul><li><strong>Views</strong>: Board (by Status, daily use), "By domain" table (group by Domain),</li></ul>
-<p>  "History" table (filter <code>Status:Done</code>, sorted by descending Date — replaces the   chronological log function of the old file).</p>
-<ul><li><strong>Population</strong>: the ~440 raw entries from <code>log/kit-construction.md</code> were condensed</li></ul>
-<p>  into 100 items (91 historical initiatives + 1 pending initiative + 8 backlog tickets   identified from "to do"/"door open" mentions found in the history and in session   memory), all migrated with their real status.</p>
-<ul><li>The <code>PostToolUse</code> hook (<code>.claude/hooks/log-kit-construction.sh</code>) and the</li></ul>
-<p>  <code>log/kit-construction.md</code> file are removed from the repository.</p>
+<ul><li><strong>Custom fields</strong>: <code>Status</code> (Backlog, In Progress, Waiting, Done, Abandoned), <code>Domain</code> (Figma, Tokens, Site, Components, Tests, Governance, Presentation), <code>Dependency</code> (free text, e.g. <code>#12</code>), <code>ADR</code> (free text, e.g. <code>ADR-059</code>), <code>Date</code>.</li><li><strong>Views</strong>: Board (by Status, daily use), "By domain" table (group by Domain), "History" table (filter <code>Status:Done</code>, sorted by descending Date — replaces the chronological log function of the old file).</li><li><strong>Population</strong>: the ~440 raw entries from <code>log/kit-construction.md</code> were condensed into 100 items (91 historical initiatives + 1 pending initiative + 8 backlog tickets identified from "to do"/"door open" mentions found in the history and in session memory), all migrated with their real status.</li><li>The <code>PostToolUse</code> hook (<code>.claude/hooks/log-kit-construction.sh</code>) and the <code>log/kit-construction.md</code> file are removed from the repository.</li></ul>
 <p>The <strong>public changelog</strong> (<code>site/dist/changelog.html</code>, shipped release notes) stays in the repository — it is distinct from internal project management and is not affected by this migration.</p>
 <hr>
 <h2>Rejected alternatives</h2>
@@ -161,20 +154,11 @@
 <hr>
 <h2>Consequences</h2>
 <p><strong>For AI agents:</strong></p>
-<ul><li>A question like "what's been done on X?" or "what's left to do?" is answered via</li></ul>
-<p>  <code>gh project item-list 1 --owner gnegreiros-ux</code> or the "History"/Board view, no longer   via reading <code>log/kit-construction.md</code>.</p>
-<ul><li>The <code>PostToolUse</code> hook that automatically logged every <code>Write</code>/<code>Edit</code> on <code>.claude/</code>,</li></ul>
-<p>  <code>decisions/</code>, <code>AGENTS.md</code>, <code>DESIGN.md</code> is removed — these modifications remain traced by   git and by the ADRs themselves, not by a separate log.</p>
-<ul><li>Any proposal for a new initiative (Backlog) must be created in GitHub Projects after</li></ul>
-<p>  explicit human validation — never directly, per <code>project-overview.md</code> ("the human   always has the final word").</p>
+<ul><li>A question like "what's been done on X?" or "what's left to do?" is answered via <code>gh project item-list 1 --owner gnegreiros-ux</code> or the "History"/Board view, no longer via reading <code>log/kit-construction.md</code>.</li><li>The <code>PostToolUse</code> hook that automatically logged every <code>Write</code>/<code>Edit</code> on <code>.claude/</code>, <code>decisions/</code>, <code>AGENTS.md</code>, <code>DESIGN.md</code> is removed — these modifications remain traced by git and by the ADRs themselves, not by a separate log.</li><li>Any proposal for a new initiative (Backlog) must be created in GitHub Projects after explicit human validation — never directly, per <code>project-overview.md</code> ("the human always has the final word").</li></ul>
 <p><strong>For humans:</strong></p>
-<ul><li>The Board provides a daily-piloting view impossible with a flat file.</li><li>The "By domain" and "History" views respectively replace the need for manual</li></ul>
-<p>  filtering and the chronological log function of the old file.</p>
+<ul><li>The Board provides a daily-piloting view impossible with a flat file.</li><li>The "By domain" and "History" views respectively replace the need for manual filtering and the chronological log function of the old file.</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>History loses the minute-level timestamp granularity of the old hook (migrated</li></ul>
-<p>  entries carry a date, not a time) — judged not significant for project management use   rather than session debugging.</p>
-<ul><li>GitHub Projects is a service external to the git repository itself (but stays within</li></ul>
-<p>  the GitHub ecosystem already used for code, Issues, and CI).</p>
+<ul><li>History loses the minute-level timestamp granularity of the old hook (migrated entries carry a date, not a time) — judged not significant for project management use rather than session debugging.</li><li>GitHub Projects is a service external to the git repository itself (but stays within the GitHub ecosystem already used for code, Issues, and CI).</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Explicit user request on 2026-07-09: "need a project management tool to better run Agentica." The <code>kit-construction.md</code> log format (designed by ADR-016 as observability for kit construction, not as a piloting tool) no longer met this need once the volume of accumulated history grew.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -185,14 +169,7 @@
 <hr>
 <h2>Décision</h2>
 <p>Le suivi de projet d'Agentica est migré vers <strong>GitHub Projects (v2)</strong> — Project #1 « Agentica — Gestion de projet »> https://github.com/users/gnegreiros-ux/projects/1.</p>
-<ul><li><strong>Champs personnalisés</strong> : <code>Status</code> (Backlog, En cours, En attente, Terminé, Abandonné),</li></ul>
-<p>  <code>Domaine</code> (Figma, Tokens, Site, Composants, Tests, Gouvernance, Présentation),   <code>Dépendance</code> (texte libre, ex. <code>#12</code>), <code>ADR</code> (texte libre, ex. <code>ADR-059</code>), <code>Date</code>.</p>
-<ul><li><strong>Vues</strong> : Board (par Status, usage quotidien), Table « Par domaine » (group by Domaine),</li></ul>
-<p>  Table « Historique » (filtre <code>Status:Terminé</code>, tri par Date décroissant — remplace la   fonction de journal chronologique de l'ancien fichier).</p>
-<ul><li><strong>Peuplement</strong> : les ~440 entrées brutes de <code>log/kit-construction.md</code> ont été condensées</li></ul>
-<p>  en 100 items (91 chantiers historiques + 1 chantier en attente + 8 tickets de backlog   identifiés à partir des mentions « à faire »/« porte ouverte » retrouvées dans   l'historique et en mémoire de session), tous migrés avec leur statut réel.</p>
-<ul><li>Le hook <code>PostToolUse</code> (<code>.claude/hooks/log-kit-construction.sh</code>) et le fichier</li></ul>
-<p>  <code>log/kit-construction.md</code> sont retirés du dépôt.</p>
+<ul><li><strong>Champs personnalisés</strong> : <code>Status</code> (Backlog, En cours, En attente, Terminé, Abandonné), <code>Domaine</code> (Figma, Tokens, Site, Composants, Tests, Gouvernance, Présentation), <code>Dépendance</code> (texte libre, ex. <code>#12</code>), <code>ADR</code> (texte libre, ex. <code>ADR-059</code>), <code>Date</code>.</li><li><strong>Vues</strong> : Board (par Status, usage quotidien), Table « Par domaine » (group by Domaine), Table « Historique » (filtre <code>Status:Terminé</code>, tri par Date décroissant — remplace la fonction de journal chronologique de l'ancien fichier).</li><li><strong>Peuplement</strong> : les ~440 entrées brutes de <code>log/kit-construction.md</code> ont été condensées en 100 items (91 chantiers historiques + 1 chantier en attente + 8 tickets de backlog identifiés à partir des mentions « à faire »/« porte ouverte » retrouvées dans l'historique et en mémoire de session), tous migrés avec leur statut réel.</li><li>Le hook <code>PostToolUse</code> (<code>.claude/hooks/log-kit-construction.sh</code>) et le fichier <code>log/kit-construction.md</code> sont retirés du dépôt.</li></ul>
 <p>Le <strong>changelog public</strong> (<code>site/dist/changelog.html</code>, notes de version livrées) reste dans le dépôt — il est distinct de la gestion de projet interne et n'est pas concerné par cette migration.</p>
 <hr>
 <h2>Alternatives rejetées</h2>
@@ -200,20 +177,11 @@
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Une question du type « qu'est-ce qui a été fait sur X ? » ou « qu'est-ce qui reste à</li></ul>
-<p>  faire ? » se répond via <code>gh project item-list 1 --owner gnegreiros-ux</code> ou la vue   « Historique »/Board, plus via lecture de <code>log/kit-construction.md</code>.</p>
-<ul><li>Le hook <code>PostToolUse</code> qui journalisait automatiquement chaque <code>Write</code>/<code>Edit</code> sur</li></ul>
-<p>  <code>.claude/</code>, <code>decisions/</code>, <code>AGENTS.md</code>, <code>DESIGN.md</code> est retiré — ces modifications   restent tracées par git et par les ADR eux-mêmes, pas par un journal séparé.</p>
-<ul><li>Toute proposition de nouveau chantier (Backlog) doit être créée dans GitHub Projects</li></ul>
-<p>  après validation humaine explicite — jamais directement, conformément à   <code>project-overview.md</code> (« le dernier mot est toujours humain »).</p>
+<ul><li>Une question du type « qu'est-ce qui a été fait sur X ? » ou « qu'est-ce qui reste à faire ? » se répond via <code>gh project item-list 1 --owner gnegreiros-ux</code> ou la vue « Historique »/Board, plus via lecture de <code>log/kit-construction.md</code>.</li><li>Le hook <code>PostToolUse</code> qui journalisait automatiquement chaque <code>Write</code>/<code>Edit</code> sur <code>.claude/</code>, <code>decisions/</code>, <code>AGENTS.md</code>, <code>DESIGN.md</code> est retiré — ces modifications restent tracées par git et par les ADR eux-mêmes, pas par un journal séparé.</li><li>Toute proposition de nouveau chantier (Backlog) doit être créée dans GitHub Projects après validation humaine explicite — jamais directement, conformément à <code>project-overview.md</code> (« le dernier mot est toujours humain »).</li></ul>
 <p><strong>Pour les humains :</strong></p>
-<ul><li>Le Board donne une vue de pilotage quotidien impossible avec un fichier plat.</li><li>Les vues « Par domaine » et « Historique » remplacent respectivement le besoin de</li></ul>
-<p>  filtrage manuel et la fonction de journal chronologique de l'ancien fichier.</p>
+<ul><li>Le Board donne une vue de pilotage quotidien impossible avec un fichier plat.</li><li>Les vues « Par domaine » et « Historique » remplacent respectivement le besoin de filtrage manuel et la fonction de journal chronologique de l'ancien fichier.</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>L'historique perd la granularité horodatée à la minute près de l'ancien hook (les</li></ul>
-<p>  entrées migrées portent une date, pas une heure) — jugé non significatif pour un usage   de gestion de projet plutôt que de débogage de session.</p>
-<ul><li>GitHub Projects est un service externe au dépôt git lui-même (mais reste dans</li></ul>
-<p>  l'écosystème GitHub déjà utilisé pour le code, les Issues et la CI).</p>
+<ul><li>L'historique perd la granularité horodatée à la minute près de l'ancien hook (les entrées migrées portent une date, pas une heure) — jugé non significatif pour un usage de gestion de projet plutôt que de débogage de session.</li><li>GitHub Projects est un service externe au dépôt git lui-même (mais reste dans l'écosystème GitHub déjà utilisé pour le code, les Issues et la CI).</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Demande explicite de l'utilisateur le 2026-07-09 : « besoin d'un outil de gestion de projet pour mieux mener Agentica ». Le format journal de <code>kit-construction.md</code> (conçu par ADR-016 comme observabilité de la construction du kit, pas comme outil de pilotage) ne répondait plus à ce besoin une fois le volume d'historique accumulé.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

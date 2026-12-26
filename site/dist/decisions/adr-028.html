@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-028.html#webpage","url":"https://agentica.design/decisions/adr-028.html","mainEntityOfPage":"https://agentica.design/decisions/adr-028.html","headline":"Atkinson Hyperlegible Mono as the monospace typeface — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-028.html#webpage","url":"https://agentica.design/decisions/adr-028.html","mainEntityOfPage":"https://agentica.design/decisions/adr-028.html","headline":"Atkinson Hyperlegible Mono as the monospace typeface — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -140,7 +140,8 @@
   </dl>
 </div><div class="lang-en"><h2>Context</h2>
 <p>Since ADR-021, the primary font has been Atkinson Hyperlegible (sans-serif). The system used the generic <code>monospace</code> value as the fallback font for code elements (<code>&lt;code&gt;</code>, token labels, ADR numbers).</p>
-<p>Problems to solve: 1. <code>font-family: monospace</code> is uncontrollable — every OS and browser renders a different result (Courier New, Menlo, Consolas, DejaVu Sans Mono) 2. No accessibility consistency between the body font and the code font 3. The choice was neither tokenized nor documented — invisible to agents</p>
+<p>Problems to solve:</p>
+<ol><li><code>font-family: monospace</code> is uncontrollable — every OS and browser renders a different result (Courier New, Menlo, Consolas, DejaVu Sans Mono)</li><li>No accessibility consistency between the body font and the code font</li><li>The choice was neither tokenized nor documented — invisible to agents</li></ol>
 <hr>
 <h2>Decision</h2>
 <h3>Font: Atkinson Hyperlegible Mono</h3>
@@ -175,7 +176,8 @@
 <p><strong>For users:</strong></p>
 <ul><li>Better legibility of token names and code for people with low vision</li><li>Reinforced visual consistency between body text and code elements</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Depuis ADR-021, la police principale est Atkinson Hyperlegible (sans-serif). Le système utilisait la valeur générique <code>monospace</code> comme police de repli pour les éléments de code (<code>&lt;code&gt;</code>, labels de tokens, numéros ADR).</p>
-<p>Problèmes à résoudre : 1. <code>font-family: monospace</code> est incontrôlable — chaque OS et navigateur rend un résultat différent (Courier New, Menlo, Consolas, DejaVu Sans Mono) 2. Aucune cohérence d'accessibilité entre la police de texte et la police de code 3. Le choix n'était pas tokenisé ni documenté — invisible pour les agents</p>
+<p>Problèmes à résoudre :</p>
+<ol><li><code>font-family: monospace</code> est incontrôlable — chaque OS et navigateur rend un résultat différent (Courier New, Menlo, Consolas, DejaVu Sans Mono)</li><li>Aucune cohérence d'accessibilité entre la police de texte et la police de code</li><li>Le choix n'était pas tokenisé ni documenté — invisible pour les agents</li></ol>
 <hr>
 <h2>Décision</h2>
 <h3>Police : Atkinson Hyperlegible Mono</h3>

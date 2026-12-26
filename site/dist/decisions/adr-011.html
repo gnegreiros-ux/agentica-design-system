@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-011.html#webpage","url":"https://agentica.design/decisions/adr-011.html","mainEntityOfPage":"https://agentica.design/decisions/adr-011.html","headline":"Choosing Tokens Studio for Figma ↔ JSON synchronization — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-011.html#webpage","url":"https://agentica.design/decisions/adr-011.html","mainEntityOfPage":"https://agentica.design/decisions/adr-011.html","headline":"Choosing Tokens Studio for Figma ↔ JSON synchronization — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -159,26 +159,15 @@
 <hr>
 <h2>Consequences</h2>
 <p><strong>For designers:</strong></p>
-<ul><li>Import workflow: Settings → Sync → GitHub → point to <code>tokens/</code></li><li>Import order: <code>primitives.json</code> → <code>semantic.json</code> → <code>component.json</code></li><li>The tokens available in Figma are always the tokens defined in the repo —</li></ul>
-<p>  no local token is possible without going through the TCR process</p>
-<ul><li>Any local variable created directly in Figma = debt — to be flagged to the team</li></ul>
+<ul><li>Import workflow: Settings → Sync → GitHub → point to <code>tokens/</code></li><li>Import order: <code>primitives.json</code> → <code>semantic.json</code> → <code>component.json</code></li><li>The tokens available in Figma are always the tokens defined in the repo — no local token is possible without going through the TCR process</li><li>Any local variable created directly in Figma = debt — to be flagged to the team</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>Tokens Studio is not in the agent loop — agents work directly with the JSON</li></ul>
-<p>  files, never with Figma</p>
-<ul><li>The plugin guarantees that what designers see in Figma matches what agents</li></ul>
-<p>  read in the JSON — consistency of the shared source of truth</p>
+<ul><li>Tokens Studio is not in the agent loop — agents work directly with the JSON files, never with Figma</li><li>The plugin guarantees that what designers see in Figma matches what agents read in the JSON — consistency of the shared source of truth</li></ul>
 <p><strong>For governance:</strong></p>
-<ul><li>The JSON → Figma direction preserves digital sovereignty: tokens can't be</li></ul>
-<p>  modified "on the sly" via Figma and pushed to the repo</p>
-<ul><li>Every token modification stays traced in git, via TCR, with approval</li></ul>
+<ul><li>The JSON → Figma direction preserves digital sovereignty: tokens can't be modified "on the sly" via Figma and pushed to the repo</li><li>Every token modification stays traced in git, via TCR, with approval</li></ul>
 <p><strong>For Style Dictionary (ADR-003):</strong></p>
 <ul><li>Style Dictionary and Tokens Studio share the same source: <code>tokens/*.json</code></li><li>Both compile from the same JSON — no intermediate format to maintain</li><li>Style Dictionary generates code outputs (CSS, JS, Swift, Android)</li><li>Tokens Studio manages the design output (Figma Variables)</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Tokens Studio is a third-party plugin (Figma Marketplace) — a dependency on</li></ul>
-<p>  its maintenance</p>
-<ul><li>The free version covers basic needs; some advanced features</li></ul>
-<p>  (automatic sync, webhooks) require a subscription</p>
-<ul><li>The plugin must be reinstalled/reconfigured if the repo is moved</li></ul>
+<ul><li>Tokens Studio is a third-party plugin (Figma Marketplace) — a dependency on its maintenance</li><li>The free version covers basic needs; some advanced features (automatic sync, webhooks) require a subscription</li><li>The plugin must be reinstalled/reconfigured if the repo is moved</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Foundational decision. Motivated by a systematic observation in teams without synchronization: Figma mockups use tokens named differently from the code, creating two parallel languages within the same team. A designer who talks about <code>Bleu Principal</code> and a developer who talks about <code>color.action.primary</code> are describing the same value without knowing it. Tokens Studio aligns both languages on the same JSON.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -202,24 +191,15 @@
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les designers :</strong></p>
-<ul><li>Workflow d'import : Settings → Sync → GitHub → pointer vers <code>tokens/</code></li><li>Import dans l'ordre : <code>primitives.json</code> → <code>semantic.json</code> → <code>component.json</code></li><li>Les tokens disponibles dans Figma sont toujours les tokens définis dans le repo —</li></ul>
-<p>  pas de token local possible sans passer par le processus TCR</p>
-<ul><li>Toute variable locale créée directement dans Figma = dette — à signaler à l'équipe</li></ul>
+<ul><li>Workflow d'import : Settings → Sync → GitHub → pointer vers <code>tokens/</code></li><li>Import dans l'ordre : <code>primitives.json</code> → <code>semantic.json</code> → <code>component.json</code></li><li>Les tokens disponibles dans Figma sont toujours les tokens définis dans le repo — pas de token local possible sans passer par le processus TCR</li><li>Toute variable locale créée directement dans Figma = dette — à signaler à l'équipe</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Tokens Studio n'est pas dans la boucle des agents — les agents travaillent</li></ul>
-<p>  directement avec les fichiers JSON, jamais avec Figma</p>
-<ul><li>Le plugin garantit que ce que les designers voient dans Figma correspond à ce</li></ul>
-<p>  que les agents lisent dans le JSON — cohérence de la source de vérité partagée</p>
+<ul><li>Tokens Studio n'est pas dans la boucle des agents — les agents travaillent directement avec les fichiers JSON, jamais avec Figma</li><li>Le plugin garantit que ce que les designers voient dans Figma correspond à ce que les agents lisent dans le JSON — cohérence de la source de vérité partagée</li></ul>
 <p><strong>Pour la gouvernance :</strong></p>
-<ul><li>La direction JSON → Figma préserve la souveraineté numérique : les tokens</li></ul>
-<p>  ne peuvent pas être modifiés "en douce" via Figma et poussés vers le repo</p>
-<ul><li>Toute modification de token reste tracée dans git, via TCR, avec approbation</li></ul>
+<ul><li>La direction JSON → Figma préserve la souveraineté numérique : les tokens ne peuvent pas être modifiés "en douce" via Figma et poussés vers le repo</li><li>Toute modification de token reste tracée dans git, via TCR, avec approbation</li></ul>
 <p><strong>Pour Style Dictionary (ADR-003) :</strong></p>
 <ul><li>Style Dictionary et Tokens Studio partagent la même source : <code>tokens/*.json</code></li><li>Les deux compilent depuis le même JSON — pas de format intermédiaire à maintenir</li><li>Style Dictionary génère les sorties code (CSS, JS, Swift, Android)</li><li>Tokens Studio gère la sortie design (Variables Figma)</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Tokens Studio est un plugin tiers (Figma Marketplace) — dépendance à sa maintenance</li><li>La version gratuite couvre les besoins de base ; certaines fonctionnalités avancées</li></ul>
-<p>  (sync automatique, webhooks) nécessitent un abonnement</p>
-<ul><li>Le plugin doit être réinstallé/reconfiguré si le repo est déplacé</li></ul>
+<ul><li>Tokens Studio est un plugin tiers (Figma Marketplace) — dépendance à sa maintenance</li><li>La version gratuite couvre les besoins de base ; certaines fonctionnalités avancées (sync automatique, webhooks) nécessitent un abonnement</li><li>Le plugin doit être réinstallé/reconfiguré si le repo est déplacé</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Décision fondatrice. Motivée par l'observation systématique dans les équipes sans synchronisation : les maquettes Figma utilisent des tokens nommés différemment du code, créant deux langages parallèles au sein de la même équipe. Un designer qui parle de <code>Bleu Principal</code> et un développeur qui parle de <code>color.action.primary</code> décrivent la même valeur sans le savoir. Tokens Studio aligne les deux langages sur le même JSON.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

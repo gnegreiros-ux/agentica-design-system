@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-012.html#webpage","url":"https://agentica.design/decisions/adr-012.html","mainEntityOfPage":"https://agentica.design/decisions/adr-012.html","headline":"Drift detection via an audit script (audit-tokens.js) — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-012.html#webpage","url":"https://agentica.design/decisions/adr-012.html","mainEntityOfPage":"https://agentica.design/decisions/adr-012.html","headline":"Drift detection via an audit script (audit-tokens.js) — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -150,7 +150,7 @@
 <p>Development of an internal audit script: <code>scripts/audit-tokens.js</code>.</p>
 <p>The script is deliberately minimal — a single dependency-free Node.js file, directly executable with <code>node scripts/audit-tokens.js</code>.</p>
 <p>It runs four sequential audits:</p>
-<p>1. <strong>Orphaned tokens</strong> — compares <code>component.json</code> against usages in the source code 2. <strong>Phantom tokens</strong> — detects <code>var(--agtc-semantic-*)</code> with no equivalent in <code>semantic.json</code> 3. <strong>Hardcoded values</strong> — regex on hex, rgb, hsl, Tailwind arbitrary values, inline px 4. <strong>Three-layer structure</strong> — verifies that cross-layer references are resolvable</p>
+<ol><li><strong>Orphaned tokens</strong> — compares <code>component.json</code> against usages in the source code</li><li><strong>Phantom tokens</strong> — detects <code>var(--agtc-semantic-*)</code> with no equivalent in <code>semantic.json</code></li><li><strong>Hardcoded values</strong> — regex on hex, rgb, hsl, Tailwind arbitrary values, inline px</li><li><strong>Three-layer structure</strong> — verifies that cross-layer references are resolvable</li></ol>
 <p>Three execution modes:</p>
 <pre class="code-block"><code class="lang-bash">node scripts/audit-tokens.js              # console report
 node scripts/audit-tokens.js --fix-report # + generates audit-report.json
@@ -169,15 +169,11 @@ node scripts/audit-tokens.js --ci         # exit 1 on critical violations</code>
 <p><strong>For CI/CD:</strong></p>
 <ul><li><code>audit-tokens.js --ci</code> runs after <code>style-dictionary build</code> on every PR</li><li><code>exit 1</code> on a critical violation blocks the merge — at the same level as a unit test</li><li>The <code>audit-report.json</code> report is saved as a CI artifact for traceability</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>An agent generating code knows the PR will go through this script</li><li>The drift patterns detected (<code>DRIFT_PATTERNS</code> in the script) are the machine</li></ul>
-<p>  contract of what's forbidden — directly readable in <code>audit-tokens.js</code></p>
-<ul><li>An agent can run the script locally before submitting a PR to self-validate</li></ul>
-<p>  its output: <code>node scripts/audit-tokens.js --fix-report</code></p>
+<ul><li>An agent generating code knows the PR will go through this script</li><li>The drift patterns detected (<code>DRIFT_PATTERNS</code> in the script) are the machine contract of what's forbidden — directly readable in <code>audit-tokens.js</code></li><li>An agent can run the script locally before submitting a PR to self-validate its output: <code>node scripts/audit-tokens.js --fix-report</code></li></ul>
 <p><strong>For governance:</strong></p>
 <ul><li>The four types of drift detected correspond to the prohibitions in ADR-001</li><li>The script makes these prohibitions enforceable, not just declared</li><li>Any drift not detected by the script = a gap to fix in <code>DRIFT_PATTERNS</code></li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>The script must be updated if the token naming system evolves</li><li>It doesn't detect drift in Figma files (out of scope — see ADR-011)</li><li>Orphaned-token detection depends on the coverage of the scanned source files —</li></ul>
-<p>  a component used only in an external app won't be seen</p>
+<ul><li>The script must be updated if the token naming system evolves</li><li>It doesn't detect drift in Figma files (out of scope — see ADR-011)</li><li>Orphaned-token detection depends on the coverage of the scanned source files — a component used only in an external app won't be seen</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Foundational decision. Motivated by the observation that token rules without automated verification are dead rules: they exist in the documentation, developers know them, and they still get violated under delivery pressure. The script turns a declarative rule into an enforceable constraint.</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -192,7 +188,7 @@ node scripts/audit-tokens.js --ci         # exit 1 on critical violations</code>
 <p>Développement d'un script d'audit interne : <code>scripts/audit-tokens.js</code>.</p>
 <p>Le script est délibérément minimaliste — un seul fichier Node.js sans dépendances, exécutable directement avec <code>node scripts/audit-tokens.js</code>.</p>
 <p>Il opère en quatre audits séquentiels :</p>
-<p>1. <strong>Tokens orphelins</strong> — compare <code>component.json</code> avec les usages dans le code source 2. <strong>Tokens fantômes</strong> — détecte les <code>var(--agtc-semantic-*)</code> sans équivalent dans <code>semantic.json</code> 3. <strong>Valeurs hardcodées</strong> — regex sur hex, rgb, hsl, Tailwind arbitrary values, px inline 4. <strong>Structure des trois couches</strong> — vérifie que les références entre couches sont résolubles</p>
+<ol><li><strong>Tokens orphelins</strong> — compare <code>component.json</code> avec les usages dans le code source</li><li><strong>Tokens fantômes</strong> — détecte les <code>var(--agtc-semantic-*)</code> sans équivalent dans <code>semantic.json</code></li><li><strong>Valeurs hardcodées</strong> — regex sur hex, rgb, hsl, Tailwind arbitrary values, px inline</li><li><strong>Structure des trois couches</strong> — vérifie que les références entre couches sont résolubles</li></ol>
 <p>Trois modes d'exécution :</p>
 <pre class="code-block"><code class="lang-bash">node scripts/audit-tokens.js              # rapport console
 node scripts/audit-tokens.js --fix-report # + génère audit-report.json
@@ -211,15 +207,11 @@ node scripts/audit-tokens.js --ci         # exit 1 si violations critiques</code
 <p><strong>Pour le CI/CD :</strong></p>
 <ul><li><code>audit-tokens.js --ci</code> est exécuté après <code>style-dictionary build</code> à chaque PR</li><li><code>exit 1</code> sur violation critique bloque le merge — au même niveau qu'un test unitaire</li><li>Le rapport <code>audit-report.json</code> est sauvegardé comme artefact de CI pour traçabilité</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Un agent qui génère du code sait que la PR passera par ce script</li><li>Les patterns de dérive détectés (<code>DRIFT_PATTERNS</code> dans le script) sont le contrat</li></ul>
-<p>  machine de ce qui est interdit — lisible directement dans <code>audit-tokens.js</code></p>
-<ul><li>Un agent peut exécuter le script localement avant de soumettre une PR pour</li></ul>
-<p>  auto-valider son output : <code>node scripts/audit-tokens.js --fix-report</code></p>
+<ul><li>Un agent qui génère du code sait que la PR passera par ce script</li><li>Les patterns de dérive détectés (<code>DRIFT_PATTERNS</code> dans le script) sont le contrat machine de ce qui est interdit — lisible directement dans <code>audit-tokens.js</code></li><li>Un agent peut exécuter le script localement avant de soumettre une PR pour auto-valider son output : <code>node scripts/audit-tokens.js --fix-report</code></li></ul>
 <p><strong>Pour la gouvernance :</strong></p>
 <ul><li>Les quatre types de dérive détectés correspondent aux interdictions de l'ADR-001</li><li>Le script rend ces interdictions exécutables, pas seulement déclarées</li><li>Toute dérive non détectée par le script = gap à corriger dans <code>DRIFT_PATTERNS</code></li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Le script doit être mis à jour si le système de nommage des tokens évolue</li><li>Il ne détecte pas les dérives dans les fichiers Figma (hors de portée — voir ADR-011)</li><li>La détection de tokens orphelins dépend de la couverture des fichiers source</li></ul>
-<p>  scannés — un composant utilisé uniquement dans une app externe ne sera pas vu</p>
+<ul><li>Le script doit être mis à jour si le système de nommage des tokens évolue</li><li>Il ne détecte pas les dérives dans les fichiers Figma (hors de portée — voir ADR-011)</li><li>La détection de tokens orphelins dépend de la couverture des fichiers source scannés — un composant utilisé uniquement dans une app externe ne sera pas vu</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Décision fondatrice. Motivée par le constat que les règles de tokens sans vérification automatique sont des règles mortes : elles existent dans la documentation, les développeurs les connaissent, et elles sont quand même violées sous pression de livraison. Le script transforme une règle déclarative en contrainte exécutable.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

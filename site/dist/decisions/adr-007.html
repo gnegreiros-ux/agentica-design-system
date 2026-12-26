@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-007.html#webpage","url":"https://agentica.design/decisions/adr-007.html","mainEntityOfPage":"https://agentica.design/decisions/adr-007.html","headline":"Choosing axe-core for accessibility testing — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-007.html#webpage","url":"https://agentica.design/decisions/adr-007.html","mainEntityOfPage":"https://agentica.design/decisions/adr-007.html","headline":"Choosing axe-core for accessibility testing — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -159,32 +159,18 @@
 <p><strong>For CI/CD:</strong></p>
 <ul><li>Any PR introducing a <code>critical</code> or <code>serious</code> violation is blocked at merge</li><li>The axe-core report is included in the PR artifacts — visible in GitHub Actions</li><li>The <code>exit 1</code> rule on a critical violation is aligned with <code>audit-tokens.js --ci</code>'s behavior</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>A critical accessibility violation detected by axe-core is a **mandatory</li></ul>
-<p>  escalation**, not an optional warning (see <code>.claude/rules/development.md</code>)</p>
-<ul><li>An agent cannot approve or dismiss a critical violation — it must flag it and</li></ul>
-<p>  block the PR until a human fixes it</p>
-<ul><li>axe-core provides a structured (JSON) report an agent can read and analyze to</li></ul>
-<p>  precisely identify which WCAG rule is violated, on which element, and what fix to apply</p>
+<ul><li>A critical accessibility violation detected by axe-core is a <strong>mandatory escalation</strong>, not an optional warning (see <code>.claude/rules/development.md</code>)</li><li>An agent cannot approve or dismiss a critical violation — it must flag it and block the PR until a human fixes it</li><li>axe-core provides a structured (JSON) report an agent can read and analyze to precisely identify which WCAG rule is violated, on which element, and what fix to apply</li></ul>
 <p><strong>For developers:</strong></p>
-<ul><li>Feedback is immediate: the Storybook addon flags violations in the</li></ul>
-<p>  accessibility panel during development, before the commit</p>
-<ul><li>The axe-core report names the violated rule, the target element, and links to</li></ul>
-<p>  the corresponding WCAG documentation — no need to search</p>
+<ul><li>Feedback is immediate: the Storybook addon flags violations in the accessibility panel during development, before the commit</li><li>The axe-core report names the violated rule, the target element, and links to the corresponding WCAG documentation — no need to search</li></ul>
 <p><strong>For designers:</strong></p>
-<ul><li>Contrast violations (insufficient ratio) are detected automatically</li><li>A component that passes axe-core in every variant and state is certified WCAG</li></ul>
-<p>  AA for automatically testable criteria</p>
-<ul><li>Criteria that can't be tested automatically (logical reading order, relevant</li></ul>
-<p>  text alternatives, behavior with a real screen reader) remain a human   responsibility — axe-core doesn't cover 100% of WCAG</p>
+<ul><li>Contrast violations (insufficient ratio) are detected automatically</li><li>A component that passes axe-core in every variant and state is certified WCAG AA for automatically testable criteria</li><li>Criteria that can't be tested automatically (logical reading order, relevant text alternatives, behavior with a real screen reader) remain a human responsibility — axe-core doesn't cover 100% of WCAG</li></ul>
 <p><strong>Exact coverage scope:</strong> axe-core automatically detects roughly 30 to 40% of WCAG 2.1 AA violations. This figure is intentionally communicated to teams to avoid false confidence: zero axe-core violations is not equivalent to "accessible." It's a floor, not a ceiling.</p>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>Playwright tests with axe-core lengthen the CI pipeline (real browser rendering)</li><li>False positives are rare with axe-core but do exist — every rule suppression</li></ul>
-<p>  must be documented in code with justification (commented <code>axe.disable</code>)</p>
-<ul><li>WCAG's partial coverage must be explicitly communicated to avoid creating false</li></ul>
-<p>  confidence in consuming teams</p>
+<ul><li>Playwright tests with axe-core lengthen the CI pipeline (real browser rendering)</li><li>False positives are rare with axe-core but do exist — every rule suppression must be documented in code with justification (commented <code>axe.disable</code>)</li><li>WCAG's partial coverage must be explicitly communicated to avoid creating false confidence in consuming teams</li></ul>
 <hr>
 <h2>Relation to Chromatic (ADR-006)</h2>
 <p>axe-core and Chromatic are complementary, not redundant:</p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Chromatic</th><th>axe-core</th></tr></thead><tbody><tr><td><strong>Detects</strong></td><td>Pixel visual regressions</td><td>Semantic WCAG violations</td></tr><tr><td><strong>Example</strong></td><td>Background color that changes</td><td>Insufficient contrast ratio</td></tr><tr><td><strong>Example</strong></td><td>Spacing that shifts</td><td>Missing <code>aria-label</code></td></tr><tr><td><strong>Approval</strong></td><td>Human (Chromatic interface)</td><td>Automatic (zero tolerance for critical)</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Chromatic</th><th>axe-core</th></tr></thead><tbody><tr><td><strong>Detects</strong></td><td>Pixel visual regressions</td><td>Semantic WCAG violations</td></tr><tr><td><strong>Example</strong></td><td>Background color that changes</td><td>Insufficient contrast ratio</td></tr><tr><td><strong>Example</strong></td><td>Spacing that shifts</td><td>Missing <code>aria-label</code></td></tr><tr><td><strong>Approval</strong></td><td>Human (Chromatic interface)</td><td>Automatic (zero tolerance for critical)</td></tr></tbody></table></div>
 <p>A component can pass Chromatic (visually stable) and fail axe-core (semantically inaccessible), and vice versa.</p>
 <hr>
 <h2>Incidents or triggers</h2>
@@ -209,32 +195,18 @@
 <p><strong>Pour le CI/CD :</strong></p>
 <ul><li>Toute PR introduisant une violation <code>critical</code> ou <code>serious</code> est bloquée au merge</li><li>Le rapport axe-core est inclus dans les artefacts de PR — visible dans GitHub Actions</li><li>La règle <code>exit 1</code> sur violation critique est alignée avec le comportement de <code>audit-tokens.js --ci</code></li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Une violation d'accessibilité critique détectée par axe-core est une <strong>escalade obligatoire</strong>,</li></ul>
-<p>  pas un avertissement optionnel (voir <code>.claude/rules/development.md</code>)</p>
-<ul><li>Un agent ne peut pas approuver ou ignorer une violation critique — il doit la signaler</li></ul>
-<p>  et bloquer la PR jusqu'à correction humaine</p>
-<ul><li>axe-core fournit un rapport structuré (JSON) qu'un agent peut lire et analyser</li></ul>
-<p>  pour identifier précisément quelle règle WCAG est violée, sur quel élément, et   quelle correction appliquer</p>
+<ul><li>Une violation d'accessibilité critique détectée par axe-core est une <strong>escalade obligatoire</strong>, pas un avertissement optionnel (voir <code>.claude/rules/development.md</code>)</li><li>Un agent ne peut pas approuver ou ignorer une violation critique — il doit la signaler et bloquer la PR jusqu'à correction humaine</li><li>axe-core fournit un rapport structuré (JSON) qu'un agent peut lire et analyser pour identifier précisément quelle règle WCAG est violée, sur quel élément, et quelle correction appliquer</li></ul>
 <p><strong>Pour les développeurs :</strong></p>
-<ul><li>Le retour est immédiat : l'addon Storybook signale les violations dans le panneau</li></ul>
-<p>  d'accessibilité pendant le développement, avant le commit</p>
-<ul><li>Le rapport axe-core nomme la règle violée, l'élément cible, et renvoie vers</li></ul>
-<p>  la documentation WCAG correspondante — pas besoin de chercher</p>
+<ul><li>Le retour est immédiat : l'addon Storybook signale les violations dans le panneau d'accessibilité pendant le développement, avant le commit</li><li>Le rapport axe-core nomme la règle violée, l'élément cible, et renvoie vers la documentation WCAG correspondante — pas besoin de chercher</li></ul>
 <p><strong>Pour les designers :</strong></p>
-<ul><li>Les violations de contraste (ratio insuffisant) sont détectées automatiquement</li><li>Un composant qui passe axe-core en toutes variantes et états est certifié WCAG AA</li></ul>
-<p>  pour les critères testables automatiquement</p>
-<ul><li>Les critères non testables automatiquement (ordre de lecture logique, alternatives</li></ul>
-<p>  textuelles pertinentes, comportement avec lecteur d'écran réel) restent sous   responsabilité humaine — axe-core ne couvre pas 100% de WCAG</p>
+<ul><li>Les violations de contraste (ratio insuffisant) sont détectées automatiquement</li><li>Un composant qui passe axe-core en toutes variantes et états est certifié WCAG AA pour les critères testables automatiquement</li><li>Les critères non testables automatiquement (ordre de lecture logique, alternatives textuelles pertinentes, comportement avec lecteur d'écran réel) restent sous responsabilité humaine — axe-core ne couvre pas 100% de WCAG</li></ul>
 <p><strong>Périmètre exact de couverture :</strong> axe-core détecte automatiquement environ 30 à 40% des violations WCAG 2.1 AA. Ce chiffre est intentionnellement communiqué aux équipes pour éviter une fausse confiance : zéro violation axe-core n'est pas équivalent à "accessible". C'est un plancher, pas un plafond.</p>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Les tests Playwright avec axe-core allongent le pipeline CI (rendu navigateur réel)</li><li>Les faux positifs sont rares avec axe-core mais existent — chaque suppression de règle</li></ul>
-<p>  doit être documentée dans le code avec justification (<code>axe.disable</code> commenté)</p>
-<ul><li>La couverture partielle de WCAG doit être explicitement communiquée pour ne pas</li></ul>
-<p>  créer de fausse confiance dans les équipes consommatrices</p>
+<ul><li>Les tests Playwright avec axe-core allongent le pipeline CI (rendu navigateur réel)</li><li>Les faux positifs sont rares avec axe-core mais existent — chaque suppression de règle doit être documentée dans le code avec justification (<code>axe.disable</code> commenté)</li><li>La couverture partielle de WCAG doit être explicitement communiquée pour ne pas créer de fausse confiance dans les équipes consommatrices</li></ul>
 <hr>
 <h2>Relation avec Chromatic (ADR-006)</h2>
 <p>axe-core et Chromatic sont complémentaires, pas redondants :</p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Chromatic</th><th>axe-core</th></tr></thead><tbody><tr><td><strong>Détecte</strong></td><td>Régressions visuelles pixel</td><td>Violations sémantiques WCAG</td></tr><tr><td><strong>Exemple</strong></td><td>Couleur de fond qui change</td><td>Ratio de contraste insuffisant</td></tr><tr><td><strong>Exemple</strong></td><td>Espacement qui se décale</td><td><code>aria-label</code> manquant</td></tr><tr><td><strong>Approbation</strong></td><td>Humaine (interface Chromatic)</td><td>Automatique (zéro tolérance critique)</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>Chromatic</th><th>axe-core</th></tr></thead><tbody><tr><td><strong>Détecte</strong></td><td>Régressions visuelles pixel</td><td>Violations sémantiques WCAG</td></tr><tr><td><strong>Exemple</strong></td><td>Couleur de fond qui change</td><td>Ratio de contraste insuffisant</td></tr><tr><td><strong>Exemple</strong></td><td>Espacement qui se décale</td><td><code>aria-label</code> manquant</td></tr><tr><td><strong>Approbation</strong></td><td>Humaine (interface Chromatic)</td><td>Automatique (zéro tolérance critique)</td></tr></tbody></table></div>
 <p>Un composant peut passer Chromatic (visuellement stable) et échouer axe-core (sémantiquement inaccessible), et inversement.</p>
 <hr>
 <h2>Incidents ou déclencheurs</h2>

@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-013.html#webpage","url":"https://agentica.design/decisions/adr-013.html","mainEntityOfPage":"https://agentica.design/decisions/adr-013.html","headline":"DESIGN.md as a portable contract versioned with the code — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-013.html#webpage","url":"https://agentica.design/decisions/adr-013.html","mainEntityOfPage":"https://agentica.design/decisions/adr-013.html","headline":"DESIGN.md as a portable contract versioned with the code — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -160,25 +160,13 @@
 <hr>
 <h2>Consequences</h2>
 <p><strong>For AI agents:</strong></p>
-<ul><li><code>DESIGN.md</code> is the first file to read (<code>AGENTS.md</code> explicitly points to it)</li><li>An agent that has read <code>DESIGN.md</code> knows: the guiding principles, the token</li></ul>
-<p>  structure, the accessibility rules, the TCR process, and its own limits</p>
-<ul><li><code>DESIGN.md</code> stays stable across sessions — agents find the same contract every</li></ul>
-<p>  time they start, without depending on the memory of the previous session</p>
+<ul><li><code>DESIGN.md</code> is the first file to read (<code>AGENTS.md</code> explicitly points to it)</li><li>An agent that has read <code>DESIGN.md</code> knows: the guiding principles, the token structure, the accessibility rules, the TCR process, and its own limits</li><li><code>DESIGN.md</code> stays stable across sessions — agents find the same contract every time they start, without depending on the memory of the previous session</li></ul>
 <p><strong>For teams:</strong></p>
-<ul><li><code>DESIGN.md</code> is the answer to "where is the system's governance?" — a git file</li></ul>
-<p>  URL, not a link to a possibly deprecated wiki</p>
-<ul><li>Any new person (human or agent) who clones the repo immediately finds the</li></ul>
-<p>  organization's contract in the file</p>
+<ul><li><code>DESIGN.md</code> is the answer to "where is the system's governance?" — a git file URL, not a link to a possibly deprecated wiki</li><li>Any new person (human or agent) who clones the repo immediately finds the organization's contract in the file</li></ul>
 <p><strong>For governance:</strong></p>
-<ul><li>Modifying <code>DESIGN.md</code> is an act of governance — traceable in git, subject to review</li><li>If a rule changes in <code>DESIGN.md</code>, the git diff shows exactly what changed, who</li></ul>
-<p>  approved it, and in what context</p>
-<ul><li>The desynchronization between declared principles and implemented code becomes</li></ul>
-<p>  visible: if <code>DESIGN.md</code> says one thing and the code does another, that's a   detectable governance bug</p>
+<ul><li>Modifying <code>DESIGN.md</code> is an act of governance — traceable in git, subject to review</li><li>If a rule changes in <code>DESIGN.md</code>, the git diff shows exactly what changed, who approved it, and in what context</li><li>The desynchronization between declared principles and implemented code becomes visible: if <code>DESIGN.md</code> says one thing and the code does another, that's a detectable governance bug</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li><code>DESIGN.md</code> must be kept up to date — going stale without updates is worse than</li></ul>
-<p>  having no document</p>
-<ul><li>The temptation is to put everything in <code>DESIGN.md</code> — resist it. Only principles</li></ul>
-<p>  and global governance belong there. Details go in <code>decisions/</code>, contracts in   <code>guidelines/</code>, values in <code>tokens/</code></p>
+<ul><li><code>DESIGN.md</code> must be kept up to date — going stale without updates is worse than having no document</li><li>The temptation is to put everything in <code>DESIGN.md</code> — resist it. Only principles and global governance belong there. Details go in <code>decisions/</code>, contracts in <code>guidelines/</code>, values in <code>tokens/</code></li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Foundational decision, inspired by work presented at the AI Design Systems Conference 2026. The question that triggered it: "if an agent clones this repo tomorrow, what does it know about our rules?" Without <code>DESIGN.md</code>, the answer was "nothing — it reads the code and guesses." With <code>DESIGN.md</code>, the answer is "everything it needs to know to work without improvising."</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -203,25 +191,13 @@
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li><code>DESIGN.md</code> est le premier fichier à lire (AGENTS.md l'indique explicitement)</li><li>Un agent qui a lu <code>DESIGN.md</code> connaît : les principes directeurs, la structure</li></ul>
-<p>  des tokens, les règles d'accessibilité, le processus TCR, et ses propres limites</p>
-<ul><li><code>DESIGN.md</code> reste stable entre les sessions — les agents retrouvent le même contrat</li></ul>
-<p>  à chaque démarrage, sans dépendre de la mémoire de la session précédente</p>
+<ul><li><code>DESIGN.md</code> est le premier fichier à lire (AGENTS.md l'indique explicitement)</li><li>Un agent qui a lu <code>DESIGN.md</code> connaît : les principes directeurs, la structure des tokens, les règles d'accessibilité, le processus TCR, et ses propres limites</li><li><code>DESIGN.md</code> reste stable entre les sessions — les agents retrouvent le même contrat à chaque démarrage, sans dépendre de la mémoire de la session précédente</li></ul>
 <p><strong>Pour les équipes :</strong></p>
-<ul><li><code>DESIGN.md</code> est la réponse à "où est la gouvernance du système ?" — une URL de fichier</li></ul>
-<p>  git, pas un lien vers un wiki possiblement déprécié</p>
-<ul><li>Toute nouvelle personne (humain ou agent) qui clone le repo trouve immédiatement</li></ul>
-<p>  le contrat de l'organisation dans le fichier</p>
+<ul><li><code>DESIGN.md</code> est la réponse à "où est la gouvernance du système ?" — une URL de fichier git, pas un lien vers un wiki possiblement déprécié</li><li>Toute nouvelle personne (humain ou agent) qui clone le repo trouve immédiatement le contrat de l'organisation dans le fichier</li></ul>
 <p><strong>Pour la gouvernance :</strong></p>
-<ul><li>Modifier <code>DESIGN.md</code> est un acte de gouvernance — traçable dans git, sujet à review</li><li>Si une règle change dans <code>DESIGN.md</code>, le diff git montre exactement ce qui a changé,</li></ul>
-<p>  qui l'a approuvé, et dans quel contexte</p>
-<ul><li>La désynchronisation entre les principes déclarés et le code implémenté devient</li></ul>
-<p>  visible : si <code>DESIGN.md</code> dit une chose et le code en fait une autre, c'est un bug   de gouvernance détectable</p>
+<ul><li>Modifier <code>DESIGN.md</code> est un acte de gouvernance — traçable dans git, sujet à review</li><li>Si une règle change dans <code>DESIGN.md</code>, le diff git montre exactement ce qui a changé, qui l'a approuvé, et dans quel contexte</li><li>La désynchronisation entre les principes déclarés et le code implémenté devient visible : si <code>DESIGN.md</code> dit une chose et le code en fait une autre, c'est un bug de gouvernance détectable</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li><code>DESIGN.md</code> doit être maintenu à jour — vieillir sans mise à jour est pire</li></ul>
-<p>  qu'une absence de document</p>
-<ul><li>La tentation est de tout mettre dans <code>DESIGN.md</code> — résister. Seuls les principes</li></ul>
-<p>  et la gouvernance globale y ont leur place. Les détails vont dans <code>decisions/</code>,   les contrats dans <code>guidelines/</code>, les valeurs dans <code>tokens/</code></p>
+<ul><li><code>DESIGN.md</code> doit être maintenu à jour — vieillir sans mise à jour est pire qu'une absence de document</li><li>La tentation est de tout mettre dans <code>DESIGN.md</code> — résister. Seuls les principes et la gouvernance globale y ont leur place. Les détails vont dans <code>decisions/</code>, les contrats dans <code>guidelines/</code>, les valeurs dans <code>tokens/</code></li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Décision fondatrice, inspirée des travaux présentés à l'AI Design Systems Conference 2026. La question qui l'a déclenchée : "si un agent clone ce repo demain, que connaît-il de nos règles ?" Sans <code>DESIGN.md</code>, la réponse était "rien — il lit le code et devine". Avec <code>DESIGN.md</code>, la réponse est "tout ce qu'il a besoin de savoir pour travailler sans improviser".</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

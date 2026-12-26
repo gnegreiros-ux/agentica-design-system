@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-019.html#webpage","url":"https://agentica.design/decisions/adr-019.html","mainEntityOfPage":"https://agentica.design/decisions/adr-019.html","headline":"Dynamic token resolution in the build — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-019.html#webpage","url":"https://agentica.design/decisions/adr-019.html","mainEntityOfPage":"https://agentica.design/decisions/adr-019.html","headline":"Dynamic token resolution in the build — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -140,7 +140,7 @@
   </dl>
 </div><div class="lang-en"><h2>Context</h2>
 <p>ADR-018 had documented two remaining technical debts:</p>
-<p>1. <code>site/build.js</code> hardcoded every semantic value in a static <code>SEM</code> object 2. Non-color tokens in <code>semantic.json</code> (<code>{space.4}</code>, <code>{fontSize.md}</code>, etc.)    referenced primitives that didn't exist in <code>primitives.json</code></p>
+<ol><li><code>site/build.js</code> hardcoded every semantic value in a static <code>SEM</code> object</li><li>Non-color tokens in <code>semantic.json</code> (<code>{space.4}</code>, <code>{fontSize.md}</code>, etc.) referenced primitives that didn't exist in <code>primitives.json</code></li></ol>
 <p>Both debts needed to be addressed together: one made the other inevitable.</p>
 <h3>The debt in <code>build.js</code></h3>
 <pre class="code-block"><code class="lang-js">// Before — 37 hardcoded lines, a possible source of drift
@@ -192,17 +192,13 @@ const SEM = flattenTokens(semanticData.semantic, primitives);</code></pre>
 <hr>
 <h2>Consequences</h2>
 <p><strong>For the build pipeline:</strong></p>
-<ul><li>Any modification in <code>tokens/primitives.json</code> or <code>tokens/semantic.json</code></li></ul>
-<p>  automatically propagates to <code>site/dist/tokens.css</code> on the next build</p>
-<ul><li>No more silent desynchronization possible between tokens and generated CSS</li></ul>
+<ul><li>Any modification in <code>tokens/primitives.json</code> or <code>tokens/semantic.json</code> automatically propagates to <code>site/dist/tokens.css</code> on the next build</li><li>No more silent desynchronization possible between tokens and generated CSS</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>The full resolution chain is now traceable:</li></ul>
-<p>  <code>semantic.json</code> → <code>{primitive.X.Y}</code> → <code>primitives.json</code> → CSS value</p>
-<ul><li>No "magic" value remains in <code>build.js</code></li></ul>
+<ul><li>The full resolution chain is now traceable: <code>semantic.json</code> → <code>{primitive.X.Y}</code> → <code>primitives.json</code> → CSS value</li><li>No "magic" value remains in <code>build.js</code></li></ul>
 <p><strong>Technical debt cleared:</strong></p>
 <ul><li>Every reference in <code>semantic.json</code> now resolves</li><li><code>build.js</code> no longer contains hardcoded values for tokens</li><li>Both debts documented in ADR-018 are closed</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
 <p>ADR-018 avait documenté deux dettes techniques restantes :</p>
-<p>1. <code>site/build.js</code> hardcodait toutes les valeurs sémantiques dans un objet <code>SEM</code> statique 2. Les tokens non-couleur de <code>semantic.json</code> (<code>{space.4}</code>, <code>{fontSize.md}</code>, etc.)    référençaient des primitives inexistantes dans <code>primitives.json</code></p>
+<ol><li><code>site/build.js</code> hardcodait toutes les valeurs sémantiques dans un objet <code>SEM</code> statique</li><li>Les tokens non-couleur de <code>semantic.json</code> (<code>{space.4}</code>, <code>{fontSize.md}</code>, etc.) référençaient des primitives inexistantes dans <code>primitives.json</code></li></ol>
 <p>Ces deux dettes s'adressaient ensemble : l'une rendait l'autre inévitable.</p>
 <h3>La dette dans <code>build.js</code></h3>
 <pre class="code-block"><code class="lang-js">// Avant — 37 lignes hardcodées, source de dérive possible
@@ -254,13 +250,9 @@ const SEM = flattenTokens(semanticData.semantic, primitives);</code></pre>
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour le pipeline de build :</strong></p>
-<ul><li>Toute modification dans <code>tokens/primitives.json</code> ou <code>tokens/semantic.json</code></li></ul>
-<p>  se propage automatiquement dans <code>site/dist/tokens.css</code> au prochain build</p>
-<ul><li>Plus de désynchronisation silencieuse possible entre tokens et CSS généré</li></ul>
+<ul><li>Toute modification dans <code>tokens/primitives.json</code> ou <code>tokens/semantic.json</code> se propage automatiquement dans <code>site/dist/tokens.css</code> au prochain build</li><li>Plus de désynchronisation silencieuse possible entre tokens et CSS généré</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>La chaîne de résolution complète est maintenant traçable :</li></ul>
-<p>  <code>semantic.json</code> → <code>{primitive.X.Y}</code> → <code>primitives.json</code> → valeur CSS</p>
-<ul><li>Aucune valeur "magique" ne subsiste dans <code>build.js</code></li></ul>
+<ul><li>La chaîne de résolution complète est maintenant traçable : <code>semantic.json</code> → <code>{primitive.X.Y}</code> → <code>primitives.json</code> → valeur CSS</li><li>Aucune valeur "magique" ne subsiste dans <code>build.js</code></li></ul>
 <p><strong>Dette technique soldée :</strong></p>
 <ul><li>Toutes les références dans <code>semantic.json</code> se résolvent désormais</li><li><code>build.js</code> ne contient plus de valeurs hardcodées pour les tokens</li><li>Les deux dettes documentées dans ADR-018 sont closes</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
     <a href="adr-018.html" class="agtc-button secondary">← ADR-018</a>

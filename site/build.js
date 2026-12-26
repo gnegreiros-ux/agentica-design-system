@@ -82,11 +82,55 @@ function codeSpans(t) {
     /^`[^`]+`$/.test(part) ? `<code>${esc(part.slice(1, -1))}</code>` : esc(part)
   ).join('');
 }
+// Code spans are set aside first: a *, [ or ] inside one is text, not markup.
 function inl(t) {
+  const code = [];
   return t
+    .replace(/`([^`]+)`/g, (_, c) => `\x01${code.push(`<code>${esc(c)}</code>`) - 1}\x01`)
     .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
-    .replace(/`([^`]+)`/g, (_, c) => `<code>${esc(c)}</code>`)
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>')
+    .replace(/\x01(\d+)\x01/g, (_, n) => code[n]);
+}
+const LIST_MARKER = /^(?:[-*]|\d+\.) +/;
+// Lines that end the paragraph above them without a blank line. A number other than 1
+// does not: a wrapped sentence may start with "2026. ".
+const BLOCK_START = /^(?:#{1,4} |>|```|\||[-*] |1\. |-{3,}\s*$)/;
+// Reads the list starting at lines[start]. An item owns the indented lines below it
+// (wrapped text, nested list, table), and items separated by blank lines are one list.
+function parseList(lines, start) {
+  const ordered = /^\d/.test(lines[start]);
+  const marker = ordered ? /^\d+\. +/ : /^[-*] +/;
+  const nextText = from => { let n = from; while (n < lines.length && !lines[n].trim()) n++; return n; };
+  const items = []; let i = start;
+  while (i < lines.length && marker.test(lines[i])) {
+    const width = lines[i].match(marker)[0].length;
+    const item = [lines[i].slice(width)]; i++;
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) {
+        if (!/^\s/.test(lines[nextText(i)] ?? '')) break;
+        item.push('');
+      } else if (/^\s/.test(l)) {
+        item.push(l.slice(Math.min(width, l.search(/\S/))));
+      } else if (lines[i - 1].trim() && !BLOCK_START.test(l) && !LIST_MARKER.test(l)) {
+        item.push(l);
+      } else break;
+      i++;
+    }
+    items.push(`<li>${parseMd(item.join('\n')).replace(/^<p>(.*)<\/p>/, '$1')}</li>`);
+    const next = nextText(i);
+    if (next < lines.length && marker.test(lines[next])) i = next;
+  }
+  const first = ordered ? parseInt(lines[start], 10) : 1;
+  const open = ordered ? `<ol${first === 1 ? '' : ` start="${first}"`}>` : '<ul>';
+  return { html: `${open}${items.join('')}</${ordered ? 'ol' : 'ul'}>`, next: i };
+}
+// Cells between the outer pipes. An empty cell keeps its place; a pipe written \| or
+// inside a `code` span is text, not a separator.
+function tableCells(row) {
+  return row.trim().replace(/\\\|/g, '\x00').replace(/`[^`]*`/g, code => code.replaceAll('|', '\x00'))
+    .replace(/^\||\|$/g, '').split('|')
+    .map(c => c.trim().replace(/\x00/g, '|'));
 }
 function parseMd(text) {
   const lines = text.split('\n'); const out = []; let i = 0;
@@ -108,17 +152,17 @@ function parseMd(text) {
     if (/^\|/.test(l) && i+1 < lines.length && /^\|[-| ]+\|/.test(lines[i+1])) {
       const rows = [l]; i += 2;
       while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
-      const pr = (r,t) => r.replace(/\\\|/g,'\x00').split('|').filter(c=>c.trim()).map(c=>`<${t}>${inl(c.trim().replace(/\x00/g,'|'))}</${t}>`).join('');
+      const pr = (r,t) => tableCells(r).map(c=>`<${t}>${inl(c)}</${t}>`).join('');
       out.push(`<div class="table-wrap" tabindex="0"><table><thead><tr>${pr(rows[0],'th')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${pr(r,'td')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
-    if (/^[-*] /.test(l)) {
-      const items = []; while (i < lines.length && /^[-*] /.test(lines[i])) { items.push(`<li>${inl(lines[i].slice(2))}</li>`); i++; }
-      out.push(`<ul>${items.join('')}</ul>`); continue;
+    if (LIST_MARKER.test(l)) {
+      const list = parseList(lines, i);
+      out.push(list.html); i = list.next; continue;
     }
     if (l.trim() === '') { i++; continue; }
     const ps = [l]; i++;
-    while (i < lines.length && lines[i].trim() && !lines[i].startsWith('#') && !lines[i].startsWith('>') && !lines[i].startsWith('```') && !lines[i].startsWith('|') && !/^[-*] /.test(lines[i]) && !/^-{3,}$/.test(lines[i].trim())) {
+    while (i < lines.length && lines[i].trim() && !BLOCK_START.test(lines[i])) {
       ps.push(lines[i]); i++;
     }
     out.push(`<p>${inl(ps.join(' '))}</p>`);
@@ -7629,18 +7673,12 @@ function buildContextes() {
   }));
 }
 
-// Helper: returns the raw alias string for a semantic token key by walking semanticData
+// Helper: returns the raw alias string for a semantic token key, null for a literal value.
+// Read by flat key: a token name may itself hold a hyphen (success-solid, letter-spacing).
+const SEM_SOURCE = flattenTokens(semanticData.semantic, String);
 function getSemanticAlias(flatKey) {
-  const parts = flatKey.split('-');
-  let node = semanticData.semantic;
-  for (const part of parts) {
-    if (!node || typeof node !== 'object') return null;
-    node = node[part];
-  }
-  if (node && 'value' in node && typeof node.value === 'string' && node.value.includes('{')) {
-    return node.value;
-  }
-  return null;
+  const source = SEM_SOURCE[flatKey];
+  return source?.includes('{') ? source : null;
 }
 
 // ─── PAGE: DECISIONS INDEX ──────────────────────────────────────────────────
@@ -8781,6 +8819,10 @@ function buildChangelog() {
         { fr:'Tokens de composant du site', en:'Component tokens on the site', items:[
           {fr:'Le site reprend les 189 tokens de composant tels que les composants publiés les lisent ; 26 manquaient, dont ceux des cases à cocher et des boutons radio, affichés sans bordure ni fond',en:'The site takes all 189 component tokens as the published components read them; 26 were missing, including those of checkboxes and radio buttons, shown with no border or background'},
           {fr:'Les tableaux de tokens des pages composant sont générés depuis <code>component.json</code> ; neuf lignes nommaient une autre référence, et les pages Checkbox, Radio et Toggle affichaient des noms de tokens qui n\'existent pas',en:'The token tables of the component pages are generated from <code>component.json</code>; nine rows named another reference, and the Checkbox, Radio and Toggle pages showed token names that do not exist'},
+        ]},
+        { fr:'Décisions et explorateur de tokens', en:'Decisions and token explorer', items:[
+          {fr:'Les pages des décisions affichent les listes numérotées, les puces écrites sur plusieurs lignes, les tableaux dans une liste et les cellules vides ; 106 pages sur 116 étaient touchées',en:'The decision pages show numbered lists, bullets written on several lines, tables inside a list and empty cells; 106 of the 116 pages were affected'},
+          {fr:'L\'explorateur de tokens donne la référence des 173 tokens sémantiques qui en ont une ; la colonne affichait « — » partout',en:'The token explorer gives the reference of the 173 semantic tokens that have one; the column showed “—” everywhere'},
         ]},
         { fr:'Espacements de densité', en:'Density spacing', items:[
           {fr:'Les dix espacements <code>space.compact.*</code> et <code>space.comfortable.*</code> du paquet tokens ont leur valeur documentée ; ils étaient publiés sous forme de formules que les navigateurs ignorent, et valaient 0',en:'The ten <code>space.compact.*</code> and <code>space.comfortable.*</code> spacings of the tokens package have their documented value; they were published as formulas that browsers ignore, and resolved to 0'},

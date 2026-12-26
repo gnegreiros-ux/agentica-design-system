@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-015.html#webpage","url":"https://agentica.design/decisions/adr-015.html","mainEntityOfPage":"https://agentica.design/decisions/adr-015.html","headline":"Automatic ADR reminder hook on critical modifications — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-015.html#webpage","url":"https://agentica.design/decisions/adr-015.html","mainEntityOfPage":"https://agentica.design/decisions/adr-015.html","headline":"Automatic ADR reminder hook on critical modifications — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -174,10 +174,7 @@ to document this change? (Yes/No)</code></pre>
 <hr>
 <h2>Consequences</h2>
 <p><strong>For AI agents:</strong></p>
-<ul><li>After every <code>Edit</code> or <code>Write</code> in a critical area, Claude asks the ADR question</li></ul>
-<p>  without the user having to think about it</p>
-<ul><li>The hook runs via the Claude Code harness — it doesn't depend on the prompt,</li></ul>
-<p>  the loaded context, or the session's memory</p>
+<ul><li>After every <code>Edit</code> or <code>Write</code> in a critical area, Claude asks the ADR question without the user having to think about it</li><li>The hook runs via the Claude Code harness — it doesn't depend on the prompt, the loaded context, or the session's memory</li></ul>
 <p><strong>For humans:</strong></p>
 <ul><li>Documentation friction is minimal: a Yes/No question after each change</li><li>Forgotten ADRs become structurally impossible in the covered areas</li><li>The behavior is transparent and auditable in <code>.claude/settings.json</code></li></ul>
 <p><strong>Covered areas:</strong></p>
@@ -251,10 +248,7 @@ pour documenter ce changement ? (Oui/Non)</code></pre>
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Après chaque <code>Edit</code> ou <code>Write</code> dans une zone critique, Claude pose la question ADR</li></ul>
-<p>  sans que l'utilisateur ait à y penser</p>
-<ul><li>Le hook s'exécute via le harness Claude Code — il ne dépend pas du prompt,</li></ul>
-<p>  du contexte chargé, ni de la mémoire de la session</p>
+<ul><li>Après chaque <code>Edit</code> ou <code>Write</code> dans une zone critique, Claude pose la question ADR sans que l'utilisateur ait à y penser</li><li>Le hook s'exécute via le harness Claude Code — il ne dépend pas du prompt, du contexte chargé, ni de la mémoire de la session</li></ul>
 <p><strong>Pour les humains :</strong></p>
 <ul><li>La friction documentaire est minimale : une question Oui/Non après chaque changement</li><li>Les ADR oubliés deviennent structurellement impossibles sur les zones couvertes</li><li>Le comportement est transparent et auditable dans <code>.claude/settings.json</code></li></ul>
 <p><strong>Zones couvertes :</strong></p>

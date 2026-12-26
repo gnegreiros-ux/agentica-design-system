@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-034.html#webpage","url":"https://agentica.design/decisions/adr-034.html","mainEntityOfPage":"https://agentica.design/decisions/adr-034.html","headline":"agtc-badge implementation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-034.html#webpage","url":"https://agentica.design/decisions/adr-034.html","mainEntityOfPage":"https://agentica.design/decisions/adr-034.html","headline":"agtc-badge implementation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -145,9 +145,7 @@
 <h2>Context</h2>
 <p><code>agtc-badge</code> is a non-interactive label that encodes status, category, or count information. It's used in cards, tables, lists, and component headers.</p>
 <p>Three questions guided the decisions:</p>
-<p>1. <strong>How many semantic variants?</strong> — Badges carry intent    (success, danger, info) that must be readable by agents as well as by    humans. A palette of 6 covers common cases without overloading the system.</p>
-<p>2. <strong>Pill or rectangle shape?</strong> — The pill (radius 9999px) is the    dominant convention for status badges. It visually differentiates the badge    from buttons and inputs (radius 6px).</p>
-<p>3. <strong>ARIA role?</strong> — A static badge doesn't need a <code>role</code>. A    dynamic badge (updated counter) benefits from <code>role="status"</code>. We adopt    <code>role="status"</code> by default to cover both cases.</p>
+<ol><li><strong>How many semantic variants?</strong> — Badges carry intent (success, danger, info) that must be readable by agents as well as by humans. A palette of 6 covers common cases without overloading the system.</li><li><strong>Pill or rectangle shape?</strong> — The pill (radius 9999px) is the dominant convention for status badges. It visually differentiates the badge from buttons and inputs (radius 6px).</li><li><strong>ARIA role?</strong> — A static badge doesn't need a <code>role</code>. A dynamic badge (updated counter) benefits from <code>role="status"</code>. We adopt <code>role="status"</code> by default to cover both cases.</li></ol>
 <hr>
 <h2>Decisions</h2>
 <h3>Decision 1 — 6 semantic variants, no <code>solid</code> variant</h3>
@@ -178,9 +176,7 @@
 <h2>Contexte</h2>
 <p><code>agtc-badge</code> est un label non interactif qui encode une information de statut, de catégorie ou de compteur. Il est utilisé dans les cartes, les tableaux, les listes et les en-têtes de composants.</p>
 <p>Trois questions ont guidé les décisions :</p>
-<p>1. <strong>Combien de variantes sémantiques ?</strong> — Les badges portent une intention    (succès, danger, info) qui doit être lisible par les agents comme par les    humains. Une palette de 6 couvre les cas courants sans surcharger le système.</p>
-<p>2. <strong>Forme pill ou rectangle ?</strong> — Le pill (radius 9999px) est la convention    dominante pour les badges d'état. Il différencie visuellement le badge    des boutons et des inputs (radius 6px).</p>
-<p>3. <strong>Rôle ARIA ?</strong> — Un badge statique n'a pas besoin de <code>role</code>. Un badge    dynamique (compteur mis à jour) bénéficie de <code>role="status"</code>. On adopte    <code>role="status"</code> par défaut pour couvrir les deux cas.</p>
+<ol><li><strong>Combien de variantes sémantiques ?</strong> — Les badges portent une intention (succès, danger, info) qui doit être lisible par les agents comme par les humains. Une palette de 6 couvre les cas courants sans surcharger le système.</li><li><strong>Forme pill ou rectangle ?</strong> — Le pill (radius 9999px) est la convention dominante pour les badges d'état. Il différencie visuellement le badge des boutons et des inputs (radius 6px).</li><li><strong>Rôle ARIA ?</strong> — Un badge statique n'a pas besoin de <code>role</code>. Un badge dynamique (compteur mis à jour) bénéficie de <code>role="status"</code>. On adopte <code>role="status"</code> par défaut pour couvrir les deux cas.</li></ol>
 <hr>
 <h2>Décisions</h2>
 <h3>Décision 1 — 6 variantes sémantiques, pas de variante <code>solid</code></h3>

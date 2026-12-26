@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-001.html#webpage","url":"https://agentica.design/decisions/adr-001.html","mainEntityOfPage":"https://agentica.design/decisions/adr-001.html","headline":"Three-Level Token Architecture — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-001.html#webpage","url":"https://agentica.design/decisions/adr-001.html","mainEntityOfPage":"https://agentica.design/decisions/adr-001.html","headline":"Three-Level Token Architecture — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -140,7 +140,7 @@
   </dl>
 </div><div class="lang-en"><h2>Context</h2>
 <p>At the start of the project, two questions structured the team's debates:</p>
-<p>1. <strong>Where should values live?</strong> — Directly in components? In a global file? In Figma? 2. <strong>How should tokens be named so an agent understands the intent, not just the value?</strong></p>
+<ol><li><strong>Where should values live?</strong> — Directly in components? In a global file? In Figma?</li><li><strong>How should tokens be named so an agent understands the intent, not just the value?</strong></li></ol>
 <p>The team observed that existing systems used flat tokens (<code>blue-700</code>, <code>spacing-4</code>) that forced agents and developers to guess the intent behind each value. An agent that sees <code>color: #3B82F6</code> doesn't know whether it's an action color, a feedback color, or decoration. An agent that sees <code>color.action.primary</code> immediately understands the role.</p>
 <p>Additional context: the system is designed to be used by AI agents. Agents understand <strong>function</strong>, not raw value.</p>
 <hr>
@@ -167,7 +167,7 @@ primitives.json          semantic.json           component.json</code></pre>
 <h2>Incidents or triggers</h2>
 <p>No real incident triggered this decision — it precedes production. It builds on the work of Jan Six (Tokens Studio, IDS 2026) and the experience of teams that used flat tokens with AI agents: agents invented plausible but nonexistent token names when semantics were absent.</p></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Au démarrage du projet, deux questions structuraient les débats d'équipe :</p>
-<p>1. <strong>Où mettre les valeurs ?</strong> — Dans les composants directement ? Dans un fichier global ? Dans Figma ? 2. <strong>Comment nommer les tokens pour qu'un agent comprenne l'intention, pas seulement la valeur ?</strong></p>
+<ol><li><strong>Où mettre les valeurs ?</strong> — Dans les composants directement ? Dans un fichier global ? Dans Figma ?</li><li><strong>Comment nommer les tokens pour qu'un agent comprenne l'intention, pas seulement la valeur ?</strong></li></ol>
 <p>L'équipe constatait que les systèmes existants utilisaient des tokens plats (<code>blue-700</code>, <code>spacing-4</code>) qui forçaient les agents et les développeurs à deviner l'intention derrière chaque valeur. Un agent qui voit <code>color: #3B82F6</code> ne sait pas si c'est une couleur d'action, de feedback, ou de décoration. Un agent qui voit <code>color.action.primary</code> comprend immédiatement le rôle.</p>
 <p>Contexte supplémentaire : le système est conçu pour être utilisé par des agents IA. Les agents comprennent la <strong>fonction</strong>, pas la valeur brute.</p>
 <hr>

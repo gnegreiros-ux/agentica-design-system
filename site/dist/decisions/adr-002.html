@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-002.html#webpage","url":"https://agentica.design/decisions/adr-002.html","mainEntityOfPage":"https://agentica.design/decisions/adr-002.html","headline":"Choosing Lit for Web Components — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-002.html#webpage","url":"https://agentica.design/decisions/adr-002.html","mainEntityOfPage":"https://agentica.design/decisions/adr-002.html","headline":"Choosing Lit for Web Components — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -142,7 +142,7 @@
 <p>The design system must serve multiple teams using different frameworks (React, Angular, Vue, vanilla JS). The question was:</p>
 <blockquote><p><strong>How do we ship UI components that work everywhere without imposing a framework?</strong></p></blockquote>
 <p>Two non-negotiable constraints guided the choice:</p>
-<p>1. <strong>Universal portability</strong> — an <code>agtc-button</code> component must work identically in a    React app, an Angular app, or a static HTML page, with no adaptation. 2. <strong>Machine-readable contract</strong> — components must expose their properties (<code>variant</code>,    <code>disabled</code>, <code>loading</code>) in a structured way so AI agents can inspect and generate    them correctly.</p>
+<ol><li><strong>Universal portability</strong> — an <code>agtc-button</code> component must work identically in a React app, an Angular app, or a static HTML page, with no adaptation.</li><li><strong>Machine-readable contract</strong> — components must expose their properties (<code>variant</code>, <code>disabled</code>, <code>loading</code>) in a structured way so AI agents can inspect and generate them correctly.</li></ol>
 <p>Native Web Components (a W3C standard) satisfy constraint 1 natively. But writing them in vanilla JS is verbose and doesn't handle reactivity elegantly. A low-level tool was needed to cut the boilerplate without adding a heavy dependency.</p>
 <hr>
 <h2>Decision</h2>
@@ -158,25 +158,18 @@
 <p><strong>For consuming developers:</strong></p>
 <ul><li>Universal import: <code>&lt;agtc-button variant="primary"&gt;</code> works in any HTML context</li><li>Optional framework wrappers (React, Angular) can be auto-generated</li><li>No peer dependency to install — the Custom Element is self-contained</li></ul>
 <p><strong>For AI agents:</strong></p>
-<ul><li>Properties declared in <code>static properties</code> are inspectable and documentable</li><li>The <code>variant: { type: String }</code> pattern is machine-readable — an agent can list</li></ul>
-<p>  allowed variants without parsing CSS or JSX</p>
-<ul><li>A Lit component's structure is standardized: an agent can generate a new</li></ul>
-<p>  component by following the template in <code>.claude/rules/development.md</code></p>
+<ul><li>Properties declared in <code>static properties</code> are inspectable and documentable</li><li>The <code>variant: { type: String }</code> pattern is machine-readable — an agent can list allowed variants without parsing CSS or JSX</li><li>A Lit component's structure is standardized: an agent can generate a new component by following the template in <code>.claude/rules/development.md</code></li></ul>
 <p><strong>For token governance:</strong></p>
-<ul><li>Shadow DOM encapsulates styles — no global style can override a component</li></ul>
-<p>  except through CSS Custom Properties (<code>var(--ds-[token])</code>)</p>
-<ul><li>This encapsulation forces token usage: it's impossible to style <code>agtc-button</code></li></ul>
-<p>  from the outside other than by changing a CSS Custom Property defined in the system</p>
+<ul><li>Shadow DOM encapsulates styles — no global style can override a component except through CSS Custom Properties (<code>var(--ds-[token])</code>)</li><li>This encapsulation forces token usage: it's impossible to style <code>agtc-button</code> from the outside other than by changing a CSS Custom Property defined in the system</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>A learning curve on the Lit API for developers unfamiliar with it</li><li>Shadow DOM complicates some test patterns (querySelector from the outside)</li><li>Dependency on a Google project — the deprioritization risk is mitigated by Lit</li></ul>
-<p>  following W3C standards and components remaining functional without Lit</p>
+<ul><li>A learning curve on the Lit API for developers unfamiliar with it</li><li>Shadow DOM complicates some test patterns (querySelector from the outside)</li><li>Dependency on a Google project — the deprioritization risk is mitigated by Lit following W3C standards and components remaining functional without Lit</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>No production incident. Decision made upstream during architecture design. Reference: a Web Components + Lit presentation at the AI Design Systems Conference 2026 (Into Design Systems) — external validation of the pattern for agentic systems.</p></div><div class="lang-fr"><h2>Contexte</h2>
 <p>Le système de design doit servir plusieurs équipes utilisant des frameworks différents (React, Angular, Vue, vanilla JS). La question posée était :</p>
 <blockquote><p><strong>Comment livrer des composants UI qui fonctionnent partout sans imposer un framework ?</strong></p></blockquote>
 <p>Deux contraintes non négociables orientaient le choix :</p>
-<p>1. <strong>Portabilité universelle</strong> — un composant <code>agtc-button</code> doit fonctionner identiquement    dans une app React, Angular, ou une page HTML statique, sans adaptation. 2. <strong>Contrat lisible par machine</strong> — les composants doivent exposer leurs propriétés    (<code>variant</code>, <code>disabled</code>, <code>loading</code>) de manière structurée pour que les agents IA    puissent les inspecter et les générer correctement.</p>
+<ol><li><strong>Portabilité universelle</strong> — un composant <code>agtc-button</code> doit fonctionner identiquement dans une app React, Angular, ou une page HTML statique, sans adaptation.</li><li><strong>Contrat lisible par machine</strong> — les composants doivent exposer leurs propriétés (<code>variant</code>, <code>disabled</code>, <code>loading</code>) de manière structurée pour que les agents IA puissent les inspecter et les générer correctement.</li></ol>
 <p>Les Web Components natifs (standard W3C) répondent à la contrainte 1 nativement. Mais les écrire en vanilla est verbeux et ne gère pas la réactivité élégamment. Un outil de bas niveau était nécessaire pour réduire le boilerplate sans ajouter de dépendance lourde.</p>
 <hr>
 <h2>Décision</h2>
@@ -192,18 +185,11 @@
 <p><strong>Pour les développeurs consommateurs :</strong></p>
 <ul><li>Import universel : <code>&lt;agtc-button variant="primary"&gt;</code> fonctionne dans n'importe quel contexte HTML</li><li>Wrappers framework optionnels (React, Angular) générables automatiquement</li><li>Pas de peer dependency à installer — le Custom Element est autonome</li></ul>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li>Les propriétés déclarées dans <code>static properties</code> sont inspectables et documentables</li><li>Le pattern <code>variant: { type: String }</code> est lisible par machine — un agent peut lister</li></ul>
-<p>  les variantes autorisées sans parser du CSS ou du JSX</p>
-<ul><li>La structure d'un composant Lit est standardisée : un agent peut générer un nouveau</li></ul>
-<p>  composant en suivant le template de <code>.claude/rules/development.md</code></p>
+<ul><li>Les propriétés déclarées dans <code>static properties</code> sont inspectables et documentables</li><li>Le pattern <code>variant: { type: String }</code> est lisible par machine — un agent peut lister les variantes autorisées sans parser du CSS ou du JSX</li><li>La structure d'un composant Lit est standardisée : un agent peut générer un nouveau composant en suivant le template de <code>.claude/rules/development.md</code></li></ul>
 <p><strong>Pour la gouvernance des tokens :</strong></p>
-<ul><li>Le Shadow DOM encapsule les styles — aucun style global ne peut surcharger un composant</li></ul>
-<p>  sans passer par les CSS Custom Properties (<code>var(--ds-[token])</code>)</p>
-<ul><li>Cette encapsulation force l'usage des tokens : impossible de styler <code>agtc-button</code> depuis</li></ul>
-<p>  l'extérieur autrement qu'en modifiant une CSS Custom Property définie dans le système</p>
+<ul><li>Le Shadow DOM encapsule les styles — aucun style global ne peut surcharger un composant sans passer par les CSS Custom Properties (<code>var(--ds-[token])</code>)</li><li>Cette encapsulation force l'usage des tokens : impossible de styler <code>agtc-button</code> depuis l'extérieur autrement qu'en modifiant une CSS Custom Property définie dans le système</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Apprentissage de l'API Lit pour les développeurs non familiers</li><li>Le Shadow DOM complique certains patterns de test (querySelector depuis l'extérieur)</li><li>Dépendance à un projet Google — risque de dépriorisation mitigé par le fait que</li></ul>
-<p>  Lit suit les standards W3C et que les composants resteraient fonctionnels sans Lit</p>
+<ul><li>Apprentissage de l'API Lit pour les développeurs non familiers</li><li>Le Shadow DOM complique certains patterns de test (querySelector depuis l'extérieur)</li><li>Dépendance à un projet Google — risque de dépriorisation mitigé par le fait que Lit suit les standards W3C et que les composants resteraient fonctionnels sans Lit</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Aucun incident en production. Décision prise en amont lors de la conception de l'architecture. Référence : présentation de Web Components + Lit à l'AI Design Systems Conference 2026 (Into Design Systems) — validation externe du pattern pour les systèmes agentiques.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">

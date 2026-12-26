@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-070.html#webpage","url":"https://agentica.design/decisions/adr-070.html","mainEntityOfPage":"https://agentica.design/decisions/adr-070.html","headline":"English as the repository's default language (community translation) — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-070.html#webpage","url":"https://agentica.design/decisions/adr-070.html","mainEntityOfPage":"https://agentica.design/decisions/adr-070.html","headline":"English as the repository's default language (community translation) — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -154,20 +154,11 @@
 <hr>
 <h2>Consequences</h2>
 <p><strong>For AI agents:</strong></p>
-<ul><li><code>AGENTS.md</code>, <code>DESIGN.md</code>, and the <code>How-to-*.md</code> guides are now in English — any future</li></ul>
-<p>  modification to these files is done in English, unless explicitly decided otherwise.</p>
-<ul><li><code>.claude/rules/*.md</code> files remain in French until initiative #4 — an agent will</li></ul>
-<p>  therefore read a mix of EN (router, contract) / FR (detailed rules) during the   transition. No functional ambiguity: file names and paths don't change.</p>
-<ul><li>The user's global conversation preferences (responding in French in conversation) are</li></ul>
-<p>  independent of the language of the content versioned in the repository — no contradiction.</p>
+<ul><li><code>AGENTS.md</code>, <code>DESIGN.md</code>, and the <code>How-to-*.md</code> guides are now in English — any future modification to these files is done in English, unless explicitly decided otherwise.</li><li><code>.claude/rules/*.md</code> files remain in French until initiative #4 — an agent will therefore read a mix of EN (router, contract) / FR (detailed rules) during the transition. No functional ambiguity: file names and paths don't change.</li><li>The user's global conversation preferences (responding in French in conversation) are independent of the language of the content versioned in the repository — no contradiction.</li></ul>
 <p><strong>For humans:</strong></p>
-<ul><li>The repository becomes readable by an external, non-French-speaking contributor as</li></ul>
-<p>  soon as they open the README.</p>
-<ul><li>Loss of the French version of these 6 files in the repository (recoverable via git</li></ul>
-<p>  history if needed — no separate archive created, unlike the <code>Redesign/</code> folder, which   contained non-recreatable binary assets).</p>
+<ul><li>The repository becomes readable by an external, non-French-speaking contributor as soon as they open the README.</li><li>Loss of the French version of these 6 files in the repository (recoverable via git history if needed — no separate archive created, unlike the <code>Redesign/</code> folder, which contained non-recreatable binary assets).</li></ul>
 <p><strong>Accepted cost:</strong></p>
-<ul><li>During the transition period (initiatives #3 through #6 not yet completed), the</li></ul>
-<p>  repository is bilingual de facto by zone rather than by file — accepted as an   intermediate state, not an end state.</p>
+<ul><li>During the transition period (initiatives #3 through #6 not yet completed), the repository is bilingual de facto by zone rather than by file — accepted as an intermediate state, not an end state.</li></ul>
 <hr>
 <h2>Incidents or triggers</h2>
 <p>Explicit user request on 2026-07-09 as part of building a governance backlog (alongside repository cleanup and Figma governance): "Full translation of the repository to English. English needs to become the default language so I can share the project with the international community."</p></div><div class="lang-fr"><h2>Contexte</h2>
@@ -185,20 +176,11 @@
 <hr>
 <h2>Conséquences</h2>
 <p><strong>Pour les agents IA :</strong></p>
-<ul><li><code>AGENTS.md</code>, <code>DESIGN.md</code> et les guides <code>How-to-*.md</code> sont désormais en anglais — toute</li></ul>
-<p>  future modification de ces fichiers se fait en anglais, sauf décision contraire explicite.</p>
-<ul><li>Les fichiers <code>.claude/rules/*.md</code> restent en français jusqu'au chantier #4 — un agent</li></ul>
-<p>  lira donc un mélange EN (routeur, contrat) / FR (règles détaillées) pendant la transition.   Aucune ambiguïté fonctionnelle : les noms de fichiers et chemins ne changent pas.</p>
-<ul><li>Les préférences globales de l'utilisateur (réponse en français en conversation) sont</li></ul>
-<p>  indépendantes de la langue du contenu versionné dans le dépôt — aucune contradiction.</p>
+<ul><li><code>AGENTS.md</code>, <code>DESIGN.md</code> et les guides <code>How-to-*.md</code> sont désormais en anglais — toute future modification de ces fichiers se fait en anglais, sauf décision contraire explicite.</li><li>Les fichiers <code>.claude/rules/*.md</code> restent en français jusqu'au chantier #4 — un agent lira donc un mélange EN (routeur, contrat) / FR (règles détaillées) pendant la transition. Aucune ambiguïté fonctionnelle : les noms de fichiers et chemins ne changent pas.</li><li>Les préférences globales de l'utilisateur (réponse en français en conversation) sont indépendantes de la langue du contenu versionné dans le dépôt — aucune contradiction.</li></ul>
 <p><strong>Pour les humains :</strong></p>
-<ul><li>Le dépôt devient lisible par un contributeur externe non-francophone dès l'ouverture du</li></ul>
-<p>  README.</p>
-<ul><li>Perte de la version française de ces 6 fichiers dans le dépôt (récupérable via</li></ul>
-<p>  l'historique git si nécessaire — aucune archive séparée créée, contrairement au dossier   <code>Redesign/</code> qui contenait des assets binaires non recréables).</p>
+<ul><li>Le dépôt devient lisible par un contributeur externe non-francophone dès l'ouverture du README.</li><li>Perte de la version française de ces 6 fichiers dans le dépôt (récupérable via l'historique git si nécessaire — aucune archive séparée créée, contrairement au dossier <code>Redesign/</code> qui contenait des assets binaires non recréables).</li></ul>
 <p><strong>Coût accepté :</strong></p>
-<ul><li>Pendant la période de transition (chantiers #3 à #6 non encore réalisés), le dépôt est</li></ul>
-<p>  bilingue de facto par zone plutôt que par fichier — assumé comme état intermédiaire, pas   comme fin de chantier.</p>
+<ul><li>Pendant la période de transition (chantiers #3 à #6 non encore réalisés), le dépôt est bilingue de facto par zone plutôt que par fichier — assumé comme état intermédiaire, pas comme fin de chantier.</li></ul>
 <hr>
 <h2>Incidents ou déclencheurs</h2>
 <p>Demande explicite de l'utilisateur le 2026-07-09 dans le cadre de la constitution d'un backlog de gouvernance (avec nettoyage du dépôt et gouvernance Figma) : « Traduction totale du dépôt vers l'anglais. L'anglais devra passer à la langue par défaut pour que je puisse partager le projet à la communauté internationale. »</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
