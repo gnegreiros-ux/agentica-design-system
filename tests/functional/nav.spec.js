@@ -158,9 +158,10 @@ test.describe('Navigation — functional tests', () => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await expect(page.locator('[data-back-to-top]')).toHaveClass(/is-visible/);
-      const button = await page.locator('[data-back-to-top]').boundingBox();
-      const footer = await page.locator('.site-footer').boundingBox();
-      expect(button.y + button.height).toBeLessThanOrEqual(footer.y);
+      // The page scrolls smoothly: wait for the end, then measure both at the same moment.
+      await expect.poll(() => page.evaluate(() => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight)).toBe(true);
+      const [button, footer] = await page.evaluate(() => ['[data-back-to-top]', '.site-footer'].map(name => document.querySelector(name).getBoundingClientRect().toJSON()));
+      expect(button.bottom).toBeLessThanOrEqual(footer.top);
     });
   });
 });

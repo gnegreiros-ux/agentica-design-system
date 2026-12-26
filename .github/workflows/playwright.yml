@@ -245,10 +245,13 @@ jobs:
               # site/build.js writes the tokens the components read on the site.
               # It also holds the consent code checked above.
               - 'site/build.js'
-              # The home and documentation pages checked by accessibility.spec.js.
+              # The marketing and documentation pages checked by accessibility.spec.js, and the token
+              # tables, component examples and decision pages checked by tests/governance/site-*.
               - 'site/marketing/**'
+              - 'site/docs/**'
+              - 'site/shared/**'
               # Decision page guard (tests/governance/site-decision-pages.spec.js): a new
-              # decision may use a Markdown form that site/build.js does not know.
+              # decision may use a Markdown form that site/docs/markdown.js does not know.
               - 'decisions/**'
               # The gate's own definition: a change to this workflow must
               # prove it still runs.

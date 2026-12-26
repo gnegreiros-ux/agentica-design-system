@@ -22,31 +22,43 @@ function lum(hex) {
 }
 function cr(a, b) {
   const [L1, L2] = [lum(a), lum(b)].sort((x, y) => y - x);
-  return +((L1 + 0.05) / (L2 + 0.05)).toFixed(2);
+  return Math.floor((L1 + 0.05) / (L2 + 0.05) * 100) / 100;  // rounded down: 4.499 is not 4.5
 }
 
-// Literal resolved hex, not CSS var() references — intentional, not drift. This
-// runs headless in Node (no browser, no CSS cascade) to compute WCAG contrast
-// ratios via lum()/cr() above, which need concrete RGB math; a var(--x) string
-// has no meaning here. Keep these values in sync with tokens/semantic.json by
-// hand when a referenced color changes.
+// The pairs of colors people read on the site and in the components, by token name: their values come from
+// tokens/, in light and in dark. [text or line, background, minimum ratio, French name, English name].
+// A minimum of 0 is a text WCAG exempts (1.4.3: a disabled control).
 const CONTRAST_PAIRS = [
-  ['#ffffff', '#008573', 'Button primary — text on background (action.primary)',  4.5], // audit-ignore
-  ['#1c2024', '#fcfcfd', 'Body text on page background',                         4.5], // audit-ignore
-  ['#1c2024', '#ffffff', 'Body text on surface',                                 4.5], // audit-ignore
-  ['#60646c', '#ffffff', 'Secondary text on surface',                            4.5], // audit-ignore
-  ['#60646c', '#fcfcfd', 'Secondary text on page background',                    4.5], // audit-ignore
-  ['#ffffff', '#ce2c31', 'Critical button — text on background',                 4.5], // audit-ignore
-  ['#0d74ce', '#ffffff', 'Link / active sidebar — text on surface',              4.5], // audit-ignore
-  ['#0d74ce', '#fcfcfd', 'Link on page background',                             4.5], // audit-ignore
-  ['#0d74ce', '#f9f9fb', 'Link on hovered row',                                 4.5], // audit-ignore
-  ['#2a7e3b', '#e9f6e9', 'Success badge — text on background (UI 1.4.11)',      3.0], // audit-ignore
-  ['#0d74ce', '#e8e8ec', 'Focus ring on default border (1.4.11)',               3.0], // audit-ignore
-  ['#1c2024', '#f0f0f3', 'Text on subtle background',                           4.5], // audit-ignore
-  ['#60646c', '#f0f0f3', 'Secondary text on subtle background',                 4.5], // audit-ignore
-  ['#80838d', '#ffffff', 'Disabled text on surface — 1.4.3 exempt (ADR-114)',            1.0], // audit-ignore
-  ['#80838d', '#fcfcfd', 'Disabled text on page background — 1.4.3 exempt',    1.0], // audit-ignore
+  ['text.primary', 'background.page', 4.5, 'Texte', 'Text'],
+  ['text.primary', 'background.subtle', 4.5, 'Texte sur un fond gris', 'Text on a gray background'],
+  ['text.secondary', 'background.page', 4.5, 'Texte secondaire', 'Secondary text'],
+  ['text.secondary', 'background.subtle', 4.5, 'Texte secondaire sur un fond gris', 'Secondary text on a gray background'],
+  ['action.primary-text', 'background.page', 4.5, 'Lien', 'Link'],
+  ['action.primary-text', 'background.subtle', 4.5, 'Lien sur un fond gris', 'Link on a gray background'],
+  ['text.on-action', 'action.primary', 4.5, 'Bouton primaire', 'Primary button'],
+  ['text.on-danger', 'feedback.danger', 4.5, 'Bouton critique', 'Critical button'],
+  ['feedback.success', 'feedback.success-subtle', 4.5, 'Message de succès', 'Success message'],
+  ['feedback.warning-text', 'feedback.warning-subtle', 4.5, 'Avertissement', 'Warning'],
+  ['feedback.danger', 'feedback.danger-subtle', 4.5, 'Message d’erreur', 'Error message'],
+  ['feedback.info-text', 'feedback.info-subtle', 4.5, 'Information', 'Information'],
+  ['border.focus', 'background.page', 3, 'Contour du focus', 'Focus outline'],
+  ['border.control', 'background.surface', 3, 'Bordure d’un champ', 'Border of a field'],
+  ['text.disabled', 'background.page', 0, 'Texte désactivé', 'Disabled text'],
 ];
+
+const tokenFile = name => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tokens', name), 'utf8'));
+function tokenColors() {
+  const primitive = { ...tokenFile('primitives.json').primitive, ...tokenFile('primitives.dark.json').primitive };
+  const [light, dark] = ['semantic.json', 'semantic.dark.json'].map(name => tokenFile(name).semantic.color);
+  const at = (tree, keys) => keys.reduce((node, key) => node?.[key], tree)?.$value;
+  // The dark file holds only what changes: the rest keeps its light value.
+  return (theme, name) => {
+    const reference = (theme === 'dark' && at(dark, name.split('.'))) || at(light, name.split('.'));
+    const value = at({ primitive }, String(reference).slice(1, -1).split('.'));
+    if (!/^#[0-9a-f]{6}$/i.test(value)) throw new Error(`audit: the color ${name} (${theme}) has no opaque value`);
+    return value;
+  };
+}
 
 // ─── MINIMAL HTML PARSER ────────────────────────────────────────────────────
 function allTags(html, tag) {
@@ -150,6 +162,7 @@ function auditPage(html, file, SITE_CSS) {
   // 1.3.1 Tables
   const tables = allTags(html, 'table');
   tables.forEach(table => {
+    if (attr(table, 'role') === 'presentation') return;  // a layout, not data
     if (!table.includes('<th') && table.includes('<td')) warn('1.3.1', 'Table with no <th>');
   });
   if (tables.length > 0) pass('1.3.1', `${tables.length} table(s) checked`);
@@ -234,10 +247,10 @@ function auditPage(html, file, SITE_CSS) {
 
 // ─── CONTRAST AUDIT ─────────────────────────────────────────────────────────
 function auditContrast() {
-  return CONTRAST_PAIRS.map(([fg, bg, label, required]) => ({
-    fg, bg, label, required,
-    ratio: cr(fg, bg),
-    pass:  cr(fg, bg) >= required,
+  const color = tokenColors();
+  return CONTRAST_PAIRS.flatMap(([text, background, required, labelFr, labelEn]) => ['light', 'dark'].map(theme => {
+    const [fg, bg] = [text, background].map(name => color(theme, name));
+    return { theme, text, background, fg, bg, labelFr, labelEn, required, ratio: cr(fg, bg), pass: cr(fg, bg) >= required };
   }));
 }
 
@@ -307,36 +320,36 @@ function runAudit({ excludeFile } = {}) {
 
 // ─── MANUAL CRITERIA ────────────────────────────────────────────────────────
 const MANUAL_CHECKS = [
-  { criterion: '1.4.1',  titleFr: 'Usage de la couleur',          titleEn: 'Use of Colour',
-    descFr: 'Les erreurs ne sont pas signalées par la couleur seule (texte + icône + couleur).',
-    descEn: 'Errors are not conveyed by colour alone (text + icon + colour).' },
-  { criterion: '1.4.4',  titleFr: 'Redimensionnement du texte',   titleEn: 'Resize Text',
-    descFr: 'Tester à 200% de zoom — pas de perte de contenu ni de fonctionnalité.',
-    descEn: 'Test at 200% zoom — no content or functionality loss.' },
-  { criterion: '1.4.10', titleFr: 'Redistribution (Reflow)',       titleEn: 'Reflow',
-    descFr: 'Tester à 320px — pas de défilement horizontal requis.',
-    descEn: 'Test at 320px — no horizontal scroll required.' },
-  { criterion: '1.4.12', titleFr: 'Espacement du texte',           titleEn: 'Text Spacing',
-    descFr: 'Tester avec line-height ≥ 1.5, letter-spacing ≥ 0.12em, word-spacing ≥ 0.16em.',
-    descEn: 'Test with line-height ≥ 1.5, letter-spacing ≥ 0.12em, word-spacing ≥ 0.16em.' },
-  { criterion: '2.1.1',  titleFr: 'Navigation clavier',            titleEn: 'Keyboard',
-    descFr: 'Tester Tab / Shift+Tab / Entrée / Espace sur tous les contrôles interactifs.',
-    descEn: 'Test Tab / Shift+Tab / Enter / Space on all interactive controls.' },
-  { criterion: '2.1.2',  titleFr: 'Pas de piège clavier',          titleEn: 'No Keyboard Trap',
-    descFr: 'Aucune zone ne bloque la navigation clavier.',
-    descEn: 'No zone traps keyboard focus.' },
-  { criterion: '2.3.1',  titleFr: 'Pas de flash',                  titleEn: 'Three Flashes',
-    descFr: 'Aucun contenu ne clignote plus de 3 fois par seconde.',
-    descEn: 'No content flashes more than 3 times per second.' },
-  { criterion: '2.4.3',  titleFr: 'Ordre de focus',                titleEn: 'Focus Order',
-    descFr: 'L\'ordre de tabulation suit l\'ordre visuel logique.',
-    descEn: 'Tab order follows the logical visual order.' },
-  { criterion: '2.4.11', titleFr: 'Focus non masqué',              titleEn: 'Focus Not Obscured',
-    descFr: 'Vérifier que le header fixe ne masque pas l\'indicateur de focus.',
-    descEn: 'Verify fixed header doesn\'t obscure the focus indicator.' },
-  { criterion: '4.1.3',  titleFr: 'Messages de statut',            titleEn: 'Status Messages',
-    descFr: 'Les messages dynamiques sont annoncés par les lecteurs d\'écran (aria-live).',
-    descEn: 'Dynamic messages are announced by screen readers (aria-live).' },
+  { criterion: '1.4.1', titleFr: 'Usage de la couleur', titleEn: 'Use of color',
+    descFr: 'Une erreur se voit aussi à son texte et à son icône, pas seulement à sa couleur.',
+    descEn: 'An error also shows in its text and its icon, not only in its color.' },
+  { criterion: '1.4.4', titleFr: 'Texte agrandi', titleEn: 'Resize text',
+    descFr: 'À 200&nbsp;%, tout reste lisible et utilisable.',
+    descEn: 'At 200%, everything stays readable and usable.' },
+  { criterion: '1.4.10', titleFr: 'Petit écran', titleEn: 'Reflow',
+    descFr: 'À 320&nbsp;px de large, la page se lit sans défiler sur le côté.',
+    descEn: 'At 320px wide, the page reads without scrolling sideways.' },
+  { criterion: '1.4.12', titleFr: 'Espacement du texte', titleEn: 'Text spacing',
+    descFr: 'Avec plus d’espace entre les lignes, les mots et les lettres, rien n’est coupé.',
+    descEn: 'With more space between lines, words and letters, nothing is cut.' },
+  { criterion: '2.1.1', titleFr: 'Clavier', titleEn: 'Keyboard',
+    descFr: 'Tab, Entrée et Espace suffisent pour tout utiliser.',
+    descEn: 'Tab, Enter and Space are enough to use everything.' },
+  { criterion: '2.1.2', titleFr: 'Pas de piège au clavier', titleEn: 'No keyboard trap',
+    descFr: 'On peut quitter chaque élément avec le clavier.',
+    descEn: 'The keyboard can leave every element.' },
+  { criterion: '2.3.1', titleFr: 'Pas de clignotement', titleEn: 'Three flashes',
+    descFr: 'Rien ne clignote plus de trois fois par seconde.',
+    descEn: 'Nothing flashes more than three times per second.' },
+  { criterion: '2.4.3', titleFr: 'Ordre du focus', titleEn: 'Focus order',
+    descFr: 'Le focus suit l’ordre de lecture.',
+    descEn: 'The focus follows the reading order.' },
+  { criterion: '2.4.11', titleFr: 'Focus visible en entier', titleEn: 'Focus not obscured',
+    descFr: 'Le menu du haut ne cache pas l’élément qui a le focus.',
+    descEn: 'The top menu does not hide the element that has the focus.' },
+  { criterion: '4.1.3', titleFr: 'Messages annoncés', titleEn: 'Status messages',
+    descFr: 'Un message qui apparaît est lu par le lecteur d’écran.',
+    descEn: 'A message that appears is read by the screen reader.' },
 ];
 
 module.exports = { runAudit, auditPage, auditContrast, collectPages, CONTRAST_PAIRS, MANUAL_CHECKS, DIST };

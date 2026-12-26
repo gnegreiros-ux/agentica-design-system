@@ -52,8 +52,9 @@ test.describe('agtc-segmented — functional', () => {
     const initialValue = await seg.evaluate((el) => el.value);
 
     await seg.evaluate((el) => {
-      const btns = el.shadowRoot?.querySelectorAll('button') ?? [];
-      btns[1]?.click();
+      // The page chooses the example and its value: click a segment that is not the current one.
+      const btns = [...el.shadowRoot.querySelectorAll('button')];
+      btns.find((btn, i) => el.options[i].value !== el.value).click();
     });
 
     await page.waitForTimeout(100);
@@ -72,8 +73,9 @@ test.describe('agtc-segmented — functional', () => {
     );
 
     await seg.evaluate((el) => {
-      const btns = el.shadowRoot?.querySelectorAll('button') ?? [];
-      btns[1]?.click();
+      // The page chooses the example and its value: click a segment that is not the current one.
+      const btns = [...el.shadowRoot.querySelectorAll('button')];
+      btns.find((btn, i) => el.options[i].value !== el.value).click();
     });
 
     await page.waitForTimeout(100);

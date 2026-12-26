@@ -48,6 +48,7 @@ const pages = fs.existsSync(DIST) ? listPages(DIST) : [];
 // scripts/audit-language.js) doesn't work here — comments never reach innerText.
 const KNOWN_EXCEPTIONS = {
   'changelog.html': ['Domaine'], // quoting the literal GitHub Projects custom field name
+  'changelog-archive.html': ['Domaine'],
   'decisions/adr-030.html': ['Densité'], // historical bug quote (the bug this ADR fixed)
   'decisions/adr-055.html': ['Copié', 'critères'], // quoting the site's bilingual UI strings
   'decisions/adr-071.html': ['Décideurs', 'Mon intention', 'francophones', 'seulement en anglais'], // literal field-label quote + verbatim human quote

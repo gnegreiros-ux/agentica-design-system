@@ -117,10 +117,8 @@ sites, no longer have any hardcoded value).
 | `primitive.letterSpacing.widest` | 0.12em | Marketing eyebrow label |
 
 Each primitive has a `semantic.typography.letter-spacing.*` alias of the same name. The site
-consumes these tokens through a `--agtc-tracking-*` named scale (`site/build.js`) that reuses
-the same names except for two historical exceptions preserved to avoid touching call sites:
-`--agtc-tracking-wide` → `letter-spacing.relaxed` (0.04em) and `--agtc-tracking-wider` →
-`letter-spacing.wide` (0.06em) — see ADR-068 for the detail of this naming collision.
+gives a short name to the three it uses (`site/build.js`): `--agtc-tracking-tighter`,
+`--agtc-tracking-heading` and `--agtc-tracking-wider`, which reads `letter-spacing.wide` (0.06em).
 
 ---
 

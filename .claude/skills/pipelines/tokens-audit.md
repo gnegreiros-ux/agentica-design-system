@@ -14,7 +14,7 @@
 | `tokens/primitives.json` | Yes — full verification |
 | `tokens/semantic.json` | Yes — full verification |
 | `tokens/component.json` | Yes — Principal Designer approval required |
-| `site/build.js` | Yes — hardcoded value check |
+| `site/` | Yes — hardcoded value check |
 | `components/*.js` | Yes — component token check |
 
 ---

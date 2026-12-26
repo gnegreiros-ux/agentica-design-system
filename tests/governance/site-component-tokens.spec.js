@@ -87,11 +87,11 @@ test('the token tables of the component pages match tokens/component.json', () =
     const expected = contract.get(name).match(/^\{(.+)\}$/)?.[1] ?? '—';
     return reference === expected ? [] : `${page}: ${name} refers to ${expected}, the page says ${reference}`;
   });
-  expect(wrong, 'build these rows with componentTokenRows() in site/build.js').toEqual([]);
+  expect(wrong, 'build these rows with tokenTable() in site/docs/components.js').toEqual([]);
 });
 
 // Components never use a primitive (governance/rules/foundation.md), so their documentation
-// must not name one. Covers the tables that are not built with componentTokenRows(): the
+// must not name one. Covers what is not built with tokenTable(): the
 // padding table of the card page and guide named primitive.space.3 and primitive.space.6.
 test('the component pages and guides name no primitive token', () => {
   const files = [['site', 'dist', 'components'], ['guidelines', 'components']].flatMap(path =>

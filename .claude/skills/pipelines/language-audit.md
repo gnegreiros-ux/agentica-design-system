@@ -3,7 +3,7 @@
 > Verifies English-only content policy after any modification (ADR-070, ADR-071, ADR-075).
 > **Status:** ✅ Active
 > **Trigger:** any new or modified file outside `site/build.js`, `site/contenu.md`,
-> `site/marketing/`, `site/audit-lib.js`, and `decisions/ADR-*.md`'s French section
+> `site/marketing/`, `site/docs/`, `site/shared/`, `site/audit-lib.js`, and `decisions/ADR-*.md`'s French section
 
 ---
 
@@ -24,7 +24,7 @@ pipeline closes that gap.
 |----------------|-------------------|
 | Any new file (`.md`, `.js`, `.json`, `.sh`, `.yml`, `.html`, `.css`, …) | Yes |
 | Any edit to an existing file outside the bilingual zones | Yes |
-| Edits confined to `site/build.js`, `site/contenu.md`, `site/audit-lib.js`, or the four bilingual files of `site/marketing/` (`pages.js`, `marketing.js`, `decision-text.js`, `decision-titles.json`) | No — bilingual by design |
+| Edits confined to `site/build.js`, `site/contenu.md`, `site/audit-lib.js`, or a bilingual file of `site/marketing/`, `site/docs/` or `site/shared/` (listed in `EXCLUDED_FILES` of `scripts/audit-language.js`) | No — bilingual by design |
 | Edits confined to a `decisions/ADR-*.md` French section (after `<!-- FR -->`) | No — historical record, French preserved on purpose |
 
 ---

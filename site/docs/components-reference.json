@@ -1,0 +1,201 @@
+{
+  "agtc-badge": {
+    "attributes": {
+      "variant": "Le sens de l’étiquette : `neutral`, `brand`, `success`, `warning`, `danger` ou `info`.",
+      "size": "`sm` ou `md`.",
+      "icon": "Nom de l’icône Lucide placée avant le texte.",
+      "icon-only": "Montre l’icône seule. `label` devient alors le nom lu.",
+      "label": "Nom lu par les lecteurs d’écran quand l’icône est seule."
+    },
+    "slots": { "": "Le texte de l’étiquette." }
+  },
+  "agtc-banner": {
+    "attributes": {
+      "variant": "`neutral`, `brand`, `info`, `success`, `warning` ou `danger`.",
+      "heading": "Titre, facultatif.",
+      "icon": "Nom d’une icône Lucide, à la place de celle de la variante.",
+      "no-icon": "Masque l’icône.",
+      "dismissible": "Ajoute un bouton de fermeture, qui émet `dismiss`.",
+      "live": "Pour un message qui apparaît : `off`, `polite` (rôle `status`) ou `assertive` (rôle `alert`).",
+      "close-label": "Nom lu du bouton de fermeture.",
+      "severity-label": "Gravité lue avant le message, à la place de celle de la variante."
+    },
+    "events": { "dismiss": "Émis à la fermeture. `preventDefault()` garde la bannière en place." },
+    "slots": { "": "Le message.", "actions": "Les boutons ou les liens qui vont avec le message." }
+  },
+  "agtc-button": {
+    "attributes": {
+      "variant": "`primary`, `secondary`, `ghost` ou `critical`.",
+      "disabled": "Bloque l’interaction.",
+      "loading": "Montre une attente sans changer la largeur, et lit `loading-label`.",
+      "icon-only": "Bouton carré avec une icône seule. `label` devient obligatoire.",
+      "icon": "Nom de l’icône Lucide placée avant le libellé.",
+      "icon-suffix": "Nom de l’icône Lucide placée après le libellé.",
+      "type": "`button`, `submit` ou `reset`. Les deux derniers agissent sur le formulaire qui l’entoure.",
+      "label": "Nom lu, obligatoire quand l’icône est seule.",
+      "loading-label": "Texte lu pendant l’attente.",
+      "confirm-label": "Texte affiché quand un bouton `critical` demande confirmation."
+    },
+    "events": {
+      "agtc-confirm-request": "Émis au premier clic d’un bouton `critical`, quand il pose la question.",
+      "agtc-click": "Émis à chaque activation, y compris au clic qui confirme.",
+      "agtc-confirm": "Émis au second clic d’un bouton `critical`, juste avant `agtc-click`."
+    },
+    "slots": { "": "Le libellé.", "prefix": "Contenu libre avant le libellé, par exemple un SVG.", "suffix": "Contenu libre après le libellé." }
+  },
+  "agtc-card": {
+    "attributes": { "variant": "`default` (bordure), `elevated` (ombre) ou `flat` (fond doux).", "padding": "`none`, `sm`, `md` ou `lg`." },
+    "slots": { "": "Le corps de la carte.", "header": "L’en-tête. Il ajoute un trait dessous.", "footer": "Le pied. Il ajoute un trait dessus." }
+  },
+  "agtc-checkbox": {
+    "attributes": {
+      "checked": "Case cochée.",
+      "indeterminate": "État mixte.",
+      "disabled": "Bloque l’interaction.",
+      "required": "Rend la réponse obligatoire.",
+      "name": "Nom envoyé, et repris dans `agtc-change`.",
+      "value": "Valeur envoyée, et reprise dans `agtc-change`.",
+      "label": "Le libellé."
+    },
+    "events": { "agtc-change": "Émis quand la personne coche ou décoche." },
+    "slots": { "": "Le libellé. Sans contenu, `label` prend sa place." }
+  },
+  "agtc-code-block": {
+    "attributes": {
+      "language": "Langage affiché, par exemple `html`, `json` ou `css`.",
+      "filename": "Nom de fichier affiché en tête, facultatif.",
+      "copy-label": "Libellé du bouton de copie.",
+      "copied-label": "Texte lu après la copie."
+    },
+    "slots": { "": "Le code, en HTML échappé." }
+  },
+  "agtc-feature-card": {
+    "attributes": { "heading": "Le titre, en deux ou trois mots.", "heading-level": "Niveau du titre, de 1 à 6.", "variant": "`default` ou `marketing`." },
+    "slots": { "": "Une courte description.", "icon": "L’icône, un SVG d’environ 20 px de côté." }
+  },
+  "agtc-icon": {
+    "attributes": {
+      "name": "Nom de l’icône Lucide.",
+      "size": "`inline`, `control` ou `nav`.",
+      "label": "Nom lu quand l’icône porte une information.",
+      "decorative": "Cache l’icône aux lecteurs d’écran."
+    }
+  },
+  "agtc-image": {
+    "attributes": {
+      "src": "Adresse de l’image.",
+      "src-webp": "Version WebP, facultative.",
+      "alt": "Texte de remplacement, obligatoire sauf avec `decorative`.",
+      "decorative": "L’image décore : texte vide, cachée aux lecteurs d’écran.",
+      "width": "Largeur réelle en pixels, obligatoire.",
+      "height": "Hauteur réelle en pixels, obligatoire.",
+      "fit": "`cover`, `contain` ou `fill`.",
+      "priority": "Charge l’image tout de suite, avant les autres.",
+      "skeleton": "Montre un cadre d’attente pendant le chargement.",
+      "unavailable-label": "Nom lu quand l’image ne vient pas et n’a pas d’`alt`."
+    }
+  },
+  "agtc-input": {
+    "attributes": {
+      "type": "`text`, `email`, `password`, `number`, `search`, `tel` ou `url`.",
+      "name": "Nom envoyé, et repris dans les événements.",
+      "value": "Valeur du champ.",
+      "label": "Libellé visible, obligatoire.",
+      "hide-label": "Masque le libellé à l’œil seulement. Demande une `icon`.",
+      "placeholder": "Exemple de saisie. Il ne remplace jamais le libellé.",
+      "helper-text": "Aide toujours visible.",
+      "error-message": "Texte de l’erreur, affiché avec `invalid`.",
+      "invalid": "Champ en erreur.",
+      "disabled": "Bloque l’interaction.",
+      "readonly": "Empêche la modification.",
+      "required": "Rend la réponse obligatoire.",
+      "icon": "Nom de l’icône Lucide placée avant le texte.",
+      "icon-suffix": "Nom de l’icône Lucide placée après le texte.",
+      "maxlength": "Nombre maximal de caractères.",
+      "show-password-label": "Nom lu du bouton qui montre le mot de passe.",
+      "hide-password-label": "Nom lu du bouton qui cache le mot de passe.",
+      "autocomplete": "Indication de remplissage automatique, comme en HTML."
+    },
+    "events": { "agtc-input": "Émis à chaque frappe.", "agtc-change": "Émis quand le champ perd le focus." },
+    "slots": { "prefix": "Contenu libre avant le texte, à la place de `icon`.", "suffix": "Contenu libre après le texte, à la place de `icon-suffix`." }
+  },
+  "agtc-link": {
+    "attributes": {
+      "href": "Adresse de destination.",
+      "external": "Ouvre un nouvel onglet et l’indique par une icône.",
+      "underline": "`always`, `hover` ou `none`.",
+      "new-tab-label": "Texte lu après un lien externe."
+    },
+    "slots": { "": "Le texte du lien." }
+  },
+  "agtc-radio-group": {
+    "attributes": {
+      "name": "Nom envoyé, et repris dans `agtc-change`.",
+      "value": "Valeur de l’option choisie.",
+      "label": "Nom du groupe, lu avant les options.",
+      "disabled": "Bloque toutes les options.",
+      "required": "Il faut choisir une option pour que le formulaire soit valide.",
+      "required-message": "Message lu quand un groupe obligatoire n’a pas de réponse."
+    },
+    "events": { "agtc-change": "Émis quand l’option choisie change." },
+    "slots": { "": "Les éléments `agtc-radio`." }
+  },
+  "agtc-radio": {
+    "attributes": {
+      "checked": "Option choisie. Le groupe s’en occupe.",
+      "disabled": "Bloque l’interaction.",
+      "value": "Valeur de l’option.",
+      "label": "Le libellé."
+    },
+    "events": { "agtc-radio-select": "Événement interne du groupe. Écoutez plutôt `agtc-change` sur le groupe." },
+    "slots": { "": "Le libellé. Sans contenu, `label` prend sa place." }
+  },
+  "agtc-segmented": {
+    "attributes": {
+      "options": "Les segments : des objets avec `value`, `label` et une `icon` facultative, ou de simples textes.",
+      "value": "Valeur du segment choisi.",
+      "label": "Nom du contrôle, lu avant les options.",
+      "equal-width": "Donne la même largeur à tous les segments."
+    },
+    "events": { "change": "Émis quand le segment choisi change." }
+  },
+  "agtc-table": {
+    "attributes": {
+      "columns": "Les colonnes : des objets avec `label`, et `align` ou `width` au besoin, ou de simples textes.",
+      "rows": "Les lignes : des listes de valeurs, ou des objets rangés par colonne.",
+      "caption": "Le titre du tableau.",
+      "caption-hidden": "Masque le titre à l’œil, pas aux lecteurs d’écran.",
+      "striped": "Alterne le fond des lignes.",
+      "sticky-header": "Garde l’en-tête visible pendant le défilement.",
+      "density": "`compact` ou `comfortable`."
+    }
+  },
+  "agtc-tabs": {
+    "attributes": {
+      "tabs": "Les onglets : des objets avec `value`, `label` et un `href` facultatif.",
+      "selected": "Valeur de l’onglet ouvert. Par défaut, le premier sans `href`.",
+      "label": "Nom de la barre d’onglets.",
+      "activation": "`auto` : les flèches ouvrent l’onglet. `manual` : elles déplacent le focus, Enter ouvre."
+    },
+    "events": { "change": "Émis quand l’onglet ouvert change." },
+    "slots": { "tab-value": "Le contenu d’un onglet. Le nom du slot est la `value` de l’onglet." }
+  },
+  "agtc-toggle": {
+    "attributes": {
+      "checked": "Interrupteur allumé.",
+      "disabled": "Bloque l’interaction.",
+      "name": "Nom envoyé, et repris dans `agtc-change`.",
+      "value": "Valeur envoyée, et reprise dans `agtc-change`.",
+      "label": "Le libellé."
+    },
+    "events": { "agtc-change": "Émis quand la personne change l’état." },
+    "slots": { "": "Le libellé. Sans contenu, `label` prend sa place." }
+  },
+  "agtc-top-nav": {
+    "attributes": {
+      "items": "Les liens : des objets avec `href`, un `label` (ou `labelFr` et `labelEn`) et un `cta` facultatif.",
+      "current": "Adresse de la page ouverte. Par défaut, celle du navigateur.",
+      "nav-label": "Nom de la navigation."
+    }
+  }
+}

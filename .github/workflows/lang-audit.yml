@@ -1,7 +1,7 @@
 name: Language — English-only content audit
 
 # Enforces ADR-070/071/075: all repository content is English-only, except the
-# public site (site/build.js, site/contenu.md, site/marketing/) and the historical ADR log's
+# public site (site/build.js, site/contenu.md, site/marketing/, site/docs/, site/shared/) and the historical ADR log's
 # French sections (decisions/ADR-*.md, after the <!-- FR --> marker).
 #
 # Runs on every push and pull request — deliberately cheap (checkout + node,

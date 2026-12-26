@@ -62,7 +62,8 @@ When in doubt: if the page contains component or token documentation → Product
 - Variation: controlled — max 3 sizes per section
 
 > **Where they live:** the nine marketing pages of the site are written in `site/marketing/pages.js`
-> and styled by `site/marketing/marketing.css`. The other pages never load that stylesheet.
+> and styled by `site/marketing/marketing.css`. The documentation pages are written in `site/docs/` and styled by
+> `site/docs/docs.css`. A page loads one of the two stylesheets, never both.
 
 **Allowed tokens:** all `semantic.*` tokens + `semantic.marketing.*`
 

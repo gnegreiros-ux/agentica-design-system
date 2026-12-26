@@ -60,7 +60,7 @@ function run() {
   console.log('  1.4.3 / 1.4.11 — CONTRAST RATIOS\n');
   r.contrastResults.forEach(c => {
     const ok = c.pass ? '✅' : '❌';
-    console.log(`  ${ok} ${c.ratio}:1  (≥${c.required})  ${c.label}`);
+    console.log(`  ${ok} ${c.ratio}:1  (≥${c.required})  ${c.labelEn}, ${c.theme}`);
     if (!c.pass) console.log(`     ${c.fg} on ${c.bg}`);
   });
   console.log('');

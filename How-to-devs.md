@@ -184,7 +184,8 @@ accepted gap.
 |---------|------|-------------------|
 | `tokens/semantic.json` | Source of truth for UX intentions | Via TCR only |
 | `tokens/component.json` | UI contracts | Via TCR + approval |
-| `site/build.js` | Static site generator (CSS, HTML, JS) | On every layout or site component change |
+| `site/build.js` | Static site generator: tokens, common frame, changelog, sitemap | On every change to the frame of the site |
+| `site/marketing/`, `site/docs/` | The marketing pages and the documentation pages, in French and English | On every change to a page |
 | `scripts/audit-language.js` | English-only content policy audit (`npm run lang-audit`) | If new French content is suspected outside the site's bilingual spans |
 | `governance/rules/code-style.md` | CSS/HTML conventions — naming rules | If a new style rule is decided |
 | `governance/rules/` | Rules and constraints for AI agents | If a new governance decision is made |

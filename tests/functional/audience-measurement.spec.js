@@ -162,7 +162,7 @@ test.describe('Audience measurement — events', () => {
 
   test('a token search is sent once it settles; anything else never is', async ({ page }) => {
     await page.goto(`${SITE}/tokens/index.html`);
-    const search = page.locator('#token-search');
+    const search = page.locator('#token-search input');
     await search.fill('someone@example.com');
     await page.waitForTimeout(2000);
     expect(await events(page)).toEqual([]);
@@ -192,7 +192,9 @@ test.describe('Audience measurement — events', () => {
   });
 
   test('every event sent by the site is forwarded by the GTM container file', () => {
-    const source = readFileSync(join(ROOT, 'site', 'build.js'), 'utf8');
+    // build.js holds the script of every page; the others belong to one page or one group.
+    const source = ['build.js', 'docs/docs.js', 'docs/loom.js', 'marketing/marketing.js']
+      .map(name => readFileSync(join(ROOT, 'site', name), 'utf8')).join('\n');
     const calls = source.match(/agtcTrack(\?\.)?\([^\n]*/g).flatMap(call => call.match(/'[a-z]+_[a-z]+'/g) || []);
     const sent = [...new Set(calls.map(name => name.slice(1, -1)))].sort();
     const container = JSON.parse(readFileSync(join(ROOT, 'site', 'analytics', 'gtm-container.json'), 'utf8')).containerVersion;

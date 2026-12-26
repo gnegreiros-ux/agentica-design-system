@@ -3,11 +3,10 @@
 // To change a text, change it here. The titles and the brand voice are in site/contenu.md.
 const fs = require('fs');
 const path = require('path');
-const describeDecision = require('./decision-text.js');
+const describeDecision = require('../shared/decision-text.js');
 const createDrawings = require('./drawings.js');
 
-const SOURCES = ['pages.js', 'marketing.css', 'marketing.js', 'weave.js', 'decision-text.js', 'decision-titles.json', 'drawings.js']
-  .map(file => `site/marketing/${file}`);
+const SOURCES = ['pages.js', 'marketing.css', 'marketing.js', 'drawings.js'].map(file => `site/marketing/${file}`);
 
 const PAGES = ['index.html', 'pourquoi.html', 'architecture.html', 'qualite.html', 'ia.html', 'get-started.html', 'documentation.html', 'resources.html', 'agents/index.html'];
 
@@ -15,54 +14,14 @@ function buildMarketing(site) {
   const { root, dist, write, layout, l2: t, esc, icon, adrs, tokens, components, pipelines, urls } = site;
   const here = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 
-  // ─── Decisions ─────────────────────────────────────────────────────────────
-  const titles = JSON.parse(here('decision-titles.json'));
-  const id = adr => String(adr.num).padStart(3, '0');
-  const known = new Map(adrs.map((adr, i) => [id(adr), i]));
-  const untitled = adrs.map(id).filter(n => titles[n]?.length !== 2);
-  if (untitled.length) throw new Error(`site/marketing/decision-titles.json: add a short title, in French and in English, for ADR ${untitled.join(', ')}`);
-  // Names and roles only: "Human (Name, Role)" becomes "Name, Role".
-  const people = text => text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '')
-    .replace(/^Human\s*(\([^)]*\))?,?\s*/, '').replace(/\s*\(([^)]*(?:Lead|Designer))\)/g, ', $1').replace(/\s*\([^)]*\)/g, '')
-    .replace(/\s+—\s+/, ', ').replace(/\s*·\s*/g, ', ').replace(/^[,\s]+/, '');
-  const nodes = adrs.map(adr => ({ id: id(adr), date: adr.date.slice(0, 10), title: titles[id(adr)], by: people(adr.deciders), state: adr.status.key }));
-  // Two decisions are linked when one cites the other.
-  const links = [...new Set(adrs.flatMap(adr => [...adr.content.matchAll(/ADR-(\d{3})/g)]
-    .filter(([, n]) => n !== id(adr) && known.has(n)).map(([, n]) => [id(adr), n].sort().join('-'))))]
-    .sort().map(pair => pair.split('-').map(n => known.get(n)));
-  const linked = i => links.filter(pair => pair.includes(i)).map(([a, b]) => a === i ? b : a);
+  const { nodes, links, linked, known, at, number, link, cta, ref, code, block, name, list, table, rule, choice, when } = site.shared;
   const DECISIONS = nodes.length;
 
   // ─── Helpers ───────────────────────────────────────────────────────────────
-  let base = '';
-  const number = n => t(String(n).replace(/\B(?=(\d{3})+$)/g, '&nbsp;'), String(n).replace(/\B(?=(\d{3})+$)/g, ','));
-  const link = (url, text, className = '') => {
-    const away = /^https:/.test(url);
-    return `<a href="${away ? url : base + url}"${className && ` class="${className}"`}${away ? ' target="_blank" rel="noopener noreferrer"' : ''}>${text}</a>`;
-  };
-  const cta = (url, text) => link(url, text, 'cta-btn cta-btn-primary');
-  const ref = n => {
-    if (!known.has(n)) throw new Error(`site/marketing/pages.js: decision ${n} does not exist`);
-    return link(`decisions/adr-${n}.html`, t(`Décision&nbsp;${n}`, `Decision&nbsp;${n}`), 'ref');
-  };
-  // Long names break after a dot, a hyphen or a slash.
-  const code = text => `<code>${esc(text.replace(/(?<=[.(/-])(?=[a-z])/g, '\0')).replace(/\0/g, '<wbr>').replace(/var\(<wbr>/g, '<wbr>var(')}</code>`;
-  const block = (language, text) => `<pre class="code-block"><code class="lang-${language}">${esc(text)}</code></pre>`;
-  // An attribute holds one language only: the name goes in a hidden element, which holds both.
-  const name = (key, fr, en) => `<span class="visually-hidden" id="${key}">${t(fr, en)}</span>`;
-  const list = (className, items, tag = 'ul') => `<${tag} class="${className}" role="list">${items.map(item => `<li>${item}</li>`).join('')}</${tag}>`;
-  const table = (columns, widths, rows) => `<div class="table-wrap" data-rules><table class="rules">`
-    + `<colgroup>${widths.map(w => `<col style="width:${w}%">`).join('')}</colgroup>`
-    + `<thead><tr>${columns.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>`
-    + `<tbody>${rows.map(([head, ...cells]) => `<tr><th scope="row">${head}</th>${cells.map((cell, i) => `<td><span class="cell-name">${columns[i + 1]}</span><div>${cell}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  const rule = (title, text, decision) => `<h3>${title}</h3>${text && `<p>${text}</p>`}${ref(decision)}`;
   const split = (title, text) => `<div class="title-and-text"><h2>${title}</h2><p class="lead">${text}</p></div>`;
   const closing = (title, ...actions) => `<section class="closing"><h2>${title}</h2><div class="actions">${actions.join('')}</div></section>`;
   const opening = (title, lead) => `<div class="opening"><h1 class="page-title">${title}</h1><p class="lead">${lead}</p></div>`;
   const drawnOpening = (place, title, lead, more, picture) => `<div class="opening-drawn ${place}"><div><h1 class="page-title">${title}</h1><p class="lead">${lead}</p>${more}</div>${picture}</div>`;
-  // A choice between a few values. marketing.js fills the control and shows the matching [data-when] elements.
-  const choice = (key, fr, en, options) => `<div class="choice"><agtc-segmented data-choice="${key}" value="${options[0][0]}" label="${en}" data-label-fr="${fr}" data-label-en="${en}" data-options="${esc(JSON.stringify(options)).replace(/"/g, '&quot;')}"></agtc-segmented></div>`;
-  const when = (key, value, first) => `data-for="${key}" data-when="${value}"${first ? '' : ' hidden'}`;
   // confirm-label is an attribute: site.js writes it in the language of the page.
   const critical = `<agtc-button variant="critical" confirm-label="Confirm?" data-confirm-fr="Confirmer&nbsp;?" data-confirm-en="Confirm?" data-done-fr="Dossier supprimé" data-done-en="Folder deleted">${t('Supprimer le dossier', 'Delete the folder')}</agtc-button>`;
 
@@ -81,8 +40,7 @@ function buildMarketing(site) {
   };
 
   const page = ({ file, title, pageTitle, body, scripts = [] }) => {
-    base = file.includes('/') ? '../' : '';
-    const html = body();
+    const base = at(file), html = body();
     write(path.join(dist, file), layout({
       title, pageTitle, depth: base ? 1 : 0, fullWidth: true, context: 'marketing', body: html,
       styles: ['marketing.css'],
@@ -459,10 +417,10 @@ ${closing(t('Choisissez votre prochain composant.', 'Pick your next component.')
       ['get-started.html', t('Démarrer', 'Get started')], ['resources.html', t('Librairie Figma', 'Figma library')], [urls.storybook, 'Storybook'], [urls.github, 'GitHub'], ['changelog.html', 'Changelog'], ['ai-brief.html', t('Brief IA', 'AI brief')]] },
     { title: t('Fondations', 'Foundations'), text: t('Les valeurs communes à tous les écrans.', 'The values every screen shares.'), pages: [
       ['foundations/color.html', t('Couleur', 'Color')], ['foundations/spacing.html', t('Espacement', 'Spacing')], ['foundations/typography.html', t('Typographie', 'Typography')], ['foundations/icons.html', t('Icônes', 'Icons')], ['foundations/contextes.html', t('Contextes', 'Contexts')], ['tokens/index.html', t('Explorateur de tokens', 'Token explorer')]] },
-    { title: t('Composants', 'Components'), text: t('L’usage, les états et l’accessibilité de chacun.', 'Usage, states and accessibility for each.'), pages: components.map(([file, label]) => [`components/${file}`, label]) },
+    { title: t('Composants', 'Components'), text: t('L’usage, les états et l’accessibilité de chacun.', 'Usage, states and accessibility for each.'), pages: components.map(([file, fr, en]) => [`components/${file}`, t(fr, en)]) },
     { title: t('Décisions', 'Decisions'), text: t('La raison de chaque choix, avec les options écartées.', 'The reason for every choice, with the options rejected.'), pages: [['decisions/index.html', t(`Parcourir les ${DECISIONS} décisions`, `Browse the ${DECISIONS} decisions`)]] },
     { title: t('Contrôles', 'Checks'), text: t('Ce qui est vérifié avant et après la fusion.', 'What is checked before and after the merge.'), pages: [
-      ...pipelines.map(p => [`pipelines/${p.id}.html`, t(p.title_fr, p.title_en)]), ['audit.html', t('Rapport d’accessibilité', 'Accessibility report')], ['continuite.html', t('Continuité sans agent IA', 'Continuity without AI agents')]] },
+      ...pipelines.map(p => [`pipelines/${p.id}.html`, t(...p.title)]), ['audit.html', t('Rapport d’accessibilité', 'Accessibility report')], ['continuite.html', t('Continuité sans agent IA', 'Continuity without AI agents')]] },
   ];
   page({
     file: 'documentation.html', title: 'Documentation', pageTitle: 'Documentation — Every rule, component and decision', scripts: ['decisions.js'],
@@ -568,13 +526,11 @@ ${closing(t('Commencez par le point d’entrée.', 'Start with the entry point.'
   });
 
   // ─── Files for the browser ─────────────────────────────────────────────────
-  // decision-text.js and drawings.js also run in Node: here each becomes a constant of its script.
+  // drawings.js also runs in Node: here it becomes a constant of its script.
   const constant = (key, file) => `const ${key} = (module => {\n${here(file)}\nreturn module.exports;\n})({});\n`;
   // The live preview of Architecture: the component tokens that read the primary action, read again inside it.
   const css = here('marketing.css') + `.trial{${readers.map(token => `--agtc-component-${token}:var(--agtc-semantic-color-action-primary)`).join(';')}}\n`;
   write(path.join(dist, 'marketing.css'), css);
-  write(path.join(dist, 'decisions.js'), `// Generated from decisions/ADR-*.md and site/marketing/decision-titles.json.\nwindow.AGTC_DECISIONS = {nodes:[\n${nodes.map(node => JSON.stringify(node)).join(',\n')}\n],links:${JSON.stringify(links)}};\n`);
-  write(path.join(dist, 'weave.js'), `(() => {\n${constant('describeDecision', 'decision-text.js')}${here('weave.js')}window.agtcWeave = { createWeave, describeDecision };\n})();\n`);
   write(path.join(dist, 'drawings.js'), `(() => {\n${constant('createDrawings', 'drawings.js')}const drawings = createDrawings(${JSON.stringify(usedIcons)});
 // A phone has its own framing. A drawing is written shortly before it comes into view (governance/rules/performance.md).
 const phone = window.matchMedia('(max-width:600px)');

@@ -3,7 +3,7 @@
 > Rebuild and validation of the static documentation site.
 > **Status:** ✅ Active — **also** CI-enforced (`.github/workflows/site-freshness.yml`
 > rebuilds and diffs `site/dist/` on every push/PR, independent of tool/human)
-> **Trigger:** any change in `site/build.js`, `tokens/`, `decisions/`, `guidelines/`
+> **Trigger:** any change in `site/`, `tokens/`, `decisions/`, `guidelines/`
 
 ---
 
@@ -11,7 +11,7 @@
 
 | Modified file | Required action |
 |----------------|---------------|
-| `site/build.js` | Full rebuild |
+| `site/build.js`, `site/marketing/`, `site/docs/`, `site/shared/` | Full rebuild |
 | `tokens/primitives.json` | Rebuild (tokens.css regenerated) |
 | `tokens/semantic.json` | Rebuild (tokens.css regenerated) |
 | `decisions/ADR-*.md` | Rebuild (new ADR page generated) |
@@ -61,7 +61,7 @@ cd site && node build.js
 ## Post-build checks
 
 ### 1. Number of generated files
-- Baseline: 37 files (update when pages are added)
+- The console prints the number of pages written: it grows by the number of pages added
 - A new ADR = +1 file
 - A new page = +1 file
 - Verify the count increases correctly
@@ -91,16 +91,16 @@ Every HTML page must contain:
 - Every `<span class="lang-fr">` has a matching `<span class="lang-en">` in the same context
 - Verify visually by switching FR ↔ EN on the modified pages
 
-### 5. Token tables
-- Verify that new token entries appear in the explorer
-- `class="token-table"` present on every token table
-- Every semantic token that has a reference shows it in the explorer
+### 5. Tokens page
+- A new semantic token needs its text, in French and in English, in `site/docs/token-texts.json`:
+  the build stops without it
+- Every token shows the tokens it refers to
   (`tests/governance/site-token-explorer.spec.js`, blocking in the PR gate)
 
 ### 6. Decision pages
 - Every list, wrapped item and table of `decisions/ADR-*.md` is rendered as written
   (`tests/governance/site-decision-pages.spec.js`, blocking in the PR gate). When it fails,
-  fix `parseMd()` in `site/build.js`: an active decision is never edited to suit the reader.
+  fix `site/docs/markdown.js`: an active decision is never edited to suit the reader.
 
 ---
 
@@ -108,7 +108,7 @@ Every HTML page must contain:
 
 ```
 ### Site rebuild
-- [x] node site/build.js → ✓ 38 files generated (37 + adr-029.html)
+- [x] node site/build.js → ✓ 178 pages written (177 + adr-121.html)
 - [x] logo.svg present in dist/
 - [x] OG metadata verified on index.html
 - [x] ADR-029 visible in decisions/index.html
