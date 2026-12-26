@@ -94,6 +94,13 @@ Every HTML page must contain:
 ### 5. Token tables
 - Verify that new token entries appear in the explorer
 - `class="token-table"` present on every token table
+- Every semantic token that has a reference shows it in the explorer
+  (`tests/governance/site-token-explorer.spec.js`, blocking in the PR gate)
+
+### 6. Decision pages
+- Every list, wrapped item and table of `decisions/ADR-*.md` is rendered as written
+  (`tests/governance/site-decision-pages.spec.js`, blocking in the PR gate). When it fails,
+  fix `parseMd()` in `site/build.js`: an active decision is never edited to suit the reader.
 
 ---
 
