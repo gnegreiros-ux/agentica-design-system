@@ -1,7 +1,7 @@
 # ADR-051 — Illustration style "Tactile Tech" + semantic palette `color.illustration`
 
 > **Date:** 2026-06-06
-> **Status:** ✅ Active
+> **Status:** ⚠️ Superseded by [ADR-118](ADR-118-illustrations-drawn-in-code.md) (2026-12-26)
 > **Decision-makers:** Human (style approval) · Design System Lead (semantic tokens)
 > **Type:** contract
 > **Logical path:** decisions/ADR-051-illustration-style-palette.md
@@ -84,7 +84,7 @@ Two sources framed the decision:
 # ADR-051 — Style d'illustration « Tactile Tech » + palette sémantique `color.illustration`
 
 > **Date :** 2026-06-06
-> **Statut :** ✅ Actif
+> **Statut :** ⚠️ Remplacé par [ADR-118](ADR-118-illustrations-drawn-in-code.md) (2026-12-26)
 > **Décideurs :** Humain (approbation du style) · Design System Lead (jetons sémantiques)
 > **Type:** contract
 > **Chemin logique:** decisions/ADR-051-illustration-style-palette.md

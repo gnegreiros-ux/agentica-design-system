@@ -1,16 +1,16 @@
 # ADR-118 — Isometric illustrations drawn in code, with their own palette
 
 > **Date:** 2026-12-25
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-118-illustrations-drawn-in-code.md
 > **Read before:** DESIGN.md, guidelines/foundations/illustration.md, governance/rules/illustrations-source.md, governance/rules/performance.md
-> **Relations:** ADR-051-illustration-style-palette.md (superseded once this ADR is active), ADR-084-illustrations-migrated-to-agtc-image-no-wrapper.md (amended: site illustrations), ADR-102-token-annotation-schema.md, ADR-114-all-colors-from-radix.md, ADR-117-marketing-typeface-special-gothic.md, ADR-119-every-page-light-and-dark.md, tokens/semantic.json, tokens/semantic.dark.json
+> **Relations:** ADR-051-illustration-style-palette.md (superseded), ADR-084-illustrations-migrated-to-agtc-image-no-wrapper.md (amended: site illustrations), ADR-102-token-annotation-schema.md, ADR-114-all-colors-from-radix.md, ADR-117-marketing-typeface-special-gothic.md, ADR-119-every-page-light-and-dark.md, tokens/semantic.json, tokens/semantic.dark.json
 
 This ADR is also the Token Change Request for the illustration colors (DESIGN.md section 5).
-Both parts were approved by Guilherme Negreiros on 2026-12-25. Part B is in the token files; the
-drawings wait for the new pages.
+Both parts were approved by Guilherme Negreiros on 2026-12-25. In force on `main` since #384 for
+part B; the drawings wait for the new pages.
 
 ---
 
@@ -184,4 +184,4 @@ presentations), `governance/rules/performance.md` (drawings built by a script).
 - Without JavaScript, a page shows no drawing. Its text is complete.
 - The space of a drawing is reserved before it appears, so the page does not jump.
 - A new drawing reuses the shared shapes. A new material needs its own request.
-- The status of ADR-051 becomes "Superseded by ADR-118" when this ADR becomes active.
+- The status of ADR-051 is "Superseded by ADR-118".

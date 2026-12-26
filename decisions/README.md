@@ -113,7 +113,7 @@ decisions that were already settled.
 | [ADR-048](ADR-048-action-teal-wcag-contrast.md) | Accessible interactive teal: `action.primary` teal.9 → teal.11 (WCAG AA) | 2026-06-05 | ✅ Active |
 | [ADR-049](ADR-049-card-shadow-token.md) | Tokenized card resting shadow: `semantic.shadow.card` (ADR-046 follow-up) | 2026-06-05 | ✅ Active |
 | [ADR-050](ADR-050-action-teal-contrast-real-surface.md) | Accessible action teal on the real surface: primitive `teal.11` retuned (axe 76→0) | 2026-06-06 | ✅ Active |
-| [ADR-051](ADR-051-illustration-style-palette.md) | "Tactile Tech" illustration style + `color.illustration` semantic palette | 2026-06-06 | ✅ Active |
+| [ADR-051](ADR-051-illustration-style-palette.md) | "Tactile Tech" illustration style + `color.illustration` semantic palette | 2026-06-06 | ⚠️ Superseded by ADR-118 |
 | [ADR-052](ADR-052-dtcg-standard-conformance.md) | W3C DTCG standard conformance (designtokens.org): `$schema` in 3/3 files + site declaration | 2026-06-06 | ✅ Active |
 | [ADR-053](ADR-053-mobile-sidebar-drawer.md) | Mobile navigation: sidebar as a sliding drawer | 2026-06-10 | ✅ Active |
 | [ADR-054](ADR-054-tables-responsive-wrapper.md) | Responsive tables: `overflow-x:auto` wrapper | 2026-06-10 | ✅ Active |
@@ -178,6 +178,9 @@ decisions that were already settled.
 | [ADR-114](ADR-114-all-colors-from-radix.md) | Every color comes from Radix, unmodified; one family per role in light and dark (Crimson accent, Bronze secondary, Amber warning, Slate grays); dark values cited by name | 2026-12-23 | ✅ Active |
 | [ADR-115](ADR-115-overridable-component-strings.md) | Every user-facing string a component writes itself has an attribute that replaces it (`<what>-label` / `<what>-message`), English defaults unchanged | 2026-12-23 | ✅ Active |
 | [ADR-116](ADR-116-component-focus-method.md) | `focus()` on eight components moves the focus to the inner control, or to the selected item of a group; no `delegatesFocus` | 2026-12-24 | ✅ Active |
+| [ADR-117](ADR-117-marketing-typeface-special-gothic.md) | Special Gothic for marketing pages, Atkinson Hyperlegible for the product; page titles up to 104px, new tokens `marketing.typography.family` and `hero` | 2026-12-25 | ✅ Active |
+| [ADR-118](ADR-118-illustrations-drawn-in-code.md) | Isometric illustrations drawn in code, with 22 tokens under `color.illustration` in light and dark (replaces ADR-051) | 2026-12-25 | ✅ Active |
+| [ADR-119](ADR-119-every-page-light-and-dark.md) | Every page in light and in dark, home included; no page forces a theme (amends ADR-058 for the home page) | 2026-12-25 | ✅ Active |
 
 ---
 

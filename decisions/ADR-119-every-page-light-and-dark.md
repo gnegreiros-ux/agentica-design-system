@@ -1,15 +1,15 @@
 # ADR-119 — Every page in light and in dark, home included
 
 > **Date:** 2026-12-25
-> **Status:** 🔶 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** contract
 > **Logical path:** decisions/ADR-119-every-page-light-and-dark.md
 > **Read before:** DESIGN.md, governance/rules/contexts-utilisation.md, governance/rules/layout-pattern.md
 > **Relations:** ADR-058-redesign-site-theme-sombre.md (amended: home page), ADR-064-v2-light-mode-implementation.md, ADR-103-dark-mode-elevation.md, ADR-114-all-colors-from-radix.md, ADR-117-marketing-typeface-special-gothic.md, ADR-118-illustrations-drawn-in-code.md, site/build.js, tests/functional/nav.spec.js, tests/visual/home.spec.js
 
-This ADR changes no token. Approved by Guilherme Negreiros on 2026-12-25; it applies with the new
-pages.
+This ADR changes no token. Approved by Guilherme Negreiros on 2026-12-25 and on `main` since #384;
+it applies to each new page of the site.
 
 ---
 
