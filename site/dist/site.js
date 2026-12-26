@@ -25,56 +25,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!localStorage.getItem('agtc-theme')) setTheme(e.matches ? 'dark' : 'light');
   });
 
-  // ── Animated counters — stat-band only (functional, not decorative) ──
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const statBand = document.querySelector('.stat-band');
-  if (statBand && 'IntersectionObserver' in window) {
-    const animateCounter = (el, target, duration) => {
-      const suffix = el.dataset.suffix || '';
-      if (reduceMotion) { el.textContent = target + suffix; return; }
-      const start = performance.now();
-      const update = now => {
-        const t = Math.min((now - start) / duration, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-        el.textContent = Math.round(ease * target) + suffix;
-        if (t < 1) requestAnimationFrame(update);
-      };
-      update(performance.now());
-    };
-    const io = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) {
-        statBand.querySelectorAll('[data-count]').forEach(el =>
-          animateCounter(el, parseInt(el.dataset.count, 10), 1200));
-        io.disconnect();
-      }
-    }, { threshold: 0.3 });
-    io.observe(statBand);
-  }
-
   // ── Language toggle ─────────────────────────────────────
-  // Live agtc-* instances on guideline pages (#268): unlike the rest of the // audit-ignore: issue number, not a color
-  // page, their label/helper-text/error-message attributes aren't duplicated
-  // in lang-fr/lang-en spans — the component renders its own text in its
-  // shadow DOM, so CSS display:none can't pick a variant. Elements that
-  // need a translated attribute carry data-label-fr/-en (and
-  // data-helper-fr/-en, data-error-fr/-en) alongside a default (English)
-  // attribute value; this syncs them whenever the language changes.
+  // A component writes its texts in its shadow DOM, where the French and English spans of the page cannot go.
+  // An element that needs a translated attribute holds both: data-label-fr and data-label-en for label, and so on.
+  const LIVE_TEXTS = {
+    label: 'label', helper: 'helper-text', error: 'error-message', placeholder: 'placeholder', confirm: 'confirm-label',
+    heading: 'heading', severity: 'severity-label', tab: 'new-tab-label', alt: 'alt', nav: 'nav-label',
+  };
   function syncLiveLabels(lang) {
-    document.querySelectorAll('[data-label-fr]').forEach(el => {
-      el.setAttribute('label', lang === 'fr' ? el.dataset.labelFr : el.dataset.labelEn);
-    });
-    document.querySelectorAll('[data-helper-fr]').forEach(el => {
-      el.setAttribute('helper-text', lang === 'fr' ? el.dataset.helperFr : el.dataset.helperEn);
-    });
-    document.querySelectorAll('[data-error-fr]').forEach(el => {
-      el.setAttribute('error-message', lang === 'fr' ? el.dataset.errorFr : el.dataset.errorEn);
-    });
-    document.querySelectorAll('[data-placeholder-fr]').forEach(el => {
-      el.setAttribute('placeholder', lang === 'fr' ? el.dataset.placeholderFr : el.dataset.placeholderEn);
-    });
-    document.querySelectorAll('[data-confirm-fr]').forEach(el => {
-      el.setAttribute('confirm-label', lang === 'fr' ? el.dataset.confirmFr : el.dataset.confirmEn);
-    });
+    for (const [key, attribute] of Object.entries(LIVE_TEXTS)) {
+      document.querySelectorAll('[data-' + key + '-fr]').forEach(el => el.setAttribute(attribute, el.getAttribute('data-' + key + '-' + lang)));
+    }
   }
   // One button, written in the language it leads to.
   const langButton = document.querySelector('.lang-switch button');
@@ -93,8 +54,18 @@ document.addEventListener('DOMContentLoaded', () => {
     url.searchParams.set('lang', root.lang);
     history.replaceState({}, '', url.toString());
     window.agtcTrack?.('language_change');
-    document.querySelectorAll('.code-copy').forEach(b => { if (!b.textContent.includes('!')) b.textContent = root.lang === 'en' ? 'Copy' : 'Copier'; });
-    buildToc();
+  });
+
+  // ── A choice between a few values ────────────────────────
+  // data-options holds [value, label] or [value, French, English]. The choice shows the elements that go with it.
+  document.querySelectorAll('[data-choice]').forEach(control => {
+    const options = JSON.parse(control.dataset.options);
+    const label = () => { control.options = options.map(([value, fr, en = fr]) => ({ value, label: root.lang === 'fr' ? fr : en })); };
+    label();
+    document.addEventListener('displaychange', label);
+    control.addEventListener('change', event => {
+      document.querySelectorAll('[data-for="' + control.dataset.choice + '"]').forEach(element => { element.hidden = element.dataset.when !== event.detail.value; });
+    });
   });
 
   // ── Sidebar drawer (mobile) ──────────────────────────────
@@ -108,6 +79,8 @@ document.addEventListener('DOMContentLoaded', () => {
       sidebarOverlay && sidebarOverlay.classList.add('active');
       sidebarToggle.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
+      // The panel comes before its button in the page: without this, the next Tab goes behind it.
+      (sidebar.querySelector('[aria-current]') || sidebar.querySelector('a')).focus();
     };
     const closeDrawer = () => {
       sidebar.classList.remove('open');
@@ -120,121 +93,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     sidebarOverlay && sidebarOverlay.addEventListener('click', closeDrawer);
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && sidebar.classList.contains('open')) closeDrawer();
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) { closeDrawer(); sidebarToggle.focus(); }
+    });
+    sidebar.addEventListener('focusout', e => {
+      if (e.relatedTarget && !sidebar.contains(e.relatedTarget)) closeDrawer();
     });
     sidebar.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', closeDrawer);
     });
-  }
-
-  // ── Active sidebar links ──────────────────────────────────
-  const p = window.location.pathname;
-  document.querySelectorAll('.sidebar a').forEach(a => {
-    if (p.endsWith(a.getAttribute('href')?.split('/').pop() || '')) {
-      a.classList.add('active');
-      a.setAttribute('aria-current', 'page');
-    }
-  });
-
-  // ── TOC auto-generation ──────────────────────────────────
-  // A named, re-callable function: bilingual ADR pages (ADR-071) wrap each language's
-  // full body — headings included — in a block-level .lang-en/.lang-fr div (unlike the
-  // rest of the site's inline per-heading spans), so switching language changes which
-  // <h2> elements are actually visible. offsetParent filters to only the ones currently
-  // rendered, and re-running this on every language toggle (not just once at load) keeps
-  // the TOC in sync instead of going stale — see ADR-071.
-  const tocEl = document.getElementById('page-toc');
-  let tocObserver = null;
-  function buildToc() {
-    if (!tocEl) return;
-    if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
-    tocEl.innerHTML = '';
-    const headings = Array.from(document.querySelectorAll('.content h2')).filter(h => h.offsetParent !== null);
-    if (headings.length <= 1) return;
-    function slugify(t) {
-      return t.toLowerCase()
-        .replace(/[àâä]/g,'a').replace(/[éèêë]/g,'e').replace(/[ïî]/g,'i')
-        .replace(/[ôö]/g,'o').replace(/[ùûü]/g,'u')
-        .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    }
-    const title = document.createElement('span');
-    title.className = 'toc-title';
-    title.innerHTML = '<span class="lang-fr">Sur cette page</span><span class="lang-en">On this page</span>';
-    tocEl.appendChild(title);
-    headings.forEach(h => {
-      const frSpan = h.querySelector('.lang-fr');
-      const enSpan = h.querySelector('.lang-en');
-      const frText = frSpan ? frSpan.textContent : h.textContent;
-      if (!h.id) h.id = slugify(frText);
-      const a = document.createElement('a');
-      a.href = '#' + h.id;
-      if (frSpan && enSpan) {
-        a.innerHTML = '<span class="lang-fr">' + frSpan.textContent + '</span><span class="lang-en">' + enSpan.textContent + '</span>';
-      } else {
-        a.textContent = h.textContent;
-      }
-      tocEl.appendChild(a);
-    });
-    // Active tracking
-    const tocLinks = tocEl.querySelectorAll('a');
-    tocObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          tocLinks.forEach(l => l.classList.remove('active'));
-          const active = tocEl.querySelector('a[href="#' + e.target.id + '"]');
-          if (active) active.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-10px 0px -80% 0px' });
-    headings.forEach(h => tocObserver.observe(h));
-  }
-  buildToc();
-
-  // ── Token search ─────────────────────────────────────────
-  const search = document.getElementById('token-search');
-  const searchStatus = document.getElementById('token-search-status');
-  if (search) {
-    let debounceTimer;
-    let trackTimer;
-    let lastTracked = '';
-    const runFilter = () => {
-      const q = search.value.trim().toLowerCase();
-      let totalVisible = 0;
-      document.querySelectorAll('.token-section').forEach(section => {
-        let sectionVisible = 0;
-        section.querySelectorAll('.token-row').forEach(row => {
-          const match = !q || row.textContent.toLowerCase().includes(q);
-          row.style.display = match ? '' : 'none';
-          if (match) sectionVisible++;
-        });
-        totalVisible += sectionVisible;
-        section.style.display = sectionVisible === 0 && q ? 'none' : '';
-      });
-      if (searchStatus) {
-        if (!q) {
-          searchStatus.textContent = '';
-        } else {
-          const lang = document.documentElement.getAttribute('data-lang') || 'en';
-          searchStatus.textContent = lang === 'fr'
-            ? totalVisible + ' token' + (totalVisible !== 1 ? 's' : '') + ' trouvé' + (totalVisible !== 1 ? 's' : '')
-            : totalVisible + ' token' + (totalVisible !== 1 ? 's' : '') + ' found';
-        }
-      }
-      // Measured once typing has settled, and only when it reads like a token
-      // search: anything else (an email, a pasted sentence) never leaves the page.
-      clearTimeout(trackTimer);
-      if (/^[\p{L}\d .\/_-]{2,40}$/u.test(q) && q !== lastTracked) {
-        trackTimer = setTimeout(() => {
-          lastTracked = q;
-          window.agtcTrack?.('token_search', { search_term: q, results_count: totalVisible });
-        }, 1500);
-      }
-    };
-    search.addEventListener('input', () => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(runFilter, 120);
-    });
-    search.addEventListener('search', runFilter);
   }
 
   // ── Code blocks: language label + accessible copy button (ADR-041) ──────────
@@ -264,40 +130,27 @@ document.addEventListener('DOMContentLoaded', () => {
       pre.appendChild(tag);
     }
 
-    // Bouton copier accessible (CD2/CD3/CD4)
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'code-copy';
-    const copyLabel = () => document.documentElement.getAttribute('data-lang') === 'en' ? 'Copy' : 'Copier';
-    btn.textContent = copyLabel();
-    btn.setAttribute('aria-label', (document.documentElement.getAttribute('data-lang') === 'en' ? 'Copy code' : 'Copier le code') + (lang ? ' (' + lang + ')' : ''));
+    const label = () => {
+      btn.textContent = root.lang === 'en' ? 'Copy' : 'Copier';
+      btn.setAttribute('aria-label', (root.lang === 'en' ? 'Copy code' : 'Copier le code') + (lang ? ' (' + lang + ')' : ''));
+    };
+    label();
+    document.addEventListener('displaychange', label);
     pre.appendChild(btn);
     btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText((code?.textContent || '').replace(/^\n+|\n+$/g, '')); }
       catch { return; }
       // Own event name for the install command: GA4 marks key events by name.
       window.agtcTrack?.((code?.textContent || '').includes('npm install @agentica-ds') ? 'install_copy' : 'code_copy', { code_language: lang || 'none' });
-      const copiedLabel = document.documentElement.getAttribute('data-lang') === 'en' ? 'Copied!' : 'Copié !';
-      btn.textContent = copiedLabel;
-      copyLive.textContent = copiedLabel;
-      setTimeout(() => { btn.textContent = copyLabel(); copyLive.textContent = ''; }, 1600);
+      btn.textContent = copyLive.textContent = root.lang === 'en' ? 'Copied!' : 'Copié !';
+      setTimeout(() => { label(); copyLive.textContent = ''; }, 1600);
     });
   });
 
-  // ── Reveal on scroll ──────────────────────────────────────
-  const reveals = document.querySelectorAll('.reveal');
-  if (reveals.length) {
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
-      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-      reveals.forEach(el => revealObs.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add('in'));
-    }
-  }
-
-  // ── Bouton retour en haut (V2 — threshold 600px, classe is-visible) ─────────
+  // ── Back to top ──────────────────────────────────────────
   const backToTop = document.querySelector('[data-back-to-top]');
   if (backToTop) {
     const setBackToTopState = () => {

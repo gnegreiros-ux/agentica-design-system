@@ -34,6 +34,7 @@
 <script>(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
 <script src="../components/agtc.js" defer></script>
 </head>
 <body>
@@ -67,158 +68,18 @@
 </header>
 <div class="sidebar-overlay" aria-hidden="true"></div>
 <div class="layout">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></span><a href="../components/index.html"><span class="lang-fr">Vue d'ensemble</span><span class="lang-en">Overview</span></a><a href="../components/button.html">Button</a><a href="../components/icon.html" class="active">Icon</a><a href="../components/input.html">Input</a><a href="../components/badge.html">Badge</a><a href="../components/image.html">Image</a><a href="../components/card.html">Card</a><a href="../components/checkbox.html">Checkbox</a><a href="../components/radio.html">Radio</a><a href="../components/toggle.html">Toggle</a><a href="../components/table.html">Table</a><a href="../components/code-block.html">Code Block</a><a href="../components/banner.html">Banner</a><a href="../components/link.html">Link</a><a href="../components/segmented.html">Segmented</a><a href="../components/tabs.html">Tabs</a><a href="../components/feature-card.html">Feature Card</a><a href="../components/top-nav.html">Top-nav</a></div></aside>
-  <main class="content" id="main-content" tabindex="-1"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<h1>Icon</h1>
-<p class="page-lead">
-  <span class="lang-fr">Composant d'icône universel basé sur Lucide Icons (licence ISC). 1 500+ icônes, viewBox 24×24 strict, accessibilité WCAG 1.1.1 intégrée. L'épaisseur de trait varie par taille (ADR-091) pour compenser optiquement la mise à l'échelle.</span>
-  <span class="lang-en">Universal icon component based on Lucide Icons (ISC license). 1,500+ icons, strict 24×24 viewBox, built-in WCAG 1.1.1 accessibility. Stroke width varies per size (ADR-091) to optically compensate for scaling.</span>
-</p>
-
-<h2 class="first"><span class="lang-fr">Aperçu</span><span class="lang-en">Preview</span></h2>
-<div class="demo-box">
-  <div class="demo-group">
-    <span class="demo-group-label"><span class="lang-fr">Tailles — inline · control · nav</span><span class="lang-en">Sizes — inline · control · nav</span></span>
-    <div class="demo-row" style="gap:var(--agtc-space-5);align-items:center">
-      <span style="display:inline-flex;align-items:center;gap:6px"><agtc-icon name="star" size="inline" label="Favorite" data-label-fr="Favori" data-label-en="Favorite"></agtc-icon> <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)">inline</span></span>
-      <span style="display:inline-flex;align-items:center;gap:6px"><agtc-icon name="star" size="control" label="Favorite" data-label-fr="Favori" data-label-en="Favorite"></agtc-icon> <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)">control</span></span>
-      <span style="display:inline-flex;align-items:center;gap:6px"><agtc-icon name="star" size="nav" label="Favorite" data-label-fr="Favori" data-label-en="Favorite"></agtc-icon> <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary)">nav</span></span>
-    </div>
-  </div>
-  <div class="demo-group">
-    <span class="demo-group-label"><span class="lang-fr">Sémantique (<code>label</code>) vs décorative</span><span class="lang-en">Semantic (<code>label</code>) vs decorative</span></span>
-    <div class="demo-row" style="gap:var(--agtc-space-5);align-items:center">
-      <agtc-button variant="ghost" aria-label="Close">
-        <agtc-icon name="x" size="control" label="Close"></agtc-icon>
-      </agtc-button>
-      <agtc-button variant="critical">
-        <agtc-icon name="trash-2" size="control" decorative></agtc-icon>
-        <span class="lang-fr">Supprimer</span><span class="lang-en">Delete</span>
-      </agtc-button>
-    </div>
-  </div>
+  <nav class="sidebar" id="site-sidebar" aria-labelledby="site-sidebar-name"><span class="sidebar-label" id="site-sidebar-name"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></span><ul role="list"><li><a href="../components/button.html"><span class="lang-fr">Bouton</span><span class="lang-en">Button</span></a></li><li><a aria-current="page" href="../components/icon.html"><span class="lang-fr">Icône</span><span class="lang-en">Icon</span></a></li><li><a href="../components/input.html"><span class="lang-fr">Champ de saisie</span><span class="lang-en">Input</span></a></li><li><a href="../components/badge.html">Badge</a></li><li><a href="../components/image.html">Image</a></li><li><a href="../components/card.html"><span class="lang-fr">Carte</span><span class="lang-en">Card</span></a></li><li><a href="../components/checkbox.html"><span class="lang-fr">Case à cocher</span><span class="lang-en">Checkbox</span></a></li><li><a href="../components/radio.html"><span class="lang-fr">Bouton radio</span><span class="lang-en">Radio</span></a></li><li><a href="../components/toggle.html"><span class="lang-fr">Interrupteur</span><span class="lang-en">Toggle</span></a></li><li><a href="../components/table.html"><span class="lang-fr">Tableau</span><span class="lang-en">Table</span></a></li><li><a href="../components/code-block.html"><span class="lang-fr">Bloc de code</span><span class="lang-en">Code block</span></a></li><li><a href="../components/banner.html"><span class="lang-fr">Bannière</span><span class="lang-en">Banner</span></a></li><li><a href="../components/link.html"><span class="lang-fr">Lien</span><span class="lang-en">Link</span></a></li><li><a href="../components/segmented.html"><span class="lang-fr">Contrôle segmenté</span><span class="lang-en">Segmented control</span></a></li><li><a href="../components/tabs.html"><span class="lang-fr">Onglets</span><span class="lang-en">Tabs</span></a></li><li><a href="../components/feature-card.html"><span class="lang-fr">Carte éditoriale</span><span class="lang-en">Feature card</span></a></li><li><a href="../components/top-nav.html"><span class="lang-fr">Barre de navigation</span><span class="lang-en">Top navigation</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="lang-fr">Toutes les pages</span><span class="lang-en">All pages</span></button><div class="component-top">
+<div><h1><span class="lang-fr">Icône</span><span class="lang-en">Icon</span></h1><p class="lead"><span class="lang-fr">Un dessin de la bibliothèque Lucide, à trois tailles. Il porte un nom, ou il se tait.</span><span class="lang-en">A drawing from the Lucide library, in three sizes. It carries a name, or stays silent.</span></p></div>
+<div class="stage demo"><div class="pair"><agtc-icon name="star" size="inline" decorative></agtc-icon><agtc-icon name="star" size="control" decorative></agtc-icon><agtc-icon name="star" size="nav" decorative></agtc-icon></div></div>
 </div>
+<section><h2><span class="lang-fr">De la règle au code</span><span class="lang-en">From rule to code</span></h2><div class="table-wrap" data-rules><table class="rules"><colgroup><col style="width:33%"><col style="width:21%"><col style="width:21%"><col style="width:25%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Règle</span><span class="lang-en">Rule</span></th><th scope="col"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></th><th scope="col">Token</th><th scope="col">Code</th></tr></thead><tbody><tr><th scope="row"><h3><span class="lang-fr">Seule, elle porte un nom</span><span class="lang-en">On its own, it carries a name</span></h3><p><span class="lang-fr">Sans texte à côté, les lecteurs d’écran lisent ce nom.</span><span class="lang-en">With no text beside it, screen readers read this name.</span></p><a href="../decisions/adr-022.html" class="ref"><span class="lang-fr">Décision&nbsp;022</span><span class="lang-en">Decision&nbsp;022</span></a></th><td><span class="cell-name"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></span><div><agtc-icon name="star" size="nav" label="Favorite" data-label-fr="Favori" data-label-en="Favorite"></agtc-icon></div></td><td><span class="cell-name">Token</span><div><p><span class="lang-fr">Aucun token&nbsp;: la règle porte sur le comportement.</span><span class="lang-en">No token: the rule is about behavior.</span></p></div></td><td><span class="cell-name">Code</span><div><span class="lang-fr"><code>&lt;agtc-<wbr>icon name="star" label="Favori"&gt;</code></span><span class="lang-en"><code>&lt;agtc-<wbr>icon name="star" label="Favorite"&gt;</code></span></div></td></tr><tr><th scope="row"><h3><span class="lang-fr">Près d’un mot, elle reste muette</span><span class="lang-en">Next to a word, it stays silent</span></h3><p><span class="lang-fr">Le mot dit déjà tout. La lire deux fois gênerait.</span><span class="lang-en">The word says it all. Reading it twice would get in the way.</span></p><a href="../decisions/adr-022.html" class="ref"><span class="lang-fr">Décision&nbsp;022</span><span class="lang-en">Decision&nbsp;022</span></a></th><td><span class="cell-name"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></span><div><span class="with-icon"><agtc-icon name="star" size="inline" decorative></agtc-icon><span class="lang-fr">Favoris</span><span class="lang-en">Favorites</span></span></div></td><td><span class="cell-name">Token</span><div><p><span class="lang-fr">Aucun token&nbsp;: la règle porte sur le comportement.</span><span class="lang-en">No token: the rule is about behavior.</span></p></div></td><td><span class="cell-name">Code</span><div><code>&lt;agtc-<wbr>icon name="star" decorative&gt;</code></div></td></tr><tr><th scope="row"><h3><span class="lang-fr">Le trait suit la taille</span><span class="lang-en">The stroke follows the size</span></h3><p><span class="lang-fr">Plus l’icône est grande, plus le trait est épais. Le poids reste le même à l’œil.</span><span class="lang-en">The larger the icon, the thicker the stroke. The visual weight stays the same.</span></p><a href="../decisions/adr-091.html" class="ref"><span class="lang-fr">Décision&nbsp;091</span><span class="lang-en">Decision&nbsp;091</span></a></th><td><span class="cell-name"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></span><div><div class="pair"><agtc-icon name="settings" size="inline" decorative></agtc-icon><agtc-icon name="settings" size="nav" decorative></agtc-icon></div></div></td><td><span class="cell-name">Token</span><div><code>semantic.<wbr>icon.<wbr>strokeWidth.<wbr>nav</code></div></td><td><span class="cell-name">Code</span><div><code>&lt;agtc-<wbr>icon name="settings" size="nav"&gt;</code></div></td></tr></tbody></table></div></section>
+<section><h2><span class="lang-fr">À faire, à éviter</span><span class="lang-en">Do and don’t</span></h2><div class="do"><div class="yes"><div class="stage"><agtc-button variant="secondary" icon="trash-2" icon-only label="Delete" data-label-fr="Supprimer" data-label-en="Delete"></agtc-button></div><h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="lang-fr">À faire</span><span class="lang-en">Do</span></h3><p><span class="lang-fr">Le bouton n’a pas de texte&nbsp;: il porte un nom.</span><span class="lang-en">The button has no text: it carries a name.</span></p></div><div class="no"><div class="stage"><span class="with-icon"><agtc-icon name="star" size="inline" decorative></agtc-icon><agtc-icon name="star" size="nav" decorative></agtc-icon><agtc-icon name="star" size="control" decorative></agtc-icon></span></div><h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span class="lang-fr">À éviter</span><span class="lang-en">Don’t</span></h3><p><span class="lang-fr">Des tailles mélangées dans une même ligne.</span><span class="lang-en">Mixed sizes on the same line.</span></p></div></div></section>
+<section><h2><span class="lang-fr">Choisir la taille</span><span class="lang-en">Choose the size</span></h2><dl class="pick"><div><dt><div><agtc-icon name="search" size="inline" decorative></agtc-icon></div><code>inline</code></dt><dd><span class="lang-fr">Dans un texte, à la taille de la ligne.</span><span class="lang-en">In text, at the size of the line.</span></dd></div><div><dt><div><agtc-icon name="search" size="control" decorative></agtc-icon></div><code>control</code></dt><dd><span class="lang-fr">Dans un bouton ou un champ.</span><span class="lang-en">In a button or a field.</span></dd></div><div><dt><div><agtc-icon name="search" size="nav" decorative></agtc-icon></div><code>nav</code></dt><dd><span class="lang-fr">Dans l’en-tête et la navigation.</span><span class="lang-en">In the header and the navigation.</span></dd></div></dl></section>
 
-<h2>Tokens</h2>
-<div class="table-wrap" tabindex="0"><table class="token-table"><colgroup><col style="width:45%"><col style="width:35%"><col style="width:20%"></colgroup>
-  <thead><tr><th>CSS Custom Property</th><th><span class="lang-fr">Token sémantique</span><span class="lang-en">Semantic token</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody><tr class="token-row"><td><code>--agtc-semantic-icon-size-inline</code></td><td><code>semantic.icon.size.inline</code></td><td style="font-family:var(--agtc-font-mono)">16px</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-size-control</code></td><td><code>semantic.icon.size.control</code></td><td style="font-family:var(--agtc-font-mono)">20px</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-size-nav</code></td><td><code>semantic.icon.size.nav</code></td><td style="font-family:var(--agtc-font-mono)">24px</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-inline</code></td><td><code>semantic.icon.strokeWidth.inline</code></td><td style="font-family:var(--agtc-font-mono)">1</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-control</code></td><td><code>semantic.icon.strokeWidth.control</code></td><td style="font-family:var(--agtc-font-mono)">1.5</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-nav</code></td><td><code>semantic.icon.strokeWidth.nav</code></td><td style="font-family:var(--agtc-font-mono)">1.75</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-feature</code></td><td><code>semantic.icon.strokeWidth.feature</code></td><td style="font-family:var(--agtc-font-mono)">2</td></tr><tr class="token-row"><td><code>--agtc-semantic-color-icon-inline</code></td><td><code>semantic.color.icon.inline</code></td><td style="font-family:var(--agtc-font-mono)">#1c2024</td></tr><tr class="token-row"><td><code>--agtc-semantic-color-icon-control</code></td><td><code>semantic.color.icon.control</code></td><td style="font-family:var(--agtc-font-mono)">#60646c</td></tr><tr class="token-row"><td><code>--agtc-semantic-color-icon-nav</code></td><td><code>semantic.color.icon.nav</code></td><td style="font-family:var(--agtc-font-mono)">#60646c</td></tr></tbody>
-</table></div>
-
-<h2><span class="lang-fr">DOs et DON'Ts</span><span class="lang-en">DOs and DON'Ts</span></h2>
-<div class="dos-donts">
-  <div class="do-section">
-    <h3><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> <span class="lang-fr">À faire</span><span class="lang-en">Do</span></h3>
-    <ul>
-      <li><span class="lang-fr">Toujours utiliser <code>&lt;agtc-icon name="…" size="control"&gt;</code></span><span class="lang-en">Always use <code>&lt;agtc-icon name="…" size="control"&gt;</code></span></li>
-      <li><span class="lang-fr">Ajouter <code>label="…"</code> si l'icône est la seule information visible</span><span class="lang-en">Add <code>label="…"</code> if the icon is the sole visible information</span></li>
-      <li><span class="lang-fr">Ajouter <code>decorative</code> si l'icône accompagne un texte qui la décrit</span><span class="lang-en">Add <code>decorative</code> if the icon accompanies text that describes it</span></li>
-      <li><span class="lang-fr">Choisir le token de taille correspondant au contexte : <code>inline</code> dans un texte, <code>control</code> dans un bouton, <code>nav</code> en en-tête</span><span class="lang-en">Choose the size token matching the context: <code>inline</code> in text, <code>control</code> in a button, <code>nav</code> in a header</span></li>
-    </ul>
-  </div>
-  <div class="dont-section">
-    <h3><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> <span class="lang-fr">À éviter</span><span class="lang-en">Don't</span></h3>
-    <ul>
-      <li><span class="lang-fr">SVG inline sans passer par <code>&lt;agtc-icon&gt;</code> — aucun contrat d'accessibilité</span><span class="lang-en">Inline SVG without <code>&lt;agtc-icon&gt;</code> — no accessibility contract</span></li>
-      <li><span class="lang-fr">Taille codée en dur : <code>style="width:20px"</code></span><span class="lang-en">Hardcoded size: <code>style="width:20px"</code></span></li>
-      <li><span class="lang-fr">Icône sémantique sans <code>label</code> ni <code>decorative</code></span><span class="lang-en">Semantic icon without <code>label</code> or <code>decorative</code></span></li>
-      <li><span class="lang-fr">Tailles inventées hors des 3 tokens sémantiques définis</span><span class="lang-en">Sizes invented outside the 3 defined semantic tokens</span></li>
-    </ul>
-  </div>
-</div>
-
-<h2><span class="lang-fr">Référence complète</span><span class="lang-en">Full reference</span></h2>
-
-<h3><span class="lang-fr">Bibliothèque — Lucide Icons</span><span class="lang-en">Library — Lucide Icons</span></h3>
-<p>
-  <span class="lang-fr">Lucide (licence ISC ; les icônes toujours dérivées de Feather Icons portent en plus le crédit MIT d'origine de Feather) est la bibliothèque d'icônes officielle du système. 1 500+ icônes, viewBox 24×24 strict, épaisseur de trait tokenisée par taille (voir Tokens ci-dessus). Référence canonique : <strong>lucide.dev</strong></span>
-  <span class="lang-en">Lucide (ISC license; icons still derived from Feather Icons retain Feather's original MIT credit) is the official icon library of the system. 1,500+ icons, strict 24×24 viewBox, stroke width tokenized per size (see Tokens above). Canonical reference: <strong>lucide.dev</strong></span>
-</p>
-
-<h3><span class="lang-fr">API du composant</span><span class="lang-en">Component API</span></h3>
-<pre class="code-block"><code class="lang-html">&lt;!-- Semantic icon (label required) --&gt;
-&lt;agtc-icon name="trash-2" size="control" label="Delete file"&gt;&lt;/agtc-icon&gt;
-
-&lt;!-- Decorative icon (aria-hidden) --&gt;
-&lt;agtc-icon name="check" size="inline" decorative&gt;&lt;/agtc-icon&gt;
-
-&lt;!-- Navigation icon --&gt;
-&lt;agtc-icon name="settings" size="nav" label="Settings"&gt;&lt;/agtc-icon&gt;</code></pre>
-
-<div class="table-wrap" tabindex="0"><table class="token-table">
-  <thead><tr>
-    <th>Prop</th><th>Type</th>
-    <th><span class="lang-fr">Valeurs</span><span class="lang-en">Values</span></th>
-    <th><span class="lang-fr">Défaut</span><span class="lang-en">Default</span></th>
-    <th><span class="lang-fr">Requis</span><span class="lang-en">Required</span></th>
-  </tr></thead>
-  <tbody>
-    <tr><td><code>name</code></td><td>String</td><td><span class="lang-fr">Nom Lucide (ex : <code>trash-2</code>)</span><span class="lang-en">Lucide name (e.g. <code>trash-2</code>)</span></td><td>—</td><td><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span></td></tr>
-    <tr><td><code>size</code></td><td>String</td><td><code>inline</code> / <code>control</code> / <code>nav</code></td><td><code>control</code></td><td>—</td></tr>
-    <tr><td><code>label</code></td><td>String</td><td><span class="lang-fr">Texte accessible</span><span class="lang-en">Accessible text</span></td><td>—</td><td><span class="lang-fr">Si non décoratif</span><span class="lang-en">If not decorative</span></td></tr>
-    <tr><td><code>decorative</code></td><td>Boolean</td><td><span class="lang-fr">Icône purement ornementale</span><span class="lang-en">Purely decorative icon</span></td><td><code>false</code></td><td>—</td></tr>
-  </tbody>
-</table></div>
-
-<h3><span class="lang-fr">Usage avec agtc-button</span><span class="lang-en">Usage with agtc-button</span></h3>
-<pre class="code-block"><code class="lang-html">&lt;!-- Button with decorative icon + text --&gt;
-&lt;agtc-button variant="critical"&gt;
-  &lt;agtc-icon name="trash-2" size="control" decorative&gt;&lt;/agtc-icon&gt;
-  Delete permanently
-&lt;/agtc-button&gt;
-
-&lt;!-- Icon-only button — label required on agtc-icon --&gt;
-&lt;agtc-button variant="ghost" aria-label="Close"&gt;
-  &lt;agtc-icon name="x" size="control" label="Close"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;</code></pre>
-
-<h3><span class="lang-fr">Accessibilité — WCAG 1.1.1</span><span class="lang-en">Accessibility — WCAG 1.1.1</span></h3>
-<div class="table-wrap" tabindex="0"><table>
-  <thead><tr>
-    <th><span class="lang-fr">Scénario</span><span class="lang-en">Scenario</span></th>
-    <th><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></th>
-  </tr></thead>
-  <tbody>
-    <tr>
-      <td><span class="lang-fr">Icône seule (bouton, lien)</span><span class="lang-en">Icon only (button, link)</span></td>
-      <td><code>label="…"</code> → <code>aria-label</code></td>
-    </tr>
-    <tr>
-      <td><span class="lang-fr">Icône + texte adjacent</span><span class="lang-en">Icon + adjacent text</span></td>
-      <td><code>decorative</code> → <code>aria-hidden="true"</code></td>
-    </tr>
-    <tr>
-      <td><span class="lang-fr">Icône dans un champ</span><span class="lang-en">Icon in a field</span></td>
-      <td><span class="lang-fr"><code>label</code> sur le champ parent (<code>aria-describedby</code>)</span><span class="lang-en"><code>label</code> on the parent field (<code>aria-describedby</code>)</span></td>
-    </tr>
-  </tbody>
-</table></div>
-
-<h3><span class="lang-fr">Installation</span><span class="lang-en">Installation</span></h3>
-<pre class="code-block"><code class="lang-bash"># npm (recommended for bundler projects)
-npm install lucide
-
-# CDN (static projects)
-&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</code></pre>
-
-<div class="contrib-banner">
-  <div class="contrib-banner-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
-  <div class="contrib-banner-content">
-    <strong class="contrib-banner-title">
-      <span class="lang-fr">Contribuer à ce projet</span>
-      <span class="lang-en">Contribute to this project</span>
-    </strong>
-    <p class="contrib-banner-desc">
-      <span class="lang-fr">Ce système est ouvert aux contributions — tokens, composants, décisions architecturales, corrections d'accessibilité ou documentation. Toute amélioration est bienvenue.</span>
-      <span class="lang-en">This system welcomes contributions — tokens, components, architectural decisions, accessibility fixes, or documentation. Every improvement counts.</span>
-    </p>
-  </div>
-  <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-    <span class="lang-fr">Voir sur GitHub</span>
-    <span class="lang-en">View on GitHub</span>
-  </a>
-</div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+<section><h2><span class="lang-fr">D’où viennent ces règles</span><span class="lang-en">Where these rules come from</span></h2><p class="intro"><span class="lang-fr">Deux décisions ont façonné ce composant. Choisissez-en une pour voir ce qu’elle touche dans le reste du système.</span><span class="lang-en">Two decisions shaped this component. Choose one to see what it touches in the rest of the system.</span></p><div class="why"><div class="ring"><canvas data-ring="022 091" data-base="../decisions/" aria-hidden="true"></canvas></div><div><ul role="list"><li><button type="button" data-decision="022" aria-pressed="false"><b>022</b><strong><span class="lang-fr">Lucide comme bibliothèque d’icônes</span><span class="lang-en">Lucide as the icon library</span></strong><small><span class="lang-fr">29 mai 2026</span><span class="lang-en">May 29, 2026</span></small></button></li><li><button type="button" data-decision="091" aria-pressed="false"><b>091</b><strong><span class="lang-fr">Épaisseur et couleur d’icône par variante</span><span class="lang-en">Icon stroke and color per variant</span></strong><small><span class="lang-fr">30 juillet 2026</span><span class="lang-en">July 30, 2026</span></small></button></li></ul><p class="ring-text"></p></div></div></section>
+<section id="reference"><h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2><div><details class="more"><summary><h3><span class="lang-fr">Attributs de <code>agtc-icon</code></span><span class="lang-en">Attributes of <code>agtc-icon</code></span></h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:24%"><col style="width:54%"><col style="width:22%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Attribut</span><span class="lang-en">Attribute</span></th><th scope="col"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th><th scope="col"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></th></tr></thead><tbody><tr><th scope="row"><code>name</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Nom de l’icône Lucide.</span><span class="lang-en">Lucide icon name.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><span aria-hidden="true">—</span><span class="visually-hidden"><span class="lang-fr">aucune</span><span class="lang-en">none</span></span></div></td></tr><tr><th scope="row"><code>size</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr"><code>inline</code>, <code>control</code> ou <code>nav</code>.</span><span class="lang-en"><code>inline</code>, <code>control</code> or <code>nav</code>.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><span aria-hidden="true">—</span><span class="visually-hidden"><span class="lang-fr">aucune</span><span class="lang-en">none</span></span></div></td></tr><tr><th scope="row"><code>label</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Nom lu quand l’icône porte une information.</span><span class="lang-en">Accessible name when the icon carries information.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><span aria-hidden="true">—</span><span class="visually-hidden"><span class="lang-fr">aucune</span><span class="lang-en">none</span></span></div></td></tr><tr><th scope="row"><code>decorative</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Cache l’icône aux lecteurs d’écran.</span><span class="lang-en">Hides the icon from assistive technology.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><span aria-hidden="true">—</span><span class="visually-hidden"><span class="lang-fr">aucune</span><span class="lang-en">none</span></span></div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3>Tokens</h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:46%"><col style="width:36%"><col style="width:18%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Variable CSS</span><span class="lang-en">CSS variable</span></th><th scope="col">Intention</th><th scope="col"><span class="lang-fr">Valeur en clair</span><span class="lang-en">Light value</span></th></tr></thead><tbody><tr class="token-row"><td><code>--agtc-semantic-icon-size-control</code></td><td><code>semantic.icon.size.control</code></td><td>20px</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-control</code></td><td><code>semantic.icon.strokeWidth.control</code></td><td>1.5</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-size-inline</code></td><td><code>semantic.icon.size.inline</code></td><td>16px</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-inline</code></td><td><code>semantic.icon.strokeWidth.inline</code></td><td>1</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-size-nav</code></td><td><code>semantic.icon.size.nav</code></td><td>24px</td></tr><tr class="token-row"><td><code>--agtc-semantic-icon-strokeWidth-nav</code></td><td><code>semantic.icon.strokeWidth.nav</code></td><td>1.75</td></tr></tbody></table></div></div></details><details class="more"><summary><h3><span class="lang-fr">Les pratiques étudiées</span><span class="lang-en">The practices we studied</span></h3></summary><div><p class="note lang-fr"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Ce relevé existe en anglais seulement.</span></p><div class="prose" lang="en"><blockquote><p>Patterns approved via the <code>ux-pattern-review</code> workflow (<a href="../decisions/adr-036.html">ADR-036</a>). Decision: <strong>all approved</strong>. No Storybook story for this component → propagated across 5 surfaces.</p></blockquote><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup><thead><tr><th scope="col">Pattern</th><th scope="col">Source</th><th scope="col">Applied</th><th scope="col">Justification</th></tr></thead><tbody><tr><th scope="row">Icon + text when meaning isn't universal (don't rely on the icon alone)</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g — icon usability</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div><code>decorative</code> accompanies text; otherwise <code>label</code> is required</div></td></tr><tr><th scope="row">Accessible label required when the icon carries the information</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Absolute rule — <code>label</code> → <code>aria-label</code></div></td></tr><tr><th scope="row">Decorative icons hidden from AT (<code>aria-hidden</code>)</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div><code>decorative</code> → <code>aria-hidden="true"</code></div></td></tr><tr><th scope="row">Consistent, non-misleading meaning (same icon = same meaning everywhere)</th><td><span class="cell-name">Source</span><div><a href="https://catalogue.projectsbyif.com/" target="_blank" rel="noopener noreferrer">IF — transparency</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Semantic consistency enforced by the single Lucide library (<a href="../decisions/adr-022.html">ADR-022</a>)</div></td></tr><tr><th scope="row">Icon legibility at small render sizes (optical stroke correction)</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g — icons &amp; indicators</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Stroke weight scales per size — thinner at <code>inline</code> (1) up to bolder at <code>feature</code> (2) — diverging from Lucide's single native weight (1.5) — <a href="../decisions/adr-091.html">ADR-091</a></div></td></tr></tbody></table></div></div></div></details></div></section>
+<div class="ending"><p class="next"><span><span class="lang-fr">Ensuite&nbsp;:</span><span class="lang-en">Next:</span></span> <a href="../components/input.html"><span class="lang-fr">Champ de saisie</span><span class="lang-en">Input</span></a></p><p><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/icon.md" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Le guide complet, sur GitHub</span><span class="lang-en">The full guide, on GitHub</span></a></p></div></main>
 </div>
 <button class="back-to-top" type="button" data-back-to-top>
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
@@ -251,6 +112,9 @@ npm install lucide
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="../decisions.js" defer></script>
+<script src="../weave.js" defer></script>
+<script src="../docs.js" defer></script>
 </body>
 
 </html>

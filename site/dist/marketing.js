@@ -7,20 +7,8 @@
   // Writes both languages the way the pages do: site.css shows one of them.
   const both = (element, [fr, en]) => { element.innerHTML = `<span class="lang-fr">${fr}</span><span class="lang-en">${en}</span>`; };
 
-  // ── A choice between a few values ──
-  // data-options holds [value, label] or [value, French, English].
-  all('[data-choice]').forEach(control => {
-    const options = JSON.parse(control.dataset.options);
-    const label = () => { control.options = options.map(([value, fr, en = fr]) => ({ value, label: inLang([fr, en]) })); };
-    label();
-    document.addEventListener('displaychange', label);
-    control.addEventListener('change', event => {
-      const { value } = event.detail;
-      all(`[data-for="${control.dataset.choice}"]`).forEach(element => { element.hidden = element.dataset.when !== value; });
-      const trial = control.closest('[data-hue]');
-      if (trial) trial.dataset.hue = value;
-    });
-  });
+  // ── The hue of the live preview follows the choice (site.js fills the control) ──
+  all('[data-hue] [data-choice]').forEach(control => control.addEventListener('change', event => { control.closest('[data-hue]').dataset.hue = event.detail.value; }));
 
   // ── Delete a folder: with the rule, and without it ──
   const say = (button, done) => {

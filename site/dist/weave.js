@@ -37,7 +37,10 @@ return module.exports;
 // The weave: every tick around the circle is a decision, every bundle of threads a real link.
 // decisions.js holds the data: one more ADR in the repository, one more tick here.
 // box: the element that gives the size and the place of the circle. onPick(index) runs on every choice.
-function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
+// group: a few decisions shown together, with the threads between them (a component page).
+// around: the page of one decision. Its linked decisions keep their number, a click opens one with onOpen(index),
+// and the weave comes back to the decision of the page when the pointer leaves.
+function createWeave(canvas, { nodes, links }, { box, start, group, around = false, onPick, onOpen }) {
   const N = nodes.length, TAU = Math.PI * 2, THREADS = 4;
   const ctx = canvas.getContext('2d'), host = canvas.parentElement;
   const still = window.matchMedia('(prefers-reduced-motion:reduce)');
@@ -51,13 +54,14 @@ function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
       dark: document.documentElement.dataset.theme === 'dark',
       ink: token('color-text-primary'), before: token('color-action-primary'), after: token('color-brand-accent-text'),
     };
-    font = token('marketing-typography-family');
+    font = getComputedStyle(host).fontFamily;
   };
   const hue = i => i > chosen ? color.after : color.before;
 
   const near = nodes.map(() => new Set());
   for (const [a, b] of links) { near[a].add(b); near[b].add(a); }
-  let W, H, radius, centerX, centerY, numbers = false;
+  const grouped = new Set(group);
+  let W, H, radius, centerX, centerY, wide = false;
   let chosen = start, mix = 1, grown = still.matches ? 1 : 0;
   let targetX = 0, targetY = 0, tiltX = 0, tiltY = 0;
   let frame = 0, last = 0, visible = true, pinned = false;
@@ -84,8 +88,8 @@ function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
       line(a, [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share]);
     }
   }
-  function writeNumber(p, text, fill, size, weight) {
-    const o = outward(p, 34), a = Math.atan2(o[1] - centerY, o[0] - centerX), flip = Math.abs(a) > Math.PI / 2;
+  function writeNumber(p, text, fill, size, weight, distance) {
+    const o = outward(p, distance), a = Math.atan2(o[1] - centerY, o[0] - centerX), flip = Math.abs(a) > Math.PI / 2;
     ctx.save(); ctx.translate(o[0], o[1]); ctx.rotate(flip ? a + Math.PI : a);
     ctx.textAlign = flip ? 'right' : 'left'; ctx.textBaseline = 'middle';
     ctx.font = `${weight} ${size}px ${font}`; ctx.fillStyle = fill; ctx.globalAlpha = 1; ctx.fillText(text, 0, 1); ctx.restore();
@@ -99,17 +103,24 @@ function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
     const web = !color.dark ? .13 : W < 700 ? .15 : .3;
     for (const [a, b] of links) if (share(b) && !touches(a, b)) bundle(b, a, share(b), color.ink, web, .6);
     ctx.globalCompositeOperation = 'source-over';
+    for (const [a, b] of links) if (share(b) && !touches(a, b) && grouped.has(a) && grouped.has(b)) bundle(b, a, share(b), color.ink, .8, .8);
     for (const [a, b] of links) {
       if (!share(b) || !touches(a, b)) continue;
       const other = a === chosen ? b : a;
       bundle(chosen, other, share(b) * mix, hue(other), 1, other > chosen ? .8 : 1.1);
     }
+    const numbers = wide || around || (group && radius > 90);
+    let previous = -9, far = false;
     for (let i = 0; i < N && i <= now; i++) {
       const me = i === chosen, linked = me || near[chosen].has(i), p = place(i);
       ctx.globalAlpha = nodes[i].state === 'active' || linked ? 1 : .45;
-      ctx.strokeStyle = linked ? hue(i) : color.ink; ctx.lineWidth = me ? 3 : 1.4;
+      ctx.strokeStyle = linked ? hue(i) : color.ink; ctx.lineWidth = me ? 3 : grouped.has(i) ? 2.4 : 1.4;
       line(p, outward(p, 5 + Math.min(18, near[i].size * 1.3) + (me ? 7 : 0)));
-      if (numbers && (me || linked && mix > .6)) writeNumber(p, nodes[i].id, hue(i), me ? 15 : 12, me ? 700 : 500);
+      if (numbers && (me || grouped.has(i) || (linked && !group && mix > .6))) {
+        // Two neighbors: the second number steps outward.
+        far = around && previous === i - 1 && !far; previous = i;
+        writeNumber(p, nodes[i].id, linked ? hue(i) : color.ink, me ? 15 : radius < 200 ? 11 : 12, me ? 700 : 500, far ? 62 : 34);
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -131,7 +142,7 @@ function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
     W = r.width; H = r.height; canvas.width = W * density; canvas.height = H * density; ctx.setTransform(density, 0, 0, density, 0, 0);
     centerX = b.left - r.left + b.width / 2; centerY = b.top - r.top + b.height / 2;
     const half = Math.min(b.width, b.height) / 2;
-    numbers = half >= 260; radius = half - (numbers ? 72 : 30);
+    wide = !group && !around && half >= 260; radius = half - (wide ? 72 : around ? 88 : group ? 62 : 30);
     redraw();
   }
   function pick(i) {
@@ -161,9 +172,11 @@ function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
   // A click keeps the decision, a click beside it lets go.
   canvas.addEventListener('click', e => {
     const i = under(e, e.pointerType === 'touch' ? 28 : 16);
+    if (onOpen && i >= 0 && e.pointerType !== 'touch') { onOpen(i); return; }
     pinned = i >= 0;
     if (pinned) pick(i);
   });
+  if (around) host.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') { pinned = false; pick(start); } });
   readColors();
   document.addEventListener('displaychange', () => { readColors(); redraw(); });
   new ResizeObserver(resize).observe(host);
@@ -172,5 +185,6 @@ function createWeave(canvas, { nodes, links }, { box, start, onPick }) {
   document.fonts.ready.then(redraw);
   return { pick: i => { pinned = true; pick(i); } };
 }
+
 window.agtcWeave = { createWeave, describeDecision };
 })();

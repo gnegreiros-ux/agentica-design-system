@@ -4,7 +4,6 @@
    The frame (header, footer, menu) is in site.css. */
 body[data-context="marketing"]{
   --column-gap:clamp(var(--agtc-space-5),5vw,var(--agtc-semantic-space-layout-page-gutter));
-  --line:1px solid var(--agtc-semantic-color-border-strong);
   --medium:var(--agtc-semantic-typography-heading-5-weight);
 }
 
@@ -36,8 +35,6 @@ main :is(h2,h3)+p,main p+p{margin-top:var(--agtc-space-3)}
 main section>h2+.lead,.aside h2+.lead{margin-top:var(--agtc-space-5);max-width:56ch}
 main :not(pre)>code{background:none;padding:0;color:inherit;font-size:var(--agtc-semantic-typography-body-size);overflow-wrap:break-word}
 main a{text-underline-offset:.25em}
-.ref{display:inline-block;padding-block:var(--agtc-space-1);white-space:nowrap}
-:is(p,dd) .ref{padding-block:0}
 
 /* ── Sections ── */
 main section{padding:var(--agtc-semantic-marketing-space-section-breathing) var(--site-gutter) 0}
@@ -48,9 +45,6 @@ main section{padding:var(--agtc-semantic-marketing-space-section-breathing) var(
   padding-bottom:var(--agtc-semantic-marketing-space-section-breathing);
 }
 main .closing h2{max-width:16ch}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--agtc-space-3) var(--agtc-space-5)}
-.actions a:not(.cta-btn){padding-block:var(--agtc-space-3)}
-.after-title{margin-top:var(--agtc-space-7)}
 
 /* ── Openings ── */
 .opening{
@@ -73,54 +67,6 @@ main .closing h2{max-width:16ch}
   .title-below .drawing{justify-self:end}
 }
 
-/* ── Rules table: a row is a rule, read from left to right ── */
-main .table-wrap[data-rules]{container-type:inline-size;overflow:visible;margin:var(--agtc-space-7) 0 0}
-main .rules{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:var(--agtc-semantic-typography-body-size)}
-main .rules :is(th,td){
-  padding:var(--agtc-space-5) var(--agtc-space-5) var(--agtc-space-5) 0;border:0;background:none;
-  vertical-align:top;font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:normal;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:break-word;
-}
-main .rules code{word-break:normal}
-main .rules :is(th,td):last-child{padding-right:0}
-main .rules thead th{padding-top:0;padding-bottom:var(--agtc-space-3);color:var(--agtc-semantic-color-text-secondary)}
-main .rules tbody tr{border-top:var(--line);background:none}
-main .rules tbody tr:last-child{border-bottom:var(--line)}
-main .rules .strong{color:var(--agtc-semantic-color-text-primary)}
-.cell-name{display:none}
-@container(max-width:860px){
-  main .rules,main .rules :is(tbody,tr,th,td){display:block;width:100%}
-  main .rules thead{display:none}
-  main .rules tbody tr{padding-block:var(--agtc-space-5)}
-  main .rules :is(th,td){padding:0}
-  main .rules td{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 var(--agtc-space-4);margin-top:var(--agtc-space-4)}
-  main .rules td>*{grid-column:2;justify-self:start}
-  main .rules .cell-name{display:block;grid-area:1/1;color:var(--agtc-semantic-color-text-secondary)}
-}
-@container(max-width:420px){
-  main .rules td{display:block}
-  main .rules .cell-name{margin-bottom:var(--agtc-space-1)}
-}
-
-/* ── Lists ── */
-.lines li{
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--agtc-space-5);margin:0;
-  padding-block:var(--agtc-space-3);border-top:var(--line);
-  color:var(--agtc-semantic-color-text-primary);font-size:var(--agtc-semantic-typography-body-size);
-}
-.lines li:last-child{border-bottom:var(--line)}
-.lines li>:is(span,code):last-child{color:var(--agtc-semantic-color-text-secondary)}
-.marks{margin-top:var(--agtc-space-4)}
-.marks li,.marked{display:flex;gap:var(--agtc-space-2);align-items:start;margin:0;padding-block:var(--agtc-space-1)}
-main .rules .marked{padding:0}
-.marks svg,.marked svg{flex:none;margin-top:.15em}
-
-/* Two columns to compare */
-.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--agtc-space-7);border-block:var(--line)}
-.compare>div{padding:var(--agtc-space-5) var(--agtc-space-7) var(--agtc-space-6) 0}
-.compare>div+div{padding-inline:var(--agtc-space-7) 0;border-left:var(--line)}
-.compare .specimen{display:flex;align-items:center;min-height:44px;margin-block:var(--agtc-space-5)}
-main .compare>div>code{display:block;color:var(--agtc-semantic-color-text-primary)}
-
 /* Three or four columns */
 .columns{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:var(--agtc-space-6) var(--agtc-space-7);margin-top:var(--agtc-space-7)}
 .columns{--count:3}.columns.four{--count:4}
@@ -138,19 +84,8 @@ ol.columns h3::before,.steps h3::before{counter-increment:step;content:counter(s
 main pre.code-block{margin:0}
 main pre.code-block+pre.code-block,main pre.code-block+.note{margin-top:var(--agtc-space-3)}
 
-/* A choice: the segmented control, then what it changes */
-.choice{max-width:100%;min-height:48px;padding:var(--agtc-space-1);margin:calc(var(--agtc-space-1)*-1);overflow-x:auto}
 .framed{margin-top:var(--agtc-space-7);padding-block:var(--agtc-space-5) var(--agtc-space-6);border-block:var(--line)}
 
-.swatch{
-  display:inline-block;flex:none;width:var(--agtc-space-6);height:var(--agtc-space-6);
-  border:1px solid var(--agtc-semantic-color-border-strong);border-radius:var(--agtc-semantic-radius-control-tight);
-}
-:root[data-theme="dark"] .on-light,:root:not([data-theme="dark"]) .on-dark{display:none}
-.focus-shown{
-  display:inline-block;border-radius:var(--agtc-semantic-radius-control);
-  outline:2.5px solid var(--agtc-semantic-color-border-focus);outline-offset:2px;margin:var(--agtc-space-1);
-}
 .scale{display:flex;align-items:flex-end;gap:var(--agtc-space-2)}
 .scale i{width:var(--agtc-space-3);background:var(--agtc-semantic-color-text-primary)}
 
@@ -292,7 +227,7 @@ main .gray-answer{display:flex;gap:var(--agtc-space-2);align-items:center;margin
 
 /* ── AI: read an intention ── */
 .intention{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--agtc-space-6) var(--column-gap);align-items:center;margin-top:var(--agtc-space-6)}
-.intention[hidden],[data-when][hidden]{display:none}
+.intention[hidden]{display:none}
 .intention .raw{display:flex;align-items:center;gap:var(--agtc-space-4)}
 .intention .raw .swatch{width:var(--agtc-space-9);height:var(--agtc-space-9)}
 main .intention .raw code{font-size:clamp(1.5rem,2.4vw,2rem);color:var(--agtc-semantic-color-text-primary)}
@@ -338,10 +273,8 @@ main .shelf h2{font-size:clamp(1.75rem,2.6vw,2.5rem)}
   main section{padding-top:var(--agtc-space-8)}
   main .closing{padding-bottom:var(--agtc-space-8)}
   main h1.page-title{font-size:clamp(2.5rem,12vw,4.75rem)}
-  .opening,.title-and-text,.aside,.beside,.compare,.steps>li,.trial,.intention,.shelf,.reasons.in-two{grid-template-columns:minmax(0,1fr)}
+  .opening,.title-and-text,.aside,.beside,.steps>li,.trial,.intention,.shelf,.reasons.in-two{grid-template-columns:minmax(0,1fr)}
   .columns,.columns.four{--count:1}
-  .compare>div,.compare>div+div{padding-inline:0}
-  .compare>div+div{border-left:0;border-top:var(--line)}
   .weave{display:block;min-height:0;padding-bottom:0}
   .weave-text,.weave-decision{width:100%;max-width:none}
   .weave-text .lead{max-width:46ch}

@@ -34,6 +34,7 @@
 <script>(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
 <script src="../components/agtc.js" defer></script>
 </head>
 <body>
@@ -65,220 +66,18 @@
     <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
   </button>
 </header>
-<div class="sidebar-overlay" aria-hidden="true"></div>
-<div class="layout">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></span><a href="../foundations/index.html"><span class="lang-fr">Vue d'ensemble</span><span class="lang-en">Overview</span></a><a href="../foundations/color.html"><span class="lang-fr">Couleur</span><span class="lang-en">Color</span></a><a href="../foundations/spacing.html"><span class="lang-fr">Espacement</span><span class="lang-en">Spacing</span></a><a href="../foundations/typography.html" class="active"><span class="lang-fr">Typographie</span><span class="lang-en">Typography</span></a><a href="../foundations/icons.html"><span class="lang-fr">Icônes</span><span class="lang-en">Icons</span></a><a href="../foundations/contextes.html"><span class="lang-fr">Contextes</span><span class="lang-en">Contexts</span></a></div></aside>
-  <main class="content" id="main-content" tabindex="-1"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<h1><span class="lang-fr">Typographie</span><span class="lang-en">Typography</span></h1>
-<p class="page-lead">
-  <span class="lang-fr">Police principale : <strong>Atkinson Hyperlegible</strong> — conçue pour la basse vision. Échelle <strong>Minor Third</strong> (ratio 1.200, 9 échelons xs→5xl) arrondie au multiple de 4px. Trois modes de line-height : <code>reading</code> (1.6), <code>heading</code> (1.1), <code>display</code> (1.0). Voir <a href="../decisions/index.html">ADR-023</a>.</span>
-  <span class="lang-en">Primary typeface: <strong>Atkinson Hyperlegible</strong> — designed for low vision. <strong>Minor Third</strong> scale (ratio 1.200, 9 steps xs→5xl) rounded to 4px multiples. Three line-height modes: <code>reading</code> (1.6), <code>heading</code> (1.1), <code>display</code> (1.0). See <a href="../decisions/index.html">ADR-023</a>.</span>
-</p>
-
-<h2 class="first"><span class="lang-fr">Police — Atkinson Hyperlegible</span><span class="lang-en">Typeface — Atkinson Hyperlegible</span></h2>
-<div class="demo-box" style="padding:var(--agtc-space-5) 28px">
-  <p style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-bottom:16px"><code>--agtc-semantic-typography-fontFamily</code></p>
-  <div style="font-size:var(--agtc-semantic-typography-heading-3-size);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-heading);line-height:1.3;color:var(--agtc-semantic-color-text-primary);word-break:break-all">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
-  <div style="font-size:var(--agtc-semantic-typography-heading-3-size);line-height:1.3;color:var(--agtc-semantic-color-text-secondary);word-break:break-all;margin-top:4px">abcdefghijklmnopqrstuvwxyz</div>
-  <div style="font-size:var(--agtc-space-5);line-height:1.4;color:var(--agtc-semantic-color-text-primary);margin-top:8px;font-weight:var(--agtc-semantic-fontWeight-bold)">0 1 2 3 4 5 6 7 8 9</div>
-  <div style="font-size:var(--agtc-semantic-typography-body-size);line-height:1.5;color:var(--agtc-semantic-color-text-secondary);margin-top:8px">! @ # $ % &amp; * ( ) [ ] { } , . ; : ' " - _ /  ? + = &lt; &gt;</div>
-  <div style="font-size:var(--agtc-space-4);line-height:1.6;color:var(--agtc-semantic-color-text-secondary);margin-top:12px;border-top:1px solid var(--agtc-semantic-color-border-default);padding-top:12px">
-    <span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:6px"><span class="lang-fr">Caractères ambigus — différenciation maximale</span><span class="lang-en">Ambiguous characters — maximum disambiguation</span></span>
-    l 1 I &nbsp;·&nbsp; O 0 &nbsp;·&nbsp; b d p q &nbsp;·&nbsp; n u m &nbsp;·&nbsp; rn m
+<nav class="sub-nav" aria-labelledby="sub-nav-name"><span class="visually-hidden" id="sub-nav-name"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></span><ul role="list"><li><a href="../foundations/color.html"><span class="lang-fr">Couleur</span><span class="lang-en">Color</span></a></li><li><a href="../foundations/spacing.html"><span class="lang-fr">Espacement</span><span class="lang-en">Spacing</span></a></li><li><a aria-current="page" href="../foundations/typography.html"><span class="lang-fr">Typographie</span><span class="lang-en">Typography</span></a></li><li><a href="../foundations/icons.html"><span class="lang-fr">Icônes</span><span class="lang-en">Icons</span></a></li><li><a href="../foundations/contextes.html"><span class="lang-fr">Contextes</span><span class="lang-en">Contexts</span></a></li></ul></nav>
+<div>
+  
+  <main class="content" id="main-content" tabindex="-1"><h1><span class="lang-fr">Typographie</span><span class="lang-en">Typography</span></h1><p class="lead"><span class="lang-fr">Deux polices, une par contexte. Atkinson Hyperlegible sert le produit, Special Gothic sert le marketing.</span><span class="lang-en">Two typefaces, one per context. Atkinson Hyperlegible serves the product, Special Gothic serves marketing.</span></p>
+<section><h2 class="visually-hidden"><span class="lang-fr">Les deux polices</span><span class="lang-en">The two typefaces</span></h2>
+  <div class="two">
+  <div class="product"><h3>Atkinson Hyperlegible</h3><p><span class="lang-fr">Pour lire, chercher et agir. Les signes qu’on confond ailleurs restent distincts.</span><span class="lang-en">To read, search and act. Signs that look alike elsewhere stay distinct.</span></p><p class="sample"><span aria-hidden="true">Il1</span> <span aria-hidden="true">O0</span><span class="visually-hidden"><span class="lang-fr">I majuscule, l minuscule, chiffre 1, O majuscule, chiffre 0</span><span class="lang-en">Capital I, lowercase l, digit 1, capital O, digit 0</span></span></p><dl class="pairs"><div><dt><span class="lang-fr">Contexte</span><span class="lang-en">Context</span></dt><dd><span class="lang-fr">Produit et documentation</span><span class="lang-en">Product and documentation</span></dd></div><div><dt><span class="lang-fr">Sur ce site</span><span class="lang-en">On this site</span></dt><dd><span class="lang-fr">Fondations, tokens, composants, décisions</span><span class="lang-en">Foundations, tokens, components, decisions</span></dd></div><div><dt><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></dt><dd><a href="../decisions/adr-021.html" class="ref"><span class="lang-fr">Décision&nbsp;021</span><span class="lang-en">Decision&nbsp;021</span></a></dd></div></dl></div>
+  <div class="marketing"><h3>Special Gothic</h3><p><span class="lang-fr">Pour présenter une idée, en grand. Peu de mots, beaucoup d’espace.</span><span class="lang-en">To present an idea, large. Few words, plenty of space.</span></p><p class="sample" aria-hidden="true"><span class="lang-fr">Décider</span><span class="lang-en">Decide</span></p><dl class="pairs"><div><dt><span class="lang-fr">Contexte</span><span class="lang-en">Context</span></dt><dd>Marketing</dd></div><div><dt><span class="lang-fr">Sur ce site</span><span class="lang-en">On this site</span></dt><dd><span class="lang-fr">Accueil et pages de présentation</span><span class="lang-en">Home and overview pages</span></dd></div><div><dt><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></dt><dd><a href="../decisions/adr-117.html" class="ref"><span class="lang-fr">Décision&nbsp;117</span><span class="lang-en">Decision&nbsp;117</span></a></dd></div></dl></div>
   </div>
-  <div style="font-size:var(--agtc-space-4);line-height:1.6;color:var(--agtc-semantic-color-text-secondary);margin-top:12px;border-top:1px solid var(--agtc-semantic-color-border-default);padding-top:12px">
-    <span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:6px"><span class="lang-fr">Caractères accentués</span><span class="lang-en">Accented characters</span></span>
-    À Â Ä Æ Ç É È Ê Ë Î Ï Ô Œ Ù Û Ü à â ä æ ç é è ê ë î ï ô œ ù û ü
-  </div>
-  <p style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-top:12px;margin-bottom:0">
-    <span class="lang-fr">2 graisses disponibles : Regular (400) · Bold (700). Le token <code>fontWeight.medium</code> (500) s'arrondit à 400.</span>
-    <span class="lang-en">2 weights available: Regular (400) · Bold (700). The <code>fontWeight.medium</code> token (500) rounds to 400.</span>
-  </p>
-</div>
-
-<h2><span class="lang-fr">Police monospace — Atkinson Hyperlegible Mono</span><span class="lang-en">Monospace typeface — Atkinson Hyperlegible Mono</span></h2>
-<p>
-  <span class="lang-fr">Compagnon monospace d'Atkinson Hyperlegible — même ADN d'accessibilité, glyphes monospacés optimisés pour le code et les valeurs de tokens.</span>
-  <span class="lang-en">Monospace companion to Atkinson Hyperlegible — same accessibility DNA, monospaced glyphs optimised for code and token values.</span>
-</p>
-<div class="demo-box" style="padding:var(--agtc-space-5) 28px">
-  <p style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-bottom:16px"><code>--agtc-font-mono</code></p>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-heading-4-size);font-weight:var(--agtc-semantic-fontWeight-bold);line-height:1.3;color:var(--agtc-semantic-color-text-primary);word-break:break-all">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-heading-4-size);line-height:1.3;color:var(--agtc-semantic-color-text-secondary);word-break:break-all;margin-top:4px">abcdefghijklmnopqrstuvwxyz</div>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-space-layout-component);line-height:1.4;color:var(--agtc-semantic-color-text-primary);margin-top:8px;font-weight:var(--agtc-semantic-fontWeight-bold)">0 1 2 3 4 5 6 7 8 9</div>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-body-size);line-height:1.6;color:var(--agtc-semantic-color-text-secondary);margin-top:8px">! @ # $ % &amp; * ( ) [ ] { } , . ; : ' " - _ /  ? + = &lt; &gt;</div>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-space-4);line-height:1.6;color:var(--agtc-semantic-color-text-secondary);margin-top:12px;border-top:1px solid var(--agtc-semantic-color-border-default);padding-top:12px">
-    <span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:6px"><span class="lang-fr">Caractères ambigus — clé pour le code</span><span class="lang-en">Ambiguous characters — critical for code</span></span>
-    l 1 I &nbsp;·&nbsp; O 0 &nbsp;·&nbsp; b d p q &nbsp;·&nbsp; n u m &nbsp;·&nbsp; rn m
-  </div>
-  <div style="font-family:var(--agtc-font-mono);font-size:var(--agtc-semantic-typography-detail-size);line-height:1.7;color:var(--agtc-semantic-color-action-primary-text);margin-top:12px;border-top:1px solid var(--agtc-semantic-color-border-default);padding-top:12px;word-break:break-all">
-    <span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-fontWeight-bold);text-transform:uppercase;letter-spacing:var(--agtc-tracking-label);display:block;margin-bottom:8px;color:var(--agtc-semantic-color-text-secondary)"><span class="lang-fr">Exemple — token CSS</span><span class="lang-en">Example — CSS token</span></span>
-    --agtc-semantic-color-action-primary: #008573;<br> <!-- audit-ignore: resolved value shown as reference example text -->
-    --agtc-component-button-primary-background: var(--agtc-semantic-color-action-primary);
-  </div>
-  <p style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-top:12px;margin-bottom:0">
-    <span class="lang-fr">Utilisée sur : éléments <code>&lt;code&gt;</code>, valeurs de tokens, labels de l'explorateur, numéros ADR. Google Fonts : <code>family=Atkinson+Hyperlegible+Mono</code></span>
-    <span class="lang-en">Used on: <code>&lt;code&gt;</code> elements, token values, explorer labels, ADR numbers. Google Fonts: <code>family=Atkinson+Hyperlegible+Mono</code></span>
-  </p>
-</div>
-
-<h2><span class="lang-fr">Échelle Minor Third — 9 échelons</span><span class="lang-en">Minor Third scale — 9 steps</span></h2>
-<p>
-  <span class="lang-fr">Ratio : <strong>1.200</strong> (tierce mineure). Chaque échelon = échelon précédent × 1.2, arrondi au multiple de 4px le plus proche. Unité <code>rem</code> pour respecter le zoom navigateur (WCAG 1.4.4).</span>
-  <span class="lang-en">Ratio: <strong>1.200</strong> (minor third). Each step = previous step × 1.2, rounded to the nearest 4px multiple. <code>rem</code> unit to honour browser zoom (WCAG 1.4.4).</span>
-</p>
-<div class="demo-box" style="padding:var(--agtc-space-4) 24px"><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">5xl</code>
-      <div style="font-size:3rem;font-weight:700;line-height:1.0;color:var(--agtc-semantic-color-text-primary)">Hero display</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">3rem · lh 1.0</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">4xl</code>
-      <div style="font-size:2.5rem;font-weight:700;line-height:1.0;color:var(--agtc-semantic-color-text-primary)">Heading 1</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">2.5rem · lh 1.0</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">3xl</code>
-      <div style="font-size:2rem;font-weight:700;line-height:1.0;color:var(--agtc-semantic-color-text-primary)">Heading 2</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">2rem · lh 1.0</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">2xl</code>
-      <div style="font-size:1.75rem;font-weight:700;line-height:1.1;color:var(--agtc-semantic-color-text-primary)">Heading 3</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">1.75rem · lh 1.1</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">xl</code>
-      <div style="font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--agtc-semantic-color-text-primary)">Heading 4</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">1.5rem · lh 1.1</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">lg</code>
-      <div style="font-size:1.25rem;font-weight:700;line-height:1.1;color:var(--agtc-semantic-color-text-primary)">Heading 5</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">1.25rem · lh 1.1</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">base</code>
-      <div style="font-size:1rem;font-weight:400;line-height:1.6;color:var(--agtc-semantic-color-text-primary)">Body</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">1rem · lh 1.6</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">sm</code>
-      <div style="font-size:0.875rem;font-weight:400;line-height:1.6;color:var(--agtc-semantic-color-text-primary)">Label / metadata</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">0.875rem · lh 1.6</span>
-    </div><div style="display:flex;align-items:baseline;gap:var(--agtc-space-4);padding:var(--agtc-semantic-space-control-gap) 0;border-bottom:1px solid var(--agtc-semantic-color-border-default)">
-      <code style="min-width:56px;font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);flex-shrink:0">xs</code>
-      <div style="font-size:0.75rem;font-weight:400;line-height:1.6;color:var(--agtc-semantic-color-text-primary)">Detail / caption</div>
-      <span style="font-size:var(--agtc-semantic-typography-detail-size);color:var(--agtc-semantic-color-text-secondary);margin-left:auto;flex-shrink:0">0.75rem · lh 1.6</span>
-    </div></div>
-
-<h2><span class="lang-fr">Tableau — primitifs fontSize</span><span class="lang-en">Table — fontSize primitives</span></h2>
-<div class="table-wrap" tabindex="0"><table class="token-table"><colgroup><col style="width:12%"><col style="width:18%"><col style="width:18%"><col style="width:12%"><col style="width:40%"></colgroup>
-  <thead><tr>
-    <th><span class="lang-fr">Échelon</span><span class="lang-en">Step</span></th>
-    <th><span class="lang-fr">Valeur rem (px)</span><span class="lang-en">Value rem (px)</span></th>
-    <th>Line-height</th>
-    <th>Weight</th>
-    <th><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th>
-  </tr></thead>
-  <tbody><tr class="token-row">
-      <td><code>fontSize.5xl</code></td>
-      <td style="font-family:var(--agtc-font-mono)">3rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(48px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.0</td>
-      <td style="font-family:var(--agtc-font-mono)">700</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Hero display</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.4xl</code></td>
-      <td style="font-family:var(--agtc-font-mono)">2.5rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(40px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.0</td>
-      <td style="font-family:var(--agtc-font-mono)">700</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Heading 1</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.3xl</code></td>
-      <td style="font-family:var(--agtc-font-mono)">2rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(32px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.0</td>
-      <td style="font-family:var(--agtc-font-mono)">700</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Heading 2</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.2xl</code></td>
-      <td style="font-family:var(--agtc-font-mono)">1.75rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(28px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.1</td>
-      <td style="font-family:var(--agtc-font-mono)">700</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Heading 3</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.xl</code></td>
-      <td style="font-family:var(--agtc-font-mono)">1.5rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(24px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.1</td>
-      <td style="font-family:var(--agtc-font-mono)">700</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Heading 4</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.lg</code></td>
-      <td style="font-family:var(--agtc-font-mono)">1.25rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(20px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.1</td>
-      <td style="font-family:var(--agtc-font-mono)">700</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Heading 5</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.base</code></td>
-      <td style="font-family:var(--agtc-font-mono)">1rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(16px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.6</td>
-      <td style="font-family:var(--agtc-font-mono)">400</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Body</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.sm</code></td>
-      <td style="font-family:var(--agtc-font-mono)">0.875rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(14px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.6</td>
-      <td style="font-family:var(--agtc-font-mono)">400</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Label / metadata</td>
-    </tr><tr class="token-row">
-      <td><code>fontSize.xs</code></td>
-      <td style="font-family:var(--agtc-font-mono)">0.75rem <span style="color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-detail-size)">(12px)</span></td>
-      <td style="font-family:var(--agtc-font-mono)">1.6</td>
-      <td style="font-family:var(--agtc-font-mono)">400</td>
-      <td style="color:var(--agtc-semantic-color-text-secondary)">Detail / caption</td>
-    </tr></tbody>
-</table></div>
-
-<h2><span class="lang-fr">Modes de line-height</span><span class="lang-en">Line-height modes</span></h2>
-<div class="demo-box" style="padding:var(--agtc-space-4) 24px">
-  <div class="lh-demo-grid">
-    <div class="lh-demo-card">
-      <div class="lh-demo-label"><code>reading</code> — 1.6</div>
-      <div style="font-size:var(--agtc-semantic-typography-label-size);line-height:1.6;color:var(--agtc-semantic-color-text-primary)"><span class="lang-fr">Texte courant, labels, captions. Conforme WCAG 1.4.12. Maximise le confort de lecture sur plusieurs lignes.</span><span class="lang-en">Body text, labels, captions. Conforms to WCAG 1.4.12. Maximises reading comfort across multiple lines.</span></div>
-    </div>
-    <div class="lh-demo-card">
-      <div class="lh-demo-label"><code>heading</code> — 1.1</div>
-      <div style="font-size:1.25rem;line-height:1.1;font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary)"><span class="lang-fr">Titres h5 → h3. Compact sans être étouffant.</span><span class="lang-en">Headings h5 → h3. Compact without feeling cramped.</span></div>
-    </div>
-    <div class="lh-demo-card">
-      <div class="lh-demo-label"><code>display</code> — 1.0</div>
-      <div style="font-size:2rem;line-height:1.0;font-weight:var(--agtc-semantic-fontWeight-bold);color:var(--agtc-semantic-color-text-primary)"><span class="lang-fr">h2, h1, hero.</span><span class="lang-en">h2, h1, hero.</span></div>
-    </div>
-  </div>
-</div>
-
-<h2><span class="lang-fr">Règles</span><span class="lang-en">Rules</span></h2>
-<ul>
-  <li><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <code>font-size: 16px</code> — <span class="lang-fr">utiliser</span><span class="lang-en">use</span> <code>var(--agtc-primitive-fontSize-base)</code></li>
-  <li><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <code>font-family: 'Atkinson Hyperlegible'</code> — <span class="lang-fr">utiliser</span><span class="lang-en">use</span> <code>var(--agtc-semantic-typography-fontFamily)</code></li>
-  <li><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <code>font-weight: bold</code> — <span class="lang-fr">utiliser</span><span class="lang-en">use</span> <code>var(--agtc-semantic-fontWeight-bold)</code></li>
-  <li><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <span class="lang-fr">Taille hors-échelle :</span><span class="lang-en">Off-scale size:</span> <code>15px</code>, <code>18px</code>, <code>22px</code> — <span class="lang-fr">choisir l'échelon Minor Third le plus proche</span><span class="lang-en">pick the closest Minor Third step</span></li>
-  <li><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr">Import Google Fonts (sans-serif) :</span><span class="lang-en">Google Fonts import (sans-serif):</span> <code>family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700</code></li>
-  <li><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr">Import Google Fonts (mono) :</span><span class="lang-en">Google Fonts import (mono):</span> <code>family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700</code></li>
-  <li><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <code>font-family: monospace</code> — <span class="lang-fr">utiliser</span><span class="lang-en">use</span> <code>var(--agtc-font-mono)</code></li>
-  <li><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr">Toujours choisir le mode <code>lineHeight</code> selon le rôle : <code>reading</code> ≤ base, <code>heading</code> pour lg–2xl, <code>display</code> pour 3xl+</span><span class="lang-en">Always pick the <code>lineHeight</code> mode for the role: <code>reading</code> ≤ base, <code>heading</code> for lg–2xl, <code>display</code> for 3xl+</span></li>
-</ul>
-
-<div class="contrib-banner">
-  <div class="contrib-banner-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
-  <div class="contrib-banner-content">
-    <strong class="contrib-banner-title">
-      <span class="lang-fr">Contribuer à ce projet</span>
-      <span class="lang-en">Contribute to this project</span>
-    </strong>
-    <p class="contrib-banner-desc">
-      <span class="lang-fr">Ce système est ouvert aux contributions — tokens, composants, décisions architecturales, corrections d'accessibilité ou documentation. Toute amélioration est bienvenue.</span>
-      <span class="lang-en">This system welcomes contributions — tokens, components, architectural decisions, accessibility fixes, or documentation. Every improvement counts.</span>
-    </p>
-  </div>
-  <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-    <span class="lang-fr">Voir sur GitHub</span>
-    <span class="lang-en">View on GitHub</span>
-  </a>
-</div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+</section>
+<section><h2><span class="lang-fr">Neuf tailles pour le produit</span><span class="lang-en">Nine sizes for the product</span></h2><p class="intro"><span class="lang-fr">Du titre d’accueil au plus petit détail. Chaque pas vaut environ 1,2&nbsp;fois le précédent.</span><span class="lang-en">From the hero title to the smallest detail. Each step is about 1.2&nbsp;times the previous one.</span> <a href="../decisions/adr-023.html" class="ref"><span class="lang-fr">Décision&nbsp;023</span><span class="lang-en">Decision&nbsp;023</span></a></p><ul class="ladder" role="list"><li><span style="font-size:var(--agtc-semantic-typography-hero-size);font-weight:var(--agtc-semantic-typography-hero-weight);line-height:var(--agtc-semantic-typography-hero-line-height)"><span class="lang-fr">Titre d’accueil</span><span class="lang-en">Hero title</span></span><span>48&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> 1</span><code>typography.<wbr>hero</code></li><li><span style="font-size:var(--agtc-semantic-typography-heading-1-size);font-weight:var(--agtc-semantic-typography-heading-1-weight);line-height:var(--agtc-semantic-typography-heading-1-line-height)"><span class="lang-fr">Titre 1</span><span class="lang-en">Heading 1</span></span><span>40&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> 1</span><code>typography.<wbr>heading.1</code></li><li><span style="font-size:var(--agtc-semantic-typography-heading-2-size);font-weight:var(--agtc-semantic-typography-heading-2-weight);line-height:var(--agtc-semantic-typography-heading-2-line-height)"><span class="lang-fr">Titre 2</span><span class="lang-en">Heading 2</span></span><span>32&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> 1</span><code>typography.<wbr>heading.2</code></li><li><span style="font-size:var(--agtc-semantic-typography-heading-3-size);font-weight:var(--agtc-semantic-typography-heading-3-weight);line-height:var(--agtc-semantic-typography-heading-3-line-height)"><span class="lang-fr">Titre 3</span><span class="lang-en">Heading 3</span></span><span>28&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> <span class="lang-fr">1,1</span><span class="lang-en">1.1</span></span><code>typography.<wbr>heading.3</code></li><li><span style="font-size:var(--agtc-semantic-typography-heading-4-size);font-weight:var(--agtc-semantic-typography-heading-4-weight);line-height:var(--agtc-semantic-typography-heading-4-line-height)"><span class="lang-fr">Titre 4</span><span class="lang-en">Heading 4</span></span><span>24&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> <span class="lang-fr">1,1</span><span class="lang-en">1.1</span></span><code>typography.<wbr>heading.4</code></li><li><span style="font-size:var(--agtc-semantic-typography-heading-5-size);font-weight:var(--agtc-semantic-typography-heading-5-weight);line-height:var(--agtc-semantic-typography-heading-5-line-height)"><span class="lang-fr">Titre 5</span><span class="lang-en">Heading 5</span></span><span>20&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> <span class="lang-fr">1,1</span><span class="lang-en">1.1</span></span><code>typography.<wbr>heading.5</code></li><li><span style="font-size:var(--agtc-semantic-typography-body-size);font-weight:var(--agtc-semantic-typography-body-weight);line-height:var(--agtc-semantic-typography-body-line-height)"><span class="lang-fr">Texte courant</span><span class="lang-en">Body text</span></span><span>16&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> <span class="lang-fr">1,6</span><span class="lang-en">1.6</span></span><code>typography.<wbr>body</code></li><li><span style="font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);line-height:var(--agtc-semantic-typography-label-line-height)"><span class="lang-fr">Libellé</span><span class="lang-en">Label</span></span><span>14&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> <span class="lang-fr">1,6</span><span class="lang-en">1.6</span></span><code>typography.<wbr>label</code></li><li><span style="font-size:var(--agtc-semantic-typography-detail-size);font-weight:var(--agtc-semantic-typography-detail-weight);line-height:var(--agtc-semantic-typography-detail-line-height)"><span class="lang-fr">Détail</span><span class="lang-en">Detail</span></span><span>12&nbsp;px, <span class="lang-fr">interligne</span><span class="lang-en">line height</span> <span class="lang-fr">1,6</span><span class="lang-en">1.6</span></span><code>typography.<wbr>detail</code></li></ul></section>
+<div class="ending"><p class="next"><span><span class="lang-fr">Ensuite&nbsp;:</span><span class="lang-en">Next:</span></span> <a href="../foundations/icons.html"><span class="lang-fr">Icônes</span><span class="lang-en">Icons</span></a></p><p><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/foundations/typography.md" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Le guide complet, sur GitHub</span><span class="lang-en">The full guide, on GitHub</span></a></p></div></main>
 </div>
 <button class="back-to-top" type="button" data-back-to-top>
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>

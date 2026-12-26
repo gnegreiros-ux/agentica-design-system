@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
-<title>Responsive tables: systematic overflow-x wrapper — Agentica</title>
+<title>054 Tables scroll on small screens — Agentica</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
-<meta property="og:title" content="Responsive tables: systematic overflow-x wrapper — Agentica">
+<meta property="og:title" content="054 Tables scroll on small screens — Agentica">
 <meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
@@ -18,12 +18,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/decisions/adr-054.html">
-<meta name="twitter:title" content="Responsive tables: systematic overflow-x wrapper — Agentica">
+<meta name="twitter:title" content="054 Tables scroll on small screens — Agentica">
 <meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-054.html#webpage","url":"https://agentica.design/decisions/adr-054.html","mainEntityOfPage":"https://agentica.design/decisions/adr-054.html","headline":"Responsive tables: systematic overflow-x wrapper — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-054.html#webpage","url":"https://agentica.design/decisions/adr-054.html","mainEntityOfPage":"https://agentica.design/decisions/adr-054.html","headline":"054 Tables scroll on small screens — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -34,6 +34,7 @@
 <script>(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
 <script src="../components/agtc.js" defer></script>
 </head>
 <body>
@@ -65,63 +66,15 @@
     <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
   </button>
 </header>
-<div class="sidebar-overlay" aria-hidden="true"></div>
+
 <div class="layout">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></span><a href="index.html"><span class="lang-fr">Index des ADRs</span><span class="lang-en">ADR index</span></a><a href="adr-001.html">ADR-001</a><a href="adr-002.html">ADR-002</a><a href="adr-003.html">ADR-003</a><a href="adr-004.html">ADR-004</a><a href="adr-005.html">ADR-005</a><a href="adr-006.html">ADR-006</a><a href="adr-007.html">ADR-007</a><a href="adr-008.html">ADR-008</a><a href="adr-009.html">ADR-009</a><a href="adr-010.html">ADR-010</a><a href="adr-011.html">ADR-011</a><a href="adr-012.html">ADR-012</a><a href="adr-013.html">ADR-013</a><a href="adr-014.html">ADR-014</a><a href="adr-015.html">ADR-015</a><a href="adr-016.html">ADR-016</a><a href="adr-017.html">ADR-017</a><a href="adr-018.html">ADR-018</a><a href="adr-019.html">ADR-019</a><a href="adr-020.html">ADR-020</a><a href="adr-021.html">ADR-021</a><a href="adr-022.html">ADR-022</a><a href="adr-023.html">ADR-023</a><a href="adr-024.html">ADR-024</a><a href="adr-025.html">ADR-025</a><a href="adr-026.html">ADR-026</a><a href="adr-027.html">ADR-027</a><a href="adr-028.html">ADR-028</a><a href="adr-029.html">ADR-029</a><a href="adr-030.html">ADR-030</a><a href="adr-031.html">ADR-031</a><a href="adr-032.html">ADR-032</a><a href="adr-033.html">ADR-033</a><a href="adr-034.html">ADR-034</a><a href="adr-035.html">ADR-035</a><a href="adr-036.html">ADR-036</a><a href="adr-037.html">ADR-037</a><a href="adr-038.html">ADR-038</a><a href="adr-039.html">ADR-039</a><a href="adr-040.html">ADR-040</a><a href="adr-041.html">ADR-041</a><a href="adr-042.html">ADR-042</a><a href="adr-043.html">ADR-043</a><a href="adr-044.html">ADR-044</a><a href="adr-045.html">ADR-045</a><a href="adr-046.html">ADR-046</a><a href="adr-047.html">ADR-047</a><a href="adr-048.html">ADR-048</a><a href="adr-049.html">ADR-049</a><a href="adr-050.html">ADR-050</a><a href="adr-051.html">ADR-051</a><a href="adr-052.html">ADR-052</a><a href="adr-053.html">ADR-053</a><a href="adr-054.html">ADR-054</a><a href="adr-055.html">ADR-055</a><a href="adr-056.html">ADR-056</a><a href="adr-057.html">ADR-057</a><a href="adr-058.html">ADR-058</a><a href="adr-059.html">ADR-059</a><a href="adr-060.html">ADR-060</a><a href="adr-061.html">ADR-061</a><a href="adr-062.html">ADR-062</a><a href="adr-063.html">ADR-063</a><a href="adr-064.html">ADR-064</a><a href="adr-065.html">ADR-065</a><a href="adr-066.html">ADR-066</a><a href="adr-067.html">ADR-067</a><a href="adr-068.html">ADR-068</a><a href="adr-069.html">ADR-069</a><a href="adr-070.html">ADR-070</a><a href="adr-071.html">ADR-071</a><a href="adr-072.html">ADR-072</a><a href="adr-073.html">ADR-073</a><a href="adr-074.html">ADR-074</a><a href="adr-075.html">ADR-075</a><a href="adr-076.html">ADR-076</a><a href="adr-077.html">ADR-077</a><a href="adr-078.html">ADR-078</a><a href="adr-079.html">ADR-079</a><a href="adr-080.html">ADR-080</a><a href="adr-081.html">ADR-081</a><a href="adr-082.html">ADR-082</a><a href="adr-083.html">ADR-083</a><a href="adr-084.html">ADR-084</a><a href="adr-085.html">ADR-085</a><a href="adr-086.html">ADR-086</a><a href="adr-087.html">ADR-087</a><a href="adr-088.html">ADR-088</a><a href="adr-089.html">ADR-089</a><a href="adr-090.html">ADR-090</a><a href="adr-091.html">ADR-091</a><a href="adr-092.html">ADR-092</a><a href="adr-093.html">ADR-093</a><a href="adr-094.html">ADR-094</a><a href="adr-095.html">ADR-095</a><a href="adr-096.html">ADR-096</a><a href="adr-097.html">ADR-097</a><a href="adr-098.html">ADR-098</a><a href="adr-099.html">ADR-099</a><a href="adr-100.html">ADR-100</a><a href="adr-101.html">ADR-101</a><a href="adr-102.html">ADR-102</a><a href="adr-103.html">ADR-103</a><a href="adr-104.html">ADR-104</a><a href="adr-105.html">ADR-105</a><a href="adr-106.html">ADR-106</a><a href="adr-107.html">ADR-107</a><a href="adr-108.html">ADR-108</a><a href="adr-109.html">ADR-109</a><a href="adr-110.html">ADR-110</a><a href="adr-111.html">ADR-111</a><a href="adr-112.html">ADR-112</a><a href="adr-113.html">ADR-113</a><a href="adr-114.html">ADR-114</a><a href="adr-115.html">ADR-115</a><a href="adr-116.html">ADR-116</a><a href="adr-117.html">ADR-117</a><a href="adr-118.html">ADR-118</a><a href="adr-119.html">ADR-119</a><a href="adr-120.html">ADR-120</a></div></aside>
-  <main class="content" id="main-content" tabindex="-1"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<div class="adr-header">
-  <div class="adr-header-eyebrow">
-    <code class="adr-number">ADR-054</code>
-    <agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge>
-    <span class="adr-type">pattern</span>
-  </div>
-  <h1 class="adr-page-title">Responsive tables: systematic <code>overflow-x</code> wrapper</h1>
-  <dl class="adr-meta">
-    <div class="adr-meta-item">
-      <dt><span class="lang-fr">Date</span><span class="lang-en">Date</span></dt>
-      <dd>2026-06-10</dd>
-    </div>
-    <div class="adr-meta-item">
-      <dt><span class="lang-fr">Décideurs</span><span class="lang-en">Decision makers</span></dt>
-      <dd>Human (approval) · Design System Lead (layout)</dd>
-    </div>
-  </dl>
-</div><div class="lang-en"><h2>Context</h2>
-<p>On mobile, the site's tables (tokens, components, ADRs, typography…) compressed within the available width. Observed behavior: <code>&lt;td&gt;</code> cells containing CSS token names (<code>--agtc-semantic-color-action-primary</code>, etc.) broke <strong>letter by letter, vertically</strong>, making the table unreadable.</p>
-<p>Cause: <code>table { width: 100% }</code> with no minimum width or overflow mechanism — the table crushed itself into the viewport width instead of scrolling.</p>
-<hr>
-<h2>Decision</h2>
-<h3>1. <code>.table-wrap</code> wrapper</h3>
-<p>Every table is wrapped in a <code>&lt;div class="table-wrap"&gt;</code> with:</p>
-<pre class="code-block"><code class="lang-css">.table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch; /* inertial scroll on iOS */
-  margin: 16px 0 28px;
-}
-table {
-  width: 100%;
-  min-width: 420px; /* prevents compression below the readable threshold */
-  margin: 0;        /* margin carried by .table-wrap */
-}</code></pre>
-<h3>2. Systematic application via post-processing in <code>layout()</code></h3>
-<p>Rather than manually wrapping each table across the ~30 <code>build*()</code> functions, a <code>String.replace()</code> is applied to the final HTML generated by <code>layout()</code>:</p>
-<ul><li><code>&lt;table …&gt;</code> → <code>&lt;div class="table-wrap"&gt;&lt;table …&gt;</code></li><li><code>&lt;/table&gt;</code> (not followed by <code>&lt;/div&gt;</code>) → <code>&lt;/table&gt;&lt;/div&gt;</code></li></ul>
-<p>Tables already wrapped (e.g. those coming from <code>parseMd()</code>) aren't double-wrapped thanks to the negative lookbehind on <code>table-wrap"&gt;</code></p>
-<h3>3. <code>parseMd()</code> also wraps its tables</h3>
-<p>Tables generated from Markdown (ADRs, guidelines) also get wrapped in <code>.table-wrap</code> from <code>parseMd()</code> — consistency guaranteed regardless of the source.</p>
-<hr>
-<h2>Rejected alternatives</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td><code>display: block</code> on <code>&lt;table&gt;</code> on mobile</td><td>Breaks column semantics and alignment</td></tr><tr><td><code>word-break: break-all</code> without overflow</td><td>Columns readable but tokens unreadable (random breaking)</td></tr><tr><td>Manually wrapping each table</td><td>~30 calls to modify — risk of forgetting on each new table</td></tr></tbody></table></div>
-<hr>
-<h2>Consequences</h2>
-<ul><li>Any new table in the site becomes responsive automatically, with no extra action</li><li>Horizontal scroll appears only when the table is wider than the viewport</li><li>The <code>min-width: 420px</code> is an arbitrary threshold tuned for token tables — to revisit if very wide tables appear (consider a <code>min-width</code> per table class)</li><li><strong>WCAG 1.4.10 (Reflow):</strong> tabular data tables are exempt from the 320px reflow criterion — horizontal scroll is the recognized solution for this type of content</li></ul></div><div class="lang-fr"><h2>Contexte</h2>
-<p>Sur mobile, les tables du site (tokens, composants, ADRs, typographie…) se compressaient dans la largeur disponible. Le comportement observé : les cellules <code>&lt;td&gt;</code> contenant des noms de tokens CSS (<code>--agtc-semantic-color-action-primary</code>, etc.) se coupaient <strong>lettre par lettre verticalement</strong>, rendant la table illisible.</p>
-<p>Cause : <code>table { width: 100% }</code> sans largeur minimale ni mécanisme d'overflow — la table s'écrasait dans la largeur du viewport plutôt que de scroller.</p>
-<hr>
-<h2>Décision</h2>
-<h3>1. Wrapper <code>.table-wrap</code></h3>
-<p>Toutes les tables sont enveloppées dans un <code>&lt;div class="table-wrap"&gt;</code> avec :</p>
-<pre class="code-block"><code class="lang-css">.table-wrap {
+  <nav class="contents" aria-labelledby="contents-name"><span class="visually-hidden" id="contents-name"><span class="lang-fr">Dans cette page</span><span class="lang-en">On this page</span></span><ul role="list"><li><a href="#decision"><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></a></li><li><a href="#why"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="#ruled-out"><span class="lang-fr">Ce qui a été écarté</span><span class="lang-en">What was ruled out</span></a></li><li><a href="#changes"><span class="lang-fr">Ce que ça change</span><span class="lang-en">What it changes</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><div class="decision-top">
+<div><p class="decision-number"><span class="lang-fr">Décision</span><span class="lang-en">Decision</span> 054</p><h1><span class="lang-fr">Les tableaux défilent sur petit écran</span><span class="lang-en">Tables scroll on small screens</span></h1><dl class="facts"><div class="on"><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="visually-hidden"><span class="lang-fr">État</span><span class="lang-en">Status</span></span></dt><dd>Active</dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span class="visually-hidden">Date</span></dt><dd><time datetime="2026-06-10"><span class="lang-fr">10 juin 2026</span><span class="lang-en">June 10, 2026</span></time></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visually-hidden"><span class="lang-fr">Décideurs</span><span class="lang-en">Decision-makers</span></span></dt><dd><span class="lang-fr">Décidée par Design System Lead</span><span class="lang-en">Decided by Design System Lead</span></dd></div></dl></div>
+<div><div class="ring"><canvas data-ring="054" aria-hidden="true"></canvas></div><p class="ring-text"></p></div>
+</div>
+
+<section id="decision"><h2><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></h2><div class="prose lang-fr" ><div class="folds"><details class="more" open><summary><h3>Wrapper <code>.table-wrap</code></h3></summary><div><p>Toutes les tables sont enveloppées dans un <code>&lt;div class="table-wrap"&gt;</code> avec&nbsp;:</p><pre class="code-block"><code class="lang-css">.table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch; /* scroll inertiel iOS */
   margin: 16px 0 28px;
@@ -130,23 +83,21 @@ table {
   width: 100%;
   min-width: 420px; /* empêche la compression sous le seuil lisible */
   margin: 0;        /* margin portée par .table-wrap */
-}</code></pre>
-<h3>2. Application systématique via post-processing dans <code>layout()</code></h3>
-<p>Plutôt que d'envelopper chaque table manuellement dans les ~30 fonctions <code>build*()</code>, un <code>String.replace()</code> est appliqué sur le HTML final généré par <code>layout()</code> :</p>
-<ul><li><code>&lt;table …&gt;</code> → <code>&lt;div class="table-wrap"&gt;&lt;table …&gt;</code></li><li><code>&lt;/table&gt;</code> (non suivi de <code>&lt;/div&gt;</code>) → <code>&lt;/table&gt;&lt;/div&gt;</code></li></ul>
-<p>Les tables déjà enveloppées (ex. celles issues de <code>parseMd()</code>) ne sont pas doublées grâce au negative lookbehind sur <code>table-wrap"&gt;</code></p>
-<h3>3. <code>parseMd()</code> enveloppe également ses tables</h3>
-<p>Les tables générées depuis le Markdown (ADRs, guidelines) passent aussi dans <code>.table-wrap</code> depuis <code>parseMd()</code> — cohérence garantie quelle que soit la source.</p>
-<hr>
-<h2>Alternatives rejetées</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Raison du rejet</th></tr></thead><tbody><tr><td><code>display: block</code> sur <code>&lt;table&gt;</code> en mobile</td><td>Casse la sémantique et l'alignement des colonnes</td></tr><tr><td><code>word-break: break-all</code> sans overflow</td><td>Colonnes lisibles mais tokens illisibles (coupure aléatoire)</td></tr><tr><td>Envelopper manuellement chaque table</td><td>~30 appels à modifier — risque d'oubli à chaque nouvelle table</td></tr></tbody></table></div>
-<hr>
-<h2>Conséquences</h2>
-<ul><li>Toute nouvelle table dans le site est automatiquement responsive sans action supplémentaire</li><li>Le scroll horizontal est présent uniquement quand la table est plus large que le viewport</li><li>La <code>min-width: 420px</code> est un seuil arbitraire adapté aux tables de tokens — à revoir si des tables très larges apparaissent (envisager <code>min-width</code> par classe de table)</li><li><strong>WCAG 1.4.10 (Reflow)</strong> : les tables tabulaires sont exemptées du critère de reflow à 320 px — le scroll horizontal est la solution reconnue pour ce type de contenu</li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
-    <a href="adr-053.html" class="agtc-button secondary">← ADR-053</a>
-    <a href="adr-055.html" class="agtc-button secondary">ADR-055 →</a>
-  </div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+}</code></pre></div></details><details class="more"><summary><h3>Application systématique via post-processing dans <code>layout()</code></h3></summary><div><p>Plutôt que d'envelopper chaque table manuellement dans les ~30 fonctions <code>build*()</code>, un <code>String.replace()</code> est appliqué sur le HTML final généré par <code>layout()</code>&nbsp;:</p><ul><li><code>&lt;table …&gt;</code> → <code>&lt;div class="table-wrap"&gt;&lt;table …&gt;</code></li><li><code>&lt;/table&gt;</code> (non suivi de <code>&lt;/div&gt;</code>) → <code>&lt;/table&gt;&lt;/div&gt;</code></li></ul><p>Les tables déjà enveloppées (ex. celles issues de <code>parseMd()</code>) ne sont pas doublées grâce au negative lookbehind sur <code>table-wrap"&gt;</code></p></div></details><details class="more"><summary><h3><code>parseMd()</code> enveloppe également ses tables</h3></summary><div><p>Les tables générées depuis le Markdown (ADRs, guidelines) passent aussi dans <code>.table-wrap</code> depuis <code>parseMd()</code> — cohérence garantie quelle que soit la source.</p></div></details></div></div><div class="prose lang-en" ><div class="folds"><details class="more" open><summary><h3><code>.table-wrap</code> wrapper</h3></summary><div><p>Every table is wrapped in a <code>&lt;div class="table-wrap"&gt;</code> with:</p><pre class="code-block"><code class="lang-css">.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* inertial scroll on iOS */
+  margin: 16px 0 28px;
+}
+table {
+  width: 100%;
+  min-width: 420px; /* prevents compression below the readable threshold */
+  margin: 0;        /* margin carried by .table-wrap */
+}</code></pre></div></details><details class="more"><summary><h3>Systematic application via post-processing in <code>layout()</code></h3></summary><div><p>Rather than manually wrapping each table across the ~30 <code>build*()</code> functions, a <code>String.replace()</code> is applied to the final HTML generated by <code>layout()</code>:</p><ul><li><code>&lt;table …&gt;</code> → <code>&lt;div class="table-wrap"&gt;&lt;table …&gt;</code></li><li><code>&lt;/table&gt;</code> (not followed by <code>&lt;/div&gt;</code>) → <code>&lt;/table&gt;&lt;/div&gt;</code></li></ul><p>Tables already wrapped (e.g. those coming from <code>parseMd()</code>) aren't double-wrapped thanks to the negative lookbehind on <code>table-wrap"&gt;</code></p></div></details><details class="more"><summary><h3><code>parseMd()</code> also wraps its tables</h3></summary><div><p>Tables generated from Markdown (ADRs, guidelines) also get wrapped in <code>.table-wrap</code> from <code>parseMd()</code> — consistency guaranteed regardless of the source.</p></div></details></div></div></section>
+<section id="why"><h2><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></h2><div class="prose lang-fr" ><p>Sur mobile, les tables du site (tokens, composants, ADRs, typographie…) se compressaient dans la largeur disponible. Le comportement observé&nbsp;: les cellules <code>&lt;td&gt;</code> contenant des noms de tokens CSS (<code>--agtc-semantic-color-action-primary</code>, etc.) se coupaient <strong>lettre par lettre verticalement</strong>, rendant la table illisible.</p><p>Cause&nbsp;: <code>table { width: 100% }</code> sans largeur minimale ni mécanisme d'overflow — la table s'écrasait dans la largeur du viewport plutôt que de scroller.</p></div><div class="prose lang-en" ><p>On mobile, the site's tables (tokens, components, ADRs, typography…) compressed within the available width. Observed behavior: <code>&lt;td&gt;</code> cells containing CSS token names (<code>--agtc-semantic-color-action-primary</code>, etc.) broke <strong>letter by letter, vertically</strong>, making the table unreadable.</p><p>Cause: <code>table { width: 100% }</code> with no minimum width or overflow mechanism — the table crushed itself into the viewport width instead of scrolling.</p></div></section>
+<section id="ruled-out"><h2><span class="lang-fr">Ce qui a été écarté</span><span class="lang-en">What was ruled out</span></h2><div class="prose lang-fr" ><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Alternative</th><th scope="col">Raison du rejet</th></tr></thead><tbody><tr><th scope="row"><h3><code>display: block</code> sur <code>&lt;table&gt;</code> en mobile</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Casse la sémantique et l'alignement des colonnes</p></div></td></tr><tr><th scope="row"><h3><code>word-break: break-all</code> sans overflow</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Colonnes lisibles mais tokens illisibles (coupure aléatoire)</p></div></td></tr><tr><th scope="row"><h3>Envelopper manuellement chaque table</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">~30 appels à modifier — risque d'oubli à chaque nouvelle table</p></div></td></tr></tbody></table></div></div><div class="prose lang-en" ><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Alternative</th><th scope="col">Reason for rejection</th></tr></thead><tbody><tr><th scope="row"><h3><code>display: block</code> on <code>&lt;table&gt;</code> on mobile</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">Breaks column semantics and alignment</p></div></td></tr><tr><th scope="row"><h3><code>word-break: break-all</code> without overflow</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">Columns readable but tokens unreadable (random breaking)</p></div></td></tr><tr><th scope="row"><h3>Manually wrapping each table</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">~30 calls to modify — risk of forgetting on each new table</p></div></td></tr></tbody></table></div></div></section>
+<section id="changes"><h2><span class="lang-fr">Ce que ça change</span><span class="lang-en">What it changes</span></h2><div class="prose lang-fr" ><ul><li>Toute nouvelle table dans le site est automatiquement responsive sans action supplémentaire</li><li>Le scroll horizontal est présent uniquement quand la table est plus large que le viewport</li><li>La <code>min-width: 420px</code> est un seuil arbitraire adapté aux tables de tokens — à revoir si des tables très larges apparaissent (envisager <code>min-width</code> par classe de table)</li><li><strong>WCAG 1.4.10 (Reflow)</strong>&nbsp;: les tables tabulaires sont exemptées du critère de reflow à 320 px — le scroll horizontal est la solution reconnue pour ce type de contenu</li></ul></div><div class="prose lang-en" ><ul><li>Any new table in the site becomes responsive automatically, with no extra action</li><li>Horizontal scroll appears only when the table is wider than the viewport</li><li>The <code>min-width: 420px</code> is an arbitrary threshold tuned for token tables — to revisit if very wide tables appear (consider a <code>min-width</code> per table class)</li><li><strong>WCAG 1.4.10 (Reflow):</strong> tabular data tables are exempt from the 320px reflow criterion — horizontal scroll is the recognized solution for this type of content</li></ul></div></section>
+
+<nav class="steps" aria-labelledby="steps-name"><span class="visually-hidden" id="steps-name"><span class="lang-fr">Autres décisions</span><span class="lang-en">Other decisions</span></span><a href="../decisions/adr-053.html"><small><span class="lang-fr">Décision précédente</span><span class="lang-en">Previous decision</span></small><span><span class="lang-fr">Le menu mobile devient un tiroir</span><span class="lang-en">The mobile menu becomes a drawer</span></span></a><a href="../decisions/adr-055.html"><small><span class="lang-fr">Décision suivante</span><span class="lang-en">Next decision</span></small><span><span class="lang-fr">Un focus visible partout, dans les deux langues</span><span class="lang-en">A visible focus everywhere, in both languages</span></span></a></nav></main>
 </div>
 <button class="back-to-top" type="button" data-back-to-top>
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
@@ -179,6 +130,9 @@ table {
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="../decisions.js" defer></script>
+<script src="../weave.js" defer></script>
+<script src="../docs.js" defer></script>
 </body>
 
 </html>

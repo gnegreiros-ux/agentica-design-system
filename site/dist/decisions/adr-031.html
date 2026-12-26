@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
-<title>agtc-button: Lit Web Component implementation — Agentica</title>
+<title>031 The button — Agentica</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
-<meta property="og:title" content="agtc-button: Lit Web Component implementation — Agentica">
+<meta property="og:title" content="031 The button — Agentica">
 <meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
@@ -18,12 +18,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/decisions/adr-031.html">
-<meta name="twitter:title" content="agtc-button: Lit Web Component implementation — Agentica">
+<meta name="twitter:title" content="031 The button — Agentica">
 <meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-031.html#webpage","url":"https://agentica.design/decisions/adr-031.html","mainEntityOfPage":"https://agentica.design/decisions/adr-031.html","headline":"agtc-button: Lit Web Component implementation — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-031.html#webpage","url":"https://agentica.design/decisions/adr-031.html","mainEntityOfPage":"https://agentica.design/decisions/adr-031.html","headline":"031 The button — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -34,6 +34,7 @@
 <script>(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
 <script src="../components/agtc.js" defer></script>
 </head>
 <body>
@@ -65,275 +66,32 @@
     <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
   </button>
 </header>
-<div class="sidebar-overlay" aria-hidden="true"></div>
+
 <div class="layout">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></span><a href="index.html"><span class="lang-fr">Index des ADRs</span><span class="lang-en">ADR index</span></a><a href="adr-001.html">ADR-001</a><a href="adr-002.html">ADR-002</a><a href="adr-003.html">ADR-003</a><a href="adr-004.html">ADR-004</a><a href="adr-005.html">ADR-005</a><a href="adr-006.html">ADR-006</a><a href="adr-007.html">ADR-007</a><a href="adr-008.html">ADR-008</a><a href="adr-009.html">ADR-009</a><a href="adr-010.html">ADR-010</a><a href="adr-011.html">ADR-011</a><a href="adr-012.html">ADR-012</a><a href="adr-013.html">ADR-013</a><a href="adr-014.html">ADR-014</a><a href="adr-015.html">ADR-015</a><a href="adr-016.html">ADR-016</a><a href="adr-017.html">ADR-017</a><a href="adr-018.html">ADR-018</a><a href="adr-019.html">ADR-019</a><a href="adr-020.html">ADR-020</a><a href="adr-021.html">ADR-021</a><a href="adr-022.html">ADR-022</a><a href="adr-023.html">ADR-023</a><a href="adr-024.html">ADR-024</a><a href="adr-025.html">ADR-025</a><a href="adr-026.html">ADR-026</a><a href="adr-027.html">ADR-027</a><a href="adr-028.html">ADR-028</a><a href="adr-029.html">ADR-029</a><a href="adr-030.html">ADR-030</a><a href="adr-031.html">ADR-031</a><a href="adr-032.html">ADR-032</a><a href="adr-033.html">ADR-033</a><a href="adr-034.html">ADR-034</a><a href="adr-035.html">ADR-035</a><a href="adr-036.html">ADR-036</a><a href="adr-037.html">ADR-037</a><a href="adr-038.html">ADR-038</a><a href="adr-039.html">ADR-039</a><a href="adr-040.html">ADR-040</a><a href="adr-041.html">ADR-041</a><a href="adr-042.html">ADR-042</a><a href="adr-043.html">ADR-043</a><a href="adr-044.html">ADR-044</a><a href="adr-045.html">ADR-045</a><a href="adr-046.html">ADR-046</a><a href="adr-047.html">ADR-047</a><a href="adr-048.html">ADR-048</a><a href="adr-049.html">ADR-049</a><a href="adr-050.html">ADR-050</a><a href="adr-051.html">ADR-051</a><a href="adr-052.html">ADR-052</a><a href="adr-053.html">ADR-053</a><a href="adr-054.html">ADR-054</a><a href="adr-055.html">ADR-055</a><a href="adr-056.html">ADR-056</a><a href="adr-057.html">ADR-057</a><a href="adr-058.html">ADR-058</a><a href="adr-059.html">ADR-059</a><a href="adr-060.html">ADR-060</a><a href="adr-061.html">ADR-061</a><a href="adr-062.html">ADR-062</a><a href="adr-063.html">ADR-063</a><a href="adr-064.html">ADR-064</a><a href="adr-065.html">ADR-065</a><a href="adr-066.html">ADR-066</a><a href="adr-067.html">ADR-067</a><a href="adr-068.html">ADR-068</a><a href="adr-069.html">ADR-069</a><a href="adr-070.html">ADR-070</a><a href="adr-071.html">ADR-071</a><a href="adr-072.html">ADR-072</a><a href="adr-073.html">ADR-073</a><a href="adr-074.html">ADR-074</a><a href="adr-075.html">ADR-075</a><a href="adr-076.html">ADR-076</a><a href="adr-077.html">ADR-077</a><a href="adr-078.html">ADR-078</a><a href="adr-079.html">ADR-079</a><a href="adr-080.html">ADR-080</a><a href="adr-081.html">ADR-081</a><a href="adr-082.html">ADR-082</a><a href="adr-083.html">ADR-083</a><a href="adr-084.html">ADR-084</a><a href="adr-085.html">ADR-085</a><a href="adr-086.html">ADR-086</a><a href="adr-087.html">ADR-087</a><a href="adr-088.html">ADR-088</a><a href="adr-089.html">ADR-089</a><a href="adr-090.html">ADR-090</a><a href="adr-091.html">ADR-091</a><a href="adr-092.html">ADR-092</a><a href="adr-093.html">ADR-093</a><a href="adr-094.html">ADR-094</a><a href="adr-095.html">ADR-095</a><a href="adr-096.html">ADR-096</a><a href="adr-097.html">ADR-097</a><a href="adr-098.html">ADR-098</a><a href="adr-099.html">ADR-099</a><a href="adr-100.html">ADR-100</a><a href="adr-101.html">ADR-101</a><a href="adr-102.html">ADR-102</a><a href="adr-103.html">ADR-103</a><a href="adr-104.html">ADR-104</a><a href="adr-105.html">ADR-105</a><a href="adr-106.html">ADR-106</a><a href="adr-107.html">ADR-107</a><a href="adr-108.html">ADR-108</a><a href="adr-109.html">ADR-109</a><a href="adr-110.html">ADR-110</a><a href="adr-111.html">ADR-111</a><a href="adr-112.html">ADR-112</a><a href="adr-113.html">ADR-113</a><a href="adr-114.html">ADR-114</a><a href="adr-115.html">ADR-115</a><a href="adr-116.html">ADR-116</a><a href="adr-117.html">ADR-117</a><a href="adr-118.html">ADR-118</a><a href="adr-119.html">ADR-119</a><a href="adr-120.html">ADR-120</a></div></aside>
-  <main class="content" id="main-content" tabindex="-1"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<div class="adr-header">
-  <div class="adr-header-eyebrow">
-    <code class="adr-number">ADR-031</code>
-    <agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge>
-    
-  </div>
-  <h1 class="adr-page-title">agtc-button: Lit Web Component implementation</h1>
-  <dl class="adr-meta">
-    <div class="adr-meta-item">
-      <dt><span class="lang-fr">Date</span><span class="lang-en">Date</span></dt>
-      <dd>2026-05-30</dd>
-    </div>
-    <div class="adr-meta-item">
-      <dt><span class="lang-fr">Décideurs</span><span class="lang-en">Decision makers</span></dt>
-      <dd>Guilherme Negreiros</dd>
-    </div>
-  </dl>
-</div><div class="lang-en"><p><strong>Date:</strong> 2026-05-30 <strong>Status:</strong> Accepted <strong>Decision-makers:</strong> Guilherme Negreiros <strong>Scope:</strong> <code>agtc-button</code> component — implementation contract</p>
-<hr>
-<h2>Reference UX patterns applied</h2>
-<blockquote><p>Added on 2026-06-01 via the <code>ux-pattern-review</code> workflow (ADR-036). Decision: <strong>all approved</strong>. Details and links: <code>guidelines/components/button.md</code> § REFERENCE UX PATTERNS.</p></blockquote>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Pattern</th><th>Source</th></tr></thead><tbody><tr><td>A single primary action per context</td><td>IxDF — clear primary action</td></tr><tr><td>Explicit confirmation for <code>critical</code></td><td>NN/g — error prevention</td></tr><tr><td>Width preserved during <code>loading</code></td><td>Smashing</td></tr><tr><td>Never disable without stating why</td><td>Smashing — hidden vs disabled</td></tr><tr><td>Label describing the consequence</td><td>NN/g</td></tr></tbody></table></div>
-<hr>
-<h2>Context</h2>
-<p>The design system has a complete button component contract (<code>tokens/component.json</code>, <code>guidelines/components/button.md</code>, <code>.claude/rules/components/button.md</code>). This ADR documents the technical decisions made to turn that contract into a functional Lit Web Component.</p>
-<hr>
-<h2>Decisions</h2>
-<h3>1. Confirmation pattern for the <code>critical</code> variant</h3>
-<p><strong>Problem:</strong> The absolute rule requires confirmation before any critical action (<code>requiresConfirmation: true</code> in the token). How do we implement this in a Web Component without depending on an external modal system?</p>
-<p><strong>Decision: inline double-click with automatic reset.</strong></p>
-<pre class="code-block"><code class="lang-text">1st click → _confirming = true → agtc-confirm-request event → label becomes "Confirm?"
-  ├─ 2nd click  → action confirmed, agtc-confirm + agtc-click events → reset
-  ├─ blur       → reset (the user left the button)
-  ├─ Escape     → reset (the user explicitly cancels)
-  └─ 3s timeout → automatic reset (prevents "zombie" confirmations)</code></pre>
-<p><strong>Reason:</strong> A 100% self-contained solution, with no external dependency. The <code>critical</code> variant always enforces this pattern — it isn't conditional on an attribute. The token <code>requiresConfirmation: true</code> is a governance contract read by agents, not a runtime flag.</p>
-<p><strong>Exposed events:</strong></p>
-<ul><li><code>agtc-confirm-request</code> — 1st click, so the host can display an external UI</li><li><code>agtc-confirm</code> — actual confirmation (2nd click)</li><li><code>agtc-click</code> — any confirmed click (all variants)</li></ul>
-<h3>2. Width preservation during loading</h3>
-<p><strong>Problem:</strong> The contract rule states "Width preserved during async states (loading)." A spinner replacing the text would change the button's size.</p>
-<p><strong>Decision: <code>visibility: hidden</code> on <code>.label</code> + spinner with <code>position: absolute; inset: 0; margin: auto</code>.</strong></p>
-<pre class="code-block"><code class="lang-css">button.loading .label { visibility: hidden; }   /* visually hides it, preserves the layout */
-.spinner { position: absolute; inset: 0; margin: auto; display: none; }
-button.loading .spinner { display: block; }      /* centered, floating spinner */</code></pre>
-<p><code>visibility: hidden</code> (unlike <code>display: none</code> or <code>opacity: 0</code>) preserves the space occupied by the text. The spinner floats on top without altering the size.</p>
-<p><strong>Loading accessibility:</strong></p>
-<ul><li><code>aria-busy="true"</code> on the <code>&lt;button&gt;</code></li><li><code>aria-hidden="true"</code> on <code>.label</code> (the visible text is hidden)</li><li><code>&lt;span class="sr-only"&gt;${loadingLabel}&lt;/span&gt;</code> for screen readers</li><li><code>loadingLabel</code> is a configurable attribute (default: "In progress…")</li></ul>
-<h3>3. CSS tokens — shared padding and radius</h3>
-<p><strong>Problem:</strong> <code>tokens/component.json</code> only defines the <code>padding-x</code>, <code>padding-y</code>, <code>radius</code> tokens for the <code>primary</code> variant. The <code>secondary</code>, <code>ghost</code>, <code>critical</code> variants don't have their own dimension tokens.</p>
-<p><strong>Decision: all variants reuse the primary tokens for dimensions.</strong></p>
-<pre class="code-block"><code class="lang-css">/* Applied to all variants */
-padding: var(--agtc-button-primary-padding-y) var(--agtc-button-primary-padding-x);
-border-radius: var(--agtc-button-primary-radius);</code></pre>
-<p><strong>Reason:</strong> The <code>primary</code> tokens point to semantic tokens (<code>--agtc-semantic-space-control-padding-x</code>, <code>--agtc-semantic-radius-control</code>). All variants share the same control geometry — that's intentional. Adding redundant per-variant tokens would be duplication with no value.</p>
-<p>If a variant needed a different geometry, new component tokens would be created at that point.</p>
-<h3>4. Typography — the <code>label</code> token</h3>
-<p>Buttons use <code>--agtc-semantic-typography-label-*</code> (size <code>sm</code>, weight <code>medium</code>). This choice is semantically correct: a button is an action label, not body text.</p>
-<h3>5. Hover on <code>critical.confirming</code></h3>
-<p>When the button is in the confirming state (after the 1st click), hover no longer shows the subtle danger background — it keeps the solid danger background:</p>
-<pre class="code-block"><code class="lang-css">button.critical.confirming:not(:disabled):hover {
-  background: var(--agtc-button-critical-background);
-  color: var(--agtc-button-critical-text);
-}</code></pre>
-<p><strong>Reason:</strong> The confirming state must signal to the user that a 2nd click will trigger an irreversible action. Showing the subtle background (which signals a "resting state") would be a misleading visual cue.</p>
-<h3>6. Attribute reflection (<code>reflect: true</code>)</h3>
-<p><code>variant</code>, <code>disabled</code>, <code>loading</code>, <code>icon-only</code> are reflected onto the host (<code>reflect: true</code>). This enables:</p>
-<ul><li><code>:host([disabled])</code> → <code>pointer-events: none</code> (belt and suspenders in addition to the native <code>disabled</code>)</li><li>External CSS selectors on <code>agtc-button[variant="critical"]</code></li><li>State inspection by AI agents via <code>element.getAttribute('variant')</code></li></ul>
-<h3>7. Icon support — named slots and <code>display: contents</code></h3>
-<p><strong>Problem:</strong> How do we integrate icons before/after the text without coupling the component to a specific icon system, and without creating stray gaps when the slots are empty?</p>
-<p><strong>Decision: two named slots (<code>prefix</code> / <code>suffix</code>) with <code>display: contents</code>.</strong></p>
-<pre class="code-block"><code class="lang-html">&lt;slot name="prefix"&gt;&lt;/slot&gt;  &lt;!-- icon before --&gt;
-&lt;span class="label"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;  &lt;!-- text --&gt;
-&lt;slot name="suffix"&gt;&lt;/slot&gt;  &lt;!-- icon after --&gt;</code></pre>
-<pre class="code-block"><code class="lang-css">slot[name="prefix"],
-slot[name="suffix"] {
-  display: contents; /* transparent to the flex layout */
-}</code></pre>
-<p><code>display: contents</code> makes the <code>&lt;slot&gt;</code> invisible to the layout: the slotted element (e.g. <code>&lt;agtc-icon&gt;</code>) becomes a direct flex item of the <code>&lt;button&gt;</code>. An empty slot generates neither a box nor a stray gap — the behavior is identical to the slot's absence.</p>
-<p><strong>Reason:</strong> Named slots are agnostic to the icon system. Any element can be slotted (SVG, <code>&lt;agtc-icon&gt;</code>, image). The button's CSS <code>gap</code> only applies between flex items that are actually present.</p>
-<h3>8. <code>.content</code> wrapper for loading with icons</h3>
-<p><strong>Problem:</strong> With the addition of icon slots, <code>visibility: hidden</code> on <code>.label</code> alone is no longer sufficient — the icons stayed visible during loading.</p>
-<p><strong>Decision: a <code>.content { display: contents }</code> wrapper enclosing prefix + label + suffix.</strong></p>
-<pre class="code-block"><code class="lang-css">.content { display: contents; }
-button.loading .content { visibility: hidden; }</code></pre>
-<p><code>visibility: hidden</code> is an inherited property. Even on a <code>display: contents</code> element (which has no box of its own), it propagates to children through the CSS cascade. The children (icons + text) inherit <code>visibility: hidden</code>, are visually hidden and removed from the accessibility tree, but keep their flex boxes — the button's width is preserved.</p>
-<p>The spinner remains visible because it sits outside <code>.content</code> (a sibling in the shadow DOM).</p>
-<h3>10. Hybrid icon approach — properties + slots</h3>
-<p><strong>Problem:</strong> Named slots (decision 7) are ideal in a standard Web Component but create two concrete incompatibilities:</p>
-<ul><li><strong>Figma Code Connect</strong> generates flat code (<code>&lt;agtc-button icon="plus"&gt;</code>) — it can't generate nested HTML with slots.</li><li><strong>React < 19</strong>: in JSX, <code>slot="prefix"</code> doesn't work natively on children because JSX doesn't produce real DOM nodes before rendering.</li></ul>
-<p><strong>Decision: <code>icon</code> and <code>icon-suffix</code> properties as a fallback for the named slots.</strong></p>
-<pre class="code-block"><code class="lang-javascript">// Property → Figma Code Connect, React, all frameworks
-&lt;agtc-button icon="plus"&gt;Add&lt;/agtc-button&gt;
-&lt;agtc-button variant="secondary" icon-suffix="arrow-right"&gt;Continue&lt;/agtc-button&gt;
-&lt;agtc-button icon-only icon="x" label="Close"&gt;&lt;/agtc-button&gt;
+  <nav class="contents" aria-labelledby="contents-name"><span class="visually-hidden" id="contents-name"><span class="lang-fr">Dans cette page</span><span class="lang-en">On this page</span></span><ul role="list"><li><a href="#decision"><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></a></li><li><a href="#why"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="#details"><span class="lang-fr">Dans le détail</span><span class="lang-en">In detail</span></a></li><li><a href="#related"><span class="lang-fr">Décisions liées</span><span class="lang-en">Related decisions</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><div class="decision-top">
+<div><p class="decision-number"><span class="lang-fr">Décision</span><span class="lang-en">Decision</span> 031</p><h1><span class="lang-fr">Le bouton</span><span class="lang-en">The button</span></h1><dl class="facts"><div class="on"><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="visually-hidden"><span class="lang-fr">État</span><span class="lang-en">Status</span></span></dt><dd>Active</dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span class="visually-hidden">Date</span></dt><dd><time datetime="2026-05-30"><span class="lang-fr">30 mai 2026</span><span class="lang-en">May 30, 2026</span></time></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visually-hidden"><span class="lang-fr">Décideurs</span><span class="lang-en">Decision-makers</span></span></dt><dd><span class="lang-fr">Décidée par Guilherme Negreiros</span><span class="lang-en">Decided by Guilherme Negreiros</span></dd></div></dl></div>
+<div><div class="ring"><canvas data-ring="031" aria-hidden="true"></canvas></div><p class="ring-text"></p></div>
+</div>
 
-// Slot → advanced composition, custom SVG, out-of-system cases
-&lt;agtc-button&gt;
-  &lt;agtc-icon slot="prefix" name="plus"&gt;&lt;/agtc-icon&gt;
-  Add
-&lt;/agtc-button&gt;</code></pre>
-<p><strong>Mechanism: native Web Component slot fallback content.</strong></p>
-<p>In standard HTML, the content inside a <code>&lt;slot&gt;</code> is fallback content — it's displayed only if no node is assigned to that slot from the light DOM.</p>
-<pre class="code-block"><code class="lang-html">&lt;!-- Component's Shadow DOM --&gt;
-&lt;slot name="prefix"&gt;
-  &lt;!-- Rendered if no slot="prefix" exists in the light DOM --&gt;
-  &lt;agtc-icon name="${this.icon}" size="control"&gt;&lt;/agtc-icon&gt;
-&lt;/slot&gt;</code></pre>
-<ul><li><code>icon="plus"</code> → no slotted node → the <code>&lt;agtc-icon name="plus"&gt;</code> fallback is displayed</li><li><code>&lt;agtc-icon slot="prefix"&gt;</code> → a slotted node is provided → the fallback is ignored, slot content is displayed</li><li>Both at once: slotted content always takes priority</li></ul>
-<p><strong>Prerequisite:</strong> <code>agtc-icon</code> must be registered by the consumer before using the <code>icon</code> / <code>icon-suffix</code> properties. The slots accept any HTML element.</p>
-<p><strong>Framework compatibility:</strong></p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Framework</th><th><code>icon="..."</code> property</th><th><code>slot="prefix"</code> slot</th></tr></thead><tbody><tr><td>Native HTML</td><td>✅</td><td>✅</td></tr><tr><td>React 18</td><td>✅</td><td>⚠️ needs <code>ref</code> + <code>setAttribute</code></td></tr><tr><td>React 19</td><td>✅</td><td>✅</td></tr><tr><td>Angular</td><td>✅</td><td>✅</td></tr><tr><td>Vue 3</td><td>✅</td><td>✅</td></tr><tr><td>Svelte</td><td>✅</td><td>✅</td></tr><tr><td>Figma Code Connect</td><td>✅</td><td>❌</td></tr></tbody></table></div>
-<h3>12. <code>icon-only</code> mode — square padding and mandatory accessibility</h3>
-<p><strong>Problem:</strong> A button with no visible text must have equal padding and an accessible label. How do we enforce this without excessive complexity?</p>
-<p><strong>Decision: boolean <code>icon-only</code> attribute + mandatory <code>label</code> property.</strong></p>
-<pre class="code-block"><code class="lang-css">button.icon-only {
-  padding: var(--agtc-button-primary-padding-y); /* same value on all 4 sides */
-}</code></pre>
-<pre class="code-block"><code class="lang-javascript">updated() {
-  if (this.iconOnly &amp;&amp; !this.label) {
-    console.warn('[agtc-button] icon-only without label="" — inaccessible (WCAG 1.1.1).');
-  }
-}</code></pre>
-<p>The <code>label</code> property is forwarded to <code>aria-label</code> on the internal <code>&lt;button&gt;</code>. It automatically switches to <code>loadingLabel</code> while loading.</p>
-<p><strong>Reason:</strong> <code>aria-label</code> on the <code>&lt;agtc-button&gt;</code> host wouldn't be read by assistive technologies (it applies to the custom element, not to the <code>&lt;button&gt;</code> inside the shadow DOM). Forwarding to the internal <code>&lt;button&gt;</code> is mandatory for accessibility.</p>
-<hr>
-<h2>Events</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Event</th><th>When</th><th><code>detail</code></th></tr></thead><tbody><tr><td><code>agtc-click</code></td><td>Any validated click (not disabled, not loading)</td><td><code>{ variant }</code></td></tr><tr><td><code>agtc-confirm-request</code></td><td>1st click on critical</td><td>—</td></tr><tr><td><code>agtc-confirm</code></td><td>2nd click on critical (action confirmed)</td><td>—</td></tr></tbody></table></div>
-<p>All events: <code>bubbles: true, composed: true</code> (they cross the Shadow DOM).</p>
-<hr>
-<h2>Usage</h2>
-<pre class="code-block"><code class="lang-html">&lt;!-- Primary — main action --&gt;
-&lt;agtc-button&gt;Submit request&lt;/agtc-button&gt;
-
-&lt;!-- Secondary --&gt;
-&lt;agtc-button variant="secondary"&gt;Cancel&lt;/agtc-button&gt;
-
-&lt;!-- Ghost --&gt;
-&lt;agtc-button variant="ghost"&gt;Learn more&lt;/agtc-button&gt;
-
-&lt;!-- Critical — 2-click confirmation, auto-reset after 3s or blur/Escape --&gt;
-&lt;agtc-button variant="critical"&gt;Permanently delete the folder&lt;/agtc-button&gt;
-
-&lt;!-- Loading — width preserved, aria-busy, configurable SR label --&gt;
-&lt;agtc-button loading loading-label="Sending…"&gt;Submit&lt;/agtc-button&gt;
-
-&lt;!-- Disabled --&gt;
-&lt;agtc-button disabled&gt;Unavailable&lt;/agtc-button&gt;
-
-&lt;!-- Submit in a form --&gt;
-&lt;agtc-button type="submit"&gt;Validate&lt;/agtc-button&gt;
-
-&lt;!-- Icon before the text (prefix slot) --&gt;
-&lt;agtc-button&gt;
-  &lt;agtc-icon slot="prefix" name="plus"&gt;&lt;/agtc-icon&gt;
-  Add an item
-&lt;/agtc-button&gt;
-
-&lt;!-- Icon after the text (suffix slot) --&gt;
-&lt;agtc-button variant="secondary"&gt;
-  Continue
-  &lt;agtc-icon slot="suffix" name="arrow-right"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;
-
-&lt;!-- Icon before AND after --&gt;
-&lt;agtc-button variant="ghost"&gt;
-  &lt;agtc-icon slot="prefix" name="download"&gt;&lt;/agtc-icon&gt;
-  Download the report
-  &lt;agtc-icon slot="suffix" name="external-link"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;
-
-&lt;!-- Icon-only — label="" mandatory (WCAG 1.1.1) --&gt;
-&lt;agtc-button icon-only label="Close the panel"&gt;
-  &lt;agtc-icon slot="prefix" name="x"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;
-
-&lt;!-- Icon-only critical --&gt;
-&lt;agtc-button variant="critical" icon-only label="Permanently delete"&gt;
-  &lt;agtc-icon slot="prefix" name="trash-2"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;
-
-&lt;!-- Icon-only loading — aria-label switches to loadingLabel --&gt;
-&lt;agtc-button icon-only label="Save" loading loading-label="Saving…"&gt;
-  &lt;agtc-icon slot="prefix" name="save"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;</code></pre>
-<pre class="code-block"><code class="lang-javascript">// Listening for events
-document.querySelector('agtc-button[variant="critical"]')
-  .addEventListener('agtc-confirm', () =&gt; {
-    // The user has confirmed — execute the irreversible action
-  });</code></pre>
-<hr>
-<h2>What is NOT in this component</h2>
-<ul><li><strong><code>&lt;a&gt;</code> rendering</strong> — for links, use native <code>&lt;a&gt;</code> or a future <code>&lt;agtc-link&gt;</code></li><li><strong>Confirmation modal</strong> — <code>agtc-confirm-request</code> lets the host display its own UI if needed</li><li><strong>Audit log</strong> — the host's responsibility, on the <code>agtc-confirm</code> event</li><li><strong>Tooltip on icon-only</strong> — to be implemented at the host level; the component is limited to the <code>aria-label</code></li></ul></div><div class="lang-fr"><p><strong>Date :</strong> 2026-05-30 <strong>Statut :</strong> Accepté <strong>Décideurs :</strong> Guilherme Negreiros <strong>Scope :</strong> Composant <code>agtc-button</code> — contrat d'implémentation</p>
-<hr>
-<h2>Patterns UX de référence appliqués</h2>
-<blockquote><p>Ajouté le 2026-06-01 via le workflow <code>ux-pattern-review</code> (ADR-036). Décision : <strong>tous approuvés</strong>. Détail et liens : <code>guidelines/components/button.md</code> § PATTERNS UX DE RÉFÉRENCE.</p></blockquote>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Pattern</th><th>Source</th></tr></thead><tbody><tr><td>Une seule action primaire par contexte</td><td>IxDF — clear primary action</td></tr><tr><td>Confirmation explicite pour <code>critical</code></td><td>NN/g — error prevention</td></tr><tr><td>Largeur préservée pendant le <code>loading</code></td><td>Smashing</td></tr><tr><td>Ne jamais désactiver sans indiquer la raison</td><td>Smashing — hidden vs disabled</td></tr><tr><td>Libellé décrivant la conséquence</td><td>NN/g</td></tr></tbody></table></div>
-<hr>
-<h2>Contexte</h2>
-<p>Le système de design dispose d'un contrat de composant button complet (<code>tokens/component.json</code>, <code>guidelines/components/button.md</code>, <code>.claude/rules/components/button.md</code>). Ce ADR documente les décisions techniques prises pour transformer ce contrat en Web Component Lit fonctionnel.</p>
-<hr>
-<h2>Décisions</h2>
-<h3>1. Pattern de confirmation pour la variante <code>critical</code></h3>
-<p><strong>Problème :</strong> La règle absolue exige une confirmation avant toute action critique (<code>requiresConfirmation: true</code> dans le token). Comment l'implémenter dans un Web Component sans dépendre d'un système de modal externe ?</p>
-<p><strong>Décision : double clic inline avec reset automatique.</strong></p>
-<pre class="code-block"><code class="lang-text">1er clic → _confirming = true → event agtc-confirm-request → label devient "Confirmer ?"
+<section id="decision"><h2><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></h2><div class="prose lang-fr" ><div class="folds"><details class="more" open><summary><h3>Pattern de confirmation pour la variante <code>critical</code></h3></summary><div><p><strong>Problème&nbsp;:</strong> La règle absolue exige une confirmation avant toute action critique (<code>requiresConfirmation: true</code> dans le token). Comment l'implémenter dans un Web Component sans dépendre d'un système de modal externe&nbsp;?</p><p><strong>Décision&nbsp;: double clic inline avec reset automatique.</strong></p><pre class="code-block"><code>1er clic → _confirming = true → event agtc-confirm-request → label devient "Confirmer ?"
   ├─ 2e clic    → action confirmée, events agtc-confirm + agtc-click → reset
   ├─ blur       → reset (l'utilisateur a quitté le bouton)
   ├─ Escape     → reset (l'utilisateur annule explicitement)
-  └─ timeout 3s → reset automatique (prévient les confirmations "zombie")</code></pre>
-<p><strong>Raison :</strong> Solution 100% self-contained, sans dépendance externe. La variante <code>critical</code> enforce toujours ce pattern — il n'est pas conditionnel à un attribut. Le token <code>requiresConfirmation: true</code> est un contrat de gouvernance lu par les agents, pas un flag runtime.</p>
-<p><strong>Événements exposés :</strong></p>
-<ul><li><code>agtc-confirm-request</code> — 1er clic, pour que le host puisse afficher une UI externe</li><li><code>agtc-confirm</code> — confirmation effective (2e clic)</li><li><code>agtc-click</code> — tout clic confirmé (toutes variantes)</li></ul>
-<h3>2. Préservation de la largeur pendant le loading</h3>
-<p><strong>Problème :</strong> Le règle du contrat dit « Largeur préservée pendant les états async (loading) ». Un spinner qui remplace le texte ferait changer la taille du bouton.</p>
-<p><strong>Décision : <code>visibility: hidden</code> sur <code>.label</code> + spinner <code>position: absolute; inset: 0; margin: auto</code>.</strong></p>
-<pre class="code-block"><code class="lang-css">button.loading .label { visibility: hidden; }   /* cache visuellement, préserve le layout */
+  └─ timeout 3s → reset automatique (prévient les confirmations "zombie")</code></pre><p><strong>Raison&nbsp;:</strong> Solution 100% self-contained, sans dépendance externe. La variante <code>critical</code> enforce toujours ce pattern — il n'est pas conditionnel à un attribut. Le token <code>requiresConfirmation: true</code> est un contrat de gouvernance lu par les agents, pas un flag runtime.</p><p><strong>Événements exposés&nbsp;:</strong></p><ul><li><code>agtc-confirm-request</code> — 1er clic, pour que le host puisse afficher une UI externe</li><li><code>agtc-confirm</code> — confirmation effective (2e clic)</li><li><code>agtc-click</code> — tout clic confirmé (toutes variantes)</li></ul></div></details><details class="more"><summary><h3>Préservation de la largeur pendant le loading</h3></summary><div><p><strong>Problème&nbsp;:</strong> Le règle du contrat dit «&nbsp;Largeur préservée pendant les états async (loading)&nbsp;». Un spinner qui remplace le texte ferait changer la taille du bouton.</p><p><strong>Décision&nbsp;: <code>visibility: hidden</code> sur <code>.label</code> + spinner <code>position: absolute; inset: 0; margin: auto</code>.</strong></p><pre class="code-block"><code class="lang-css">button.loading .label { visibility: hidden; }   /* cache visuellement, préserve le layout */
 .spinner { position: absolute; inset: 0; margin: auto; display: none; }
-button.loading .spinner { display: block; }      /* spinner centré, flottant */</code></pre>
-<p><code>visibility: hidden</code> (contrairement à <code>display: none</code> ou <code>opacity: 0</code>) préserve l'espace occupé par le texte. Le spinner flotte par-dessus sans altérer la taille.</p>
-<p><strong>Accessibilité loading :</strong></p>
-<ul><li><code>aria-busy="true"</code> sur le <code>&lt;button&gt;</code></li><li><code>aria-hidden="true"</code> sur <code>.label</code> (le texte visible est masqué)</li><li><code>&lt;span class="sr-only"&gt;${loadingLabel}&lt;/span&gt;</code> pour les lecteurs d'écran</li><li><code>loadingLabel</code> est un attribut configurable (défaut : « En cours… »)</li></ul>
-<h3>3. Tokens CSS — padding et radius partagés</h3>
-<p><strong>Problème :</strong> <code>tokens/component.json</code> ne définit les tokens <code>padding-x</code>, <code>padding-y</code>, <code>radius</code> que pour la variante <code>primary</code>. Les variantes <code>secondary</code>, <code>ghost</code>, <code>critical</code> n'ont pas leurs propres tokens de dimension.</p>
-<p><strong>Décision : toutes les variantes réutilisent les tokens primary pour les dimensions.</strong></p>
-<pre class="code-block"><code class="lang-css">/* Appliqué à toutes les variantes */
+button.loading .spinner { display: block; }      /* spinner centré, flottant */</code></pre><p><code>visibility: hidden</code> (contrairement à <code>display: none</code> ou <code>opacity: 0</code>) préserve l'espace occupé par le texte. Le spinner flotte par-dessus sans altérer la taille.</p><p><strong>Accessibilité loading&nbsp;:</strong></p><ul><li><code>aria-busy="true"</code> sur le <code>&lt;button&gt;</code></li><li><code>aria-hidden="true"</code> sur <code>.label</code> (le texte visible est masqué)</li><li><code>&lt;span class="sr-only"&gt;${loadingLabel}&lt;/span&gt;</code> pour les lecteurs d'écran</li><li><code>loadingLabel</code> est un attribut configurable (défaut&nbsp;: «&nbsp;En cours…&nbsp;»)</li></ul></div></details><details class="more"><summary><h3>Tokens CSS — padding et radius partagés</h3></summary><div><p><strong>Problème&nbsp;:</strong> <code>tokens/component.json</code> ne définit les tokens <code>padding-x</code>, <code>padding-y</code>, <code>radius</code> que pour la variante <code>primary</code>. Les variantes <code>secondary</code>, <code>ghost</code>, <code>critical</code> n'ont pas leurs propres tokens de dimension.</p><p><strong>Décision&nbsp;: toutes les variantes réutilisent les tokens primary pour les dimensions.</strong></p><pre class="code-block"><code class="lang-css">/* Appliqué à toutes les variantes */
 padding: var(--agtc-button-primary-padding-y) var(--agtc-button-primary-padding-x);
-border-radius: var(--agtc-button-primary-radius);</code></pre>
-<p><strong>Raison :</strong> Les tokens <code>primary</code> pointent vers les tokens sémantiques (<code>--agtc-semantic-space-control-padding-x</code>, <code>--agtc-semantic-radius-control</code>). Toutes les variantes partagent la même géométrie de contrôle — c'est voulu. Ajouter des tokens redondants par variante serait de la duplication sans valeur.</p>
-<p>Si une variante devait avoir une géométrie différente, de nouveaux tokens composant seraient créés à ce moment-là.</p>
-<h3>4. Typographie — token <code>label</code></h3>
-<p>Les boutons utilisent <code>--agtc-semantic-typography-label-*</code> (taille <code>sm</code>, poids <code>medium</code>). Ce choix est sémantiquement correct : un bouton est un libellé d'action, pas un corps de texte.</p>
-<h3>5. Hover sur <code>critical.confirming</code></h3>
-<p>Quand le bouton est en état confirming (après le 1er clic), le hover ne montre plus le fond subtil danger — il maintient le fond plein danger :</p>
-<pre class="code-block"><code class="lang-css">button.critical.confirming:not(:disabled):hover {
+border-radius: var(--agtc-button-primary-radius);</code></pre><p><strong>Raison&nbsp;:</strong> Les tokens <code>primary</code> pointent vers les tokens sémantiques (<code>--agtc-semantic-space-control-padding-x</code>, <code>--agtc-semantic-radius-control</code>). Toutes les variantes partagent la même géométrie de contrôle — c'est voulu. Ajouter des tokens redondants par variante serait de la duplication sans valeur.</p><p>Si une variante devait avoir une géométrie différente, de nouveaux tokens composant seraient créés à ce moment-là.</p></div></details><details class="more"><summary><h3>Typographie — token <code>label</code></h3></summary><div><p>Les boutons utilisent <code>--agtc-semantic-typography-label-*</code> (taille <code>sm</code>, poids <code>medium</code>). Ce choix est sémantiquement correct&nbsp;: un bouton est un libellé d'action, pas un corps de texte.</p></div></details><details class="more"><summary><h3>Hover sur <code>critical.confirming</code></h3></summary><div><p>Quand le bouton est en état confirming (après le 1er clic), le hover ne montre plus le fond subtil danger — il maintient le fond plein danger&nbsp;:</p><pre class="code-block"><code class="lang-css">button.critical.confirming:not(:disabled):hover {
   background: var(--agtc-button-critical-background);
   color: var(--agtc-button-critical-text);
-}</code></pre>
-<p><strong>Raison :</strong> L'état confirming doit signaler à l'utilisateur qu'un 2e clic va déclencher une action irréversible. L'affichage du fond subtil (qui signifie « état de repos ») serait une fausse piste visuelle.</p>
-<h3>6. Réflexion des attributs (<code>reflect: true</code>)</h3>
-<p><code>variant</code>, <code>disabled</code>, <code>loading</code>, <code>icon-only</code> sont reflétés sur le host (<code>reflect: true</code>). Cela permet :</p>
-<ul><li><code>:host([disabled])</code> → <code>pointer-events: none</code> (belt + suspenders en plus du <code>disabled</code> natif)</li><li>Sélecteurs CSS externes sur <code>agtc-button[variant="critical"]</code></li><li>Inspection d'état par les agents IA via <code>element.getAttribute('variant')</code></li></ul>
-<h3>7. Support des icônes — slots nommés et <code>display: contents</code></h3>
-<p><strong>Problème :</strong> Comment intégrer des icônes avant/après le texte sans coupler le composant à un système d'icônes spécifique, et sans créer de gaps parasites quand les slots sont vides ?</p>
-<p><strong>Décision : deux slots nommés (<code>prefix</code> / <code>suffix</code>) avec <code>display: contents</code>.</strong></p>
-<pre class="code-block"><code class="lang-html">&lt;slot name="prefix"&gt;&lt;/slot&gt;  &lt;!-- icône avant --&gt;
-&lt;span class="label"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;  &lt;!-- texte --&gt;
-&lt;slot name="suffix"&gt;&lt;/slot&gt;  &lt;!-- icône après --&gt;</code></pre>
-<pre class="code-block"><code class="lang-css">slot[name="prefix"],
+}</code></pre><p><strong>Raison&nbsp;:</strong> L'état confirming doit signaler à l'utilisateur qu'un 2e clic va déclencher une action irréversible. L'affichage du fond subtil (qui signifie «&nbsp;état de repos&nbsp;») serait une fausse piste visuelle.</p></div></details><details class="more"><summary><h3>Réflexion des attributs (<code>reflect: true</code>)</h3></summary><div><p><code>variant</code>, <code>disabled</code>, <code>loading</code>, <code>icon-only</code> sont reflétés sur le host (<code>reflect: true</code>). Cela permet&nbsp;:</p><ul><li><code>:host([disabled])</code> → <code>pointer-events: none</code> (belt + suspenders en plus du <code>disabled</code> natif)</li><li>Sélecteurs CSS externes sur <code>agtc-button[variant="critical"]</code></li><li>Inspection d'état par les agents IA via <code>element.getAttribute('variant')</code></li></ul></div></details><details class="more"><summary><h3>Support des icônes — slots nommés et <code>display: contents</code></h3></summary><div><p><strong>Problème&nbsp;:</strong> Comment intégrer des icônes avant/après le texte sans coupler le composant à un système d'icônes spécifique, et sans créer de gaps parasites quand les slots sont vides&nbsp;?</p><p><strong>Décision&nbsp;: deux slots nommés (<code>prefix</code> / <code>suffix</code>) avec <code>display: contents</code>.</strong></p><pre class="code-block"><code class="lang-html">&lt;slot name="prefix"&gt;&lt;/slot&gt;  
+&lt;span class="label"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;  
+&lt;slot name="suffix"&gt;&lt;/slot&gt;  </code></pre><pre class="code-block"><code class="lang-css">slot[name="prefix"],
 slot[name="suffix"] {
   display: contents; /* transparent au flex layout */
-}</code></pre>
-<p><code>display: contents</code> rend le <code>&lt;slot&gt;</code> invisible pour le layout : l'élément slotté (ex. <code>&lt;agtc-icon&gt;</code>) devient un flex item direct du <code>&lt;button&gt;</code>. Un slot vide ne génère ni boîte ni gap superflu — le comportement est identique à l'absence de slot.</p>
-<p><strong>Raison :</strong> Les slots nommés sont agnostiques au système d'icônes. N'importe quel élément peut être slotté (SVG, <code>&lt;agtc-icon&gt;</code>, image). Le <code>gap</code> CSS du button ne s'applique qu'entre les flex items réellement présents.</p>
-<h3>8. Wrapper <code>.content</code> pour le loading avec icônes</h3>
-<p><strong>Problème :</strong> Avec l'ajout des slots d'icônes, le <code>visibility: hidden</code> sur <code>.label</code> seul ne suffit plus — les icônes restaient visibles pendant le loading.</p>
-<p><strong>Décision : wrapper <code>.content { display: contents }</code> englobant prefix + label + suffix.</strong></p>
-<pre class="code-block"><code class="lang-css">.content { display: contents; }
-button.loading .content { visibility: hidden; }</code></pre>
-<p><code>visibility: hidden</code> est une propriété héritée. Même sur un élément <code>display: contents</code> (qui n'a pas de boîte propre), elle se propage aux enfants via la cascade CSS. Les enfants (icônes + texte) héritent <code>visibility: hidden</code>, sont cachés visuellement et retirés de l'arbre d'accessibilité, mais conservent leurs boîtes flex — la largeur du bouton est préservée.</p>
-<p>Le spinner reste visible car il est en dehors de <code>.content</code> (frère dans le shadow DOM).</p>
-<h3>10. Approche hybride icônes — propriétés + slots</h3>
-<p><strong>Problème :</strong> Les slots nommés (décision 7) sont idéaux en Web Component standard mais créent deux incompatibilités concrètes :</p>
-<ul><li><strong>Figma Code Connect</strong> génère du code plat (<code>&lt;agtc-button icon="plus"&gt;</code>) — il ne peut pas générer du HTML imbriqué avec des slots.</li><li><strong>React < 19</strong> : dans JSX, <code>slot="prefix"</code> ne fonctionne pas nativement sur les enfants car JSX ne produit pas de vrais nœuds DOM avant le rendu.</li></ul>
-<p><strong>Décision : propriétés <code>icon</code> et <code>icon-suffix</code> comme fallback des slots nommés.</strong></p>
-<pre class="code-block"><code class="lang-javascript">// Propriété → Figma Code Connect, React, tous frameworks
+}</code></pre><p><code>display: contents</code> rend le <code>&lt;slot&gt;</code> invisible pour le layout&nbsp;: l'élément slotté (ex. <code>&lt;agtc-icon&gt;</code>) devient un flex item direct du <code>&lt;button&gt;</code>. Un slot vide ne génère ni boîte ni gap superflu — le comportement est identique à l'absence de slot.</p><p><strong>Raison&nbsp;:</strong> Les slots nommés sont agnostiques au système d'icônes. N'importe quel élément peut être slotté (SVG, <code>&lt;agtc-icon&gt;</code>, image). Le <code>gap</code> CSS du button ne s'applique qu'entre les flex items réellement présents.</p></div></details><details class="more"><summary><h3>Wrapper <code>.content</code> pour le loading avec icônes</h3></summary><div><p><strong>Problème&nbsp;:</strong> Avec l'ajout des slots d'icônes, le <code>visibility: hidden</code> sur <code>.label</code> seul ne suffit plus — les icônes restaient visibles pendant le loading.</p><p><strong>Décision&nbsp;: wrapper <code>.content { display: contents }</code> englobant prefix + label + suffix.</strong></p><pre class="code-block"><code class="lang-css">.content { display: contents; }
+button.loading .content { visibility: hidden; }</code></pre><p><code>visibility: hidden</code> est une propriété héritée. Même sur un élément <code>display: contents</code> (qui n'a pas de boîte propre), elle se propage aux enfants via la cascade CSS. Les enfants (icônes + texte) héritent <code>visibility: hidden</code>, sont cachés visuellement et retirés de l'arbre d'accessibilité, mais conservent leurs boîtes flex — la largeur du bouton est préservée.</p><p>Le spinner reste visible car il est en dehors de <code>.content</code> (frère dans le shadow DOM).</p></div></details><details class="more"><summary><h3>Approche hybride icônes — propriétés + slots</h3></summary><div><p><strong>Problème&nbsp;:</strong> Les slots nommés (décision 7) sont idéaux en Web Component standard mais créent deux incompatibilités concrètes&nbsp;:</p><ul><li><strong>Figma Code Connect</strong> génère du code plat (<code>&lt;agtc-button icon="plus"&gt;</code>) — il ne peut pas générer du HTML imbriqué avec des slots.</li><li><strong>React &lt; 19</strong>&nbsp;: dans JSX, <code>slot="prefix"</code> ne fonctionne pas nativement sur les enfants car JSX ne produit pas de vrais nœuds DOM avant le rendu.</li></ul><p><strong>Décision&nbsp;: propriétés <code>icon</code> et <code>icon-suffix</code> comme fallback des slots nommés.</strong></p><pre class="code-block"><code class="lang-javascript">// Propriété → Figma Code Connect, React, tous frameworks
 &lt;agtc-button icon="plus"&gt;Ajouter&lt;/agtc-button&gt;
 &lt;agtc-button variant="secondary" icon-suffix="arrow-right"&gt;Continuer&lt;/agtc-button&gt;
 &lt;agtc-button icon-only icon="x" label="Fermer"&gt;&lt;/agtc-button&gt;
@@ -342,103 +100,171 @@ button.loading .content { visibility: hidden; }</code></pre>
 &lt;agtc-button&gt;
   &lt;agtc-icon slot="prefix" name="plus"&gt;&lt;/agtc-icon&gt;
   Ajouter
-&lt;/agtc-button&gt;</code></pre>
-<p><strong>Mécanisme : fallback content natif des slots Web Component.</strong></p>
-<p>En HTML standard, le contenu à l'intérieur d'un <code>&lt;slot&gt;</code> est du contenu de remplacement — il s'affiche uniquement si aucun nœud n'est assigné à ce slot depuis le light DOM.</p>
-<pre class="code-block"><code class="lang-html">&lt;!-- Shadow DOM du composant --&gt;
+&lt;/agtc-button&gt;</code></pre><p><strong>Mécanisme&nbsp;: fallback content natif des slots Web Component.</strong></p><p>En HTML standard, le contenu à l'intérieur d'un <code>&lt;slot&gt;</code> est du contenu de remplacement — il s'affiche uniquement si aucun nœud n'est assigné à ce slot depuis le light DOM.</p><pre class="code-block"><code class="lang-html">
 &lt;slot name="prefix"&gt;
-  &lt;!-- Rendu si aucun slot="prefix" dans le light DOM --&gt;
+  
   &lt;agtc-icon name="${this.icon}" size="control"&gt;&lt;/agtc-icon&gt;
-&lt;/slot&gt;</code></pre>
-<ul><li><code>icon="plus"</code> → aucun nœud slotté → fallback <code>&lt;agtc-icon name="plus"&gt;</code> s'affiche</li><li><code>&lt;agtc-icon slot="prefix"&gt;</code> → nœud slotté fourni → fallback ignoré, slot content affiché</li><li>Les deux simultanément : le contenu slotté a toujours la priorité</li></ul>
-<p><strong>Prérequis :</strong> <code>agtc-icon</code> doit être enregistré par le consommateur avant d'utiliser les propriétés <code>icon</code> / <code>icon-suffix</code>. Les slots acceptent n'importe quel élément HTML.</p>
-<p><strong>Compatibilité frameworks :</strong></p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Framework</th><th>Propriété <code>icon="..."</code></th><th>Slot <code>slot="prefix"</code></th></tr></thead><tbody><tr><td>HTML natif</td><td>✅</td><td>✅</td></tr><tr><td>React 18</td><td>✅</td><td>⚠️ besoin de <code>ref</code> + <code>setAttribute</code></td></tr><tr><td>React 19</td><td>✅</td><td>✅</td></tr><tr><td>Angular</td><td>✅</td><td>✅</td></tr><tr><td>Vue 3</td><td>✅</td><td>✅</td></tr><tr><td>Svelte</td><td>✅</td><td>✅</td></tr><tr><td>Figma Code Connect</td><td>✅</td><td>❌</td></tr></tbody></table></div>
-<h3>12. Mode <code>icon-only</code> — padding carré et accessibilité obligatoire</h3>
-<p><strong>Problème :</strong> Un bouton sans texte visible doit avoir un padding égal et un label accessible. Comment enforcer cela sans complexité excessive ?</p>
-<p><strong>Décision : attribut booléen <code>icon-only</code> + propriété <code>label</code> obligatoire.</strong></p>
-<pre class="code-block"><code class="lang-css">button.icon-only {
+&lt;/slot&gt;</code></pre><ul><li><code>icon="plus"</code> → aucun nœud slotté → fallback <code>&lt;agtc-icon name="plus"&gt;</code> s'affiche</li><li><code>&lt;agtc-icon slot="prefix"&gt;</code> → nœud slotté fourni → fallback ignoré, slot content affiché</li><li>Les deux simultanément&nbsp;: le contenu slotté a toujours la priorité</li></ul><p><strong>Prérequis&nbsp;:</strong> <code>agtc-icon</code> doit être enregistré par le consommateur avant d'utiliser les propriétés <code>icon</code> / <code>icon-suffix</code>. Les slots acceptent n'importe quel élément HTML.</p><p><strong>Compatibilité frameworks&nbsp;:</strong></p><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><th scope="col">Framework</th><th scope="col">Propriété <code>icon="..."</code></th><th scope="col">Slot <code>slot="prefix"</code></th></tr></thead><tbody><tr><th scope="row">HTML natif</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>✅</div></td></tr><tr><th scope="row">React 18</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>⚠️ besoin de <code>ref</code> + <code>setAttribute</code></div></td></tr><tr><th scope="row">React 19</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>✅</div></td></tr><tr><th scope="row">Angular</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>✅</div></td></tr><tr><th scope="row">Vue 3</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>✅</div></td></tr><tr><th scope="row">Svelte</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>✅</div></td></tr><tr><th scope="row">Figma Code Connect</th><td><span class="cell-name">Propriété <code>icon="..."</code></span><div>✅</div></td><td><span class="cell-name">Slot <code>slot="prefix"</code></span><div>❌</div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3>Mode <code>icon-only</code> — padding carré et accessibilité obligatoire</h3></summary><div><p><strong>Problème&nbsp;:</strong> Un bouton sans texte visible doit avoir un padding égal et un label accessible. Comment enforcer cela sans complexité excessive&nbsp;?</p><p><strong>Décision&nbsp;: attribut booléen <code>icon-only</code> + propriété <code>label</code> obligatoire.</strong></p><pre class="code-block"><code class="lang-css">button.icon-only {
   padding: var(--agtc-button-primary-padding-y); /* même valeur sur les 4 côtés */
-}</code></pre>
-<pre class="code-block"><code class="lang-javascript">updated() {
+}</code></pre><pre class="code-block"><code class="lang-javascript">updated() {
   if (this.iconOnly &amp;&amp; !this.label) {
     console.warn('[agtc-button] icon-only sans label="" — inaccessible (WCAG 1.1.1).');
   }
-}</code></pre>
-<p>La propriété <code>label</code> se forwarde vers <code>aria-label</code> sur le <code>&lt;button&gt;</code> interne. Elle bascule automatiquement vers <code>loadingLabel</code> pendant le chargement.</p>
-<p><strong>Raison :</strong> <code>aria-label</code> sur le host <code>&lt;agtc-button&gt;</code> ne serait pas lu par les assistants techniques (il s'applique à l'élément custom, pas au <code>&lt;button&gt;</code> dans le shadow DOM). Le forwarding vers le <code>&lt;button&gt;</code> interne est obligatoire pour l'accessibilité.</p>
-<hr>
-<h2>Événements</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Événement</th><th>Quand</th><th><code>detail</code></th></tr></thead><tbody><tr><td><code>agtc-click</code></td><td>Tout clic validé (non-disabled, non-loading)</td><td><code>{ variant }</code></td></tr><tr><td><code>agtc-confirm-request</code></td><td>1er clic sur critical</td><td>—</td></tr><tr><td><code>agtc-confirm</code></td><td>2e clic sur critical (action confirmée)</td><td>—</td></tr></tbody></table></div>
-<p>Tous les événements : <code>bubbles: true, composed: true</code> (traversent le Shadow DOM).</p>
-<hr>
-<h2>Usage</h2>
-<pre class="code-block"><code class="lang-html">&lt;!-- Primary — action principale --&gt;
+}</code></pre><p>La propriété <code>label</code> se forwarde vers <code>aria-label</code> sur le <code>&lt;button&gt;</code> interne. Elle bascule automatiquement vers <code>loadingLabel</code> pendant le chargement.</p><p><strong>Raison&nbsp;:</strong> <code>aria-label</code> sur le host <code>&lt;agtc-button&gt;</code> ne serait pas lu par les assistants techniques (il s'applique à l'élément custom, pas au <code>&lt;button&gt;</code> dans le shadow DOM). Le forwarding vers le <code>&lt;button&gt;</code> interne est obligatoire pour l'accessibilité.</p></div></details></div></div><div class="prose lang-en" ><div class="folds"><details class="more" open><summary><h3>Confirmation pattern for the <code>critical</code> variant</h3></summary><div><p><strong>Problem:</strong> The absolute rule requires confirmation before any critical action (<code>requiresConfirmation: true</code> in the token). How do we implement this in a Web Component without depending on an external modal system?</p><p><strong>Decision: inline double-click with automatic reset.</strong></p><pre class="code-block"><code>1st click → _confirming = true → agtc-confirm-request event → label becomes "Confirm?"
+  ├─ 2nd click  → action confirmed, agtc-confirm + agtc-click events → reset
+  ├─ blur       → reset (the user left the button)
+  ├─ Escape     → reset (the user explicitly cancels)
+  └─ 3s timeout → automatic reset (prevents "zombie" confirmations)</code></pre><p><strong>Reason:</strong> A 100% self-contained solution, with no external dependency. The <code>critical</code> variant always enforces this pattern — it isn't conditional on an attribute. The token <code>requiresConfirmation: true</code> is a governance contract read by agents, not a runtime flag.</p><p><strong>Exposed events:</strong></p><ul><li><code>agtc-confirm-request</code> — 1st click, so the host can display an external UI</li><li><code>agtc-confirm</code> — actual confirmation (2nd click)</li><li><code>agtc-click</code> — any confirmed click (all variants)</li></ul></div></details><details class="more"><summary><h3>Width preservation during loading</h3></summary><div><p><strong>Problem:</strong> The contract rule states "Width preserved during async states (loading)." A spinner replacing the text would change the button's size.</p><p><strong>Decision: <code>visibility: hidden</code> on <code>.label</code> + spinner with <code>position: absolute; inset: 0; margin: auto</code>.</strong></p><pre class="code-block"><code class="lang-css">button.loading .label { visibility: hidden; }   /* visually hides it, preserves the layout */
+.spinner { position: absolute; inset: 0; margin: auto; display: none; }
+button.loading .spinner { display: block; }      /* centered, floating spinner */</code></pre><p><code>visibility: hidden</code> (unlike <code>display: none</code> or <code>opacity: 0</code>) preserves the space occupied by the text. The spinner floats on top without altering the size.</p><p><strong>Loading accessibility:</strong></p><ul><li><code>aria-busy="true"</code> on the <code>&lt;button&gt;</code></li><li><code>aria-hidden="true"</code> on <code>.label</code> (the visible text is hidden)</li><li><code>&lt;span class="sr-only"&gt;${loadingLabel}&lt;/span&gt;</code> for screen readers</li><li><code>loadingLabel</code> is a configurable attribute (default: "In progress…")</li></ul></div></details><details class="more"><summary><h3>CSS tokens — shared padding and radius</h3></summary><div><p><strong>Problem:</strong> <code>tokens/component.json</code> only defines the <code>padding-x</code>, <code>padding-y</code>, <code>radius</code> tokens for the <code>primary</code> variant. The <code>secondary</code>, <code>ghost</code>, <code>critical</code> variants don't have their own dimension tokens.</p><p><strong>Decision: all variants reuse the primary tokens for dimensions.</strong></p><pre class="code-block"><code class="lang-css">/* Applied to all variants */
+padding: var(--agtc-button-primary-padding-y) var(--agtc-button-primary-padding-x);
+border-radius: var(--agtc-button-primary-radius);</code></pre><p><strong>Reason:</strong> The <code>primary</code> tokens point to semantic tokens (<code>--agtc-semantic-space-control-padding-x</code>, <code>--agtc-semantic-radius-control</code>). All variants share the same control geometry — that's intentional. Adding redundant per-variant tokens would be duplication with no value.</p><p>If a variant needed a different geometry, new component tokens would be created at that point.</p></div></details><details class="more"><summary><h3>Typography — the <code>label</code> token</h3></summary><div><p>Buttons use <code>--agtc-semantic-typography-label-*</code> (size <code>sm</code>, weight <code>medium</code>). This choice is semantically correct: a button is an action label, not body text.</p></div></details><details class="more"><summary><h3>Hover on <code>critical.confirming</code></h3></summary><div><p>When the button is in the confirming state (after the 1st click), hover no longer shows the subtle danger background — it keeps the solid danger background:</p><pre class="code-block"><code class="lang-css">button.critical.confirming:not(:disabled):hover {
+  background: var(--agtc-button-critical-background);
+  color: var(--agtc-button-critical-text);
+}</code></pre><p><strong>Reason:</strong> The confirming state must signal to the user that a 2nd click will trigger an irreversible action. Showing the subtle background (which signals a "resting state") would be a misleading visual cue.</p></div></details><details class="more"><summary><h3>Attribute reflection (<code>reflect: true</code>)</h3></summary><div><p><code>variant</code>, <code>disabled</code>, <code>loading</code>, <code>icon-only</code> are reflected onto the host (<code>reflect: true</code>). This enables:</p><ul><li><code>:host([disabled])</code> → <code>pointer-events: none</code> (belt and suspenders in addition to the native <code>disabled</code>)</li><li>External CSS selectors on <code>agtc-button[variant="critical"]</code></li><li>State inspection by AI agents via <code>element.getAttribute('variant')</code></li></ul></div></details><details class="more"><summary><h3>Icon support — named slots and <code>display: contents</code></h3></summary><div><p><strong>Problem:</strong> How do we integrate icons before/after the text without coupling the component to a specific icon system, and without creating stray gaps when the slots are empty?</p><p><strong>Decision: two named slots (<code>prefix</code> / <code>suffix</code>) with <code>display: contents</code>.</strong></p><pre class="code-block"><code class="lang-html">&lt;slot name="prefix"&gt;&lt;/slot&gt;  
+&lt;span class="label"&gt;&lt;slot&gt;&lt;/slot&gt;&lt;/span&gt;  
+&lt;slot name="suffix"&gt;&lt;/slot&gt;  </code></pre><pre class="code-block"><code class="lang-css">slot[name="prefix"],
+slot[name="suffix"] {
+  display: contents; /* transparent to the flex layout */
+}</code></pre><p><code>display: contents</code> makes the <code>&lt;slot&gt;</code> invisible to the layout: the slotted element (e.g. <code>&lt;agtc-icon&gt;</code>) becomes a direct flex item of the <code>&lt;button&gt;</code>. An empty slot generates neither a box nor a stray gap — the behavior is identical to the slot's absence.</p><p><strong>Reason:</strong> Named slots are agnostic to the icon system. Any element can be slotted (SVG, <code>&lt;agtc-icon&gt;</code>, image). The button's CSS <code>gap</code> only applies between flex items that are actually present.</p></div></details><details class="more"><summary><h3><code>.content</code> wrapper for loading with icons</h3></summary><div><p><strong>Problem:</strong> With the addition of icon slots, <code>visibility: hidden</code> on <code>.label</code> alone is no longer sufficient — the icons stayed visible during loading.</p><p><strong>Decision: a <code>.content { display: contents }</code> wrapper enclosing prefix + label + suffix.</strong></p><pre class="code-block"><code class="lang-css">.content { display: contents; }
+button.loading .content { visibility: hidden; }</code></pre><p><code>visibility: hidden</code> is an inherited property. Even on a <code>display: contents</code> element (which has no box of its own), it propagates to children through the CSS cascade. The children (icons + text) inherit <code>visibility: hidden</code>, are visually hidden and removed from the accessibility tree, but keep their flex boxes — the button's width is preserved.</p><p>The spinner remains visible because it sits outside <code>.content</code> (a sibling in the shadow DOM).</p></div></details><details class="more"><summary><h3>Hybrid icon approach — properties + slots</h3></summary><div><p><strong>Problem:</strong> Named slots (decision 7) are ideal in a standard Web Component but create two concrete incompatibilities:</p><ul><li><strong>Figma Code Connect</strong> generates flat code (<code>&lt;agtc-button icon="plus"&gt;</code>) — it can't generate nested HTML with slots.</li><li><strong>React &lt; 19</strong>: in JSX, <code>slot="prefix"</code> doesn't work natively on children because JSX doesn't produce real DOM nodes before rendering.</li></ul><p><strong>Decision: <code>icon</code> and <code>icon-suffix</code> properties as a fallback for the named slots.</strong></p><pre class="code-block"><code class="lang-javascript">// Property → Figma Code Connect, React, all frameworks
+&lt;agtc-button icon="plus"&gt;Add&lt;/agtc-button&gt;
+&lt;agtc-button variant="secondary" icon-suffix="arrow-right"&gt;Continue&lt;/agtc-button&gt;
+&lt;agtc-button icon-only icon="x" label="Close"&gt;&lt;/agtc-button&gt;
+
+// Slot → advanced composition, custom SVG, out-of-system cases
+&lt;agtc-button&gt;
+  &lt;agtc-icon slot="prefix" name="plus"&gt;&lt;/agtc-icon&gt;
+  Add
+&lt;/agtc-button&gt;</code></pre><p><strong>Mechanism: native Web Component slot fallback content.</strong></p><p>In standard HTML, the content inside a <code>&lt;slot&gt;</code> is fallback content — it's displayed only if no node is assigned to that slot from the light DOM.</p><pre class="code-block"><code class="lang-html">
+&lt;slot name="prefix"&gt;
+  
+  &lt;agtc-icon name="${this.icon}" size="control"&gt;&lt;/agtc-icon&gt;
+&lt;/slot&gt;</code></pre><ul><li><code>icon="plus"</code> → no slotted node → the <code>&lt;agtc-icon name="plus"&gt;</code> fallback is displayed</li><li><code>&lt;agtc-icon slot="prefix"&gt;</code> → a slotted node is provided → the fallback is ignored, slot content is displayed</li><li>Both at once: slotted content always takes priority</li></ul><p><strong>Prerequisite:</strong> <code>agtc-icon</code> must be registered by the consumer before using the <code>icon</code> / <code>icon-suffix</code> properties. The slots accept any HTML element.</p><p><strong>Framework compatibility:</strong></p><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><th scope="col">Framework</th><th scope="col"><code>icon="..."</code> property</th><th scope="col"><code>slot="prefix"</code> slot</th></tr></thead><tbody><tr><th scope="row">Native HTML</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>✅</div></td></tr><tr><th scope="row">React 18</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>⚠️ needs <code>ref</code> + <code>setAttribute</code></div></td></tr><tr><th scope="row">React 19</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>✅</div></td></tr><tr><th scope="row">Angular</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>✅</div></td></tr><tr><th scope="row">Vue 3</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>✅</div></td></tr><tr><th scope="row">Svelte</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>✅</div></td></tr><tr><th scope="row">Figma Code Connect</th><td><span class="cell-name"><code>icon="..."</code> property</span><div>✅</div></td><td><span class="cell-name"><code>slot="prefix"</code> slot</span><div>❌</div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3><code>icon-only</code> mode — square padding and mandatory accessibility</h3></summary><div><p><strong>Problem:</strong> A button with no visible text must have equal padding and an accessible label. How do we enforce this without excessive complexity?</p><p><strong>Decision: boolean <code>icon-only</code> attribute + mandatory <code>label</code> property.</strong></p><pre class="code-block"><code class="lang-css">button.icon-only {
+  padding: var(--agtc-button-primary-padding-y); /* same value on all 4 sides */
+}</code></pre><pre class="code-block"><code class="lang-javascript">updated() {
+  if (this.iconOnly &amp;&amp; !this.label) {
+    console.warn('[agtc-button] icon-only without label="" — inaccessible (WCAG 1.1.1).');
+  }
+}</code></pre><p>The <code>label</code> property is forwarded to <code>aria-label</code> on the internal <code>&lt;button&gt;</code>. It automatically switches to <code>loadingLabel</code> while loading.</p><p><strong>Reason:</strong> <code>aria-label</code> on the <code>&lt;agtc-button&gt;</code> host wouldn't be read by assistive technologies (it applies to the custom element, not to the <code>&lt;button&gt;</code> inside the shadow DOM). Forwarding to the internal <code>&lt;button&gt;</code> is mandatory for accessibility.</p></div></details></div></div></section>
+<section id="why"><h2><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></h2><div class="prose lang-fr" ><p>Le système de design dispose d'un contrat de composant button complet (<code>tokens/component.json</code>, <code>guidelines/components/button.md</code>, <code>.claude/rules/components/button.md</code>). Ce ADR documente les décisions techniques prises pour transformer ce contrat en Web Component Lit fonctionnel.</p></div><div class="prose lang-en" ><p>The design system has a complete button component contract (<code>tokens/component.json</code>, <code>guidelines/components/button.md</code>, <code>.claude/rules/components/button.md</code>). This ADR documents the technical decisions made to turn that contract into a functional Lit Web Component.</p></div></section>
+<section id="details"><h2><span class="lang-fr">Dans le détail</span><span class="lang-en">In detail</span></h2><div class="prose lang-fr" ><details class="more"><summary><h3>Patterns UX de référence appliqués</h3></summary><div><blockquote><p>Ajouté le 2026-06-01 via le workflow <code>ux-pattern-review</code> (<a href="adr-036.html">ADR-036</a>). Décision&nbsp;: <strong>tous approuvés</strong>. Détail et liens&nbsp;: <code>guidelines/components/button.md</code> § PATTERNS UX DE RÉFÉRENCE.</p></blockquote><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Pattern</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Une seule action primaire par contexte</th><td><span class="cell-name">Source</span><div>IxDF — clear primary action</div></td></tr><tr><th scope="row">Confirmation explicite pour <code>critical</code></th><td><span class="cell-name">Source</span><div>NN/g — error prevention</div></td></tr><tr><th scope="row">Largeur préservée pendant le <code>loading</code></th><td><span class="cell-name">Source</span><div>Smashing</div></td></tr><tr><th scope="row">Ne jamais désactiver sans indiquer la raison</th><td><span class="cell-name">Source</span><div>Smashing — hidden vs disabled</div></td></tr><tr><th scope="row">Libellé décrivant la conséquence</th><td><span class="cell-name">Source</span><div>NN/g</div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3>Événements</h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><th scope="col">Événement</th><th scope="col">Quand</th><th scope="col"><code>detail</code></th></tr></thead><tbody><tr><th scope="row"><code>agtc-click</code></th><td><span class="cell-name">Quand</span><div>Tout clic validé (non-disabled, non-loading)</div></td><td><span class="cell-name"><code>detail</code></span><div><code>{ variant }</code></div></td></tr><tr><th scope="row"><code>agtc-confirm-request</code></th><td><span class="cell-name">Quand</span><div>1er clic sur critical</div></td><td><span class="cell-name"><code>detail</code></span><div>—</div></td></tr><tr><th scope="row"><code>agtc-confirm</code></th><td><span class="cell-name">Quand</span><div>2e clic sur critical (action confirmée)</div></td><td><span class="cell-name"><code>detail</code></span><div>—</div></td></tr></tbody></table></div><p>Tous les événements&nbsp;: <code>bubbles: true, composed: true</code> (traversent le Shadow DOM).</p></div></details><details class="more"><summary><h3>Usage</h3></summary><div><pre class="code-block"><code class="lang-html">
 &lt;agtc-button&gt;Soumettre la demande&lt;/agtc-button&gt;
 
-&lt;!-- Secondary --&gt;
+
 &lt;agtc-button variant="secondary"&gt;Annuler&lt;/agtc-button&gt;
 
-&lt;!-- Ghost --&gt;
+
 &lt;agtc-button variant="ghost"&gt;En savoir plus&lt;/agtc-button&gt;
 
-&lt;!-- Critical — confirmation en 2 clics, auto-reset après 3s ou blur/Escape --&gt;
+
 &lt;agtc-button variant="critical"&gt;Supprimer définitivement le dossier&lt;/agtc-button&gt;
 
-&lt;!-- Loading — largeur préservée, aria-busy, label SR configurable --&gt;
+
 &lt;agtc-button loading loading-label="Envoi en cours…"&gt;Soumettre&lt;/agtc-button&gt;
 
-&lt;!-- Disabled --&gt;
+
 &lt;agtc-button disabled&gt;Non disponible&lt;/agtc-button&gt;
 
-&lt;!-- Submit dans un formulaire --&gt;
+
 &lt;agtc-button type="submit"&gt;Valider&lt;/agtc-button&gt;
 
-&lt;!-- Icône avant le texte (slot prefix) --&gt;
+
 &lt;agtc-button&gt;
   &lt;agtc-icon slot="prefix" name="plus"&gt;&lt;/agtc-icon&gt;
   Ajouter un élément
 &lt;/agtc-button&gt;
 
-&lt;!-- Icône après le texte (slot suffix) --&gt;
+
 &lt;agtc-button variant="secondary"&gt;
   Continuer
   &lt;agtc-icon slot="suffix" name="arrow-right"&gt;&lt;/agtc-icon&gt;
 &lt;/agtc-button&gt;
 
-&lt;!-- Icône avant ET après --&gt;
+
 &lt;agtc-button variant="ghost"&gt;
   &lt;agtc-icon slot="prefix" name="download"&gt;&lt;/agtc-icon&gt;
   Télécharger le rapport
   &lt;agtc-icon slot="suffix" name="external-link"&gt;&lt;/agtc-icon&gt;
 &lt;/agtc-button&gt;
 
-&lt;!-- Icon-only — label="" obligatoire (WCAG 1.1.1) --&gt;
+
 &lt;agtc-button icon-only label="Fermer le panneau"&gt;
   &lt;agtc-icon slot="prefix" name="x"&gt;&lt;/agtc-icon&gt;
 &lt;/agtc-button&gt;
 
-&lt;!-- Icon-only critical --&gt;
+
 &lt;agtc-button variant="critical" icon-only label="Supprimer définitivement"&gt;
   &lt;agtc-icon slot="prefix" name="trash-2"&gt;&lt;/agtc-icon&gt;
 &lt;/agtc-button&gt;
 
-&lt;!-- Icon-only loading — aria-label bascule vers loadingLabel --&gt;
+
 &lt;agtc-button icon-only label="Enregistrer" loading loading-label="Enregistrement…"&gt;
   &lt;agtc-icon slot="prefix" name="save"&gt;&lt;/agtc-icon&gt;
-&lt;/agtc-button&gt;</code></pre>
-<pre class="code-block"><code class="lang-javascript">// Écoute des événements
+&lt;/agtc-button&gt;</code></pre><pre class="code-block"><code class="lang-javascript">// Écoute des événements
 document.querySelector('agtc-button[variant="critical"]')
   .addEventListener('agtc-confirm', () =&gt; {
     // L'utilisateur a confirmé — exécuter l'action irréversible
-  });</code></pre>
-<hr>
-<h2>Ce qui n'est PAS dans ce composant</h2>
-<ul><li><strong>Rendu <code>&lt;a&gt;</code></strong> — pour les liens, utiliser <code>&lt;a&gt;</code> natif ou un futur <code>&lt;agtc-link&gt;</code></li><li><strong>Modal de confirmation</strong> — <code>agtc-confirm-request</code> permet au host d'afficher sa propre UI si nécessaire</li><li><strong>Audit log</strong> — responsabilité du host sur l'événement <code>agtc-confirm</code></li><li><strong>Tooltip sur icon-only</strong> — à implémenter au niveau du host ; le composant se limite à l'<code>aria-label</code></li></ul></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
-    <a href="adr-030.html" class="agtc-button secondary">← ADR-030</a>
-    <a href="adr-032.html" class="agtc-button secondary">ADR-032 →</a>
-  </div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+  });</code></pre></div></details><details class="more"><summary><h3>Ce qui n'est PAS dans ce composant</h3></summary><div><ul><li><strong>Rendu <code>&lt;a&gt;</code></strong> — pour les liens, utiliser <code>&lt;a&gt;</code> natif ou un futur <code>&lt;agtc-link&gt;</code></li><li><strong>Modal de confirmation</strong> — <code>agtc-confirm-request</code> permet au host d'afficher sa propre UI si nécessaire</li><li><strong>Audit log</strong> — responsabilité du host sur l'événement <code>agtc-confirm</code></li><li><strong>Tooltip sur icon-only</strong> — à implémenter au niveau du host&nbsp;; le composant se limite à l'<code>aria-label</code></li></ul></div></details></div><div class="prose lang-en" ><details class="more"><summary><h3>Reference UX patterns applied</h3></summary><div><blockquote><p>Added on 2026-06-01 via the <code>ux-pattern-review</code> workflow (<a href="adr-036.html">ADR-036</a>). Decision: <strong>all approved</strong>. Details and links: <code>guidelines/components/button.md</code> § REFERENCE UX PATTERNS.</p></blockquote><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Pattern</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">A single primary action per context</th><td><span class="cell-name">Source</span><div>IxDF — clear primary action</div></td></tr><tr><th scope="row">Explicit confirmation for <code>critical</code></th><td><span class="cell-name">Source</span><div>NN/g — error prevention</div></td></tr><tr><th scope="row">Width preserved during <code>loading</code></th><td><span class="cell-name">Source</span><div>Smashing</div></td></tr><tr><th scope="row">Never disable without stating why</th><td><span class="cell-name">Source</span><div>Smashing — hidden vs disabled</div></td></tr><tr><th scope="row">Label describing the consequence</th><td><span class="cell-name">Source</span><div>NN/g</div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3>Events</h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><th scope="col">Event</th><th scope="col">When</th><th scope="col"><code>detail</code></th></tr></thead><tbody><tr><th scope="row"><code>agtc-click</code></th><td><span class="cell-name">When</span><div>Any validated click (not disabled, not loading)</div></td><td><span class="cell-name"><code>detail</code></span><div><code>{ variant }</code></div></td></tr><tr><th scope="row"><code>agtc-confirm-request</code></th><td><span class="cell-name">When</span><div>1st click on critical</div></td><td><span class="cell-name"><code>detail</code></span><div>—</div></td></tr><tr><th scope="row"><code>agtc-confirm</code></th><td><span class="cell-name">When</span><div>2nd click on critical (action confirmed)</div></td><td><span class="cell-name"><code>detail</code></span><div>—</div></td></tr></tbody></table></div><p>All events: <code>bubbles: true, composed: true</code> (they cross the Shadow DOM).</p></div></details><details class="more"><summary><h3>Usage</h3></summary><div><pre class="code-block"><code class="lang-html">
+&lt;agtc-button&gt;Submit request&lt;/agtc-button&gt;
+
+
+&lt;agtc-button variant="secondary"&gt;Cancel&lt;/agtc-button&gt;
+
+
+&lt;agtc-button variant="ghost"&gt;Learn more&lt;/agtc-button&gt;
+
+
+&lt;agtc-button variant="critical"&gt;Permanently delete the folder&lt;/agtc-button&gt;
+
+
+&lt;agtc-button loading loading-label="Sending…"&gt;Submit&lt;/agtc-button&gt;
+
+
+&lt;agtc-button disabled&gt;Unavailable&lt;/agtc-button&gt;
+
+
+&lt;agtc-button type="submit"&gt;Validate&lt;/agtc-button&gt;
+
+
+&lt;agtc-button&gt;
+  &lt;agtc-icon slot="prefix" name="plus"&gt;&lt;/agtc-icon&gt;
+  Add an item
+&lt;/agtc-button&gt;
+
+
+&lt;agtc-button variant="secondary"&gt;
+  Continue
+  &lt;agtc-icon slot="suffix" name="arrow-right"&gt;&lt;/agtc-icon&gt;
+&lt;/agtc-button&gt;
+
+
+&lt;agtc-button variant="ghost"&gt;
+  &lt;agtc-icon slot="prefix" name="download"&gt;&lt;/agtc-icon&gt;
+  Download the report
+  &lt;agtc-icon slot="suffix" name="external-link"&gt;&lt;/agtc-icon&gt;
+&lt;/agtc-button&gt;
+
+
+&lt;agtc-button icon-only label="Close the panel"&gt;
+  &lt;agtc-icon slot="prefix" name="x"&gt;&lt;/agtc-icon&gt;
+&lt;/agtc-button&gt;
+
+
+&lt;agtc-button variant="critical" icon-only label="Permanently delete"&gt;
+  &lt;agtc-icon slot="prefix" name="trash-2"&gt;&lt;/agtc-icon&gt;
+&lt;/agtc-button&gt;
+
+
+&lt;agtc-button icon-only label="Save" loading loading-label="Saving…"&gt;
+  &lt;agtc-icon slot="prefix" name="save"&gt;&lt;/agtc-icon&gt;
+&lt;/agtc-button&gt;</code></pre><pre class="code-block"><code class="lang-javascript">// Listening for events
+document.querySelector('agtc-button[variant="critical"]')
+  .addEventListener('agtc-confirm', () =&gt; {
+    // The user has confirmed — execute the irreversible action
+  });</code></pre></div></details><details class="more"><summary><h3>What is NOT in this component</h3></summary><div><ul><li><strong><code>&lt;a&gt;</code> rendering</strong> — for links, use native <code>&lt;a&gt;</code> or a future <code>&lt;agtc-link&gt;</code></li><li><strong>Confirmation modal</strong> — <code>agtc-confirm-request</code> lets the host display its own UI if needed</li><li><strong>Audit log</strong> — the host's responsibility, on the <code>agtc-confirm</code> event</li><li><strong>Tooltip on icon-only</strong> — to be implemented at the host level; the component is limited to the <code>aria-label</code></li></ul></div></details></div></section>
+<section id="related"><h2><span class="lang-fr">Décisions liées</span><span class="lang-en">Related decisions</span></h2><div class="related"><div><h3 class="after"><span class="lang-fr">Venues après</span><span class="lang-en">Came after</span></h3><ul role="list"><li><a href="../decisions/adr-032.html" class="row"><b>032</b><span><span class="lang-fr">Une convention pour les stories</span><span class="lang-en">A convention for stories</span></span></a></li><li><a href="../decisions/adr-033.html" class="row"><b>033</b><span><span class="lang-fr">Le champ de saisie</span><span class="lang-en">The input</span></span></a></li><li><a href="../decisions/adr-034.html" class="row"><b>034</b><span><span class="lang-fr">Le badge</span><span class="lang-en">The badge</span></span></a></li><li><a href="../decisions/adr-036.html" class="row"><b>036</b><span><span class="lang-fr">Étudier les patterns UX avant de publier</span><span class="lang-en">Study UX patterns before publishing</span></span></a></li><li><a href="../decisions/adr-043.html" class="row"><b>043</b><span><span class="lang-fr">Le lien</span><span class="lang-en">The link</span></span></a></li><li><a href="../decisions/adr-062.html" class="row"><b>062</b><span><span class="lang-fr">Le site utilise ses propres composants</span><span class="lang-en">The site uses its own components</span></span></a></li></ul></div></div></section>
+<nav class="steps" aria-labelledby="steps-name"><span class="visually-hidden" id="steps-name"><span class="lang-fr">Autres décisions</span><span class="lang-en">Other decisions</span></span><a href="../decisions/adr-030.html"><small><span class="lang-fr">Décision précédente</span><span class="lang-en">Previous decision</span></small><span><span class="lang-fr">Une compilation pour toutes les plateformes</span><span class="lang-en">One build for every platform</span></span></a><a href="../decisions/adr-032.html"><small><span class="lang-fr">Décision suivante</span><span class="lang-en">Next decision</span></small><span><span class="lang-fr">Une convention pour les stories</span><span class="lang-en">A convention for stories</span></span></a></nav></main>
 </div>
 <button class="back-to-top" type="button" data-back-to-top>
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
@@ -471,6 +297,9 @@ document.querySelector('agtc-button[variant="critical"]')
   </div>
 </footer>
 <script src="../site.js"></script>
+<script src="../decisions.js" defer></script>
+<script src="../weave.js" defer></script>
+<script src="../docs.js" defer></script>
 </body>
 
 </html>

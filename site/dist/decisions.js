@@ -1,4 +1,4 @@
-// Generated from decisions/ADR-*.md and site/marketing/decision-titles.json.
+// Generated from decisions/ADR-*.md and site/shared/decision-titles.json
 window.AGTC_DECISIONS = {nodes:[
 {"id":"001","date":"2026-05-28","title":["Trois niveaux de tokens","Three levels of tokens"],"by":"Design System Lead, Principal Designer","state":"active"},
 {"id":"002","date":"2026-05-28","title":["Les composants sont des web components Lit","Components are Lit web components"],"by":"Design System Lead, Tech Lead","state":"active"},
