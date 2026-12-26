@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
-<title>Architecture — Single source of truth</title>
+<title>Architecture — One value, three levels</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
-<meta property="og:title" content="Architecture — Single source of truth">
+<meta property="og:title" content="Architecture — One value, three levels">
 <meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
@@ -18,12 +18,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/architecture.html">
-<meta name="twitter:title" content="Architecture — Single source of truth">
+<meta name="twitter:title" content="Architecture — One value, three levels">
 <meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/architecture.html#webpage","url":"https://agentica.design/architecture.html","mainEntityOfPage":"https://agentica.design/architecture.html","headline":"Architecture — Single source of truth","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/architecture.html#webpage","url":"https://agentica.design/architecture.html","mainEntityOfPage":"https://agentica.design/architecture.html","headline":"Architecture — One value, three levels","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -34,9 +34,10 @@
 <script>(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="marketing.css">
 <script src="components/agtc.js" defer></script>
 </head>
-<body class="page" data-context="marketing">
+<body data-context="marketing">
 <a class="skip-link" href="#main-content">
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
@@ -65,64 +66,40 @@
     <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
   </button>
 </header>
-<div class="sidebar-overlay" aria-hidden="true"></div>
-<div class="layout" data-context="marketing">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label">Agentica</span><a href="pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a><a href="architecture.html" class="active" aria-current="page"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a><a href="qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a><a href="ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a></div><div class="sidebar-group"><span class="sidebar-label">Documentation</span><a href="documentation.html">Documentation</a><a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a><a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a><a href="tokens/index.html">Tokens</a><a href="decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a><a href="agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a><a href="continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a><a href="resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></div></aside>
-  <main class="page-content" id="main-content" tabindex="-1"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<section class="site-section simple-hero">
-  <div class="shell">
-    <div class="copy" style="max-width:var(--agtc-semantic-layout-container-intro)">
-      <p class="kicker"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></p>
-      <h1>
-        <span class="lang-fr">Une seule source de vérité</span>
-        <span class="lang-en">One single source of truth</span>
-      </h1>
-      <p>
-        <span class="lang-fr">Un même système de tokens en trois niveaux alimente les composants, la documentation, Figma, Storybook et les agents IA. Aucune divergence. Aucune interprétation libre.</span>
-        <span class="lang-en">One three-level token system feeds components, documentation, Figma, Storybook and AI agents. No divergence. No free interpretation.</span>
-      </p>
-    </div>
-  </div>
-</section>
 
-<section class="site-section" data-reveal>
-  <div class="shell">
-    <div class="editorial-grid">
-      <div class="editorial-block">
-        <div class="editorial-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></div>
-        <h2><span class="lang-fr">Niveau 1 — Primitifs</span><span class="lang-en">Level 1 — Primitives</span></h2>
-        <p><span class="lang-fr">Les valeurs physiques brutes : couleurs, espacements, rayons, tailles de police. Jamais utilisés directement dans les composants. Toujours via un token sémantique.</span><span class="lang-en">Raw physical values: colors, spacings, radius, font sizes. Never used directly in components. Always through a semantic token.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
-        <h2><span class="lang-fr">Niveau 2 — Sémantiques</span><span class="lang-en">Level 2 — Semantic</span></h2>
-        <p><span class="lang-fr">Les intentions UX : <code>color.action.primary</code>, <code>space.control.padding</code>. Ce que les agents doivent utiliser pour comprendre la fonction, pas la valeur brute.</span><span class="lang-en">UX intentions: <code>color.action.primary</code>, <code>space.control.padding</code>. What agents must use to understand function, not raw value.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h2><span class="lang-fr">Niveau 3 — Composants</span><span class="lang-en">Level 3 — Components</span></h2>
-        <p><span class="lang-fr">Les contrats institutionnels : décisions comportementales spécifiques à chaque composant. Toute modification requiert une approbation humaine explicite.</span><span class="lang-en">Institutional contracts: behavioral decisions specific to each component. Every change requires explicit human approval.</span></p>
-      </div>
-      <div class="editorial-block">
-        <div class="editorial-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></div>
-        <h2><span class="lang-fr">ADRs — Mémoire des décisions</span><span class="lang-en">ADRs — Decision memory</span></h2>
-        <p><span class="lang-fr">Chaque décision d'architecture est documentée dans un ADR (Architecture Decision Record) : contexte, alternatives explorées, compromis acceptés. Rien ne disparaît.</span><span class="lang-en">Every architecture decision is documented in an ADR (Architecture Decision Record): context, alternatives explored, trade-offs accepted. Nothing disappears.</span></p>
-      </div>
+<div>
+  
+  <main id="main-content" tabindex="-1">
+<div class="opening-drawn title-above"><div><h1 class="page-title"><span class="lang-fr">Une valeur,<br>trois niveaux.</span><span class="lang-en">One value,<br>three levels.</span></h1><p class="lead"><span class="lang-fr">Une couleur n’entre jamais directement dans un composant. Elle passe par une intention, que les équipes et les agents IA savent lire.</span><span class="lang-en">A color never goes straight into a component. It passes through an intention that teams and AI agents can read.</span></p></div><figure class="drawing" data-drawing="levels" style="--ratio:1536/1040;--ratio-phone:1180/1030" aria-hidden="true"></figure></div>
+<section>
+  <h2><span class="lang-fr">De la valeur au composant.</span><span class="lang-en">From value to component.</span></h2>
+  <div class="table-wrap" data-rules><table class="rules"><colgroup><col style="width:36%"><col style="width:27%"><col style="width:14%"><col style="width:23%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Niveau</span><span class="lang-en">Level</span></th><th scope="col"><span class="lang-fr">Exemple</span><span class="lang-en">Example</span></th><th scope="col"><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th><th scope="col"><span class="lang-fr">Qui l’utilise</span><span class="lang-en">Who uses it</span></th></tr></thead><tbody><tr><th scope="row"><h3><span class="lang-fr">Primitif</span><span class="lang-en">Primitive</span></h3><p><span class="lang-fr">La valeur brute&nbsp;: une couleur, un espacement, un rayon. Il y en a</span><span class="lang-en">The raw value: a color, a spacing, a radius. There are</span> 613.</p><a href="decisions/adr-098.html" class="ref"><span class="lang-fr">Décision&nbsp;098</span><span class="lang-en">Decision&nbsp;098</span></a></th><td><span class="cell-name"><span class="lang-fr">Exemple</span><span class="lang-en">Example</span></span><div><code>primitive.<wbr>color.<wbr>teal.11</code></div></td><td><span class="cell-name"><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></span><div><span class="swatch" style="background:var(--agtc-semantic-color-action-primary)"></span></div></td><td><span class="cell-name"><span class="lang-fr">Qui l’utilise</span><span class="lang-en">Who uses it</span></span><div><p><span class="lang-fr">Aucun composant directement. Un token sémantique la choisit.</span><span class="lang-en">No component directly. A semantic token picks it.</span></p></div></td></tr><tr><th scope="row"><h3><span class="lang-fr">Sémantique</span><span class="lang-en">Semantic</span></h3><p><span class="lang-fr">L’intention&nbsp;: à quoi sert la valeur. Il y en a</span><span class="lang-en">The intention: what the value is for. There are</span> 210.</p><a href="decisions/adr-001.html" class="ref"><span class="lang-fr">Décision&nbsp;001</span><span class="lang-en">Decision&nbsp;001</span></a></th><td><span class="cell-name"><span class="lang-fr">Exemple</span><span class="lang-en">Example</span></span><div><code>semantic.<wbr>color.<wbr>action.<wbr>primary</code></div></td><td><span class="cell-name"><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></span><div><span class="swatch" style="background:var(--agtc-semantic-color-action-primary)"></span></div></td><td><span class="cell-name"><span class="lang-fr">Qui l’utilise</span><span class="lang-en">Who uses it</span></span><div><p><span class="lang-fr">Les composants, les pages et les agents IA.</span><span class="lang-en">Components, pages and AI agents.</span></p></div></td></tr><tr><th scope="row"><h3><span class="lang-fr">Composant</span><span class="lang-en">Component</span></h3><p><span class="lang-fr">Le contrat&nbsp;: ce qu’un composant prend, et rien d’autre. Il y en a</span><span class="lang-en">The contract: what a component takes, and nothing else. There are</span> 189.</p><a href="decisions/adr-004.html" class="ref"><span class="lang-fr">Décision&nbsp;004</span><span class="lang-en">Decision&nbsp;004</span></a></th><td><span class="cell-name"><span class="lang-fr">Exemple</span><span class="lang-en">Example</span></span><div><code>component.<wbr>button.<wbr>primary.<wbr>background</code></div></td><td><span class="cell-name"><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></span><div><agtc-button variant="primary"><span class="lang-fr">Enregistrer</span><span class="lang-en">Save</span></agtc-button></div></td><td><span class="cell-name"><span class="lang-fr">Qui l’utilise</span><span class="lang-en">Who uses it</span></span><div><p><span class="lang-fr">Le composant seul. Le modifier demande l’accord d’une personne.</span><span class="lang-en">That component only. Changing it takes a person’s approval.</span></p></div></td></tr></tbody></table></div>
+</section>
+<section>
+  <div class="title-and-text"><h2><span class="lang-fr">Changez la valeur une seule fois.</span><span class="lang-en">Change the value once.</span></h2><p class="lead"><span class="lang-fr">Donnez une autre teinte à l’action principale. 11 tokens de composant la lisent&nbsp;: tout suit, sans toucher au code.</span><span class="lang-en">Give the primary action another hue. 11 component tokens read it: everything follows, without touching the code.</span></p></div>
+  <div class="trial framed" data-hue="teal" data-hue-of="hue">
+    <div><div class="choice"><agtc-segmented data-choice="hue" value="teal" label="Primary action hue" data-label-fr="Teinte de l’action principale" data-label-en="Primary action hue" data-options="[[&quot;teal&quot;,&quot;Teal 11&quot;],[&quot;crimson&quot;,&quot;Crimson 11&quot;],[&quot;slate&quot;,&quot;Slate 12&quot;]]"></agtc-segmented></div>
+      <p class="chain" role="status"><code>semantic.<wbr>color.<wbr>action.<wbr>primary</code><span class="swatch" aria-hidden="true"></span><span data-for="hue" data-when="teal"><code>primitive.<wbr>color.<wbr>teal.11</code></span><span data-for="hue" data-when="crimson" hidden><code>primitive.<wbr>color.<wbr>crimson.11</code></span><span data-for="hue" data-when="slate" hidden><code>primitive.<wbr>color.<wbr>slate.12</code></span></p></div>
+    <div class="live" inert>
+      <agtc-button variant="primary"><span class="lang-fr">Enregistrer</span><span class="lang-en">Save</span></agtc-button><agtc-button variant="secondary"><span class="lang-fr">Annuler</span><span class="lang-en">Cancel</span></agtc-button>
+      <agtc-checkbox checked label="Email" data-label-fr="Courriel" data-label-en="Email"></agtc-checkbox><agtc-toggle checked label="Notifications"></agtc-toggle>
     </div>
   </div>
 </section>
-
-<section class="site-section section-final" data-reveal>
-  <div class="shell" style="max-width:var(--agtc-semantic-layout-container-cta);margin-inline:auto;text-align:center">
-    <p class="kicker">Tokens</p>
-    <h2><span class="lang-fr">Explorer le système de tokens</span><span class="lang-en">Explore the token system</span></h2>
-    <div class="hero-actions" style="justify-content:center;margin-top:2rem">
-      <a class="cta-btn cta-btn-primary" href="tokens/index.html">Tokens</a>
-      <a class="cta-btn cta-btn-secondary" href="decisions/index.html"><span class="lang-fr">Voir les ADRs →</span><span class="lang-en">View ADRs →</span></a>
-    </div>
+<section class="aside">
+  <div><h2><span class="lang-fr">Une source, cinq lecteurs.</span><span class="lang-en">One source, five readers.</span></h2><p class="lead"><span class="lang-fr">Personne ne recopie une valeur. Chacun lit le même fichier.</span><span class="lang-en">Nobody copies a value. Everyone reads the same file.</span></p></div>
+  <ul class="lines" role="list"><li><span><span class="lang-fr">Les composants</span><span class="lang-en">Components</span></span><span><span class="lang-fr">leurs couleurs, leurs espacements, leurs rayons</span><span class="lang-en">their colors, spacings and radii</span></span></li><li><span><span class="lang-fr">La documentation</span><span class="lang-en">The documentation</span></span><span><span class="lang-fr">ce site, reconstruit depuis les mêmes fichiers</span><span class="lang-en">this site, rebuilt from the same files</span></span></li><li><span>Figma</span><span><span class="lang-fr">les mêmes valeurs, en Variables</span><span class="lang-en">the same values, as Variables</span></span></li><li><span>Storybook</span><span><span class="lang-fr">chaque composant, dans chaque état</span><span class="lang-en">every component, in every state</span></span></li><li><span><span class="lang-fr">Les agents IA</span><span class="lang-en">AI agents</span></span><span><span class="lang-fr">l’intention et la consigne d’usage</span><span class="lang-en">the intention and how to use it</span></span></li></ul>
+</section>
+<section>
+  <h2><span class="lang-fr">La raison reste avec la valeur.</span><span class="lang-en">The reason stays with the value.</span></h2>
+  <p class="lead"><span class="lang-fr">Chaque choix d’architecture est écrit&nbsp;: la question, les options écartées, celle qu’on a retenue. En voici un.</span><span class="lang-en">Every architecture choice is written down: the question, the options rejected, the one kept. Here is one.</span> <a href="decisions/adr-002.html" class="ref"><span class="lang-fr">Décision&nbsp;002</span><span class="lang-en">Decision&nbsp;002</span></a></p>
+  <div class="columns">
+    <div><h3><span class="lang-fr">La question</span><span class="lang-en">The question</span></h3><p><span class="lang-fr">Comment livrer des composants qui fonctionnent partout, sans imposer un framework&nbsp;?</span><span class="lang-en">How do we ship components that work everywhere, without imposing a framework?</span></p></div>
+    <div><h3><span class="lang-fr">Écarté</span><span class="lang-en">Rejected</span></h3><p><span class="lang-fr">React, Stencil, Angular Elements, les composants web de Vue et les librairies existantes.</span><span class="lang-en">React, Stencil, Angular Elements, Vue web components and existing libraries.</span></p></div>
+    <div><h3><span class="lang-fr">Retenu</span><span class="lang-en">Kept</span></h3><p><span class="lang-fr">Des composants web natifs, écrits avec Lit.</span><span class="lang-en">Native web components, written with Lit.</span></p></div>
   </div>
 </section>
-</main>
+<section class="closing"><h2><span class="lang-fr">Suivez un token de bout en bout.</span><span class="lang-en">Follow a token end to end.</span></h2><div class="actions"><a href="tokens/index.html" class="cta-btn cta-btn-primary"><span class="lang-fr">Explorer les tokens</span><span class="lang-en">Explore the tokens</span></a><a href="decisions/index.html"><span class="lang-fr">Lire les décisions</span><span class="lang-en">Read the decisions</span></a></div></section></main>
   
 </div>
 <button class="back-to-top" type="button" data-back-to-top>
@@ -156,6 +133,8 @@
   </div>
 </footer>
 <script src="site.js"></script>
+<script src="drawings.js" defer></script>
+<script src="marketing.js" defer></script>
 </body>
 
 </html>

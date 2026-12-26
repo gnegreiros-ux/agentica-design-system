@@ -3,12 +3,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const root = document.documentElement;
 
+  // Drawings and demos that read colors or words listen to this.
+  const displayChanged = () => document.dispatchEvent(new Event('displaychange'));
+
   // ── Theme ────────────────────────────────────────────────
   // Set in <head> before the first paint; this only changes it (ADR-119).
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const setTheme = theme => {
     root.dataset.theme = theme;
     themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    displayChanged();
   };
   setTheme(root.dataset.theme);
   themeToggle.addEventListener('click', () => {
@@ -68,6 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-placeholder-fr]').forEach(el => {
       el.setAttribute('placeholder', lang === 'fr' ? el.dataset.placeholderFr : el.dataset.placeholderEn);
     });
+    document.querySelectorAll('[data-confirm-fr]').forEach(el => {
+      el.setAttribute('confirm-label', lang === 'fr' ? el.dataset.confirmFr : el.dataset.confirmEn);
+    });
   }
   // One button, written in the language it leads to.
   const langButton = document.querySelector('.lang-switch button');
@@ -76,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
     langButton.lang = langButton.dataset.lang = lang === 'fr' ? 'en' : 'fr';
     langButton.textContent = lang === 'fr' ? 'English' : 'Français';
     syncLiveLabels(lang);
+    displayChanged();
   };
   showLang(root.dataset.lang);
   langButton.addEventListener('click', () => {
@@ -318,38 +326,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   window.matchMedia('(min-width:981px)').addEventListener('change', () => setMenu(false));
 
-  // ── Scroll reveal V2 ([data-reveal] → .is-visible) ───────────────────────
-  const revealItems = Array.from(document.querySelectorAll('[data-reveal]'));
-  if (revealItems.length) {
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const revealObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObs.unobserve(e.target); }
-        });
-      }, { threshold: 0.16 });
-      revealItems.forEach(el => revealObs.observe(el));
-    } else {
-      revealItems.forEach(el => el.classList.add('is-visible'));
-    }
-  }
-
-  // ── Lazy-load of SVG illustrations (P1 perf — outside the initial HTML) ──
-  // SVGs are loaded and injected inline → CSS custom properties (dark mode) preserved.
-  const lazyIllusEls = document.querySelectorAll('.illus-lazy[data-svg]');
-  if (lazyIllusEls.length && 'IntersectionObserver' in window) {
-    const illusObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        fetch(el.dataset.svg)
-          .then(r => r.ok ? r.text() : '')
-          .then(svg => { if (svg) { el.innerHTML = svg; el.removeAttribute('data-svg'); } })
-          .catch(() => {});
-        illusObs.unobserve(el);
-      });
-    }, { rootMargin: '400px' });
-    lazyIllusEls.forEach(el => illusObs.observe(el));
-  }
 });
 
 // ── Audience measurement, opt-in ────────────────────────────────────────────
