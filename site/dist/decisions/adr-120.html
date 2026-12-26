@@ -124,7 +124,7 @@
 <div class="adr-header">
   <div class="adr-header-eyebrow">
     <code class="adr-number">ADR-120</code>
-    <agtc-badge variant="warning" size="sm"><span class="lang-fr">Proposé</span><span class="lang-en">Proposed</span></agtc-badge>
+    <agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge>
     <span class="adr-type">contract</span>
   </div>
   <h1 class="adr-page-title">Closed scales: every semantic token cites a primitive</h1>
@@ -138,7 +138,7 @@
       <dd>Guilherme Negreiros — Design System Lead</dd>
     </div>
   </dl>
-</div><p>This ADR is also the Token Change Request (DESIGN.md section 5). Guilherme Negreiros chose the radii, the widths, the shadows and the end of the formulas on 2026-12-26.</p>
+</div><p>This ADR is also the Token Change Request (DESIGN.md section 5). Guilherme Negreiros chose the radii, the widths, the shadows and the end of the formulas on 2026-12-26. In force on <code>main</code> since #387.</p>
 <hr>
 <h2>Context</h2>
 <ul><li>11 semantic tokens held a raw value: 5 page widths, 4 shadows and 2 radii.</li><li>10 density spacings held a <code>floor()</code>/<code>ceil()</code> formula, which is not part of the DTCG format. Until tokens 1.2.0 the formulas reached the published CSS, and browsers dropped them.</li><li>The radii 2, 6 and 10px followed no written rule. ADR-020 asks for multiples of 4px.</li><li>The audit only blocked raw values for colors (ADR-114).</li></ul>
