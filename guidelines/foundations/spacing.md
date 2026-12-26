@@ -5,19 +5,19 @@
 > **Logical path:** guidelines/foundations/spacing.md
 > **Author:** Guilherme Negreiros
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/tokens-system.md
-> **Relations:** tokens/primitives.json, tokens/semantic.json, decisions/ADR-020-grille-4px.md
+> **Relations:** tokens/primitives.json, tokens/semantic.json, decisions/ADR-020-grille-4px.md, decisions/ADR-120-closed-token-scales.md
 
 ---
 
 ## Principle — The 4px grid
 
-**Every dimensional value is a multiple of 4px.**
+**Every dimensional value is a multiple of 4px.** The only half-step is 2px.
 
 This base module guarantees visual consistency across all display densities, simplifies spacing decisions, and enables automated drift audits.
 
 > "If the value isn't in the table, it isn't a system value."
 
-See [ADR-020](../../decisions/ADR-020-grille-4px.md) for the full rationale and rejected alternatives.
+See [ADR-020](../../decisions/ADR-020-grille-4px.md) for the full rationale and rejected alternatives, and [ADR-120](../../decisions/ADR-120-closed-token-scales.md) for the closed scales.
 
 ---
 
@@ -25,18 +25,34 @@ See [ADR-020](../../decisions/ADR-020-grille-4px.md) for the full rationale and 
 
 | Primitive token | Value | Multiplier | Typical usage |
 |----------------|--------|----------------|-----------|
+| `primitive.space.none` | 0px | — | No distance |
+| `primitive.space.0`  | 2px  | 4 × 0.5 | The only half-step — compact badges, shadow offsets |
 | `primitive.space.1`  | 4px  | 4 × 1  | Micro — minimal internal gap, separator |
 | `primitive.space.2`  | 8px  | 4 × 2  | Small — control vertical padding |
 | `primitive.space.3`  | 12px | 4 × 3  | Intermediate |
 | `primitive.space.4`  | 16px | 4 × 4  | Standard — control horizontal padding |
 | `primitive.space.5`  | 20px | 4 × 5  | Medium |
 | `primitive.space.6`  | 24px | 4 × 6  | Large intermediate |
+| `primitive.space.7`  | 28px | 4 × 7  | Comfortable density |
 | `primitive.space.8`  | 32px | 4 × 8  | Large — separation between components |
 | `primitive.space.10` | 40px | 4 × 10 | Very large |
 | `primitive.space.12` | 48px | 4 × 12 | Macro |
 | `primitive.space.16` | 64px | 4 × 16 | Macro — separation between page sections |
+| `primitive.space.20` | 80px | 4 × 20 | Page gutter |
+| `primitive.space.24` | 96px | 4 × 24 | Marketing section |
+| `primitive.space.30` | 120px | 4 × 30 | Marketing hero |
 
 Primitives are **never used directly** in components. Always go through a semantic token.
+
+### Radii and widths
+
+| Scale | Values | Used for |
+|-------|--------|----------|
+| `primitive.radius` | 2px, 4px, 8px, 10000px | Small parts (checkbox, segment, focus ring), controls, containers, fully round |
+| `primitive.width` | 480, 600, 640, 720, 960, 1200, 1280px (multiples of 40) | Page sections, text columns, maximum width of a control |
+
+The three scales are closed: a value that is not listed needs a new ADR.
+`scripts/audit-tokens.js` check 8 blocks it in CI.
 
 ---
 
@@ -66,7 +82,7 @@ margin-bottom: var(--agtc-semantic-space-layout-component);
 ```
 ✅ Always use a semantic token in components
 ✅ If no semantic token matches, create one (PR required)
-✅ Any new primitive value must be a multiple of 4
+✅ Any new primitive value must be a multiple of 4, and needs an ADR
 
 ❌ Never a hardcoded px value: padding: 14px
 ❌ Never Tailwind arbitrary values: p-[14px]
@@ -90,27 +106,25 @@ margin-bottom: var(--agtc-semantic-space-layout-component);
 
 ## Density system
 
-See [ADR-025](../../decisions/ADR-025-densite-espacement-math-tokens.md) for the full rationale and the floor/ceil technique.
+See [ADR-025](../../decisions/ADR-025-densite-espacement-math-tokens.md) for the three modes. Since [ADR-120](../../decisions/ADR-120-closed-token-scales.md), each spacing cites a step of the scale, with no calculation.
 
 Three spacing levels adapted to usage contexts:
 
-| Mode | Factor | Context | Token group |
+| Mode | Compared to normal | Context | Token group |
 |------|---------|----------|-----------------|
-| **compact** | ×0.75 | Dashboards, tables, data-dense tools | `semantic.space.compact.*` |
-| **normal** | ×1.0 | Everyday usage — forms, settings | `semantic.space.control.*` (default) |
-| **comfortable** | ×1.25 | Marketing, onboarding, long-form reading | `semantic.space.comfortable.*` |
+| **compact** | About 25% tighter | Dashboards, tables, data-dense tools | `semantic.space.compact.*` |
+| **normal** | — | Everyday usage — forms, settings | `semantic.space.control.*` (default) |
+| **comfortable** | About 25% wider | Marketing, onboarding, long-form reading | `semantic.space.comfortable.*` |
 
-### Resolved values by mode — all on the 4px grid
+### Values by mode — all on the 4px grid
 
 | Base token | Normal | Compact | Comfortable |
 |--------------|--------|---------|-------------|
-| `control.padding-x` (base: 16px) | **16px** | **12px** | **20px** |
-| `control.padding-y` (base: 8px) | **8px** | **4px** | **12px** |
-| `control.gap` (base: 8px) | **8px** | **4px** | **12px** |
-| `layout.section` (base: 32px) | **32px** | **24px** | **40px** |
-| `layout.component` (base: 20px) | **20px** | **12px** | **28px** |
-
-The `floor()/ceil()` technique guarantees that every computed value stays a multiple of 4px.
+| `control.padding-x` | **16px** | **12px** | **20px** |
+| `control.padding-y` | **8px** | **4px** | **12px** |
+| `control.gap` | **8px** | **4px** | **12px** |
+| `layout.section` | **32px** | **24px** | **40px** |
+| `layout.component` | **20px** | **12px** | **28px** |
 
 ### Usage in components
 

@@ -411,6 +411,7 @@
   --agtc-primitive-space-4: 16px;
   --agtc-primitive-space-5: 20px;
   --agtc-primitive-space-6: 24px;
+  --agtc-primitive-space-7: 28px;
   --agtc-primitive-space-8: 32px;
   --agtc-primitive-space-10: 40px;
   --agtc-primitive-space-12: 48px;
@@ -418,8 +419,14 @@
   --agtc-primitive-space-20: 80px;
   --agtc-primitive-space-24: 96px;
   --agtc-primitive-space-30: 120px;
-  --agtc-primitive-space-120: 480px;
-  --agtc-primitive-space-160: 640px;
+  --agtc-primitive-space-none: 0px;
+  --agtc-primitive-width-120: 480px;
+  --agtc-primitive-width-150: 600px;
+  --agtc-primitive-width-160: 640px;
+  --agtc-primitive-width-180: 720px;
+  --agtc-primitive-width-240: 960px;
+  --agtc-primitive-width-300: 1200px;
+  --agtc-primitive-width-320: 1280px;
   --agtc-primitive-fontSize-xs: 0.75rem;
   --agtc-primitive-fontSize-sm: 0.875rem;
   --agtc-primitive-fontSize-base: 1rem;
@@ -450,8 +457,9 @@
   --agtc-primitive-letterSpacing-overline: 0.1em;
   --agtc-primitive-letterSpacing-widest: 0.12em;
   --agtc-primitive-radius-xs: 2px;
-  --agtc-primitive-radius-sm: 6px;
-  --agtc-primitive-radius-md: 10px;
+  --agtc-primitive-radius-sm: 4px;
+  --agtc-primitive-radius-md: 8px;
+  --agtc-primitive-radius-full: 10000px;
   --agtc-primitive-fontFamily-base: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --agtc-primitive-fontFamily-mono: 'Atkinson Hyperlegible Mono', 'JetBrains Mono', 'Cascadia Code', monospace;
   --agtc-primitive-fontFamily-marketing: 'Special Gothic', Arial, sans-serif;
@@ -466,5 +474,4 @@
   --agtc-primitive-density-factor-normal: 1;
   --agtc-primitive-density-factor-comfortable: 1.25;
   --agtc-primitive-density-factor-compact: 0.75;
-  --agtc-primitive-density-grid-unit: 4;
 }

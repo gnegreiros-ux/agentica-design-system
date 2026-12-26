@@ -266,7 +266,7 @@
     },
     "md": {
       "radius": {
-        "$value": "9999px",
+        "$value": "{semantic.radius.pill}",
         "$type": "dimension"
       },
       "padding-x": {
@@ -284,7 +284,7 @@
     },
     "sm": {
       "radius": {
-        "$value": "9999px",
+        "$value": "{semantic.radius.pill}",
         "$type": "dimension"
       },
       "padding-x": {
@@ -335,7 +335,7 @@
       },
       "shadow": {
         "$value": "{semantic.shadow.card}",
-        "$type": "other"
+        "$type": "shadow"
       }
     },
     "flat": {
@@ -489,7 +489,7 @@
         "$type": "color"
       },
       "radius": {
-        "$value": "{semantic.radius.control}",
+        "$value": "{semantic.radius.control-inner}",
         "$type": "dimension"
       }
     }

@@ -178,6 +178,7 @@ decisions that were already settled.
 | [ADR-114](ADR-114-all-colors-from-radix.md) | Every color comes from Radix, unmodified; one family per role in light and dark (Crimson accent, Bronze secondary, Amber warning, Slate grays); dark values cited by name | 2026-12-23 | ✅ Active |
 | [ADR-115](ADR-115-overridable-component-strings.md) | Every user-facing string a component writes itself has an attribute that replaces it (`<what>-label` / `<what>-message`), English defaults unchanged | 2026-12-23 | ✅ Active |
 | [ADR-116](ADR-116-component-focus-method.md) | `focus()` on eight components moves the focus to the inner control, or to the selected item of a group; no `delegatesFocus` | 2026-12-24 | ✅ Active |
+| [ADR-120](ADR-120-closed-token-scales.md) | Every semantic token cites a primitive, with no raw value or calculation; closed scales for spacing, radii (2, 4, 8, 10000px) and widths; shadows as DTCG objects | 2026-12-26 | 🔶 Proposed |
 
 ---
 

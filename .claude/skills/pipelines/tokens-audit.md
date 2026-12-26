@@ -48,8 +48,9 @@ Verify that every token referenced in `semantic.json` exists in `primitives.json
 - Every `{primitive.color-dark.X.Y}` → matching entry in `primitives.dark.json`
 
 Verify that every color comes from Radix (ADR-114):
-- Every color of `semantic.json` and `semantic.dark.json` cites a primitive by name, never
-  a literal value (`scripts/audit-tokens.js` check 7, blocking in `--ci`)
+- Every token of `semantic.json` and `semantic.dark.json` cites a primitive by name, with no
+  raw value and no calculation (`scripts/audit-tokens.js` check 7, blocking in `--ci`, extended
+  to every type by ADR-120)
 - Every color primitive equals its step in `@radix-ui/colors`
   (`tests/governance/tokens-radix-exact-values.spec.js`, blocking in the PR gate).
   Exceptions listed in that spec: `neutral.0` (white), `brand.black` and `brand.gray` (logo)
@@ -80,13 +81,17 @@ Verify that the site defines every token its components read
 Verify that every token in `primitives.json` is referenced at least once by `semantic.json`.
 Flag orphans — they don't block the commit but must be documented.
 
-### 4. 4px grid (ADR-020)
+### 4. Closed scales on the 4px grid (ADR-020, ADR-120)
 
-Every spacing token must be a multiple of 4px:
+Spacing, radius and width primitives may only take these values
+(`scripts/audit-tokens.js` check 8, blocking in `--ci`):
 ```
-4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80...
+space:  0, 2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64, 80, 96, 120px
+radius: 2, 4, 8, 10000px
+width:  480, 600, 640, 720, 960, 1200, 1280px
 ```
-A `space-6: 6px` token is a violation.
+A `space-6: 6px` token is a violation. So is 36px: a multiple of 4 that is not listed needs a
+new ADR.
 
 ### 5. Minor Third scale (ADR-023)
 

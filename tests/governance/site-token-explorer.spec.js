@@ -12,8 +12,13 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
+// A shadow is an object: the page gives the reference of each field, in CSS order (ADR-120).
+const reference = value => (value.offsetX
+  ? [value.offsetX, value.offsetY, value.blur, value.spread, value.color].join(' ')
+  : String(value));
+
 function tokens(node, path = []) {
-  if (node.$value !== undefined) return [[`--agtc-semantic-${path.join('-')}`, String(node.$value)]];
+  if (node.$value !== undefined) return [[`--agtc-semantic-${path.join('-')}`, reference(node.$value)]];
   return Object.entries(node)
     .filter(([key, child]) => !key.startsWith('$') && key !== '_readme' && typeof child === 'object')
     .flatMap(([key, child]) => tokens(child, [...path, key]));

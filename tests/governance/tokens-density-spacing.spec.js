@@ -1,13 +1,13 @@
-// ADR-025 — the compact and comfortable spacings are written as floor()/ceil() formulas.
-// CSS has neither function. Until tokens 1.2.0 the formulas were published as they are,
-// so a browser dropped the declaration and the spacing was 0.
+// ADR-120 — the compact and comfortable spacings each cite a step of the spacing scale.
+// They used to be floor()/ceil() formulas (ADR-025). CSS has neither function: until tokens
+// 1.2.0 a browser dropped the declaration and the spacing was 0.
 //
 // The build runs in a temporary directory: style-dictionary/build.cjs reads tokens/ and
 // writes dist/ relative to the working directory. This keeps the file independent from
 // packages-published-build-determinism.spec.js, which rebuilds the real dist/tokens/.
 
 import { test, expect } from '@playwright/test';
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,13 +43,15 @@ function withTokensCopy(run) {
 
 const build = dir => execFileSync('node', [BUILD_SCRIPT], { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
 
+const { primitive: primitives } = JSON.parse(readFileSync(join(ROOT, 'tokens', 'primitives.json'), 'utf8'));
+
 const cssValue = (css, name) =>
   css.match(new RegExp(`--agtc-semantic-space-${name}:\\s*([^;]+);`))?.[1].trim();
 
 const jsName = name =>
   `SemanticSpace${name.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('')}`;
 
-test('density spacings are published as computed values in every output', () => {
+test('density spacings are published with their documented value in every output', () => {
   withTokensCopy(dir => {
     build(dir);
     const dist = join(dir, 'dist', 'tokens');
@@ -58,12 +60,14 @@ test('density spacings are published as computed values in every output', () => 
       .filter(entry => entry.isFile())
       .map(entry => join(entry.parentPath, entry.name))
       .filter(file => FORMULA.test(readFileSync(file, 'utf8')));
-    expect(withFormula, 'no generated file may contain an uncomputed floor() or ceil()').toEqual([]);
+    expect(withFormula, 'no generated file may contain a floor() or ceil() formula').toEqual([]);
 
     const js = readFileSync(join(dist, 'js', 'tokens.js'), 'utf8');
     for (const [name, value] of Object.entries(EXPECTED)) {
       for (const file of ['all.css', 'semantic.css']) {
-        expect(cssValue(readFileSync(join(dist, 'css', file), 'utf8'), name), `${name} in ${file}`).toBe(value);
+        const css = readFileSync(join(dist, 'css', file), 'utf8');
+        const step = cssValue(css, name)?.match(/^var\(--agtc-primitive-space-(\d+)\)$/)?.[1];
+        expect(primitives.space[step]?.$value, `${name} in ${file}`).toBe(value);
       }
       expect(js, `${name} in tokens.js`).toContain(`export const ${jsName(name)} = "${value}";`);
     }
@@ -75,15 +79,4 @@ test('the site and the package give density spacings the same values', () => {
   for (const [name, value] of Object.entries(EXPECTED)) {
     expect(cssValue(siteCss, name), `${name} in site/dist/tokens.css`).toBe(value);
   }
-});
-
-test('a density formula that cannot be computed stops the build', () => {
-  withTokensCopy(dir => {
-    const file = join(dir, 'tokens', 'semantic.json');
-    const source = readFileSync(file, 'utf8');
-    const broken = source.replace('ceil({primitive.space.4}', 'ceil({primitive.space.missing}');
-    expect(broken, 'the test must change the file').not.toBe(source);
-    writeFileSync(file, broken);
-    expect(() => build(dir)).toThrow(/Cannot compute the density formula/);
-  });
 });

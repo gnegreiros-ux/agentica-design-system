@@ -69,6 +69,7 @@
 | `primitive.space.4` | 16px | Standard — horizontal padding |
 | `primitive.space.5` | 20px | Medium |
 | `primitive.space.6` | 24px | Large intermediate |
+| `primitive.space.7` | 28px | Comfortable density |
 | `primitive.space.8` | 32px | Large |
 | `primitive.space.10` | 40px | Very large |
 | `primitive.space.12` | 48px | Macro |

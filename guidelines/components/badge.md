@@ -70,11 +70,11 @@ Display a status, category, or count in a compact, non-interactive way.
 
 | Property | Token |
 |-----------|-------|
-| Radius md | `component.badge.md.radius` (pill — 9999px) |
+| Radius md | `component.badge.md.radius` → `semantic.radius.pill` (fully round) |
 | Padding X md | `component.badge.md.padding-x` |
 | Padding Y md | `component.badge.md.padding-y` |
 | Font size md | `component.badge.md.font-size` |
-| Radius sm | `component.badge.sm.radius` (pill — 9999px) |
+| Radius sm | `component.badge.sm.radius` → `semantic.radius.pill` (fully round) |
 | Padding X sm | `component.badge.sm.padding-x` |
 | Padding Y sm | `component.badge.sm.padding-y` |
 | Font size sm | `component.badge.sm.font-size` |

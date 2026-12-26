@@ -1137,13 +1137,25 @@
     },
     "shadow": {
       "header": {
-        "$value": "0 2px 24px rgba(0,0,0,0.12)",
-        "$type": "other",
+        "$value": {
+          "color": "{primitive.color.black.2}",
+          "offsetX": "{primitive.space.none}",
+          "offsetY": "{primitive.space.0}",
+          "blur": "{primitive.space.6}",
+          "spread": "{primitive.space.none}"
+        },
+        "$type": "shadow",
         "$intent": "Fixed header shadow — separation from scrolling content (ADR-046)"
       },
       "raised": {
-        "$value": "0 4px 16px rgba(0,0,0,0.10)",
-        "$type": "other",
+        "$value": {
+          "color": "{primitive.color.black.2}",
+          "offsetX": "{primitive.space.none}",
+          "offsetY": "{primitive.space.1}",
+          "blur": "{primitive.space.4}",
+          "spread": "{primitive.space.none}"
+        },
+        "$type": "shadow",
         "$intent": "Raised-element shadow — dropdown menus, mobile nav (ADR-046)"
       },
       "card-hover": {
@@ -1158,32 +1170,41 @@
         }
       },
       "card": {
-        "$value": "0 1px 3px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.06)",
-        "$type": "other",
-        "$intent": "Resting card shadow — light elevation. Resolves the ADR-046 residual debt (consumed by component.card.elevated). See ADR-049."
+        "$value": {
+          "color": "{primitive.color.black.2}",
+          "offsetX": "{primitive.space.none}",
+          "offsetY": "{primitive.space.0}",
+          "blur": "{primitive.space.1}",
+          "spread": "{primitive.space.none}"
+        },
+        "$type": "shadow",
+        "$intent": "Resting card shadow — light elevation. Consumed by component.card.elevated. See ADR-049 and ADR-120."
       }
     },
     "space": {
       "density": {
         "_readme": {
-          "$value": "Three explicit groups (compact/normal/comfortable). compact uses floor(), comfortable uses ceil(), both divided by primitive.density.grid-unit (4) to guarantee 4px alignment. Technique: Sam's math equations in Tokens Studio. See ADR-025.",
+          "$value": "Three explicit groups: compact, normal (control and layout) and comfortable. Each spacing cites a step of primitive.space (ADR-120). The factors below are deprecated; they come from the formulas of ADR-025.",
           "$type": "other"
         },
         "factor": {
           "compact": {
             "$value": "{primitive.density.factor.compact}",
             "$type": "number",
-            "$intent": "0.75 — scaling down, floor() for grid alignment"
+            "$intent": "0.75 — compact is about 25% tighter than normal",
+            "$deprecated": "Unused since the density spacings cite a spacing step directly (ADR-120). Use semantic.space.compact.* instead. Removal only at a major version."
           },
           "normal": {
             "$value": "{primitive.density.factor.normal}",
             "$type": "number",
-            "$intent": "1.0 — no calculation, direct primitive values"
+            "$intent": "1.0 — normal density",
+            "$deprecated": "Unused since the density spacings cite a spacing step directly (ADR-120). Use semantic.space.control.* or semantic.space.layout.* instead. Removal only at a major version."
           },
           "comfortable": {
             "$value": "{primitive.density.factor.comfortable}",
             "$type": "number",
-            "$intent": "1.25 — scaling up, ceil() for grid alignment"
+            "$intent": "1.25 — comfortable is about 25% wider than normal",
+            "$deprecated": "Unused since the density spacings cite a spacing step directly (ADR-120). Use semantic.space.comfortable.* instead. Removal only at a major version."
           }
         }
       },
@@ -1261,71 +1282,71 @@
       },
       "compact": {
         "_readme": {
-          "$value": "Compact density — floor(value × 0.75 / 4) × 4. All values are multiples of 4px. Usage: dashboards, tables, data-dense tools.",
+          "$value": "Compact density — about 25% tighter than normal, rounded down to a step of the spacing scale. Usage: dashboards, tables, data-dense tools.",
           "$type": "other"
         },
         "control": {
           "padding-x": {
-            "$value": "floor({primitive.space.4} * {semantic.space.density.factor.compact} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.3}",
             "$type": "dimension",
-            "$intent": "12px — compact padding-x (16 × 0.75 = 12, already on grid)"
+            "$intent": "12px — compact padding-x (normal: 16px)"
           },
           "padding-y": {
-            "$value": "floor({primitive.space.2} * {semantic.space.density.factor.compact} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.1}",
             "$type": "dimension",
-            "$intent": "4px — padding-y compact (8 × 0.75 = 6 → floor(6/4)×4 = 4px)"
+            "$intent": "4px — compact padding-y (normal: 8px)"
           },
           "gap": {
-            "$value": "floor({primitive.space.2} * {semantic.space.density.factor.compact} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.1}",
             "$type": "dimension",
-            "$intent": "4px — gap compact"
+            "$intent": "4px — compact gap (normal: 8px)"
           }
         },
         "layout": {
           "section": {
-            "$value": "floor({primitive.space.8} * {semantic.space.density.factor.compact} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.6}",
             "$type": "dimension",
-            "$intent": "24px — compact section (32 × 0.75 = 24, already on grid)"
+            "$intent": "24px — compact section (normal: 32px)"
           },
           "component": {
-            "$value": "floor({primitive.space.5} * {semantic.space.density.factor.compact} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.3}",
             "$type": "dimension",
-            "$intent": "12px — component compact (20 × 0.75 = 15 → floor(15/4)×4 = 12px)"
+            "$intent": "12px — compact component (normal: 20px)"
           }
         }
       },
       "comfortable": {
         "_readme": {
-          "$value": "Comfortable density — ceil(value × 1.25 / 4) × 4. All values are multiples of 4px. Usage: marketing, onboarding, reading pages.",
+          "$value": "Comfortable density — about 25% wider than normal, rounded up to a step of the spacing scale. Usage: marketing, onboarding, reading pages.",
           "$type": "other"
         },
         "control": {
           "padding-x": {
-            "$value": "ceil({primitive.space.4} * {semantic.space.density.factor.comfortable} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.5}",
             "$type": "dimension",
-            "$intent": "20px — comfortable padding-x (16 × 1.25 = 20, already on grid)"
+            "$intent": "20px — comfortable padding-x (normal: 16px)"
           },
           "padding-y": {
-            "$value": "ceil({primitive.space.2} * {semantic.space.density.factor.comfortable} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.3}",
             "$type": "dimension",
-            "$intent": "12px — padding-y comfortable (8 × 1.25 = 10 → ceil(10/4)×4 = 12px)"
+            "$intent": "12px — comfortable padding-y (normal: 8px)"
           },
           "gap": {
-            "$value": "ceil({primitive.space.2} * {semantic.space.density.factor.comfortable} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.3}",
             "$type": "dimension",
-            "$intent": "12px — gap comfortable"
+            "$intent": "12px — comfortable gap (normal: 8px)"
           }
         },
         "layout": {
           "section": {
-            "$value": "ceil({primitive.space.8} * {semantic.space.density.factor.comfortable} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.10}",
             "$type": "dimension",
-            "$intent": "40px — comfortable section (32 × 1.25 = 40, already on grid)"
+            "$intent": "40px — comfortable section (normal: 32px)"
           },
           "component": {
-            "$value": "ceil({primitive.space.5} * {semantic.space.density.factor.comfortable} / {primitive.density.grid-unit}) * {primitive.density.grid-unit}",
+            "$value": "{primitive.space.7}",
             "$type": "dimension",
-            "$intent": "28px — component comfortable (20 × 1.25 = 25 → ceil(25/4)×4 = 28px)"
+            "$intent": "28px — comfortable component (normal: 20px)"
           }
         }
       }
@@ -1349,7 +1370,7 @@
           }
         },
         "max-width": {
-          "$value": "{primitive.space.120}",
+          "$value": "{primitive.width.120}",
           "$type": "dimension",
           "$intent": "Ceiling width for a single-line control (input) so it never stretches disproportionately to its content in a wide container — per Baymard/NN.g, field width is a content-length affordance.",
           "$description": "480px. Matches the observed convergence across production design systems for a generic single-line text field (Carbon/Ant/Material-adjacent practice); no field-type-specific override should rely on this as a target, only as a cap (ADR-094).",
@@ -1365,7 +1386,7 @@
           }
         },
         "max-width-multiline": {
-          "$value": "{primitive.space.160}",
+          "$value": "{primitive.width.160}",
           "$type": "dimension",
           "$intent": "Ceiling width for a future multi-line control (textarea) so wrapped lines stay within the readable/WCAG range — not yet consumed by any component (no agtc-textarea exists yet, ADR-094).",
           "$description": "640px, a px approximation of ~70 characters at typography.body (16px) — WCAG 1.4.8 hard ceiling is 80 characters, best-practice readability sweet spot is 45–75. Code implementation should prefer `max-width: 70ch` directly (font-relative, robust to zoom/font-size) over this px value where the platform supports it; this token exists for Figma (px-only) and any context needing a fixed fallback.",
@@ -1399,14 +1420,14 @@
         "$intent": "Radius for containers (cards, panels)"
       },
       "pill": {
-        "$value": "9999px",
+        "$value": "{primitive.radius.full}",
         "$type": "dimension",
-        "$intent": "Fully rounded radius — pill/circle shapes (badges, toggles, avatars). Raw value, no primitive alias: no primitive.radius step exists at this value, same precedent as component.badge.md.radius."
+        "$intent": "Fully rounded radius — pill/circle shapes (badges, toggles, avatars)."
       },
       "control-inner": {
-        "$value": "4px",
+        "$value": "{primitive.radius.xs}",
         "$type": "dimension",
-        "$intent": "Radius for a control nested inside a radius.control container, tight enough to read as concentric with it (agtc-segmented's individual segment, 6px track minus a 2px visual margin). Raw value, no primitive alias: no primitive.radius step exists at this value, same precedent as radius.pill."
+        "$intent": "Radius for a small part inside a control: the segment of agtc-segmented (concentric with its track: 4px minus a 2px margin) and the box of agtc-checkbox, kept square enough not to look like a radio button (ADR-120)."
       }
     },
     "fontWeight": {
@@ -1875,15 +1896,15 @@
     },
     "layout": {
       "_readme": {
-        "$value": "Page/section container max-widths. Distinct from size.control.max-width (component-level, form-control width — ADR-094): these tokens govern page layout, never a single control. Literal values, not aliased to primitive.space — see ADR-096.",
+        "$value": "Page/section container max-widths. Distinct from size.control.max-width (component-level, form-control width — ADR-094): these tokens govern page layout, never a single control. Each cites a step of primitive.width, multiples of 40px (ADR-096, ADR-120).",
         "$type": "other"
       },
       "container": {
         "cta": {
-          "$value": "600px",
+          "$value": "{primitive.width.150}",
           "$type": "dimension",
           "$intent": "Closing CTA block width, centered — narrower than the page's default reading column to focus attention on the call to action.",
-          "$description": "600px. Not aliased to a primitive (ADR-096). Matches the value already used identically across every marketing page's closing section before this token existed.",
+          "$description": "600px. Matches the value already used identically across every marketing page's closing section before this token existed.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -1896,10 +1917,10 @@
           }
         },
         "intro": {
-          "$value": "700px",
+          "$value": "{primitive.width.180}",
           "$type": "dimension",
           "$intent": "Hero/intro copy block width — the page's opening text column.",
-          "$description": "700px. Not aliased to a primitive (ADR-096).",
+          "$description": "720px (700px before ADR-120).",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -1912,10 +1933,10 @@
           }
         },
         "docs": {
-          "$value": "960px",
+          "$value": "{primitive.width.240}",
           "$type": "dimension",
           "$intent": "Documentation page content width.",
-          "$description": "960px. Promotes the previously hardcoded, audit-exempted constant documented in governance/rules/layout-pattern.md. Not aliased to a primitive (ADR-096).",
+          "$description": "960px. Promotes the previously hardcoded, audit-exempted constant documented in governance/rules/layout-pattern.md.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -1928,10 +1949,10 @@
           }
         },
         "default": {
-          "$value": "1180px",
+          "$value": "{primitive.width.300}",
           "$type": "dimension",
           "$intent": "Standard marketing section container width.",
-          "$description": "1180px. Promotes the CSS extension token --agtc-content-max (ADR-058), which becomes an alias of this token. Not aliased to a primitive (ADR-096).",
+          "$description": "1200px (1180px before ADR-120). Promotes the CSS extension token --agtc-content-max (ADR-058), which becomes an alias of this token.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
@@ -1944,10 +1965,10 @@
           }
         },
         "wide": {
-          "$value": "1280px",
+          "$value": "{primitive.width.320}",
           "$type": "dimension",
           "$intent": "Wide/cinematic marketing section container width.",
-          "$description": "1280px. Not aliased to a primitive (ADR-096).",
+          "$description": "1280px.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {

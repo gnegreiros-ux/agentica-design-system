@@ -70,7 +70,7 @@ Format: `--site-[role]`
 
 ```css
 /* ✅ */
---site-shell: min(var(--agtc-content-max, 1180px), calc(100vw - 48px));
+--site-shell: min(var(--agtc-content-max, 1200px), calc(100vw - 48px));
 --site-teal: var(--agtc-semantic-color-action-primary);
 --site-text: var(--agtc-semantic-color-text-on-dark);
 

@@ -216,49 +216,17 @@ function resolveRef(ref, data) {
   return ref.split('.').reduce((node, key) => node?.[key], data);
 }
 
-// Resolves a dotted ref against whichever tree it's rooted in (primitive.* vs
-// semantic.*), following {alias} chains until a literal $value is reached.
-// Needed by the floor()/ceil() density formulas below, whose sub-refs cross
-// between both trees (e.g. {semantic.space.density.factor.comfortable}
-// itself aliases to {primitive.density.factor.comfortable}).
-function resolveRefDeep(ref) {
-  let node = resolveRef(ref, ref.startsWith('semantic.') ? semanticData : primitives);
-  let value = node?.['$value'];
-  while (typeof value === 'string') {
-    const m = value.match(/^\{(.+)\}$/);
-    if (!m) break;
-    node = resolveRef(m[1], m[1].startsWith('semantic.') ? semanticData : primitives);
-    value = node?.['$value'];
-  }
-  return value;
-}
-
-// ADR-025 "density math" tokens: floor({space} * {factor} / {grid-unit}) * {grid-unit}
-// (compact) or the ceil() equivalent (comfortable) — ties a spacing value to the
-// density scale while guaranteeing a 4px-aligned result. resolveValue's single-ref
-// alias branch can't evaluate this compound formula; handled here instead.
-const DENSITY_FORMULA_RE = /^(floor|ceil)\(\{([^}]+)\}\s*\*\s*\{([^}]+)\}\s*\/\s*\{([^}]+)\}\)\s*\*\s*\{([^}]+)\}$/;
-function resolveDensityFormula(val) {
-  const m = val.match(DENSITY_FORMULA_RE);
-  if (!m) return null;
-  const [, fn, numRef, factorRef, gridRefA, gridRefB] = m;
-  const numValue = String(resolveRefDeep(numRef) ?? '');
-  const numMatch = numValue.match(/^([\d.]+)(\D*)$/);
-  if (!numMatch) return null;
-  const num = parseFloat(numMatch[1]);
-  const unit = numMatch[2];
-  const factor = parseFloat(resolveRefDeep(factorRef));
-  const gridA = parseFloat(resolveRefDeep(gridRefA));
-  const gridB = parseFloat(resolveRefDeep(gridRefB));
-  if ([num, factor, gridA, gridB].some(Number.isNaN)) return null;
-  const result = Math[fn](num * factor / gridA) * gridB;
-  return `${result}${unit}`;
+// Writes a DTCG shadow object as a CSS box-shadow, like style-dictionary/build.cjs (ADR-120).
+const isShadow = val => typeof val === 'object' && val !== null && 'offsetX' in val;
+function shadowToCss({ color, offsetX, offsetY, blur, spread }, data) {
+  const lengths = [offsetX, offsetY, blur, spread].map(v => resolveValue(v, data)).map(l => (l === '0px' ? '0' : l));
+  if (lengths[3] === '0') lengths.pop();
+  return [...lengths, resolveValue(color, data)].join(' ');
 }
 
 function resolveValue(val, data) {
+  if (isShadow(val)) return shadowToCss(val, data);
   if (typeof val !== 'string') return String(val);
-  const density = resolveDensityFormula(val);
-  if (density !== null) return density;
   const m = val.match(/^\{(.+)\}$/);
   if (!m) return val;
   const node = resolveRef(m[1], data);
@@ -305,7 +273,7 @@ const COMP = flattenTokens(componentData, toCssReference);
 
 // Rows of the token tables on the component pages. The page only lists the names: reference
 // and value come from component.json, so a table cannot drift from the contract. A literal
-// (9999px) has no reference and shows "—". Throws rather than show an empty cell.
+// (transparent) has no reference and shows "—". Throws rather than show an empty cell.
 const COMP_SOURCE = flattenTokens(componentData, String);
 function componentToken(name) {
   const source = COMP_SOURCE[name];
@@ -626,7 +594,7 @@ function tokensCSS() {
   --agtc-site-header-padding-x:24px;
   --agtc-site-sidebar-width:236px;
   --agtc-site-toc-width:208px;
-  --agtc-content-max:var(--agtc-semantic-layout-container-default, 1180px); /* alias — ADR-096 */
+  --agtc-content-max:var(--agtc-semantic-layout-container-default, 1200px); /* alias — ADR-096 */
   --agtc-shadow-glow:0 0 0 1px ${tint('color.teal.10', '.20')},0 12px 32px -8px ${tint('color.teal.10', '.30')};
   --agtc-drop-shadow-sm:0 1px 2px rgba(0,0,0,.3);
   --agtc-font-size-detail:.75rem;   --agtc-font-size-label:.875rem;
@@ -781,7 +749,7 @@ body{
 .stat-text{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-top:4px;display:block}
 .stat-band .stat-text{color:rgba(255,255,255,.72)}
 
-.home-section{padding:var(--agtc-space-9,96px) var(--agtc-space-5,24px);max-width:var(--agtc-content-max,1180px);margin:0 auto}
+.home-section{padding:var(--agtc-space-9,96px) var(--agtc-space-5,24px);max-width:var(--agtc-content-max,1200px);margin:0 auto}
 .home-section h2{font-size:var(--agtc-semantic-typography-heading-3-size);font-weight:var(--agtc-semantic-fontWeight-bold);letter-spacing:var(--agtc-tracking-snug);margin-bottom:8px}
 .home-section > p{font-size:var(--agtc-semantic-typography-label-size);color:var(--agtc-semantic-color-text-secondary);margin-bottom:32px;line-height:1.7}
 
@@ -822,11 +790,11 @@ h3 .icon-ok,h3 .icon-no{margin-right:6px}
 .illus-block svg{display:block;width:100%;height:auto}
 .illus-lazy[data-svg]{aspect-ratio:800/420;width:100%;background:var(--agtc-semantic-color-background-subtle);display:block}
 .illus-dark-row{background:var(--agtc-semantic-color-brand-secondary);width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:var(--agtc-space-8,64px) 0;line-height:0}
-.illus-dark-row .illus-block{margin:0;border-radius:0;max-width:var(--agtc-content-max,1180px);margin-left:auto;margin-right:auto}
+.illus-dark-row .illus-block{margin:0;border-radius:0;max-width:var(--agtc-content-max,1200px);margin-left:auto;margin-right:auto}
 
 /* ── SECTION FOND SECONDAIRE (bronze) ─────────────────────── */
 .section-secondary{background:var(--agtc-semantic-color-brand-secondary);padding:var(--agtc-space-9) var(--agtc-space-5);position:relative;overflow:hidden}
-.section-secondary .si-inner{max-width:var(--agtc-content-max,1180px);margin:0 auto;position:relative}
+.section-secondary .si-inner{max-width:var(--agtc-content-max,1200px);margin:0 auto;position:relative}
 .section-secondary h2{font-size:var(--agtc-semantic-typography-heading-3-size);color:var(--agtc-semantic-color-text-on-dark);border-top:none;padding-top:0;margin-top:0}
 .section-secondary .eyebrow{color:rgba(255,255,255,.55)}
 .section-secondary .si-inner>p{color:rgba(255,255,255,.75)}
@@ -1549,7 +1517,7 @@ html { scroll-padding-top:calc(var(--agtc-header-height,64px) + 12px); }
     linear-gradient(90deg,var(--agtc-surface-grid) 1px,transparent 1px);
   background-size:48px 48px;opacity:.5;pointer-events:none;
 }
-.hero-inner{position:relative;z-index:1;max-width:var(--agtc-content-max,1180px);margin:0 auto;padding:0 var(--agtc-space-6,32px)}
+.hero-inner{position:relative;z-index:1;max-width:var(--agtc-content-max,1200px);margin:0 auto;padding:0 var(--agtc-space-6,32px)}
 .hero-badge{
   display:inline-flex;align-items:center;gap:var(--agtc-space-2,8px);
   padding:var(--agtc-space-1,4px) var(--agtc-space-3,12px);
@@ -2168,7 +2136,7 @@ body{overflow-x:hidden}
   --site-rose: var(--agtc-semantic-color-brand-accent);
   --site-violet: var(--agtc-primitive-color-violet-9, #6e56cf); /* audit-ignore: documentation-site accent color; no semantic violet token exists yet (structural fix tracked in GitHub Projects), so this primitive reference is a reviewed, temporary exception to Rule 4 */
   --site-radius: var(--agtc-semantic-radius-card, 16px);
-  --site-shell: min(var(--agtc-content-max, 1180px), calc(100vw - 48px));
+  --site-shell: min(var(--agtc-content-max, 1200px), calc(100vw - 48px));
 }
 
 html{scroll-behavior:smooth;overflow-x:hidden}
@@ -4982,6 +4950,7 @@ function buildSpacing() {
     ['4',  '16px', 'Standard'],
     ['5',  '20px', ''],
     ['6',  '24px', ''],
+    ['7',  '28px', ''],
     ['8',  '32px', 'Grand'],
     ['10', '40px', ''],
     ['12', '48px', 'Macro'],
@@ -4995,8 +4964,8 @@ function buildSpacing() {
   const body = `
 <h1><span class="lang-fr">Espacement</span><span class="lang-en">Spacing</span></h1>
 <p class="page-lead">
-  <span class="lang-fr">Toute valeur dimensionnelle est un multiple de <strong>4px</strong>. L'échelle compte 10 échelons (4px → 64px). Jamais de valeur en dur — toujours via un token sémantique.</span>
-  <span class="lang-en">Every dimension is a multiple of <strong>4px</strong>. The scale has 10 steps (4px → 64px). No hardcoded values — always via a semantic token.</span>
+  <span class="lang-fr">Toute valeur dimensionnelle est un multiple de <strong>4px</strong>. Seule demi-mesure : <strong>2px</strong>. Jamais de valeur en dur — toujours via un token sémantique.</span>
+  <span class="lang-en">Every dimension is a multiple of <strong>4px</strong>. The only half-step is <strong>2px</strong>. No hardcoded values — always via a semantic token.</span>
 </p>
 
 <h2 class="first"><span class="lang-fr">Grille 4px — échelle primitive</span><span class="lang-en">4px grid — primitive scale</span></h2>
@@ -5016,44 +4985,38 @@ function buildSpacing() {
   <tbody>${semRows}</tbody>
 </table>
 
-<h2><span class="lang-fr">Densité — math tokens</span><span class="lang-en">Density — math tokens</span></h2>
+<h2><span class="lang-fr">Densité</span><span class="lang-en">Density</span></h2>
 <p>
-  <span class="lang-fr">Trois modes calculés via <strong>math tokens</strong> (Sam's Math Equations, Tokens Studio). L'arrondi <code>floor()</code>/<code>ceil()</code> garantit l'alignement 4px quel que soit le facteur. Voir <a href="../decisions/index.html">ADR-025</a>.</span>
-  <span class="lang-en">Three modes computed via <strong>math tokens</strong> (Sam's Math Equations, Tokens Studio). <code>floor()</code>/<code>ceil()</code> rounding guarantees 4px alignment regardless of the factor. See <a href="../decisions/index.html">ADR-025</a>.</span>
+  <span class="lang-fr">Trois modes. Chaque espacement cite un échelon de l'échelle, sans calcul. Voir <a href="../decisions/index.html">ADR-120</a>.</span>
+  <span class="lang-en">Three modes. Each spacing cites a step of the scale, with no calculation. See <a href="../decisions/index.html">ADR-120</a>.</span>
 </p>
 <div class="demo-box" style="padding:var(--agtc-space-4) 24px">
   <div class="density-grid">
     <div class="density-card">
-      <div class="density-card-label">compact — ×0.75</div>
+      <div class="density-card-label">compact</div>
       <div class="density-card-desc"><span class="lang-fr">Dashboards, tableaux, outils pro</span><span class="lang-en">Dashboards, tables, pro tools</span></div>
       <div class="density-card-formula">
         <div class="density-card-bar" style="width:12px"></div>
-        <span class="density-card-math">floor(16 × 0.75 / 4) × 4 = 12px</span>
+        <span class="density-card-math">space.3 = 12px</span>
       </div>
     </div>
     <div class="density-card active">
-      <div class="density-card-label active">normal — ×1.0</div>
+      <div class="density-card-label active">normal</div>
       <div class="density-card-desc"><span class="lang-fr">Formulaires, settings, SaaS quotidien</span><span class="lang-en">Forms, settings, everyday SaaS</span></div>
       <div class="density-card-formula">
         <div class="density-card-bar" style="width:16px"></div>
-        <span class="density-card-math">16px (<span class="lang-fr">valeur primitive directe</span><span class="lang-en">direct primitive value</span>)</span>
+        <span class="density-card-math">space.4 = 16px</span>
       </div>
     </div>
     <div class="density-card">
-      <div class="density-card-label">comfortable — ×1.25</div>
+      <div class="density-card-label">comfortable</div>
       <div class="density-card-desc"><span class="lang-fr">Marketing, onboarding, lecture</span><span class="lang-en">Marketing, onboarding, reading</span></div>
       <div class="density-card-formula">
         <div class="density-card-bar" style="width:20px"></div>
-        <span class="density-card-math">ceil(16 × 1.25 / 4) × 4 = 20px</span>
+        <span class="density-card-math">space.5 = 20px</span>
       </div>
     </div>
   </div>
-  <blockquote>
-    <p>
-      <span class="lang-fr"><code>floor(valeur × facteur / 4) × 4</code> — compact utilise floor(), comfortable utilise ceil(). Voir ADR-020 + ADR-025.</span>
-      <span class="lang-en"><code>floor(value × factor / 4) × 4</code> — compact uses floor(), comfortable uses ceil(). See ADR-020 + ADR-025.</span>
-    </p>
-  </blockquote>
 </div>
 
 <h2><span class="lang-fr">Règles absolues</span><span class="lang-en">Absolute rules</span></h2>
@@ -7675,7 +7638,9 @@ function buildContextes() {
 
 // Helper: returns the raw alias string for a semantic token key, null for a literal value.
 // Read by flat key: a token name may itself hold a hyphen (success-solid, letter-spacing).
-const SEM_SOURCE = flattenTokens(semanticData.semantic, String);
+// A shadow gives the reference of each field, in CSS order.
+const SEM_SOURCE = flattenTokens(semanticData.semantic, val =>
+  isShadow(val) ? [val.offsetX, val.offsetY, val.blur, val.spread, val.color].join(' ') : String(val));
 function getSemanticAlias(flatKey) {
   const source = SEM_SOURCE[flatKey];
   return source?.includes('{') ? source : null;
@@ -8823,6 +8788,11 @@ function buildChangelog() {
         { fr:'Tokens de composant du site', en:'Component tokens on the site', items:[
           {fr:'Le site reprend les 189 tokens de composant tels que les composants publiés les lisent ; 26 manquaient, dont ceux des cases à cocher et des boutons radio, affichés sans bordure ni fond',en:'The site takes all 189 component tokens as the published components read them; 26 were missing, including those of checkboxes and radio buttons, shown with no border or background'},
           {fr:'Les tableaux de tokens des pages composant sont générés depuis <code>component.json</code> ; neuf lignes nommaient une autre référence, et les pages Checkbox, Radio et Toggle affichaient des noms de tokens qui n\'existent pas',en:'The token tables of the component pages are generated from <code>component.json</code>; nine rows named another reference, and the Checkbox, Radio and Toggle pages showed token names that do not exist'},
+        ]},
+        { fr:'Échelles fermées', en:'Closed scales', items:[
+          {fr:'Chaque token sémantique cite un primitif, sans valeur en dur ni calcul ; les primitifs suivent trois échelles fermées : espacements, rayons et largeurs (ADR-120)',en:'Every semantic token cites a primitive, with no raw value or calculation; the primitives follow three closed scales: spacing, radii and widths (ADR-120)'},
+          {fr:'Coins moins arrondis : 4px pour les boutons et les champs (6px avant), 8px pour les cartes, les tableaux, les bannières et les blocs de code (10px avant), 2px pour les cases à cocher (6px avant)',en:'Less rounded corners: 4px for buttons and inputs (was 6px), 8px for cards, tables, banners and code blocks (was 10px), 2px for checkboxes (was 6px)'},
+          {fr:'Ombres de carte et d\'en-tête légèrement ajustées ; sections de page à 1200px (1180px avant) et textes d\'introduction à 720px (700px avant)',en:'Card and header shadows slightly adjusted; page sections at 1200px (was 1180px) and introduction text at 720px (was 700px)'},
         ]},
         { fr:'Décisions et explorateur de tokens', en:'Decisions and token explorer', items:[
           {fr:'Les pages des décisions affichent les listes numérotées, les puces écrites sur plusieurs lignes, les tableaux dans une liste et les cellules vides ; 106 pages sur 116 étaient touchées',en:'The decision pages show numbered lists, bullets written on several lines, tables inside a list and empty cells; 106 of the 116 pages were affected'},
