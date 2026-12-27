@@ -110,6 +110,14 @@ test.describe('Documentation lists — functional tests', () => {
       await expect(page.locator('.sidebar-toggle')).toBeFocused();
     });
 
+    // A very short transition is still one: Safari and Firefox then refuse the focus. Chromium does not show the defect.
+    test('with reduced motion, nothing is in transition', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      for (const selector of ['main p', '.sidebar', '.sidebar a']) {
+        await expect(page.locator(selector).first()).toHaveCSS('transition-duration', '0s');
+      }
+    });
+
     test('it closes when the focus leaves it', async ({ page }) => {
       await page.locator('.sidebar-toggle').click();
       await page.locator('.sidebar a').last().focus();
