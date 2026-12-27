@@ -108,8 +108,10 @@ body{padding-bottom:var(--consent-bar-height,0px)}
 [data-consent-control]{margin-bottom:var(--agtc-semantic-space-layout-component)}
 @media print{.consent-bar{display:none}}
 
+/* 0s, not a very short time: every property of every element would then be in transition, and Safari and Firefox read
+   the value from before. The side list did not take the focus, the contrast check kept the other theme. */
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important}
 }
 
 /* ── FRAME ───────────────────────────────────────────────── */
