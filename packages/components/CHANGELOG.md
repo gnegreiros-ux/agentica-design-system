@@ -1,5 +1,16 @@
 # @agentica-ds/components
 
+## 1.4.1
+
+### Patch Changes
+
+- 9e2a24e: `agtc-button`: the icon next to a text (`icon`, `icon-suffix`) is now decorative. Screen readers said its internal name first,
+  such as "trash-2 Delete" (WCAG 4.1.2, 2.5.3). An `icon-only` button is still named by `label`.
+- 9e2a24e: `agtc-segmented`: the chosen segment is announced to screen readers. VoiceOver read `aria-current` on arrival, and said nothing
+  when the choice changed (WCAG 4.1.3). A value set by the page is not announced.
+- b86aaab: `agtc-tabs`: the Tab key now always reaches a tab. When no tab was active (every tab is a link, or `selected` matches no tab),
+  it skipped them all (WCAG 2.1.1). The first tab now takes the focus.
+
 ## 1.4.0
 
 ### Minor Changes
