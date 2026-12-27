@@ -44,7 +44,7 @@ test('the language button says where it leads, in that language', async ({ page 
 
 test('Get started: the number of a step is text, not decoration', async ({ page }) => {
   await page.goto('/get-started');
-  await expect(page.locator('.steps h3 .lang-en')).toHaveText(['1. Install', '2. Load', '3. Write']);
+  await expect(page.locator('.steps h3 .lang-en')).toHaveText(['1. Install', '2. Load', '3. Choose the context', '4. Write']);
 });
 
 test('Button: the verdict comes before its example', async ({ page }) => {

@@ -20,6 +20,27 @@ test.describe('Navigation — functional tests', () => {
     }
   });
 
+  // --- Storybook and GitHub ---
+
+  for (const url of ['/', '/get-started.html', '/components/button.html', '/decisions/']) {
+    test(`${url} links to Storybook and GitHub from the header`, async ({ page }) => {
+      await page.goto(url);
+      const header = page.locator('.site-header');
+      await expect(header.getByRole('link', { name: 'Storybook', exact: true })).toHaveAttribute('href', 'https://agentica.design/storybook/');
+      await expect(header.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/gnegreiros-ux/agentica-design-system');
+    });
+  }
+
+  test('the header fits on one line just above the width of the phone menu, in both languages', async ({ page }) => {
+    await page.setViewportSize({ width: 981, height: 700 });
+    for (const lang of ['fr', 'en']) {
+      await page.goto(`/components/button.html?lang=${lang}`);
+      const [brand, nav, theme] = await Promise.all(['.brand', '.site-nav', '.theme-toggle'].map(part => page.locator(`.site-header ${part}`).boundingBox()));
+      expect(nav.x).toBeGreaterThan(brand.x + brand.width);
+      expect(theme.x + theme.width).toBeLessThanOrEqual(981);
+    }
+  });
+
   // --- Mobile menu ---
 
   test.describe('mobile menu', () => {
@@ -40,6 +61,14 @@ test.describe('Navigation — functional tests', () => {
       await button.click();
       await expect(button).toHaveAttribute('aria-expanded', 'false');
       await expect(menu).toBeHidden();
+    });
+
+    test('Storybook and GitHub are written in full in the menu', async ({ page }) => {
+      await page.locator('[data-menu-toggle]').click();
+      for (const name of ['Storybook', 'GitHub']) {
+        const box = await page.locator('[data-main-nav] .tool-name', { hasText: name }).boundingBox();
+        expect(box.width).toBeGreaterThan(40);
+      }
     });
 
     test('Escape closes it and gives the focus back to the button', async ({ page }) => {

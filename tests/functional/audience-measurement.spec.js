@@ -176,12 +176,14 @@ test.describe('Audience measurement — events', () => {
     await page.goto(`${SITE}/ai-brief.html`);
     await page.locator('.lang-switch button[data-lang="fr"]').click();
     await page.locator('.theme-toggle').click();
+    await page.locator('.site-header').getByRole('link', { name: 'GitHub' }).click();
     await page.locator('.site-footer').getByRole('link', { name: 'Storybook' }).click();
     await page.locator('.footer-contact').click();
     await page.locator('#copy-brief-btn').click();
     expect(await events(page)).toMatchObject([
       { event: 'language_change' },
       { event: 'theme_change' },
+      { event: 'resource_open', event_params: { resource: 'github', link_location: 'header' } },
       { event: 'resource_open', event_params: { resource: 'storybook', link_location: 'footer' } },
       { event: 'resource_open', event_params: { resource: 'contact', link_location: 'footer' } },
       { event: 'brief_copy' },

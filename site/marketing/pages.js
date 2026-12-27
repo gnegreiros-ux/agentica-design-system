@@ -343,11 +343,29 @@ ${closing(t('Donnez le contexte à votre IA.', 'Give your AI the context.'), cta
   });
 
   // ─── Get started ───────────────────────────────────────────────────────────
-  const FONTS = ['atkinson-hyperlegible/400', 'atkinson-hyperlegible/700', 'atkinson-hyperlegible-mono/400', 'atkinson-hyperlegible-mono/700'];
-  const ENTRY = `${FONTS.map(font => `import '@fontsource/${font}.css';`).join('\n')}
+  // Both contexts belong to the system: each one loads its typeface (ADR-117).
+  const FONTS = {
+    product: ['atkinson-hyperlegible/400', 'atkinson-hyperlegible/700', 'atkinson-hyperlegible-mono/400', 'atkinson-hyperlegible-mono/700'],
+    marketing: ['special-gothic/400', 'special-gothic/500', 'special-gothic/700'],
+  };
+  const imports = fonts => fonts.map(font => `import '@fontsource/${font}.css';`).join('\n');
+  const ENTRY = `// Product
+${imports(FONTS.product)}
+
+// Marketing
+${imports(FONTS.marketing)}
+
+// Tokens and components
 import '@agentica-ds/tokens/css';
 import '@agentica-ds/tokens/css/dark';
 import '@agentica-ds/components';`;
+  const CONTEXTS = `body {
+  font-family: var(--agtc-semantic-typography-fontFamily);
+}
+body[data-context="marketing"] {
+  font-family: var(--agtc-semantic-marketing-typography-family);
+}`;
+  const typeface = (context, fr, en, face) => `<div class="${context}"><p>${t(fr, en)}</p><p class="face">${face}</p><agtc-button variant="secondary">${t('Enregistrer', 'Save')}</agtc-button></div>`;
   const TAGS = '<agtc-button variant="primary">Save</agtc-button>\n<agtc-button variant="critical">Delete the folder</agtc-button>';
   const indent = (text, by) => text.replace(/\n/g, `\n${' '.repeat(by)}`);
   const environments = [
@@ -357,7 +375,7 @@ import '@agentica-ds/components';`;
       note: t('Sans outil de build, les tokens se chargent avec deux balises <code>link</code>. Les composants, eux, demandent un outil de build.', 'Without a build tool, tokens load with two <code>link</code> tags. The components do need a build tool.') },
     { value: 'angular', label: 'Angular',
       load: t('Les styles vont dans <code>angular.json</code>, les composants dans <code>main.ts</code>.', 'Styles go in <code>angular.json</code>, components in <code>main.ts</code>.'),
-      loadCode: block('json', `"styles": [\n${[...FONTS.map(font => `@fontsource/${font}`), '@agentica-ds/tokens/css/all', '@agentica-ds/tokens/css/dark'].map(file => `  "node_modules/${file}.css",\n`).join('')}  "src/styles.css"\n]`) + block('ts', "import '@agentica-ds/components';"),
+      loadCode: block('json', `"styles": [\n${[...[...FONTS.product, ...FONTS.marketing].map(font => `@fontsource/${font}`), '@agentica-ds/tokens/css/all', '@agentica-ds/tokens/css/dark'].map(file => `  "node_modules/${file}.css",\n`).join('')}  "src/styles.css"\n]`) + block('ts', "import '@agentica-ds/components';"),
       writeCode: block('ts', `@Component({\n  schemas: [CUSTOM_ELEMENTS_SCHEMA],\n  template: \`\n    <agtc-button variant="primary" (agtc-click)="save()">Save</agtc-button>\n  \`,\n})\nexport class SaveBar {\n  save() {}\n}`),
       note: `${t('Testé automatiquement avec Angular 21 et 22.', 'Tested automatically with Angular 21 and 22.')} ${link(`${urls.github}/tree/main/framework-examples/angular-app`, t('Voir l’application complète', 'See the full app'))}` },
     { value: 'vue', label: 'Vue',
@@ -373,16 +391,17 @@ import '@agentica-ds/components';`;
   ];
   const each = render => environments.map((env, i) => `<div ${when('environment', env.value, !i)}>${render(env)}</div>`).join('');
   page({
-    file: 'get-started.html', title: 'Get started', pageTitle: 'Get started — A first button in three steps',
+    file: 'get-started.html', title: 'Get started', pageTitle: 'Get started — A first button in four steps',
     body: () => `
-${opening(t('Un premier bouton en trois étapes.', 'A first button in three steps.'), t('Les paquets sont publiés sur npm. Les composants sont des éléments HTML&nbsp;: ils fonctionnent avec ou sans framework.', 'The packages are on npm. The components are HTML elements: they work with or without a framework.'))}
+${opening(t('Un premier bouton en quatre étapes.', 'A first button in four steps.'), t('Les paquets sont publiés sur npm. Les composants sont des éléments HTML&nbsp;: ils fonctionnent avec ou sans framework.', 'The packages are on npm. The components are HTML elements: they work with or without a framework.'))}
 <section>
   <h2 class="visually-hidden">${t('Installer Agentica', 'Install Agentica')}</h2>
   ${choice('environment', 'Votre environnement', 'Your environment', environments.map(env => [env.value, env.label]))}
   ${list('steps', [
-    `<div><h3>${t('1. Installer', '1. Install')}</h3><p>${t('Les tokens, les composants, Lit et les polices.', 'The tokens, the components, Lit and the fonts.')}</p></div><div>${block('bash', 'npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible \\\n  @fontsource/atkinson-hyperlegible-mono')}</div>`,
+    `<div><h3>${t('1. Installer', '1. Install')}</h3><p>${t('Les tokens, les composants, Lit et les polices des deux contextes.', 'The tokens, the components, Lit and the fonts of both contexts.')}</p></div><div>${block('bash', 'npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible \\\n  @fontsource/atkinson-hyperlegible-mono \\\n  @fontsource/special-gothic')}</div>`,
     `<div><h3>${t('2. Charger', '2. Load')}</h3>${each(env => `<p>${env.load}</p>`)}</div><div>${each(env => env.loadCode)}</div>`,
-    `<div><h3>${t('3. Écrire', '3. Write')}</h3><p>${t('Le bouton critique demande une confirmation avant d’agir. Ce comportement est déjà dans le composant.', 'The critical button asks for confirmation before it acts. That behavior is already in the component.')} ${ref('005')}</p><div class="result"><agtc-button variant="primary">${t('Enregistrer', 'Save')}</agtc-button>${critical}</div></div><div>${each(env => `${env.writeCode}<p class="note">${env.note}</p>`)}</div>`,
+    `<div><h3>${t('3. Choisir le contexte', '3. Choose the context')}</h3><p>${t('Produit par défaut, marketing si la page le dit. Vos composants prennent la police de la page.', 'Product by default, marketing when the page says so. Your components take the typeface of the page.')} ${ref('117')}</p><div class="typefaces">${typeface('product', 'Produit', 'Product', 'Atkinson Hyperlegible')}${typeface('marketing', 'Marketing', 'Marketing', 'Special Gothic')}</div></div><div>${block('css', CONTEXTS)}${block('html', '<body data-context="marketing">')}<p class="note">${t('Les deux règles vont dans votre feuille de style.', 'Both rules go in your style sheet.')} ${link('foundations/contextes.html', t('Comparer les deux contextes', 'Compare the two contexts'))}</p></div>`,
+    `<div><h3>${t('4. Écrire', '4. Write')}</h3><p>${t('Le bouton critique demande une confirmation avant d’agir. Ce comportement est déjà dans le composant.', 'The critical button asks for confirmation before it acts. That behavior is already in the component.')} ${ref('005')}</p><div class="result"><agtc-button variant="primary">${t('Enregistrer', 'Save')}</agtc-button>${critical}</div></div><div>${each(env => `${env.writeCode}<p class="note">${env.note}</p>`)}</div>`,
   ], 'ol')}
 </section>
 <section class="aside">
@@ -398,13 +417,13 @@ ${opening(t('Un premier bouton en trois étapes.', 'A first button in three step
   </div>
 </section>
 <section>
-  <h2>${t('Une source, quatre formats.', 'One source, four formats.')}</h2>
-  ${table([t('Plateforme', 'Platform'), t('Où le trouver', 'Where to find it'), 'Format', 'Source'], [24, 34, 22, 20], [
-    ['CSS', '@agentica-ds/tokens/css', t('Variables CSS', 'CSS variables'), 'npm'],
-    ['JavaScript', '@agentica-ds/tokens/js', t('Exports ES6', 'ES6 exports'), 'npm'],
-    ['Tailwind', '@agentica-ds/tokens/tailwind', t('Extension de configuration', 'Configuration extension'), 'npm'],
-    ['Angular Material', 'dist/tokens/angular/', t('Thème SCSS', 'SCSS theme'), t('Dépôt GitHub, à cloner', 'GitHub repository, to clone')],
-  ].map(([platform, where, format, source]) => [`<h3>${platform}</h3>`, code(where), `<p>${format}</p>`, `<p>${source}</p>`]))}
+  <h2>${t('Une source, trois formats.', 'One source, three formats.')}</h2>
+  <p class="lead">${t('Tous les trois viennent du paquet npm des tokens.', 'All three come from the npm package of the tokens.')}</p>
+  ${table([t('Plateforme', 'Platform'), t('Où le trouver', 'Where to find it'), 'Format'], [28, 40, 32], [
+    ['CSS', '@agentica-ds/tokens/css', t('Variables CSS', 'CSS variables')],
+    ['JavaScript', '@agentica-ds/tokens/js', t('Exports ES6', 'ES6 exports')],
+    ['Tailwind', '@agentica-ds/tokens/tailwind', t('Extension de configuration', 'Configuration extension')],
+  ].map(([platform, where, format]) => [`<h3>${platform}</h3>`, code(where), `<p>${format}</p>`]))}
 </section>
 ${closing(t('Choisissez votre prochain composant.', 'Pick your next component.'), cta('components/index.html', t('Voir les composants', 'See the components')), link('resources.html', t('Ouvrir la librairie Figma', 'Open the Figma library')), link('agents/index.html', t('Préparer un agent IA', 'Prepare an AI agent')))}`,
   });

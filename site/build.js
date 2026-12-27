@@ -799,6 +799,12 @@ ${unvisited(['.site-nav a'], 'color-text-secondary')}
   color:var(--agtc-component-top-nav-tab-color-active);font-weight:var(--agtc-component-top-nav-tab-font-weight-active);
   border-bottom-color:var(--agtc-component-top-nav-tab-indicator-color);
 }
+/* On a wide screen the name of a tool is for screen readers and the tooltip; on a phone everyone reads it. */
+:is(.tool,.theme-toggle) svg{display:block;flex-shrink:0}
+@media(min-width:981px){
+  .site-nav .tool{padding-inline:var(--agtc-semantic-space-component-padding-sm)}
+  .tool-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 .lang-switch{display:flex}
 .theme-toggle{margin-inline-end:calc(var(--agtc-component-top-nav-tab-padding-x)*-1)}
 .menu-btn{display:none}
@@ -893,6 +899,8 @@ ${unvisited(['.site-footer a'], 'color-text-secondary')}
   }
   .site-nav a:not([aria-current]){color:var(--agtc-semantic-color-text-primary)}
 ${unvisited(['.site-nav a:not([aria-current])'], 'color-text-primary')}
+  .tool{gap:var(--agtc-semantic-space-control-gap)}
+  .site-nav a:not(.tool)+.tool{margin-top:var(--agtc-space-5)}
   .lang-switch{margin-top:var(--agtc-space-5)}
   .lang-switch button{font-size:var(--agtc-semantic-typography-body-size)}
   .site-nav :is(a,button):hover{background:none;text-decoration:underline}
@@ -933,6 +941,12 @@ const MENU = [
   ['Composants', 'Components',  'components/index.html'],
   ['Décisions',  'Decisions',   'decisions/index.html'],
   ['Démarrer',   'Get started', 'get-started.html'],
+];
+// The tools a developer looks for first: an icon in the header, a name in the menu of a phone.
+const storybookIcon = size => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>`;
+const TOOLS = [
+  ['Storybook', STORYBOOK_URL, storybookIcon(20)],
+  ['GitHub', GITHUB_URL, icon('github', 20)],
 ];
 const FOOTER = [
   ['Comprendre', 'Understand', [
@@ -987,6 +1001,7 @@ function siteHeader(base) {
   <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
     <span class="visually-hidden" id="main-nav-name">${l2('Menu principal', 'Main menu')}</span>
     ${MENU.map(([fr, en, page]) => `<a href="${base}${page}" data-menu="${page}">${l2(fr, en)}</a>`).join('\n    ')}
+    ${TOOLS.map(([name, url, mark]) => `<a class="tool" href="${url}" target="_blank" rel="noopener noreferrer" title="${name}">${mark}<span class="tool-name">${name}</span></a>`).join('\n    ')}
     <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
   <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
@@ -1402,6 +1417,7 @@ const CHANGELOG = [
         {fr:'Illustrations dessinées en code, en clair comme en sombre, à la place de 4,9 Mo d\'images (ADR-118)',en:'Illustrations drawn in code, in light and dark, in place of 4.9 MB of images (ADR-118)'},
         {fr:'Special Gothic pour ces pages ; Atkinson Hyperlegible reste la police du produit et de la documentation (ADR-117)',en:'Special Gothic for these pages; Atkinson Hyperlegible stays the typeface of the product and the documentation (ADR-117)'},
         {fr:'Recherche dans toutes les pages et les décisions, depuis la page Documentation',en:'Search across all pages and decisions, from the Documentation page'},
+        {fr:'Démarrer installe et applique les polices des deux contextes, produit et marketing ; le thème Angular Material, incomplet, n\'y est plus',en:'Get started installs and applies the typefaces of both contexts, product and marketing; the Angular Material theme, incomplete, is no longer listed'},
       ]},
       { fr:'Documentation', en:'Documentation', items:[
         {fr:'Fondations en six pages : aperçu, couleurs, typographie, espacement, icônes et contextes',en:'Foundations in six pages: overview, colors, typography, spacing, icons and contexts'},
@@ -1414,6 +1430,7 @@ const CHANGELOG = [
       ]},
       { fr:'Cadre du site', en:'Site frame', items:[
         {fr:'Nouvel en-tête, nouvelles listes latérales et nouveau pied de page, sur toutes les pages ; le menu mène directement aux fondations, aux tokens, aux composants et aux décisions',en:'New header, side lists and footer on every page; the menu leads straight to foundations, tokens, components and decisions'},
+        {fr:'Storybook et GitHub restent à un clic, dans l\'en-tête de chaque page',en:'Storybook and GitHub stay one click away, in the header of every page'},
         {fr:'Chaque page suit le thème choisi, ou celui de l\'appareil, dès le premier affichage, page d\'accueil comprise (ADR-119)',en:'Every page follows the chosen theme, or the theme of the device, from the first paint, home page included (ADR-119)'},
         {fr:'Sur téléphone, plus aucun texte n\'est coupé sur le côté des pages Changelog, Couleurs, Typographie et Button',en:'On phones, the Changelog, Colors, Typography and Button pages no longer cut off text on the side'},
         {fr:'Un lien partagé en français garde le français sur les pages suivantes, titre de la page compris',en:'A link shared in French keeps French on the next pages, page title included'},

@@ -107,7 +107,28 @@ test('AI: the choice stays when the language changes', async ({ page }) => {
   expect(intentions[0]).toContain('color.feedback.danger');
 });
 
-test('Get started: each environment shows its own three steps', async ({ page }) => {
+// Marketing and product are two contexts of the same system: the guide installs, loads and applies both typefaces.
+test('Get started: the guide covers the typefaces of both contexts', async ({ page }) => {
+  await page.goto('/get-started.html');
+  const codes = page.locator('.steps pre.code-block:visible');
+  await expect(codes.filter({ hasText: 'npm install' })).toContainText(/atkinson-hyperlegible [\s\S]*atkinson-hyperlegible-mono [\s\S]*special-gothic/);
+  await expect(codes.filter({ hasText: "import '@fontsource" })).toContainText(/atkinson-hyperlegible\/400[\s\S]*special-gothic\/400/);
+  await segment(page, 'Angular').click();
+  await expect(codes.filter({ hasText: '"styles"' })).toContainText(/atkinson-hyperlegible\/400[\s\S]*special-gothic\/400/);
+  // Every token named by the example exists.
+  const css = await codes.filter({ hasText: 'body {' }).locator('code').innerText();
+  const names = css.match(/--agtc-[\w-]+/g);
+  expect(names).toHaveLength(2);
+  const values = await page.evaluate(all => all.map(name => getComputedStyle(document.documentElement).getPropertyValue(name)), names);
+  expect(values[0]).toContain('Atkinson Hyperlegible');
+  expect(values[1]).toContain('Special Gothic');
+  // The same button takes the typeface of its context.
+  const faces = await page.locator('.typefaces agtc-button').evaluateAll(all => all.map(el => getComputedStyle(el.shadowRoot.querySelector('button')).fontFamily));
+  expect(faces[0]).toContain('Atkinson Hyperlegible');
+  expect(faces[1]).toContain('Special Gothic');
+});
+
+test('Get started: each environment shows its own code', async ({ page }) => {
   await page.goto('/get-started.html');
   for (const [label, text] of [['Angular', 'angular.json'], ['Vue', 'isCustomElement'], ['React', 'React 19'], ['HTML', 'link']]) {
     await segment(page, label).click();
