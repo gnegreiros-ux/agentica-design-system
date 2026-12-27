@@ -30,11 +30,11 @@ test('the page title follows the language', async ({ page }) => {
   await expect(page).toHaveTitle(/^Agentica — Un système de design/); // lang-audit-ignore: the French title is what is tested
 });
 
-// The new name is read right after the change: "Français" alone sounded like the language of the page.
+// The new name is read right after the change: the name of a language, alone, sounded like the language of the page.
 test('the language button says where it leads, in that language', async ({ page }) => {
   await page.goto('/get-started');
   const button = page.locator('.lang-switch button');
-  await expect(button).toHaveAccessibleName('Lire en français');
+  await expect(button).toHaveAccessibleName('Lire en français'); // lang-audit-ignore: name of the button, in the language it leads to
   await expect(button).toHaveAttribute('lang', 'fr');
   await button.click();
   await expect(button).toHaveAccessibleName('Read in English');
@@ -68,7 +68,7 @@ const CHANGES = [
   ['the theme', '/', '[data-theme-toggle]', 'Dark theme on'],
   ['the theme, on a page that redraws its colors', '/foundations/color', '[data-theme-toggle]', 'Dark theme on'],
   ['the theme, on a page that measures again', '/qualite', '[data-theme-toggle]', 'Dark theme on'],
-  ['the language', '/', '.lang-switch button', 'La page est maintenant en français'],
+  ['the language', '/', '.lang-switch button', 'La page est maintenant en français'], // lang-audit-ignore: French announcement under test
   ['a color step', '/foundations/color', '[data-step="teal-9"]:visible', /^Teal 9: \d+ intentions? shown$/],
   ['a gray', '/qualite', '.grays button:first-of-type', /^[\d.]+ to 1\. The check fails\.$/],
   ['a decision', '/components/button', '[data-decision][aria-pressed="false"]', /^Decision \d{3} selected$/],
