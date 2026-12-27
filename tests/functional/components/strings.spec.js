@@ -104,3 +104,14 @@ for (const { kind, attrs, content, before, after } of CRITICAL) {
     await expect(status).toHaveText('');
   });
 }
+
+// Without `decorative`, the internal name of the icon is read before the text.
+test('the icon of a button is never read', async ({ page }) => {
+  await mount(page, `
+    <agtc-button icon="trash-2" icon-suffix="arrow-right">Delete</agtc-button>
+    <agtc-button icon="trash-2" icon-only label="Remove"></agtc-button>`);
+  await expect(page.getByRole('button')).toHaveCount(2);
+  await expect(page.getByRole('button').nth(0)).toHaveAccessibleName('Delete');
+  await expect(page.getByRole('button').nth(1)).toHaveAccessibleName('Remove');
+  await expect(page.getByRole('img')).toHaveCount(0);
+});

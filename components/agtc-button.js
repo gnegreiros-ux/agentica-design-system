@@ -392,6 +392,8 @@ class AgtcButton extends LitElement {
         : this.label)
       : undefined;
 
+    // Next to a text the icon is decorative: otherwise its own name ("trash-2") is read first.
+    // An icon-only button is named by `label`; without one, the icon is all it has.
     return html`
       <button
         type="${this.type || 'button'}"
@@ -408,13 +410,13 @@ class AgtcButton extends LitElement {
 
         <span class="content">
           <slot name="prefix">
-            ${this.icon ? html`<agtc-icon name="${this.icon}" size="control"></agtc-icon>` : ''}
+            ${this.icon ? html`<agtc-icon name="${this.icon}" size="control" ?decorative="${!this.iconOnly || !!this.label}"></agtc-icon>` : ''}
           </slot>
           <span class="label">
             ${this._confirming ? this.confirmLabel : html`<slot></slot>`}
           </span>
           <slot name="suffix">
-            ${this.iconSuffix ? html`<agtc-icon name="${this.iconSuffix}" size="control"></agtc-icon>` : ''}
+            ${this.iconSuffix ? html`<agtc-icon name="${this.iconSuffix}" size="control" ?decorative="${!this.iconOnly || !!this.label}"></agtc-icon>` : ''}
           </slot>
         </span>
 

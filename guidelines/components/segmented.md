@@ -72,6 +72,7 @@ Emits **`change`** (`detail: { value }`) on every selection.
 |-------|--------|
 | Role | `role="group"` + `aria-label` on the track |
 | Selected segment | `aria-current="true"` (others `false`) |
+| Change of segment | A `role="status"` region says the label of the chosen segment, once |
 | Keyboard | Native `<button>` — Tab between segments, Enter/Space to activate |
 | Selected state | Not by color alone: solid background + `700` weight (WCAG 1.4.1) |
 | Focus | Tokenized `:focus-visible` per segment (WCAG 2.4.7) |
