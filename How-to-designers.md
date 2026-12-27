@@ -27,6 +27,11 @@
    - `Components` → `tokens/component.json`
 3. Any local variable created in a product file = debt — flag it to the team
 
+### Text styles
+One family per context, listed in `tokens/figma-text-styles.json`:
+- Product: `typography/*`, in Atkinson Hyperlegible
+- Marketing: `typography/marketing/*`, in Special Gothic (ADR-117)
+
 ---
 
 ## 2. Daily workflow

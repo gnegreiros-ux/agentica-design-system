@@ -1179,11 +1179,29 @@ function mkI(chars, style, size, tok, fb) {
 `Atkinson Hyperlegible Mono` only for code blocks (`<code>`, `<pre>`).
 Never for running text.
 
+### Marketing font — Special Gothic
+
+> **Added on 2026-12-27 (ADR-117).** For the text of a marketing page only. Never in a component,
+> in documentation text or on a product screen.
+
+```
+✅ Use one of the 7 Text Styles: typography/marketing/hero, display, heading/5, body, label,
+   label-bold, eyebrow. The size, weight and family are bound to Variables, the line height
+   is a literal percent (§26.1)
+✅ Family Variable: semantic/marketing/typography/family → primitive/fontFamily/marketing
+❌ Never ahStyle() for this font: Special Gothic has a real Medium (500), so
+   typography/marketing/label and heading/5 are Medium, not Regular
+```
+
+Known limit: component text is bound to `typography/*`, so an instance stays in Atkinson
+Hyperlegible on a marketing page. In code, the component inherits the font of the page.
+
 ### Required installation
 
-Both fonts must be installed **locally** for the Figma plugin to load them:
+These fonts must be installed **locally** for the Figma plugin to load them:
 - `Atkinson Hyperlegible` (Regular + Bold)
 - `Atkinson Hyperlegible Mono` (Regular)
+- `Special Gothic` (Regular + Medium + Bold), for marketing text
 
 ---
 

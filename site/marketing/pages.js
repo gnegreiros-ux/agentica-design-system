@@ -424,11 +424,11 @@ ${opening(t('Commencez dans votre outil.', 'Start in your own tool.'), t('Figma 
       [t('Dans votre copie', 'In your copy'), '<code>Assets</code>, <code>Libraries</code>, <code>Publish</code>'],
       [t('Dans vos fichiers', 'In your files'), `<code>Assets</code>, <code>Libraries</code>, ${t('puis votre copie', 'then your copy')}`],
     ])}<p class="note">${t('Figma réserve la publication à ses forfaits payants. Avec le forfait gratuit, dessinez dans votre copie.', 'Figma keeps publishing for its paid plans. On the free plan, design in your copy.')}</p></div>`,
-    `<div><h3>${t('3. Choisir le contexte et le thème', '3. Choose the context and the theme')}</h3><p>${t('Les styles de texte servent au produit. Pour une page marketing, prenez Special Gothic dans la liste des polices.', 'The text styles are for the product. For a marketing page, pick Special Gothic in the list of fonts.')} ${ref('117')}</p></div><div>${inFigma([
+    `<div><h3>${t('3. Choisir le contexte et le thème', '3. Choose the context and the theme')}</h3><p>${t('Chaque contexte a sa police et ses styles de texte.', 'Each context has its typeface and its text styles.')} ${ref('117')}</p></div><div>${inFigma([
       [t('Produit', 'Product'), t('Atkinson Hyperlegible, avec les styles <code>typography/</code>', 'Atkinson Hyperlegible, with the <code>typography/</code> styles')],
-      ['Marketing', 'Special Gothic'],
+      ['Marketing', t('Special Gothic, avec les styles <code>typography/marketing/</code>', 'Special Gothic, with the <code>typography/marketing/</code> styles')],
       [t('Thème', 'Theme'), t('le mode <code>Light</code> ou <code>Dark</code> de la collection <code>semantic</code>', 'the <code>Light</code> or <code>Dark</code> mode of the <code>semantic</code> collection')],
-    ])}</div>`,
+    ])}<p class="note">${t('Dans Figma, les composants restent en Atkinson Hyperlegible. Dans le code, ils prennent la police de la page.', 'In Figma, the components stay in Atkinson Hyperlegible. In code, they take the typeface of the page.')}</p></div>`,
     `<div><h3>${t('4. Placer un composant', '4. Place a component')}</h3><p>${t('Choisissez une variante. Le développeur écrit le même mot.', 'Pick a variant. The developer writes the same word.')}</p><div class="result">${critical}</div></div><div>${inFigma([
       [code('Variant=Critical'), code('variant="critical"')], [code('State=Loading'), code('loading')],
     ])}<p class="note">${link('resources.html', t('Voir toute la correspondance', 'See the full mapping'))}</p></div>`,
@@ -518,7 +518,7 @@ ${drawnOpening('title-below', t('Le même bouton, dessiné et codé.', 'The same
   ${list('lines', [
     [t('Les tokens', 'Tokens'), t('en Variables, sur trois niveaux', 'as Variables, on three levels')],
     [t('Les thèmes', 'Themes'), t('clair et sombre', 'light and dark')],
-    [t('Les styles de texte', 'Text styles'), t('en Atkinson Hyperlegible, pour le produit', 'in Atkinson Hyperlegible, for the product')],
+    [t('Les styles de texte', 'Text styles'), t('Atkinson Hyperlegible pour le produit, Special Gothic pour le marketing', 'Atkinson Hyperlegible for the product, Special Gothic for marketing')],
     [t('Les composants', 'Components'), t('leurs variantes et leurs états', 'their variants and states')],
     [t('Les icônes', 'Icons'), link(urls.figmaIcons, t('3&nbsp;449 icônes Lucide, dans un fichier à part', '3,449 Lucide icons, in a separate file'))],
   ].map(([what, how]) => `<span>${what}</span><span>${how}</span>`))}
