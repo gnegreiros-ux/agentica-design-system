@@ -267,28 +267,33 @@ this also affects the main design system file, not just newly created ones.
 
 ## Community File content triage — brand identity stays private (ADR-080)
 
-> Applies only when the still-Backlog "publish a Community File" chantier is
-> actually executed — not a constraint on ordinary work today.
+> Applies before every update of the Community File — not a constraint on ordinary work.
+> Publishing the library does not update the Community File: it is a separate publication
+> (`Share` → `Publish to Community` → `Publish update`), and Figma takes a snapshot of the
+> **whole file**.
 
 ```
-✅ Any page whose content IS the Agentica brand identity (the logo mark
-   itself, not documentation about a generic concept) → excluded from
-   any future Community File publish
+✅ `↳ cover` → published with the file: it is the preview of the file
+   (ADR-080, amendment of 2026-12-27). Never delete it before an update
+✅ Any other page whose content IS the Agentica brand identity (the logo mark
+   itself, not documentation about a generic concept) → never in this file:
+   it belongs in `Agentica | Brand`
 ✅ Any page documenting a generic, reusable design-system concept
    (Foundations, Components, Patterns) → included, even pages that don't
    exist yet — this is a category rule, not a fixed list
-✅ Before publication is ever executed: also audit every component/pattern
+✅ Before every update: also audit every component/pattern
    for a NESTED instance of the logo (e.g. a future top-nav or banner
    pattern) — publishing a component that embeds the logo leaks it even
    if the dedicated logos page itself is excluded
 ❌ Do not require a placeholder/generic logo in ordinary design work today —
    the pre-publication audit above catches embedding risk at the point it
-   actually matters, no need to route around the brand system now for a
-   publication with no scheduled date
+   actually matters
+✅ Before every update: read the category pages (`❖`) for outdated texts —
+   visitors read them, and their copies never update
 ```
 
-`COVER` remains in the main file (`uXgPVB6cMLwAPqSwoa0dGq`) and stays excluded
-from any future Community File publish. `FOUNDATIONS > logos` no longer
+`↳ cover` stays in the main file (`uXgPVB6cMLwAPqSwoa0dGq`), as an instance of the `COVER`
+component of `Agentica | Brand`. `FOUNDATIONS > logos` no longer
 applies as a page-level exclusion (ADR-082) — that content was moved
 permanently, no back-reference, to a dedicated published library, **`Agentica
 | Brand`** (file key `F8jhyCeRJaJhF7W1inlFuc`), consumed by the main file via

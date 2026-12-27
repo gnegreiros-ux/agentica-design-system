@@ -1798,9 +1798,8 @@ and close any that slip through without further investigation.
 
 **Why:** triaging issue #277 found two colors on this page (the `COVER` frame's navy
 background, the `Agentica` text's cyan stroke) with no matching variable in any collection
-— not a gap to fix, since the page is explicitly brand/cover-art content ("stays private...
-excluded from any future Figma Community publish", per ADR-080), not a product surface
-the token system governs.
+— not a gap to fix, since the page is explicitly brand/cover-art content (ADR-080), not a
+product surface the token system governs.
 
 ```javascript
 // Canonical exclusion — prepend to every §22 scan function below and in
