@@ -156,11 +156,16 @@ test('focus() right after an insertion does not need a delay', async ({ page }) 
 });
 
 test('focus({ preventScroll: true }) keeps the page where it is', async ({ page }) => {
+  // Safari scrolls a moment after focus(), to the element that has the focus by then, even a native checkbox. So the
+  // page rests before this focus, for the previous one not to scroll to it, and after it, to see a late scroll.
+  const rest = () => page.waitForTimeout(200);
   await page.evaluate(() => {
     document.getElementById('toggle').style.marginTop = '3000px';
-    window.scrollTo(0, 0);
-    window.focusOn('toggle', { preventScroll: true });
+    document.getElementById('before').focus();
   });
+  await rest();
+  await page.evaluate(() => document.getElementById('toggle').focus({ preventScroll: true }));
+  await rest();
   expect(await page.evaluate(() => [window.focused(), window.scrollY])).toEqual(['#toggle > input', 0]);
 });
 
