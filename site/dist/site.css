@@ -172,6 +172,12 @@ main:focus{outline:none}
   color:var(--agtc-component-top-nav-tab-color-active);font-weight:var(--agtc-component-top-nav-tab-font-weight-active);
   border-bottom-color:var(--agtc-component-top-nav-tab-indicator-color);
 }
+/* On a wide screen the name of a tool is for screen readers and the tooltip; on a phone everyone reads it. */
+:is(.tool,.theme-toggle) svg{display:block;flex-shrink:0}
+@media(min-width:981px){
+  .site-nav .tool{padding-inline:var(--agtc-semantic-space-component-padding-sm)}
+  .tool-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 .lang-switch{display:flex}
 .theme-toggle{margin-inline-end:calc(var(--agtc-component-top-nav-tab-padding-x)*-1)}
 .menu-btn{display:none}
@@ -269,6 +275,8 @@ main:focus{outline:none}
   .site-nav a:not([aria-current]){color:var(--agtc-semantic-color-text-primary)}
 .site-nav a:not([aria-current]):visited{color:#1c2024;color:var(--agtc-semantic-color-text-primary)}
 :where([data-theme="dark"]) .site-nav a:not([aria-current]):visited{color:#edeef0;color:var(--agtc-semantic-color-text-primary)}
+  .tool{gap:var(--agtc-semantic-space-control-gap)}
+  .site-nav a:not(.tool)+.tool{margin-top:var(--agtc-space-5)}
   .lang-switch{margin-top:var(--agtc-space-5)}
   .lang-switch button{font-size:var(--agtc-semantic-typography-body-size)}
   .site-nav :is(a,button):hover{background:none;text-decoration:underline}

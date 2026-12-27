@@ -79,6 +79,13 @@ main .closing h2{max-width:16ch}
 .steps>li:last-child{border-bottom:var(--line)}
 .steps h3+*{margin-top:var(--agtc-space-2)}
 .steps .result{display:flex;flex-wrap:wrap;gap:var(--agtc-space-3);margin-top:var(--agtc-space-5)}
+/* The two contexts, each in its own typeface, with the same button */
+.typefaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--agtc-space-5);margin-top:var(--agtc-space-5)}
+.typefaces .product{font-family:var(--agtc-semantic-typography-fontFamily)}
+main .typefaces .face{
+  margin:0 0 var(--agtc-space-3);color:var(--agtc-semantic-color-text-primary);
+  font-size:var(--agtc-semantic-typography-heading-5-size);line-height:var(--agtc-semantic-typography-heading-5-line-height);
+}
 main pre.code-block{margin:0}
 main pre.code-block+pre.code-block,main pre.code-block+.note{margin-top:var(--agtc-space-3)}
 
