@@ -61,22 +61,48 @@ compiled CSS/JS/Tailwind exports above instead.
 
 ## Fonts
 
-The typography tokens reference **Atkinson Hyperlegible** and **Atkinson Hyperlegible
-Mono**. The package does not ship the font files: without them, text falls back to the
-system font. Install and import them in your app:
+The design system has two contexts, each with its typeface:
+
+| Context | Typeface | Token |
+|---------|----------|-------|
+| Product (default) | Atkinson Hyperlegible | `--agtc-semantic-typography-fontFamily` |
+| Marketing | Special Gothic | `--agtc-semantic-marketing-typography-family` |
+
+Code stays in **Atkinson Hyperlegible Mono** in both.
+
+The package does not ship the font files: without them, text falls back to the system
+font. Install and import them in your app:
 
 ```bash
-npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono @fontsource/special-gothic
 ```
 
 ```js
+// Product
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/atkinson-hyperlegible-mono/400.css';
 import '@fontsource/atkinson-hyperlegible-mono/700.css';
+
+// Marketing
+import '@fontsource/special-gothic/400.css';
+import '@fontsource/special-gothic/500.css';
+import '@fontsource/special-gothic/700.css';
 ```
 
-Only the 400 and 700 weights exist.
+Then set the typeface on the page, in your style sheet. The components inherit it: without
+this rule, they take the default font of the browser.
+
+```css
+body {
+  font-family: var(--agtc-semantic-typography-fontFamily);
+}
+body[data-context="marketing"] {
+  font-family: var(--agtc-semantic-marketing-typography-family);
+}
+```
+
+Atkinson Hyperlegible only exists in weights 400 and 700.
 
 ## Token levels
 

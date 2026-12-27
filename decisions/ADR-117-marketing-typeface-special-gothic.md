@@ -40,7 +40,8 @@ more room: the maximum is 60px today.
 ## Decision
 
 - **Marketing pages use Special Gothic.** These are the pages with `data-context="marketing"`. The list in `governance/rules/contexts-utilisation.md` does not change.
-- **The product keeps Atkinson Hyperlegible** (ADR-021): documentation, tokens, components, decisions, and every product built with Agentica.
+- **The product keeps Atkinson Hyperlegible** (ADR-021): documentation, tokens, components, decisions, and every product screen built with Agentica.
+- **Both contexts are part of the design system** (clarified on 2026-12-27). A team that builds a marketing page with Agentica uses Special Gothic too, so the installation guide loads the fonts of both contexts.
 - **Code stays in Atkinson Hyperlegible Mono everywhere** (ADR-028), marketing pages included.
 - **A marketing page title goes up to 104px.** Section titles stay at 60px at most. Both use the regular weight.
 - **Components do not change.** They inherit the font of the page.
