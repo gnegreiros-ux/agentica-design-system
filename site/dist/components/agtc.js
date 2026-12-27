@@ -1255,8 +1255,8 @@
       display: block;
       /* Typography exposed via CSS custom properties — override via component tokens.
          Defaults match the Product SaaS context (14px/14px/12px).
-         In Marketing context (data-context="marketing" on <body>), the site overrides
-         these tokens via --agtc-component-card-typography-marketing-* in siteCSS(). */
+         In Marketing context (data-context="marketing" on <body>), a page overrides them in
+         its own stylesheet with --agtc-component-card-typography-marketing-*. */
       --card-title-size:       var(--agtc-component-card-typography-title-size,        var(--agtc-semantic-typography-label-size));
       --card-title-weight:     var(--agtc-component-card-typography-title-weight,      var(--agtc-semantic-fontWeight-bold));
       --card-title-line-height:var(--agtc-component-card-typography-title-line-height, var(--agtc-semantic-typography-label-bold-line-height));
