@@ -43,6 +43,10 @@ Special Gothic is not designed for low vision. That is why it never enters the p
 | **License** | SIL Open Font License |
 | **Weights to load** | 400 to 700, in one file. Page text uses 400 and 500; components also use 700 |
 | **Title weight** | Regular |
+| **Figma** | Seven text styles under `typography/marketing/`: `hero`, `display`, `heading/5`, `body`, `label`, `label-bold`, `eyebrow` |
+
+In Figma, a component keeps Atkinson Hyperlegible, even on a marketing page: its text is bound to the
+product styles. In code, it inherits the typeface of the page.
 
 See [ADR-117](../../decisions/ADR-117-marketing-typeface-special-gothic.md).
 

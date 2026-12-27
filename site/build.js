@@ -1444,6 +1444,7 @@ const CHANGELOG = [
         {fr:'Recherche dans toutes les pages et les décisions, depuis la page Documentation',en:'Search across all pages and decisions, from the Documentation page'},
         {fr:'Une section pour les designers et une pour les développeurs, sur l\'accueil, dans Démarrer et dans la Documentation',en:'One section for designers and one for developers, on the home page, in Get started and in Documentation'},
         {fr:'Démarrer installe et applique les polices des deux contextes, produit et marketing ; le thème Angular Material, incomplet, n\'y est plus',en:'Get started installs and applies the typefaces of both contexts, product and marketing; the Angular Material theme, incomplete, is no longer listed'},
+        {fr:'Sept styles de texte en Special Gothic dans la librairie Figma, sous <code>typography/marketing/</code> (ADR-117)',en:'Seven text styles in Special Gothic in the Figma library, under <code>typography/marketing/</code> (ADR-117)'},
       ]},
       { fr:'Documentation', en:'Documentation', items:[
         {fr:'Fondations en six pages : aperçu, couleurs, typographie, espacement, icônes et contextes',en:'Foundations in six pages: overview, colors, typography, spacing, icons and contexts'},

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 // The nine marketing pages (site/marketing/): their demos show a rule at work, so a demo that no
@@ -141,6 +142,27 @@ test('Get started: the guide covers the typefaces of both contexts', async ({ pa
   const faces = await page.locator('.typefaces agtc-button').evaluateAll(all => all.map(el => getComputedStyle(el.shadowRoot.querySelector('button')).fontFamily));
   expect(faces[0]).toContain('Atkinson Hyperlegible');
   expect(faces[1]).toContain('Special Gothic');
+});
+
+// The guide tells designers which text styles to take: the folders it names exist, each in the typeface of its context.
+test('Get started: the text styles named to designers exist in the library file', async ({ page }) => {
+  const { typography } = JSON.parse(readFileSync('tokens/figma-text-styles.json', 'utf8'));
+  const styles = group => Object.values(group).flatMap(entry => (entry.$value ? [entry.$value] : styles(entry)));
+  const { marketing, ...product } = typography;
+  await page.goto('/get-started.html');
+  const lines = page.locator('#designers .lines li');
+  for (const [folder, name, group] of [['typography/', 'Product', product], ['typography/marketing/', 'Marketing', marketing]]) {
+    const line = lines.filter({ hasText: name }).filter({ has: page.getByText(folder, { exact: true }) });
+    await expect(line).toHaveCount(1);
+    const families = new Set(styles(group).map(style => style.fontFamily));
+    expect(families.size, folder).toBe(1);
+    await expect(line).toContainText([...families][0]);
+  }
+  // The marketing titles have the size of their tokens.
+  for (const level of ['hero', 'display']) {
+    const size = await page.evaluate(name => { const probe = document.body.appendChild(document.createElement('i')); probe.style.fontSize = `var(${name})`; return parseFloat(getComputedStyle(probe).fontSize); }, `--agtc-semantic-marketing-typography-${level}-size`);
+    expect(Number(marketing[level].$value.fontSize), level).toBe(size);
+  }
 });
 
 test('Get started: each environment shows its own code', async ({ page }) => {

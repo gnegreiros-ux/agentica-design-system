@@ -148,6 +148,101 @@
       },
       "$type": "typography",
       "$description": "48px · Bold · 1.0 — Titre hero, landing page"
+    },
+    "marketing": {
+      "hero": {
+        "$value": {
+          "fontFamily": "Special Gothic",
+          "fontWeight": "Regular",
+          "fontSize": "104",
+          "lineHeight": "100%",
+          "letterSpacing": "-3%",
+          "textCase": "none",
+          "textDecoration": "none"
+        },
+        "$type": "typography",
+        "$description": "104px · Regular · 1.0 — Page title of a marketing page. Largest size: reduce it on small screens (ADR-117)"
+      },
+      "display": {
+        "$value": {
+          "fontFamily": "Special Gothic",
+          "fontWeight": "Regular",
+          "fontSize": "60",
+          "lineHeight": "100%",
+          "letterSpacing": "-3%",
+          "textCase": "none",
+          "textDecoration": "none"
+        },
+        "$type": "typography",
+        "$description": "60px · Regular · 1.0 — Section title of a marketing page. Largest size: reduce it on small screens (ADR-117)"
+      },
+      "heading": {
+        "5": {
+          "$value": {
+            "fontFamily": "Special Gothic",
+            "fontWeight": "Medium",
+            "fontSize": "20",
+            "lineHeight": "110%",
+            "letterSpacing": "-1.5%",
+            "textCase": "none",
+            "textDecoration": "none"
+          },
+          "$type": "typography",
+          "$description": "20px · Medium · 1.1 — Small title of a marketing page (mirrors typography/heading/5)"
+        }
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "Special Gothic",
+          "fontWeight": "Regular",
+          "fontSize": "16",
+          "lineHeight": "160%",
+          "letterSpacing": "0%",
+          "textCase": "none",
+          "textDecoration": "none"
+        },
+        "$type": "typography",
+        "$description": "16px · Regular · 1.6 — Main text of a marketing page (mirrors typography/body)"
+      },
+      "label": {
+        "$value": {
+          "fontFamily": "Special Gothic",
+          "fontWeight": "Medium",
+          "fontSize": "14",
+          "lineHeight": "160%",
+          "letterSpacing": "0%",
+          "textCase": "none",
+          "textDecoration": "none"
+        },
+        "$type": "typography",
+        "$description": "14px · Medium · 1.6 — Menu and labels of a marketing page (mirrors typography/label)"
+      },
+      "label-bold": {
+        "$value": {
+          "fontFamily": "Special Gothic",
+          "fontWeight": "Bold",
+          "fontSize": "14",
+          "lineHeight": "160%",
+          "letterSpacing": "0%",
+          "textCase": "none",
+          "textDecoration": "none"
+        },
+        "$type": "typography",
+        "$description": "14px · Bold · 1.6 — Button text on a marketing page (mirrors typography/label-bold)"
+      },
+      "eyebrow": {
+        "$value": {
+          "fontFamily": "Special Gothic",
+          "fontWeight": "Bold",
+          "fontSize": "12",
+          "lineHeight": "160%",
+          "letterSpacing": "12%",
+          "textCase": "none",
+          "textDecoration": "none"
+        },
+        "$type": "typography",
+        "$description": "12px · Bold · 1.6 — Short label above a title, with wide letter spacing (ADR-067)"
+      }
     }
   }
 }
