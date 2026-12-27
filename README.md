@@ -59,7 +59,7 @@ body[data-context="marketing"] { font-family: var(--agtc-semantic-marketing-typo
 <agtc-button variant="primary">Save</agtc-button>
 ```
 
-- Step-by-step guide: [Get started](https://agentica.design/get-started.html)
+- Step-by-step guides: [designers, in Figma](https://agentica.design/get-started.html#designers) and [developers, with npm](https://agentica.design/get-started.html#developers)
 - Ready-to-copy apps (Vite, Angular): [`framework-examples/`](framework-examples/README.md)
 - Package references: [tokens](packages/tokens/README.md) · [components](packages/components/README.md)
 - [Versioning and support policy](VERSIONING.md)

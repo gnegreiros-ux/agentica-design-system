@@ -20,6 +20,8 @@ function buildMarketing(site) {
   // ─── Helpers ───────────────────────────────────────────────────────────────
   const split = (title, text) => `<div class="title-and-text"><h2>${title}</h2><p class="lead">${text}</p></div>`;
   const closing = (title, ...actions) => `<section class="closing"><h2>${title}</h2><div class="actions">${actions.join('')}</div></section>`;
+  // The two audiences of the site, always with the same icon and in the same order.
+  const craft = (mark, fr, en, text, pages) => `<h3>${icon(mark, 24)}${t(fr, en)}</h3><p>${text}</p>${list('paths', pages.map(([url, label]) => link(url, label)))}`;
   const opening = (title, lead) => `<div class="opening"><h1 class="page-title">${title}</h1><p class="lead">${lead}</p></div>`;
   const drawnOpening = (place, title, lead, more, picture) => `<div class="opening-drawn ${place}"><div><h1 class="page-title">${title}</h1><p class="lead">${lead}</p>${more}</div>${picture}</div>`;
   // confirm-label is an attribute: site.js writes it in the language of the page.
@@ -113,6 +115,15 @@ function buildMarketing(site) {
     <div><dt>${icon('blocks', 24)}${t('Des composants web natifs', 'Native web components')}</dt><dd>${t('Le même bouton sert dans une page HTML et dans une application Angular. Changer de framework ne change pas la règle.', 'The same button works in an HTML page and in an Angular app. Changing framework does not change the rule.')} ${ref('002')}</dd></div>
     <div><dt>${icon('braces', 24)}${t('Des tokens dans un standard ouvert', 'Tokens in an open standard')}</dt><dd>${t('Le format du W3C, compilé en variables CSS, en JavaScript et pour Tailwind.', 'The W3C format, compiled to CSS variables, JavaScript and Tailwind.')} ${ref('052')}</dd></div>
   </dl>
+</section>
+<section>
+  <h2>${t('Deux métiers, une seule source.', 'Two crafts, one source.')}</h2>
+  ${list('columns two', [
+    craft('pen-tool', 'Designers', 'Designers', t('Dessinez avec les composants et les variables de la librairie Figma.', 'Design with the components and variables of the Figma library.'), [
+      ['get-started.html#designers', t('Démarrer dans Figma', 'Get started in Figma')], ['resources.html', t('Voir la librairie Figma', 'See the Figma library')], ['foundations/index.html', t('Parcourir les fondations', 'Browse the foundations')]]),
+    craft('braces', 'Développeurs', 'Developers', t('Installez les paquets npm dans une page HTML, Angular, Vue ou React.', 'Install the npm packages in an HTML, Angular, Vue or React page.'), [
+      ['get-started.html#developers', t('Installer les paquets', 'Install the packages')], ['tokens/index.html', t('Explorer les tokens', 'Explore the tokens')], [urls.storybook, t('Ouvrir Storybook', 'Open Storybook')]]),
+  ])}
 </section>
 ${closing(t('Voyez une règle de près.', 'See one rule up close.'), cta('components/button.html', t('Ouvrir la page du bouton', 'Open the button page')))}`;
     },
@@ -390,50 +401,74 @@ body[data-context="marketing"] {
       note: t('Avant React&nbsp;19, les objets et les tableaux passent par une <code>ref</code>.', 'Before React&nbsp;19, objects and arrays go through a <code>ref</code>.') },
   ];
   const each = render => environments.map((env, i) => `<div ${when('environment', env.value, !i)}>${render(env)}</div>`).join('');
+  const inFigma = lines => list('lines', lines.map(([what, how]) => `<span>${what}</span><span>${how}</span>`));
   page({
-    file: 'get-started.html', title: 'Get started', pageTitle: 'Get started — A first button in four steps',
+    file: 'get-started.html', title: 'Get started', pageTitle: 'Get started — In Figma or in code',
     body: () => `
-${opening(t('Un premier bouton en quatre étapes.', 'A first button in four steps.'), t('Les paquets sont publiés sur npm. Les composants sont des éléments HTML&nbsp;: ils fonctionnent avec ou sans framework.', 'The packages are on npm. The components are HTML elements: they work with or without a framework.'))}
-<section>
-  <h2 class="visually-hidden">${t('Installer Agentica', 'Install Agentica')}</h2>
+${opening(t('Commencez dans votre outil.', 'Start in your own tool.'), t('Figma pour les designers, npm pour les développeurs. Les noms sont les mêmes des deux côtés.', 'Figma for designers, npm for developers. The names are the same on both sides.'))}
+<nav class="crafts" aria-labelledby="crafts-name">
+  ${name('crafts-name', 'Choisir votre métier', 'Choose your craft')}
+  ${list('columns two', [
+    ['designers', 'pen-tool', 'Designers', 'Designers', t('Quatre étapes dans Figma', 'Four steps in Figma')],
+    ['developers', 'braces', 'Développeurs', 'Developers', t('Quatre étapes avec npm', 'Four steps with npm')],
+  ].map(([id, mark, fr, en, text]) => `<a href="#${id}">${icon(mark, 24)}<strong>${t(fr, en)}</strong><span>${text}</span></a>`))}
+</nav>
+<section id="designers">
+  ${split('Designers', t('La librairie s’ouvre dans Figma. Il n’y a rien à installer.', 'The library opens in Figma. There is nothing to install.'))}
+  ${list('steps', [
+    `<div><h3>${t('1. Dupliquer', '1. Duplicate')}</h3><p>${t('Copiez le fichier dans votre espace Figma.', 'Copy the file to your Figma workspace.')}</p></div><div>${inFigma([
+      [t('Les composants et les variables', 'The components and the variables'), link(urls.figma, t('Ouvrir la librairie', 'Open the library'))],
+      [t('Les icônes Lucide', 'The Lucide icons'), link(urls.figmaIcons, t('Ouvrir le fichier des icônes', 'Open the icon file'))],
+    ])}</div>`,
+    `<div><h3>${t('2. Activer', '2. Enable')}</h3><p>${t('Publiez votre copie comme librairie, puis ajoutez-la à vos fichiers.', 'Publish your copy as a library, then add it to your files.')}</p></div><div>${inFigma([
+      [t('Dans votre copie', 'In your copy'), '<code>Assets</code>, <code>Libraries</code>, <code>Publish</code>'],
+      [t('Dans vos fichiers', 'In your files'), `<code>Assets</code>, <code>Libraries</code>, ${t('puis votre copie', 'then your copy')}`],
+    ])}<p class="note">${t('Figma réserve la publication à ses forfaits payants. Avec le forfait gratuit, dessinez dans votre copie.', 'Figma keeps publishing for its paid plans. On the free plan, design in your copy.')}</p></div>`,
+    `<div><h3>${t('3. Choisir le contexte et le thème', '3. Choose the context and the theme')}</h3><p>${t('Les styles de texte servent au produit. Pour une page marketing, prenez Special Gothic dans la liste des polices.', 'The text styles are for the product. For a marketing page, pick Special Gothic in the list of fonts.')} ${ref('117')}</p></div><div>${inFigma([
+      [t('Produit', 'Product'), t('Atkinson Hyperlegible, avec les styles <code>typography/</code>', 'Atkinson Hyperlegible, with the <code>typography/</code> styles')],
+      ['Marketing', 'Special Gothic'],
+      [t('Thème', 'Theme'), t('le mode <code>Light</code> ou <code>Dark</code> de la collection <code>semantic</code>', 'the <code>Light</code> or <code>Dark</code> mode of the <code>semantic</code> collection')],
+    ])}</div>`,
+    `<div><h3>${t('4. Placer un composant', '4. Place a component')}</h3><p>${t('Choisissez une variante. Le développeur écrit le même mot.', 'Pick a variant. The developer writes the same word.')}</p><div class="result">${critical}</div></div><div>${inFigma([
+      [code('Variant=Critical'), code('variant="critical"')], [code('State=Loading'), code('loading')],
+    ])}<p class="note">${link('resources.html', t('Voir toute la correspondance', 'See the full mapping'))}</p></div>`,
+  ], 'ol')}
+</section>
+<section id="developers">
+  ${split(t('Développeurs', 'Developers'), t('Les composants sont des éléments HTML. Ils fonctionnent avec ou sans framework.', 'The components are HTML elements. They work with or without a framework.'))}
   ${choice('environment', 'Votre environnement', 'Your environment', environments.map(env => [env.value, env.label]))}
   ${list('steps', [
     `<div><h3>${t('1. Installer', '1. Install')}</h3><p>${t('Les tokens, les composants, Lit et les polices des deux contextes.', 'The tokens, the components, Lit and the fonts of both contexts.')}</p></div><div>${block('bash', 'npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible \\\n  @fontsource/atkinson-hyperlegible-mono \\\n  @fontsource/special-gothic')}</div>`,
     `<div><h3>${t('2. Charger', '2. Load')}</h3>${each(env => `<p>${env.load}</p>`)}</div><div>${each(env => env.loadCode)}</div>`,
-    `<div><h3>${t('3. Choisir le contexte', '3. Choose the context')}</h3><p>${t('Produit par défaut, marketing si la page le dit. Vos composants prennent la police de la page.', 'Product by default, marketing when the page says so. Your components take the typeface of the page.')} ${ref('117')}</p><div class="typefaces">${typeface('product', 'Produit', 'Product', 'Atkinson Hyperlegible')}${typeface('marketing', 'Marketing', 'Marketing', 'Special Gothic')}</div></div><div>${block('css', CONTEXTS)}${block('html', '<body data-context="marketing">')}<p class="note">${t('Les deux règles vont dans votre feuille de style.', 'Both rules go in your style sheet.')} ${link('foundations/contextes.html', t('Comparer les deux contextes', 'Compare the two contexts'))}</p></div>`,
+    `<div><h3>${t('3. Choisir le contexte et le thème', '3. Choose the context and the theme')}</h3><p>${t('Produit et thème clair par défaut. Un attribut change l’un ou l’autre, et vos composants suivent.', 'Product and light theme by default. One attribute changes either, and your components follow.')} ${ref('117')}</p><div class="typefaces">${typeface('product', 'Produit', 'Product', 'Atkinson Hyperlegible')}${typeface('marketing', 'Marketing', 'Marketing', 'Special Gothic')}</div></div><div>${block('css', CONTEXTS)}${block('html', '<html data-theme="dark">\n<body data-context="marketing">')}<p class="note">${t('Les deux règles vont dans votre feuille de style.', 'Both rules go in your style sheet.')} ${link('foundations/contextes.html', t('Comparer les deux contextes', 'Compare the two contexts'))}</p></div>`,
     `<div><h3>${t('4. Écrire', '4. Write')}</h3><p>${t('Le bouton critique demande une confirmation avant d’agir. Ce comportement est déjà dans le composant.', 'The critical button asks for confirmation before it acts. That behavior is already in the component.')} ${ref('005')}</p><div class="result"><agtc-button variant="primary">${t('Enregistrer', 'Save')}</agtc-button>${critical}</div></div><div>${each(env => `${env.writeCode}<p class="note">${env.note}</p>`)}</div>`,
   ], 'ol')}
-</section>
-<section class="aside">
-  <div><h2>${t('Le thème sombre est déjà prêt.', 'The dark theme is ready.')}</h2><p class="lead">${t(`Un attribut suffit. ${tokens.count.dark} tokens changent de valeur, le code reste le même. Essayez le bouton en haut de la page.`, `One attribute is enough. ${tokens.count.dark} tokens change value, the code stays the same. Try the button at the top of the page.`)}</p></div>
-  <div>${block('html', '<html data-theme="dark">')}</div>
-</section>
-<section>
-  <h2>${t('Une seule règle à retenir.', 'One rule to remember.')}</h2>
-  <p class="lead">${t('Votre CSS nomme une intention, jamais une valeur.', 'Your CSS names an intention, never a value.')} ${ref('001')}</p>
-  <div class="compare">
-    <div><h3>${t('À faire', 'Do')}</h3><p class="marked strong">${icon('check', 20)}${code('color: var(--agtc-semantic-color-text-secondary);')}</p></div>
-    <div><h3>${t('À éviter', 'Avoid')}</h3><p class="marked strong">${icon('x', 20)}${code('color: #60646c;')}</p></div><!-- audit-ignore: the mistake this example shows -->
-  </div>
-</section>
-<section>
-  <h2>${t('Une source, trois formats.', 'One source, three formats.')}</h2>
-  <p class="lead">${t('Tous les trois viennent du paquet npm des tokens.', 'All three come from the npm package of the tokens.')}</p>
+  <h3 class="more">${t('Les tokens, en trois formats', 'The tokens, in three formats')}</h3>
   ${table([t('Plateforme', 'Platform'), t('Où le trouver', 'Where to find it'), 'Format'], [28, 40, 32], [
     ['CSS', '@agentica-ds/tokens/css', t('Variables CSS', 'CSS variables')],
     ['JavaScript', '@agentica-ds/tokens/js', t('Exports ES6', 'ES6 exports')],
     ['Tailwind', '@agentica-ds/tokens/tailwind', t('Extension de configuration', 'Configuration extension')],
-  ].map(([platform, where, format]) => [`<h3>${platform}</h3>`, code(where), `<p>${format}</p>`]))}
+  ].map(([platform, where, format]) => [`<span class="strong">${platform}</span>`, code(where), `<p>${format}</p>`]))}
 </section>
-${closing(t('Choisissez votre prochain composant.', 'Pick your next component.'), cta('components/index.html', t('Voir les composants', 'See the components')), link('resources.html', t('Ouvrir la librairie Figma', 'Open the Figma library')), link('agents/index.html', t('Préparer un agent IA', 'Prepare an AI agent')))}`,
+<section>
+  <h2>${t('Une seule règle à retenir.', 'One rule to remember.')}</h2>
+  <p class="lead">${t('Dans Figma comme dans le code, nommez une intention, jamais une valeur.', 'In Figma as in code, name an intention, never a value.')} ${ref('001')}</p>
+  <div class="compare">
+    <div><h3>${t('À faire', 'Do')}</h3><p class="marked strong">${icon('check', 20)}${code('semantic/color/text/secondary')}</p><p class="marked strong">${icon('check', 20)}${code('var(--agtc-semantic-color-text-secondary)')}</p></div>
+    <div><h3>${t('À éviter', 'Avoid')}</h3><p class="marked strong">${icon('x', 20)}${code('#60646c')}</p></div><!-- audit-ignore: the mistake this example shows -->
+  </div>
+</section>
+${closing(t('Choisissez votre prochain composant.', 'Pick your next component.'), cta('components/index.html', t('Voir les composants', 'See the components')), link('agents/index.html', t('Préparer un agent IA', 'Prepare an AI agent')))}`,
   });
 
   // ─── Documentation ─────────────────────────────────────────────────────────
   const shelves = [
     { title: t('Comprendre', 'Understand'), text: t('Le pourquoi, la structure et les règles.', 'The why, the structure and the rules.'), pages: [
       ['pourquoi.html', t('Pourquoi Agentica', 'Why Agentica')], ['architecture.html', 'Architecture'], ['qualite.html', t('Qualité', 'Quality')], ['ia.html', t('IA', 'AI')], ['agents/index.html', t('Règles des agents IA', 'AI agent rules')]] },
-    { title: t('Construire', 'Build'), text: t('Installer, concevoir, suivre les versions.', 'Install, design, follow the releases.'), pages: [
-      ['get-started.html', t('Démarrer', 'Get started')], ['resources.html', t('Librairie Figma', 'Figma library')], [urls.storybook, 'Storybook'], [urls.github, 'GitHub'], ['changelog.html', 'Changelog'], ['ai-brief.html', t('Brief IA', 'AI brief')]] },
+    { title: 'Designers', text: t('Dessiner avec la librairie Figma.', 'Design with the Figma library.'), pages: [
+      ['get-started.html#designers', t('Démarrer dans Figma', 'Get started in Figma')], ['resources.html', t('Librairie Figma', 'Figma library')], [urls.figmaIcons, t('Icônes Lucide pour Figma', 'Lucide icons for Figma')]] },
+    { title: t('Développeurs', 'Developers'), text: t('Installer les paquets, suivre les versions.', 'Install the packages, follow the releases.'), pages: [
+      ['get-started.html#developers', t('Démarrer avec npm', 'Get started with npm')], [urls.storybook, 'Storybook'], [urls.github, 'GitHub'], ['changelog.html', 'Changelog'], ['ai-brief.html', t('Brief IA', 'AI brief')]] },
     { title: t('Fondations', 'Foundations'), text: t('Les valeurs communes à tous les écrans.', 'The values every screen shares.'), pages: [
       ['foundations/color.html', t('Couleur', 'Color')], ['foundations/spacing.html', t('Espacement', 'Spacing')], ['foundations/typography.html', t('Typographie', 'Typography')], ['foundations/icons.html', t('Icônes', 'Icons')], ['foundations/contextes.html', t('Contextes', 'Contexts')], ['tokens/index.html', t('Explorateur de tokens', 'Token explorer')]] },
     { title: t('Composants', 'Components'), text: t('L’usage, les états et l’accessibilité de chacun.', 'Usage, states and accessibility for each.'), pages: components.map(([file, fr, en]) => [`components/${file}`, t(fr, en)]) },
@@ -444,15 +479,15 @@ ${closing(t('Choisissez votre prochain composant.', 'Pick your next component.')
   page({
     file: 'documentation.html', title: 'Documentation', pageTitle: 'Documentation — Every rule, component and decision', scripts: ['decisions.js'],
     body: () => {
-      const [understand, build, foundations, parts, , checks] = shelves.map(shelf => shelf.pages.length);
+      const [understand, designers, developers, foundations, parts, , checks] = shelves.map(shelf => shelf.pages.length);
       return `
 ${drawnOpening('title-above', t('Tout est écrit.', 'It is all written down.'), t(`Les règles, les fondations, les composants, les contrôles et les ${DECISIONS} décisions.`, `The rules, the foundations, the components, the checks and all ${DECISIONS} decisions.`),
     '<agtc-input class="find" id="find" type="search" icon="search" autocomplete="off" label="Search for a page" data-label-fr="Chercher une page" data-label-en="Search for a page"></agtc-input>',
-    drawing('stacks', { counts: [DECISIONS, parts, checks, foundations, understand + build] }))}
+    drawing('stacks', { counts: [DECISIONS, parts, checks, foundations, understand + designers + developers] }))}
 <p class="visually-hidden" id="find-status" role="status"></p>
 <section id="found" hidden><h2></h2><ul class="lines found" role="list"></ul></section>
 <section id="shelves">${shelves.map(shelf => `<div class="shelf"><div><h2>${shelf.title}</h2><p>${shelf.text}</p></div>${list('', shelf.pages.map(([url, label]) => link(url, label)))}</div>`).join('')}</section>
-${closing(t('Première visite&nbsp;?', 'First visit?'), cta('get-started.html', t('Installer Agentica', 'Install Agentica')), link('pourquoi.html', t('Comprendre pourquoi il existe', 'Understand why it exists')))}`;
+${closing(t('Première visite&nbsp;?', 'First visit?'), cta('get-started.html', t('Démarrer', 'Get started')), link('pourquoi.html', t('Comprendre pourquoi il existe', 'Understand why it exists')))}`;
     },
   });
 
@@ -461,7 +496,7 @@ ${closing(t('Première visite&nbsp;?', 'First visit?'), cta('get-started.html', 
   page({
     file: 'resources.html', title: 'Figma library', pageTitle: 'Figma library — The same button, designed and coded',
     body: () => `
-${drawnOpening('title-below', t('Le même bouton, dessiné et codé.', 'The same button, designed and coded.'), t('La librairie Figma porte les mêmes tokens et les mêmes noms que le code.', 'The Figma library carries the same tokens and the same names as the code.'), `<div class="actions">${cta(urls.figma, t('Dupliquer dans Figma', 'Duplicate in Figma'))}</div>`, drawing('mirror'))}
+${drawnOpening('title-below', t('Le même bouton, dessiné et codé.', 'The same button, designed and coded.'), t('La librairie Figma porte les mêmes tokens et les mêmes noms que le code.', 'The Figma library carries the same tokens and the same names as the code.'), `<div class="actions">${cta(urls.figma, t('Dupliquer dans Figma', 'Duplicate in Figma'))}${link('get-started.html#designers', t('Suivre les étapes', 'Follow the steps'))}</div>`, drawing('mirror'))}
 <section>
   ${split(t('Un nom, deux outils.', 'One name, two tools.'), t('Choisissez une variante. Le designer et le développeur lisent la même chose.', 'Pick a variant. The designer and the developer read the same thing.'))}
   <div class="framed">${choice('variant', 'Variante du bouton', 'Button variant', variants.map(([v]) => [v.toLowerCase(), v]))}
@@ -475,7 +510,7 @@ ${drawnOpening('title-below', t('Le même bouton, dessiné et codé.', 'The same
     [code('State=Disabled'), code('disabled'), t('Le bouton ne répond plus.', 'The button no longer responds.')],
     [code('State=Loading'), code('loading'), t('L’attente, sans changer la largeur.', 'The wait, without changing the width.')],
     [`${code('State=Hover')}<br>${code('State=Focus')}`, `<p>${t('Rien à écrire', 'Nothing to write')}</p>`, t('Le composant réagit seul au survol et au clavier.', 'The component reacts to hover and keyboard on its own.')],
-    [code('color/action/primary'), code('color.action.primary'), t('La même intention, en Variable et en token.', 'The same intention, as a Variable and as a token.')],
+    [code('semantic/color/action/primary'), code('semantic.color.action.primary'), t('La même intention, en Variable et en token.', 'The same intention, as a Variable and as a token.')],
   ].map(([figma, html, what]) => [`<span class="strong">${figma}</span>`, html, `<p>${what}</p>`]))}
 </section>
 <section class="aside">
@@ -483,20 +518,13 @@ ${drawnOpening('title-below', t('Le même bouton, dessiné et codé.', 'The same
   ${list('lines', [
     [t('Les tokens', 'Tokens'), t('en Variables, sur trois niveaux', 'as Variables, on three levels')],
     [t('Les thèmes', 'Themes'), t('clair et sombre', 'light and dark')],
+    [t('Les styles de texte', 'Text styles'), t('en Atkinson Hyperlegible, pour le produit', 'in Atkinson Hyperlegible, for the product')],
     [t('Les composants', 'Components'), t('leurs variantes et leurs états', 'their variants and states')],
     [t('Les icônes', 'Icons'), link(urls.figmaIcons, t('3&nbsp;449 icônes Lucide, dans un fichier à part', '3,449 Lucide icons, in a separate file'))],
   ].map(([what, how]) => `<span>${what}</span><span>${how}</span>`))}
 </section>
-<section>
-  <h2>${t('Trois gestes pour commencer.', 'Three moves to start.')}</h2>
-  ${list('columns', [
-    [t('1. Dupliquer', '1. Duplicate'), t('Ouvrez le fichier sur Figma Community et copiez-le dans votre espace.', 'Open the file on Figma Community and copy it to your workspace.')],
-    [t('2. Activer', '2. Enable'), t('Publiez votre copie comme librairie, puis activez-la dans vos fichiers.', 'Publish your copy as a library, then enable it in your files.')],
-    [t('3. Suivre le guide', '3. Follow the guide'), t('Chaque composant a une page qui dit quand l’utiliser et quand l’éviter.', 'Every component has a page that says when to use it and when to avoid it.')],
-  ].map(([title, text]) => `<h3>${title}</h3><p>${text}</p>`), 'ol')}
-</section>
 <section>${split(t('Libre, avec attribution.', 'Free, with attribution.'), `${t('Le fichier Figma est sous licence CC&nbsp;BY&nbsp;4.0 et le code sous Apache&nbsp;2.0. Vous pouvez les modifier et vous en servir dans un produit commercial.', 'The Figma file is licensed under CC&nbsp;BY&nbsp;4.0 and the code under Apache&nbsp;2.0. You can change them and use them in commercial products.')} ${ref('095')}`)}</section>
-${closing(t('Passez du dessin au code.', 'Go from design to code.'), cta('get-started.html', t('Installer les paquets', 'Install the packages')), link('components/index.html', t('Lire les guides', 'Read the guides')))}`,
+${closing(t('Passez du dessin au code.', 'Go from design to code.'), cta('get-started.html#developers', t('Installer les paquets', 'Install the packages')), link('components/index.html', t('Lire les guides', 'Read the guides')))}`,
   });
 
   // ─── AI agents ─────────────────────────────────────────────────────────────

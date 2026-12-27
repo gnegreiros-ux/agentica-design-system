@@ -107,6 +107,21 @@ test('AI: the choice stays when the language changes', async ({ page }) => {
   expect(intentions[0]).toContain('color.feedback.danger');
 });
 
+// Designers and developers each have a section of their own, and every page that names one leads to it.
+test('designers and developers: each link leads to a section of Get started', async ({ page }) => {
+  for (const [path, count] of [['/', 2], ['/get-started.html', 2], ['/documentation.html', 2], ['/resources.html', 2]]) {
+    await page.goto(path);
+    const targets = await page.locator('main a[href*="#designers"], main a[href*="#developers"]').evaluateAll(all => all.map(a => a.getAttribute('href').split('#')[1]));
+    expect(targets.sort(), path).toHaveLength(count);
+    expect(new Set(targets), path).toEqual(new Set(['designers', 'developers']));
+  }
+  await page.goto('/get-started.html');
+  for (const [name, id] of [['Designers', 'designers'], ['Developers', 'developers']]) {
+    await page.getByRole('navigation', { name: 'Choose your craft' }).getByRole('link', { name }).click();
+    await expect(page.locator(`#${id}`).getByRole('heading', { name, level: 2 })).toBeInViewport();
+  }
+});
+
 // Marketing and product are two contexts of the same system: the guide installs, loads and applies both typefaces.
 test('Get started: the guide covers the typefaces of both contexts', async ({ page }) => {
   await page.goto('/get-started.html');

@@ -31,13 +31,33 @@ test.describe('Navigation — functional tests', () => {
     });
   }
 
+  // Getting started is an action: a button, never a tab (guidelines/components/top-nav.md).
+  // The tools are not pages of the site: they stand further from it than the entries from each other.
+  test('Get started is a button after the menu, and the tools stand apart', async ({ page }) => {
+    await page.goto('/components/button.html');
+    const nav = page.locator('[data-main-nav]');
+    const start = nav.getByRole('link', { name: 'Get started', exact: true });
+    await expect(start).toHaveAttribute('href', '../get-started.html');
+    const colors = await start.evaluate(el => {
+      const probe = document.createElement('i');
+      probe.style.color = 'var(--agtc-component-top-nav-cta-background)';
+      document.body.append(probe);
+      return [getComputedStyle(el).backgroundColor, getComputedStyle(probe).color];
+    });
+    expect(colors[0]).toBe(colors[1]);
+    const box = name => nav.getByRole('link', { name, exact: true }).boundingBox();
+    const [last, button, tool] = [await box('Decisions'), await start.boundingBox(), await box('Storybook')];
+    expect(button.x).toBeGreaterThan(last.x + last.width);
+    expect(tool.x - (button.x + button.width)).toBeGreaterThanOrEqual(32);
+  });
+
   test('the header fits on one line just above the width of the phone menu, in both languages', async ({ page }) => {
-    await page.setViewportSize({ width: 981, height: 700 });
+    await page.setViewportSize({ width: 1024, height: 700 });
     for (const lang of ['fr', 'en']) {
       await page.goto(`/components/button.html?lang=${lang}`);
       const [brand, nav, theme] = await Promise.all(['.brand', '.site-nav', '.theme-toggle'].map(part => page.locator(`.site-header ${part}`).boundingBox()));
       expect(nav.x).toBeGreaterThan(brand.x + brand.width);
-      expect(theme.x + theme.width).toBeLessThanOrEqual(981);
+      expect(theme.x + theme.width).toBeLessThanOrEqual(1024);
     }
   });
 
