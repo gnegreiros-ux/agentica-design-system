@@ -87,7 +87,7 @@ The card's typography follows the usage context declared via `data-context` on `
 
 | Role | SaaS/Product token | Marketing token (`data-context="marketing"`) |
 |------|--------------------|---------------------------------------------|
-| Standard title | `component.card.typography.title.size` (14px) | `component.card.typography.marketing.title.size` (16px) |
+| Standard title | `component.card.typography.title.size` (14px) | `component.card.typography.marketing.title.size` (20px) |
 | Prominent title (persona, feature) | — | `component.card.typography.marketing.hero-title.size` (20px) |
 | Body | `component.card.typography.body.size` (14px) | `component.card.typography.marketing.body.size` (16px) |
 | Meta / secondary label | `component.card.typography.meta.size` (12px) | `component.card.typography.marketing.meta.size` (14px) |

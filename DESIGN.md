@@ -120,8 +120,7 @@ The system distinguishes two editorial modes, declared via `data-context` on `<b
 | Visual variation | Low (repeatability) | Controlled (editorial hierarchy) |
 | Attribute | *(absent)* | `data-context="marketing"` |
 
-Both modes work in light and in dark. The typeface, the 104px title and the light home page arrive
-with the new site (ADR-117, ADR-119).
+Both modes work in light and in dark, on every page (ADR-117, ADR-119).
 
 **Selection rule:** if the page convinces or onboards → Marketing. If it documents → Product.
 See `governance/rules/contexts-utilisation.md` and `guidelines/foundations/contextes.md`.

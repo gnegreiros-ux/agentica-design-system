@@ -84,7 +84,7 @@
 
 ### ADR-119 — Every page in light and in dark
 - ✅ A new page works in both themes and is checked in both
-- ❌ A new page or section that forces a theme (the current home page is the last exception, until it is replaced)
+- ❌ A page or section that forces a theme
 
 ### ADR-120 — Closed token scales
 - ✅ Every semantic token cites a primitive, whatever its type, with no raw value and no calculation (`scripts/audit-tokens.js`, check 7)

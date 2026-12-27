@@ -93,5 +93,5 @@ A new material needs a Token Change Request (DESIGN.md section 5).
 | Period | Style | Decision |
 |--------|-------|----------|
 | 2026-06-06 | "Tactile Tech": flat shapes with grain. Three SVG diagrams, approved and never put on the site | ADR-051 |
-| Since 2026-07-10 | PNG images in `Brand/illustrations/`, still on the current site and in presentations | `governance/rules/illustrations-source.md` |
+| Since 2026-07-10 | PNG images in `Brand/illustrations/`, now only for presentations | `governance/rules/illustrations-source.md` |
 | Approved 2026-12-25 | Isometric drawings in code | ADR-118 |

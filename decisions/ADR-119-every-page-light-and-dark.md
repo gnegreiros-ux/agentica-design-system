@@ -8,8 +8,8 @@
 > **Read before:** DESIGN.md, governance/rules/contexts-utilisation.md, governance/rules/layout-pattern.md
 > **Relations:** ADR-058-redesign-site-theme-sombre.md (amended: home page), ADR-064-v2-light-mode-implementation.md, ADR-103-dark-mode-elevation.md, ADR-114-all-colors-from-radix.md, ADR-117-marketing-typeface-special-gothic.md, ADR-118-illustrations-drawn-in-code.md, site/build.js, tests/functional/nav.spec.js, tests/visual/home.spec.js
 
-This ADR changes no token. Approved by Guilherme Negreiros on 2026-12-25 and on `main` since #384;
-it applies to each new page of the site.
+This ADR changes no token. Approved by Guilherme Negreiros on 2026-12-25. In force on `main` since
+the new pages of the site: every page follows it, the home page included.
 
 ---
 
@@ -32,7 +32,7 @@ With ADR-118, the drawings follow the theme. The reason for the exception is gon
 - **On the first visit, the site follows the device** (`prefers-color-scheme`).
 - **The theme button is on every page.** The choice is kept from one page to the next (`localStorage['agtc-theme']`, as in ADR-058).
 - **The theme is set before the first paint**, on every page. The wrong theme never flashes.
-- **A page is entirely in one theme.** The always-dark sections of the current home page disappear. A component whose contract sets a fixed background keeps it.
+- **A page is entirely in one theme.** The always-dark sections of the previous home page disappear. A component whose contract sets a fixed background keeps it.
 - **Colors come only from semantic tokens**, so that both themes follow (`governance/rules/foundation.md`).
 - **Both themes are checked**, on every page: contrast, and visual captures for the pages that have them.
 
@@ -44,9 +44,10 @@ With ADR-118, the drawings follow the theme. The reason for the exception is gon
 - Some people read better in light, others in dark. The first page should not decide for them.
 - The home page shows what the system promises: the same decisions, in both themes.
 
-The private draft of the new site has already been checked this way: 133 pages, in both languages,
-both themes and two widths. The automated audit found no accessibility defect. Safari and a real
-phone are still to be tested.
+The private draft of the new site was checked this way before the decision: 133 pages, in both
+languages, both themes and two widths. The automated audit found no accessibility defect. The new
+pages were then tested in Chromium, Firefox and WebKit, and in Safari on a simulated iPhone. A real
+phone is still to be tested.
 
 ---
 
@@ -63,16 +64,16 @@ phone are still to be tested.
 
 ## Rollout
 
-This decision ships with the new pages. The current home page stays dark until then, because its
-images need it.
+This decision shipped with the new pages. The home page stayed dark until then, because its images
+needed it.
 
-To update with it:
+Updated with it:
 
-- `site/build.js`: remove the home exception and the rule that hides the button;
-- `tests/functional/nav.spec.js`: the test that expects a dark home page is inverted;
+- `site/build.js`: the home exception and the rule that hid the button are gone;
+- `tests/functional/nav.spec.js`: the test that expected a dark home page is inverted;
 - `tests/visual/home.spec.js`: three light captures are added;
-- `governance/rules/illustrations-source.md`: it says the home page is always dark;
-- `governance/rules/layout-pattern.md`: add the theme button to the common header.
+- `governance/rules/illustrations-source.md`: it no longer says that the home page is always dark;
+- `governance/rules/layout-pattern.md`: the theme button is part of the common header.
 
 ## Consequences
 

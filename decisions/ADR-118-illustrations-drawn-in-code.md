@@ -9,8 +9,8 @@
 > **Relations:** ADR-051-illustration-style-palette.md (superseded), ADR-084-illustrations-migrated-to-agtc-image-no-wrapper.md (amended: site illustrations), ADR-102-token-annotation-schema.md, ADR-114-all-colors-from-radix.md, ADR-117-marketing-typeface-special-gothic.md, ADR-119-every-page-light-and-dark.md, tokens/semantic.json, tokens/semantic.dark.json
 
 This ADR is also the Token Change Request for the illustration colors (DESIGN.md section 5).
-Both parts were approved by Guilherme Negreiros on 2026-12-25. In force on `main` since #384 for
-part B; the drawings wait for the new pages.
+Both parts were approved by Guilherme Negreiros on 2026-12-25. In force on `main`: part B since
+#384, the drawings since the new pages of the site.
 
 ---
 
@@ -136,7 +136,7 @@ This is accepted: they give shape, not information, and the text says the same t
 |---------|--------|
 | `@agentica-ds/tokens` | Minor release: 22 new names, none removed |
 | `@agentica-ds/components` | None |
-| Site | The token list and the decision pages gain the new entries. Nothing else until the new pages ship |
+| Site | The token list and the decision pages gain the new entries. The new pages show the drawings |
 | Figma | 22 variables to add, light and dark |
 
 `ink`, `neutral` and `surface` from ADR-051 stay in the package. The new drawings do not use them.
