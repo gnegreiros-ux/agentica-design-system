@@ -29,26 +29,37 @@ Agentica is published on npm as two packages: design tokens and Lit Web Componen
 
 ```bash
 npm install @agentica-ds/tokens @agentica-ds/components lit
-npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono @fontsource/special-gothic
 ```
 
 ```js
 // Fonts: the tokens reference them, the packages do not ship them
+// Product
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '@fontsource/atkinson-hyperlegible-mono/400.css';
 import '@fontsource/atkinson-hyperlegible-mono/700.css';
+// Marketing
+import '@fontsource/special-gothic/400.css';
+import '@fontsource/special-gothic/500.css';
+import '@fontsource/special-gothic/700.css';
 
 import '@agentica-ds/tokens/css';
 import '@agentica-ds/tokens/css/dark'; // optional, enabled by [data-theme="dark"]
 import '@agentica-ds/components';
 ```
 
+```css
+/* The components inherit the typeface of the page */
+body { font-family: var(--agtc-semantic-typography-fontFamily); }
+body[data-context="marketing"] { font-family: var(--agtc-semantic-marketing-typography-family); }
+```
+
 ```html
 <agtc-button variant="primary">Save</agtc-button>
 ```
 
-- Step-by-step guide: [Get started](https://agentica.design/get-started.html)
+- Step-by-step guides: [designers, in Figma](https://agentica.design/get-started.html#designers) and [developers, with npm](https://agentica.design/get-started.html#developers)
 - Ready-to-copy apps (Vite, Angular): [`framework-examples/`](framework-examples/README.md)
 - Package references: [tokens](packages/tokens/README.md) · [components](packages/components/README.md)
 - [Versioning and support policy](VERSIONING.md)

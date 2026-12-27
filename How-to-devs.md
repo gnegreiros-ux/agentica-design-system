@@ -34,7 +34,7 @@ node site/build.js
 ### Where product-facing npm docs live
 
 If a product team asks how to consume Agentica (not maintain it), point them to:
-- `get-started.html` (site) — the npm install flow, one step at a time
+- `get-started.html#developers` (site) — the npm install flow, one step at a time
 - `framework-examples/` (repo root) — ready-to-copy apps, one per framework (`cd framework-examples/vanilla-vite && npm install && npm run dev`)
 - `packages/tokens/README.md` and `packages/components/README.md` — per-package reference
 

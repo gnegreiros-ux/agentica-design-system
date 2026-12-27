@@ -38,7 +38,17 @@ The two contexts formalize a difference in intent:
 <body>
 ```
 
-CSS reacts automatically via `[data-context="marketing"]`.
+The attribute has no effect alone: your style sheet gives each context its typeface, and the components
+inherit it. [Load and apply the fonts](typography.md#load-and-apply-the-fonts) shows how to install them.
+
+```css
+body {
+  font-family: var(--agtc-semantic-typography-fontFamily);              /* Atkinson Hyperlegible */
+}
+body[data-context="marketing"] {
+  font-family: var(--agtc-semantic-marketing-typography-family);        /* Special Gothic */
+}
+```
 
 ---
 

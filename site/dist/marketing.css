@@ -69,9 +69,34 @@ main .closing h2{max-width:16ch}
 
 /* Three or four columns */
 .columns{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:var(--agtc-space-6) var(--agtc-space-7);margin-top:var(--agtc-space-7)}
-.columns{--count:3}.columns.four{--count:4}
+.columns{--count:3}.columns.four{--count:4}.columns.two{--count:2;column-gap:var(--column-gap)}
 .columns>*{margin:0;padding-top:var(--agtc-space-4);border-top:var(--line)}
 .columns :is(p,dd){margin-top:var(--agtc-space-2);max-width:40ch}
+
+/* Designers and developers: two columns, always in this order */
+.columns h3>svg{display:block;margin-bottom:var(--agtc-space-3)}
+.paths{margin-top:var(--agtc-space-4)}
+.paths li{margin:0}
+.paths a{display:inline-block;padding-block:var(--agtc-space-2)}
+.crafts{padding:var(--agtc-space-7) var(--site-gutter) 0}
+.crafts .columns{margin-top:0}
+.crafts li{padding:0}
+.crafts a{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--agtc-space-4);align-items:center;
+  padding-block:var(--agtc-space-4);color:var(--agtc-semantic-color-text-primary);text-decoration:none;
+}
+.crafts svg{grid-row:span 2}
+.crafts strong{font-size:var(--agtc-semantic-typography-heading-5-size);font-weight:var(--medium);line-height:var(--agtc-semantic-typography-heading-5-line-height);text-decoration:underline;text-decoration-thickness:1px}
+@media(hover:hover){.crafts a:hover strong{text-decoration-thickness:2px}}
+.crafts a>span{color:var(--agtc-semantic-color-text-secondary)}
+section[id]{scroll-margin-top:calc(var(--agtc-space-6)*-1)}
+/* In a step, the lines start level with the title. */
+.steps .lines{margin-top:0}
+.steps .lines li:first-child{border-top:0;padding-top:0}
+.steps .lines li:last-child{border-bottom:0;padding-bottom:0}
+main .steps .lines+.note{margin-top:var(--agtc-space-4)}
+.title-and-text+.choice{margin-top:var(--agtc-space-6)}
+main h3.more{margin-top:var(--agtc-space-8)}
 
 /* Steps: the text on the left, the code on the right */
 .steps{margin-top:var(--agtc-space-5)}
@@ -79,6 +104,13 @@ main .closing h2{max-width:16ch}
 .steps>li:last-child{border-bottom:var(--line)}
 .steps h3+*{margin-top:var(--agtc-space-2)}
 .steps .result{display:flex;flex-wrap:wrap;gap:var(--agtc-space-3);margin-top:var(--agtc-space-5)}
+/* The two contexts, each in its own typeface, with the same button */
+.typefaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--agtc-space-5);margin-top:var(--agtc-space-5)}
+.typefaces .product{font-family:var(--agtc-semantic-typography-fontFamily)}
+main .typefaces .face{
+  margin:0 0 var(--agtc-space-3);color:var(--agtc-semantic-color-text-primary);
+  font-size:var(--agtc-semantic-typography-heading-5-size);line-height:var(--agtc-semantic-typography-heading-5-line-height);
+}
 main pre.code-block{margin:0}
 main pre.code-block+pre.code-block,main pre.code-block+.note{margin-top:var(--agtc-space-3)}
 
@@ -272,7 +304,7 @@ main .shelf h2{font-size:clamp(1.75rem,2.6vw,2.5rem)}
   main .closing{padding-bottom:var(--agtc-space-8)}
   main h1.page-title{font-size:clamp(2.5rem,12vw,4.75rem)}
   .opening,.title-and-text,.aside,.beside,.steps>li,.trial,.intention,.shelf,.reasons.in-two{grid-template-columns:minmax(0,1fr)}
-  .columns,.columns.four{--count:1}
+  .columns,.columns:is(.two,.four){--count:1}
   .weave{display:block;min-height:0;padding-bottom:0}
   .weave-text,.weave-decision{width:100%;max-width:none}
   .weave-text .lead{max-width:46ch}

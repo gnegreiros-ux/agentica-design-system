@@ -29,6 +29,9 @@ See [ADR-021](../../decisions/ADR-021-atkinson-hyperlegible.md) for the full rat
 
 ## Marketing typeface — Special Gothic
 
+Marketing is one of the two contexts of the design system, so its typeface comes with it: a team
+that builds a marketing page with Agentica loads Special Gothic too.
+
 For pages with `data-context="marketing"` only, through `semantic.marketing.typography.family`.
 Documentation, product screens and component code stay in Atkinson Hyperlegible. Code stays in
 Atkinson Hyperlegible Mono on every page.
@@ -161,32 +164,43 @@ Two more levels exist for marketing pages only:
 
 ---
 
-## Google Fonts import
+## Load and apply the fonts
+
+The npm packages do not contain the font files.
 
 For web projects using the CDN:
 
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Special+Gothic:wght@400..700&display=swap');
 ```
 
 For projects with a local npm dependency:
 
 ```bash
-npm install @fontsource/atkinson-hyperlegible
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono @fontsource/special-gothic
 ```
 
 ```javascript
+// Product, and code in both contexts
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
-```
-
-Code and token values use the monospace companion:
-
-```bash
-npm install @fontsource/atkinson-hyperlegible-mono
-```
-
-```javascript
 import '@fontsource/atkinson-hyperlegible-mono/400.css';
 import '@fontsource/atkinson-hyperlegible-mono/700.css';
+
+// Marketing
+import '@fontsource/special-gothic/400.css';
+import '@fontsource/special-gothic/500.css';
+import '@fontsource/special-gothic/700.css';
+```
+
+Then set the typeface on the page. Components inherit it: without this rule, they take the default
+font of the browser.
+
+```css
+body {
+  font-family: var(--agtc-semantic-typography-fontFamily);
+}
+body[data-context="marketing"] {
+  font-family: var(--agtc-semantic-marketing-typography-family);
+}
 ```

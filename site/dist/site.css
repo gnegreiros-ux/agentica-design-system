@@ -172,6 +172,28 @@ main:focus{outline:none}
   color:var(--agtc-component-top-nav-tab-color-active);font-weight:var(--agtc-component-top-nav-tab-font-weight-active);
   border-bottom-color:var(--agtc-component-top-nav-tab-indicator-color);
 }
+/* The way in: a button, with the tokens of agtc-top-nav */
+.site-nav a.start{
+  align-self:center;margin-inline-start:var(--agtc-component-top-nav-cta-gap);
+  padding:var(--agtc-component-top-nav-cta-padding-y) var(--agtc-component-top-nav-cta-padding-x);
+  border:0;border-radius:var(--agtc-component-top-nav-cta-radius);
+  background:var(--agtc-component-top-nav-cta-background);
+  font-weight:var(--agtc-component-top-nav-tab-font-weight-active);
+}
+.site-nav a.start:visited{color:#ffffff;color:var(--agtc-semantic-color-text-on-action)}
+:where([data-theme="dark"]) .site-nav a.start:visited{color:#0d1514;color:var(--agtc-semantic-color-text-on-action)}
+.site-nav a.start:is(a,:hover,[aria-current]){color:var(--agtc-component-top-nav-cta-color)}
+@media(hover:hover){.site-nav a.start:hover{background:var(--agtc-component-top-nav-cta-background-hover)}}
+.site-nav a.start:focus-visible{outline-offset:2px}
+/* Storybook, GitHub, the language and the theme are not pages of the site: they stand apart from the menu. */
+.site-tools{display:flex;align-items:stretch;margin-inline-start:var(--agtc-space-7)}
+@media(max-width:1160px){.site-tools{margin-inline-start:var(--agtc-space-6)}}
+/* On a wide screen the name of a tool is for screen readers and the tooltip; on a phone everyone reads it. */
+:is(.tool,.theme-toggle) svg{display:block;flex-shrink:0}
+@media(min-width:1024px){
+  .site-nav .tool{padding-inline:var(--agtc-semantic-space-component-padding-sm)}
+  .tool-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 .lang-switch{display:flex}
 .theme-toggle{margin-inline-end:calc(var(--agtc-component-top-nav-tab-padding-x)*-1)}
 .menu-btn{display:none}
@@ -249,7 +271,7 @@ main:focus{outline:none}
 .back-to-top:not(.is-visible){visibility:hidden}
 
 /* The menu becomes a full page below the header */
-@media(max-width:980px){
+@media(max-width:1023px){
   .menu-btn{display:flex;order:2;margin-inline-end:calc(var(--agtc-component-top-nav-tab-padding-x)*-1)}
   .theme-toggle{margin:0}
   .site-nav{
@@ -269,6 +291,14 @@ main:focus{outline:none}
   .site-nav a:not([aria-current]){color:var(--agtc-semantic-color-text-primary)}
 .site-nav a:not([aria-current]):visited{color:#1c2024;color:var(--agtc-semantic-color-text-primary)}
 :where([data-theme="dark"]) .site-nav a:not([aria-current]):visited{color:#edeef0;color:var(--agtc-semantic-color-text-primary)}
+  .tool{gap:var(--agtc-semantic-space-control-gap)}
+  .site-nav a.start{
+    align-self:flex-start;margin:var(--agtc-space-4) 0 0;
+    padding:var(--agtc-component-top-nav-cta-padding-y) var(--agtc-component-top-nav-cta-padding-x);
+    font-size:var(--agtc-semantic-typography-body-size);
+  }
+  .site-nav a.start:hover{text-decoration:none;background:var(--agtc-component-top-nav-cta-background-hover)}
+  .site-tools{flex-direction:column;align-items:flex-start;margin:var(--agtc-space-6) 0 0}
   .lang-switch{margin-top:var(--agtc-space-5)}
   .lang-switch button{font-size:var(--agtc-semantic-typography-body-size)}
   .site-nav :is(a,button):hover{background:none;text-decoration:underline}

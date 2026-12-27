@@ -73,7 +73,8 @@
 
 ### ADR-117 — Special Gothic for marketing pages
 - ✅ New marketing page (`data-context="marketing"`): font via `semantic.marketing.typography.family`, page title via `semantic.marketing.typography.hero`
-- ❌ Special Gothic in documentation, on a component, or in a product built with Agentica
+- ✅ Installation guides load the fonts of both contexts and set each one on `body`
+- ❌ Special Gothic in documentation, on a component, or on a product screen
 - ❌ Code in another font than Atkinson Hyperlegible Mono, marketing pages included
 
 ### ADR-118 — Illustrations drawn in code

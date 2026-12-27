@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setMenu(false);
     menuToggle.focus();
   });
-  window.matchMedia('(min-width:981px)').addEventListener('change', () => setMenu(false));
+  window.matchMedia('(min-width:1024px)').addEventListener('change', () => setMenu(false));
 
 });
 

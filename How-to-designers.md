@@ -1,6 +1,7 @@
 # How-to — Designers (design system team)
 
-> This guide is for the team that **maintains** the system, not product teams.
+> This guide is for the team that **maintains** the system, not product teams. A product designer
+> starts with `get-started.html#designers` on the site.
 > The human always has the final word. Agents propose, you approve.
 > **Type:** instruction
 > **Logical path:** How-to-designers.md

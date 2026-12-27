@@ -36,9 +36,9 @@ Le reste des textes de ces pages est dans `site/marketing/pages.js`, en françai
 
 #### Démarrer / Get started
 
-**Un premier bouton en trois étapes.** Les paquets sont publiés sur npm. Les composants sont des éléments HTML : ils fonctionnent avec ou sans framework.
+**Commencez dans votre outil.** Figma pour les designers, npm pour les développeurs. Les noms sont les mêmes des deux côtés.
 
-**A first button in three steps.** The packages are on npm. The components are HTML elements: they work with or without a framework.
+**Start in your own tool.** Figma for designers, npm for developers. The names are the same on both sides.
 
 #### Documentation
 
