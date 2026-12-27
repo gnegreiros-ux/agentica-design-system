@@ -1904,6 +1904,9 @@ function build() {
   write(path.join(DIST, 'site.css'), siteCSS() + frameCSS() + read(path.join(__dirname, 'shared', 'shared.css')));
   write(path.join(DIST, 'site.js'), siteJS() + measurementJS());
   bundleComponents();
+  // The component pages read custom-elements.json. It is generated and never committed: without this line,
+  // the build works on a machine that has already built the package, and fails on a fresh clone.
+  execFileSync(process.execPath, [path.join(ROOT, 'packages', 'components', 'build.js')], { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
 
   // Copy the social image (OG image)
   const socialSrc = path.join(__dirname, '..', 'Brand', 'agentica-social-image.png');
