@@ -5,7 +5,7 @@
  * Design system team — internal use
  *
  * Repository policy: all content is English-only, except two explicitly bilingual
- * zones — the public site (site/build.js, site/contenu.md) and the historical
+ * zones — the public site (site/build.js, site/contenu.md, site/marketing/, site/docs/, site/shared/) and the historical
  * ADR log (decisions/ADR-*.md, French preserved after a `<!-- FR -->` marker).
  * Everything else (root docs, guidelines/, governance/, .claude/skills/, scripts/,
  * .github/, component code, starter-kit/, tokens/*.json) must be English-only.
@@ -51,6 +51,27 @@ const SCAN_EXTENSIONS = new Set(['.md', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.
 const EXCLUDED_FILES = new Set([
   'site/build.js',
   'site/contenu.md',
+  // The pages of the site and their scripts: FR and EN side by side.
+  'site/marketing/pages.js',
+  'site/marketing/marketing.js',
+  'site/shared/decision-text.js',
+  'site/shared/decision-titles.json',
+  'site/shared/helpers.js',
+  'site/docs/pages.js',
+  'site/docs/foundations.js',
+  'site/docs/color.js',
+  'site/docs/tokens.js',
+  'site/docs/tokens-data.js',
+  'site/docs/token-texts.json',
+  'site/docs/loom.js',
+  'site/docs/components.js',
+  'site/docs/components-data.js',
+  'site/docs/components-reference.json',
+  'site/docs/decisions.js',
+  'site/docs/pipelines.js',
+  'site/docs/pipelines-data.js',
+  'site/docs/reference.js',
+  'site/docs/docs.js',
   // Genuinely bilingual accessibility-audit tool — titleFr/descFr paired with
   // titleEn/descEn throughout, same convention as site/build.js.
   'site/audit-lib.js',

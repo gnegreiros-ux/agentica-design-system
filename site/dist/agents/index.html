@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
-<title>For AI Agents — Agentica</title>
+<title>AI agents — The rules they follow</title>
+<meta name="agentica:title-fr" content="Les règles des agents IA — Agentica">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
-<meta property="og:title" content="For AI Agents — Agentica">
-<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta property="og:title" content="AI agents — The rules they follow">
+<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
 <meta property="og:image:height" content="681">
@@ -18,335 +19,111 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/agents/">
-<meta name="twitter:title" content="For AI Agents — Agentica">
-<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="twitter:title" content="AI agents — The rules they follow">
+<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/agents/#webpage","url":"https://agentica.design/agents/","mainEntityOfPage":"https://agentica.design/agents/","headline":"For AI Agents — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/agents/#webpage","url":"https://agentica.design/agents/","mainEntityOfPage":"https://agentica.design/agents/","headline":"AI agents — The rules they follow","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Special+Gothic:wght@400..700&display=swap">
+<script>(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../marketing.css">
 <script src="../components/agtc.js" defer></script>
 </head>
-<body class="page" data-context="marketing">
+<body data-context="marketing">
 <a class="skip-link" href="#main-content">
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
 </a>
-<header class="site-header" role="banner" data-site-header>
-  <a class="brand" href="../index.html" aria-label="Agentica — Accueil">
-    <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="34" width="163" fetchpriority="high">
-    <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="34" width="163" fetchpriority="high">
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <img src="../img/logo-color.svg" alt="" class="logo-light" height="32" width="154" fetchpriority="high">
+    <img src="../img/logo-color-white.svg" alt="" class="logo-dark" height="32" width="154" fetchpriority="high">
+    <span class="visually-hidden">Agentica, <span class="lang-fr">accueil</span><span class="lang-en">home</span></span>
   </a>
-  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Navigation">
-    <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
-    </svg>
-    <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <line x1="5" y1="5" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <line x1="17" y1="5" x2="5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-open">Menu</span><span class="menu-close"><span class="lang-fr">Fermer</span><span class="lang-en">Close</span></span>
   </button>
-  <nav class="site-nav" id="main-nav" aria-label="Navigation principale" data-main-nav>
-    <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+  <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
+    <span class="visually-hidden" id="main-nav-name"><span class="lang-fr">Menu principal</span><span class="lang-en">Main menu</span></span>
     <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-    <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-    <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-    <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    <div class="docs-menu">
-      <a href="../documentation.html" class="docs-trigger" data-docs-trigger aria-expanded="false" aria-controls="docs-panel">
-        <span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span>
-      </a>
-      <div class="docs-panel" id="docs-panel" data-docs-panel hidden>
-        <div>
-          <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
-          <a href="../pourquoi.html"><span class="lang-fr">Introduction</span><span class="lang-en">Introduction</span></a>
-          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="../ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a>
-          <a href="../architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
-          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-          <a href="../tokens/index.html">Tokens</a>
-          <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-          <a href="../agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a>
-          <a href="../pipelines/index.html">Pipelines</a>
-          <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
-          <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-          <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-          <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="../audit.html">Audit</a>
-          <a href="../changelog.html">Changelog</a>
-        </div>
-      </div>
-    </div>
-    <a class="nav-cta" href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+    <a href="../tokens/index.html">Tokens</a>
+    <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+    <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+    <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
-  <div class="site-header-tools" aria-label="Liens rapides">
-    <button class="theme-toggle" aria-label="Basculer thème sombre / Switch to dark theme" data-theme-toggle>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <div class="agtc-segmented lang-switch lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="fr" aria-current="false">FR</button>
-      <button type="button" data-lang="en" aria-current="true">EN</button>
-    </div>
-    <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer" class="storybook-btn" aria-label="Storybook — Catalogue interactif des composants">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>
-    </a>
-    <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub — Code source du projet">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-    </a>
-    <a href="https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system" target="_blank" rel="noopener noreferrer" class="figma-btn" aria-label="Figma — Librairie Agentica sur Figma Community">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
-    </a>
-  </div>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+    <span class="visually-hidden"><span class="lang-fr">Thème sombre</span><span class="lang-en">Dark theme</span></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+  </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
 </header>
 
-<div class="layout" id="main-content" data-context="marketing">
+<div>
   
-  <main class="content" role="main">
-<h1><span class="lang-fr">Pour les agents IA</span><span class="lang-en">For AI agents</span></h1>
-<p class="page-lead">
-  <span class="lang-fr">Ce système de design est conçu pour être compris et utilisé par des agents IA. Les agents observent, analysent, proposent. Les humains approuvent, décident, déploient.</span>
-  <span class="lang-en">This design system is built to be understood and used by AI agents. Agents observe, analyze, propose. Humans approve, decide, deploy.</span>
-</p>
-
-<blockquote><p>
-  <span class="lang-fr">Le dernier mot est toujours humain.</span>
-  <span class="lang-en">The final decision is always human.</span>
-</p></blockquote>
-
-<h2 class="first" id="types"><span class="lang-fr">Types d'agents</span><span class="lang-en">Agent types</span></h2>
-<p>
-  <span class="lang-fr">Quatre rôles dans l'ordre du pipeline de production — de la conception au déploiement.</span>
-  <span class="lang-en">Four roles in production pipeline order — from design to deployment.</span>
-</p>
-<div class="agent-grid">
-
-<div class="agent-card card-surface">
-  <div style="color:var(--agtc-semantic-color-action-primary);margin-bottom:10px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"/><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"/><path d="m2.3 2.3 7.286 7.286"/><circle cx="11" cy="11" r="2"/></svg></div>
-  <div class="agent-type">Agent Figma</div>
-  <div class="agent-name">Designer Agent</div>
-  <div class="agent-desc"><span class="lang-fr">Détecte les dérives dans Figma : instances détachées, descriptions manquantes, espacements et tokens incohérents.</span><span class="lang-en">Detects drift in Figma: detached instances, missing descriptions, inconsistent spacing and tokens.</span></div>
-</div>
-<div class="agent-card card-surface">
-  <div style="color:var(--agtc-semantic-color-action-primary);margin-bottom:10px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
-  <div class="agent-type">Agent Code</div>
-  <div class="agent-name">Developer Agent</div>
-  <div class="agent-desc"><span class="lang-fr">Détecte les mauvais usages de tokens dans le code, génère les Web Components, ouvre des PRs de correction.</span><span class="lang-en">Detects bad token usage in code, generates Web Components, opens fix PRs.</span></div>
-</div>
-<div class="agent-card card-surface">
-  <div style="color:var(--agtc-semantic-color-action-primary);margin-bottom:10px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
-  <div class="agent-type">Agent Tests</div>
-  <div class="agent-name">QA Agent</div>
-  <div class="agent-desc"><span class="lang-fr">Exécute les tests d'accessibilité, de régression visuelle, de conformité des tokens avant tout merge.</span><span class="lang-en">Runs accessibility, visual regression, and token compliance tests before every merge.</span></div>
-</div>
-<div class="agent-card card-surface">
-  <div style="color:var(--agtc-semantic-color-action-primary);margin-bottom:10px"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
-  <div class="agent-type">Agent Docs</div>
-  <div class="agent-name">Documentation Agent</div>
-  <div class="agent-desc"><span class="lang-fr">Génère des changelogs, guides de migration, notes d'accessibilité, mises à jour des guidelines.</span><span class="lang-en">Generates changelogs, migration guides, accessibility notes, and guideline updates.</span></div>
-</div>
-</div>
-
-<h2 id="actions"><span class="lang-fr">Ce que les agents peuvent faire</span><span class="lang-en">What agents can do</span></h2>
-<div class="rules-split">
-  <div class="rule-can">
-    <h3><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr">Autorisé</span><span class="lang-en">Allowed</span></h3>
-    <ul>
-      <li><span class="lang-fr">Lire tous les fichiers du dépôt</span><span class="lang-en">Read all files in the repository</span></li>
-      <li><span class="lang-fr">Générer du code respectant les contrats</span><span class="lang-en">Generate code following the contracts</span></li>
-      <li><span class="lang-fr">Détecter les dérives de tokens</span><span class="lang-en">Detect token drift</span></li>
-      <li><span class="lang-fr">Proposer des corrections</span><span class="lang-en">Propose fixes</span></li>
-      <li><span class="lang-fr">Créer une branche <code>fix/</code> ou <code>docs/</code></span><span class="lang-en">Create a <code>fix/</code> or <code>docs/</code> branch</span></li>
-      <li><span class="lang-fr">Faire des commits sur une branche feature</span><span class="lang-en">Commit on a feature branch</span></li>
-      <li><span class="lang-fr">Ouvrir une PR avec description complète</span><span class="lang-en">Open a PR with full description</span></li>
-    </ul>
+  <main id="main-content" tabindex="-1">
+<div class="opening"><h1 class="page-title"><span class="lang-fr">Les règles des agents IA.</span><span class="lang-en">The rules for AI agents.</span></h1><p class="lead"><span class="lang-fr">Ce qu’un agent lit, ce qu’il peut faire et le moment où il doit s’arrêter.</span><span class="lang-en">What an agent reads, what it may do and when it must stop.</span></p></div>
+<section>
+  <h2><span class="lang-fr">Ce qu’un agent peut faire.</span><span class="lang-en">What an agent may do.</span></h2>
+  <div class="compare">
+    <div><h3><span class="lang-fr">Autorisé</span><span class="lang-en">Allowed</span></h3><ul class="marks" role="list"><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="lang-fr">Lire tous les fichiers du dépôt</span><span class="lang-en">Read every file in the repository</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="lang-fr">Générer du code qui respecte les contrats</span><span class="lang-en">Generate code that follows the contracts</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="lang-fr">Repérer les écarts de tokens</span><span class="lang-en">Spot token drift</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="lang-fr">Proposer des corrections</span><span class="lang-en">Propose fixes</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="lang-fr">Créer une branche <code>fix/</code> ou <code>docs/</code></span><span class="lang-en">Create a <code>fix/</code> or <code>docs/</code> branch</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><span class="lang-fr">Ouvrir une PR avec sa description complète</span><span class="lang-en">Open a PR with a full description</span></span></li></ul></div>
+    <div><h3><span class="lang-fr">Interdit</span><span class="lang-en">Forbidden</span></h3><ul class="marks" role="list"><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span><span class="lang-fr">Fusionner une PR sans accord humain</span><span class="lang-en">Merge a PR without human approval</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span><span class="lang-fr">Pousser directement sur <code>main</code></span><span class="lang-en">Push directly to <code>main</code></span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span><span class="lang-fr">Modifier <code>tokens/component.json</code> sans accord explicite</span><span class="lang-en">Change <code>tokens/component.json</code> without explicit approval</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span><span class="lang-fr">Inventer une variante ou un token</span><span class="lang-en">Invent a variant or a token</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span><span class="lang-fr">Écrire une valeur en dur</span><span class="lang-en">Hard-code a value</span></span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span><span class="lang-fr">Ignorer une règle d’accessibilité</span><span class="lang-en">Ignore an accessibility rule</span></span></li></ul></div>
   </div>
-  <div class="rule-cannot">
-    <h3><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <span class="lang-fr">Interdit</span><span class="lang-en">Forbidden</span></h3>
-    <ul>
-      <li><span class="lang-fr">Merger une PR sans approbation humaine</span><span class="lang-en">Merge a PR without human approval</span></li>
-      <li><span class="lang-fr">Pusher directement sur <code>main</code> ou <code>develop</code></span><span class="lang-en">Push directly to <code>main</code> or <code>develop</code></span></li>
-      <li><span class="lang-fr">Modifier <code>tokens/component.json</code> sans approbation explicite</span><span class="lang-en">Modify <code>tokens/component.json</code> without explicit approval</span></li>
-      <li><span class="lang-fr">Inventer des variantes ou tokens non définis</span><span class="lang-en">Invent undefined variants or tokens</span></li>
-      <li><span class="lang-fr">Utiliser des valeurs en dur (hex, px, etc.)</span><span class="lang-en">Use hardcoded values (hex, px, etc.)</span></li>
-      <li><span class="lang-fr">Ignorer les règles d'accessibilité</span><span class="lang-en">Ignore accessibility rules</span></li>
-    </ul>
-  </div>
+</section>
+<section><div class="title-and-text"><h2><span class="lang-fr">Le moment où il s’arrête.</span><span class="lang-en">When it stops.</span></h2><p class="lead"><span class="lang-fr">Dès qu’un token sémantique ou un token de composant doit changer, l’agent remet la décision à une personne. Il ne peut pas approuver son propre changement.</span><span class="lang-en">As soon as a semantic or component token must change, the agent hands the decision to a person. It cannot approve its own change.</span> <a href="../decisions/adr-004.html" class="ref"><span class="lang-fr">Décision&nbsp;004</span><span class="lang-en">Decision&nbsp;004</span></a></p></div></section>
+<section class="aside">
+  <div><h2><span class="lang-fr">Huit fichiers à lire, dans l’ordre.</span><span class="lang-en">Eight files to read, in order.</span></h2><p class="lead"><span class="lang-fr">Avant toute action dans le dépôt.</span><span class="lang-en">Before any action in the repository.</span></p></div>
+  <ol class="lines reading" role="list"><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer"><code role="text">AGENTS.<wbr>md</code></a><span><span class="lang-fr">Le point d’entrée</span><span class="lang-en">The entry point</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/DESIGN.md" target="_blank" rel="noopener noreferrer"><code role="text">DESIGN.<wbr>md</code></a><span><span class="lang-fr">Le contrat de marque</span><span class="lang-en">The brand contract</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/governance/rules/foundation.md" target="_blank" rel="noopener noreferrer"><code role="text">governance/<wbr>rules/<wbr>foundation.<wbr>md</code></a><span><span class="lang-fr">Les quatre règles non négociables</span><span class="lang-en">The four non-negotiable rules</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/governance/rules/project-overview.md" target="_blank" rel="noopener noreferrer"><code role="text">governance/<wbr>rules/<wbr>project-<wbr>overview.<wbr>md</code></a><span><span class="lang-fr">Le contexte du projet</span><span class="lang-en">The project context</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/governance/rules/tokens-system.md" target="_blank" rel="noopener noreferrer"><code role="text">governance/<wbr>rules/<wbr>tokens-<wbr>system.<wbr>md</code></a><span><span class="lang-fr">Les règles des tokens</span><span class="lang-en">The token rules</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/governance/rules/development.md" target="_blank" rel="noopener noreferrer"><code role="text">governance/<wbr>rules/<wbr>development.<wbr>md</code></a><span><span class="lang-fr">Les règles de développement</span><span class="lang-en">The development rules</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/button.md" target="_blank" rel="noopener noreferrer"><code role="text">guidelines/<wbr>components/<wbr>button.<wbr>md</code></a><span><span class="lang-fr">Le contrat du composant concerné</span><span class="lang-en">The contract of the component at hand</span></span></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/governance/instructions/session-spec.md" target="_blank" rel="noopener noreferrer"><code role="text">governance/<wbr>instructions/<wbr>session-<wbr>spec.<wbr>md</code></a><span><span class="lang-fr">L’aide-mémoire de la session</span><span class="lang-en">The session quick reference</span></span></li></ol>
+</section>
+<section>
+  <h2><span class="lang-fr">Selon votre outil.</span><span class="lang-en">Depending on your tool.</span></h2>
+  <p class="lead"><span class="lang-fr">Codex, Copilot et Gemini sont en bêta&nbsp;: leurs adaptations n’ont pas encore servi dans une vraie session. Si un rappel ne se déclenche pas, signalez-le.</span><span class="lang-en">Codex, Copilot and Gemini are in beta: their adaptations have not yet been used in a real session. If a reminder does not fire, report it.</span> <a href="https://github.com/gnegreiros-ux/agentica-design-system/issues" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Ouvrir une issue</span><span class="lang-en">Open an issue</span></a></p>
+  <div class="table-wrap" data-rules><table class="rules"><colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Outil</span><span class="lang-en">Tool</span></th><th scope="col"><span class="lang-fr">Lit AGENTS.md</span><span class="lang-en">Reads AGENTS.md</span></th><th scope="col"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></th><th scope="col"><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></th></tr></thead><tbody><tr><th scope="row"><h3>Claude Code</h3></th><td><span class="cell-name"><span class="lang-fr">Lit AGENTS.md</span><span class="lang-en">Reads AGENTS.md</span></span><div><p><span class="lang-fr">Oui, par <code>CLAUDE.md</code></span><span class="lang-en">Yes, through <code>CLAUDE.md</code></span></p></div></td><td><span class="cell-name"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></span><div><p><a href="https://github.com/gnegreiros-ux/agentica-design-system/tree/main/.claude/skills" target="_blank" rel="noopener noreferrer"><code role="text">.<wbr>claude/<wbr>skills/</code></a></p></div></td><td><span class="cell-name"><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></span><div><p><span class="lang-fr">Oui</span><span class="lang-en">Yes</span></p></div></td></tr><tr><th scope="row"><h3>Codex CLI</h3></th><td><span class="cell-name"><span class="lang-fr">Lit AGENTS.md</span><span class="lang-en">Reads AGENTS.md</span></span><div><p><span class="lang-fr">Oui</span><span class="lang-en">Yes</span></p></div></td><td><span class="cell-name"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></span><div><p><a href="https://github.com/gnegreiros-ux/agentica-design-system/tree/main/.agents/skills" target="_blank" rel="noopener noreferrer"><code role="text">.<wbr>agents/<wbr>skills/</code></a></p></div></td><td><span class="cell-name"><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></span><div><p><span class="lang-fr">Non</span><span class="lang-en">No</span></p></div></td></tr><tr><th scope="row"><h3>GitHub Copilot</h3></th><td><span class="cell-name"><span class="lang-fr">Lit AGENTS.md</span><span class="lang-en">Reads AGENTS.md</span></span><div><p><span class="lang-fr">Oui</span><span class="lang-en">Yes</span></p></div></td><td><span class="cell-name"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></span><div><p><a href="https://github.com/gnegreiros-ux/agentica-design-system/tree/main/.agents/skills" target="_blank" rel="noopener noreferrer"><code role="text">.<wbr>agents/<wbr>skills/</code></a></p></div></td><td><span class="cell-name"><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></span><div><p><span class="lang-fr">Non</span><span class="lang-en">No</span></p></div></td></tr><tr><th scope="row"><h3>Gemini CLI</h3></th><td><span class="cell-name"><span class="lang-fr">Lit AGENTS.md</span><span class="lang-en">Reads AGENTS.md</span></span><div><p><span class="lang-fr">Oui, par <code>GEMINI.md</code></span><span class="lang-en">Yes, through <code>GEMINI.md</code></span></p></div></td><td><span class="cell-name"><span class="lang-fr">Compétences</span><span class="lang-en">Skills</span></span><div><p><span class="lang-fr">Pas encore</span><span class="lang-en">Not yet</span></p></div></td><td><span class="cell-name"><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></span><div><p><span class="lang-fr">Décisions et patterns UX</span><span class="lang-en">Decisions and UX patterns</span></p></div></td></tr></tbody></table></div>
+</section>
+<section class="closing"><h2><span class="lang-fr">Commencez par le point d’entrée.</span><span class="lang-en">Start with the entry point.</span></h2><div class="actions"><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/AGENTS.md" class="cta-btn cta-btn-primary" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Ouvrir AGENTS.md</span><span class="lang-en">Open AGENTS.md</span></a><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Contribuer sur GitHub</span><span class="lang-en">Contribute on GitHub</span></a></div></section></main>
 </div>
-
-<h2 id="lecture"><span class="lang-fr">Ordre de lecture obligatoire</span><span class="lang-en">Mandatory reading order</span></h2>
-<p>
-  <span class="lang-fr">Avant toute action dans ce dépôt, un agent doit lire dans cet ordre :</span>
-  <span class="lang-en">Before any action in this repository, an agent must read in this order:</span>
-</p>
-<div class="table-wrap" tabindex="0"><table>
-  <thead><tr><th><span class="lang-fr">Fichier</span><span class="lang-en">File</span></th><th><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th></tr></thead>
-  <tbody><tr><td><code>AGENTS.md</code></td><td><span class="lang-fr">Routeur d'agents — première lecture obligatoire</span><span class="lang-en">Agent router — mandatory first read</span></td></tr><tr><td><code>DESIGN.md</code></td><td><span class="lang-fr">Contrat de marque portable</span><span class="lang-en">Portable brand contract</span></td></tr><tr><td><code>governance/rules/foundation.md</code></td><td><span class="lang-fr">Les 4 règles non négociables</span><span class="lang-en">The 4 non-negotiable rules</span></td></tr><tr><td><code>governance/rules/project-overview.md</code></td><td><span class="lang-fr">Contexte général</span><span class="lang-en">General context</span></td></tr><tr><td><code>governance/rules/tokens-system.md</code></td><td><span class="lang-fr">Règles des tokens</span><span class="lang-en">Token rules</span></td></tr><tr><td><code>governance/rules/development.md</code></td><td><span class="lang-fr">Règles de développement</span><span class="lang-en">Development rules</span></td></tr><tr><td><code>guidelines/components/button.md</code></td><td><span class="lang-fr">Contrat du composant concerné</span><span class="lang-en">Contract for the relevant component</span></td></tr><tr><td><code>governance/instructions/session-spec.md</code></td><td><span class="lang-fr">Quick reference pour la session</span><span class="lang-en">Session quick reference</span></td></tr></tbody>
-</table></div>
-
-<h2 id="escalade"><span class="lang-fr">Règle d'escalade</span><span class="lang-en">Escalation rule</span></h2>
-<p>
-  <span class="lang-fr">Toute modification touchant les tokens sémantiques ou de composant déclenche une escalade automatique vers un humain. Les agents ne peuvent pas approuver leurs propres modifications sur ces tokens.</span>
-  <span class="lang-en">Any change to semantic or component tokens triggers automatic escalation to a human. Agents cannot approve their own modifications to these tokens.</span>
-</p>
-
-<h2><span class="lang-fr">Règle de nommage — rappel</span><span class="lang-en">Naming rule — reminder</span></h2>
-<pre class="code-block"><code class="lang-css">/* ✅ Correct — intention lisible par un agent / intent readable by an agent */
-color: var(--agtc-component-button-primary-background);
-
-/* ❌ Interdit — valeur brute, aucune intention / raw value, no intent */
-color: #0d74ce; /* audit-ignore: anti-pattern example, shown on purpose */
-
-/* ❌ Interdit — token primitif utilisé directement / primitive token used directly */
-color: var(--agtc-primitive-color-blue-11); /* audit-ignore: anti-pattern example, shown on purpose */</code></pre>
-
-<h2 id="skills"><span class="lang-fr">Compétences (Skills)</span><span class="lang-en">Skills</span></h2>
-<div class="table-wrap" tabindex="0"><table>
-  <thead><tr><th>Skill</th><th><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th></tr></thead>
-  <tbody>
-    <tr><td><code>.claude/skills/ai-ds-composer/SKILL.md</code></td><td><span class="lang-fr">Compose des interfaces depuis du langage naturel en respectant les contrats</span><span class="lang-en">Composes interfaces from natural language following the contracts</span></td></tr>
-    <tr><td><code>.claude/skills/ai-component-metadata/SKILL.md</code></td><td><span class="lang-fr">Génère les métadonnées de composant</span><span class="lang-en">Generates component metadata</span></td></tr>
-    <tr><td><code>.claude/skills/codebase-index/SKILL.md</code></td><td><span class="lang-fr">Index du dépôt pour navigation rapide</span><span class="lang-en">Repository index for fast navigation</span></td></tr>
-  </tbody>
-</table></div>
-
-<h2 id="autres-outils"><span class="lang-fr">Utiliser Agentica avec un autre outil IA</span><span class="lang-en">Using Agentica with another AI tool</span> <agtc-badge variant="brand" size="sm"><span class="lang-fr">Bêta</span><span class="lang-en">Beta</span></agtc-badge></h2>
-<p>
-  <span class="lang-fr">Ce système de design n'est pas construit uniquement pour Claude Code. <code>AGENTS.md</code>, à la racine du dépôt, est le point d'entrée unique de gouvernance — lu nativement par la plupart des outils IA de développement. Chaque outil a ensuite son propre mécanisme pour les compétences (Skills) et les automatismes ; voici ce qui existe aujourd'hui pour Codex, GitHub Copilot et Gemini CLI.</span>
-  <span class="lang-en">This design system isn't built for Claude Code alone. <code>AGENTS.md</code>, at the repo root, is the single governance entry point — read natively by most AI coding tools. Each tool then has its own mechanism for skills and automation; here's what exists today for Codex, GitHub Copilot, and Gemini CLI.</span>
-</p>
-<p>
-  <span class="lang-fr"><strong>Pourquoi bêta :</strong> les portages Codex et Copilot (<code>.agents/skills/</code>) n'ont pas encore été essayés dans une vraie session de ces outils — construits contre leurs docs officielles, pas testés en conditions réelles. Les hooks Gemini (<code>.gemini/hooks/*.js</code>) sont testés uniquement en local contre des payloads simulés : le nom exact des champs qu'ils lisent est la meilleure estimation possible à partir de la documentation de Gemini CLI, pas une certitude confirmée en session réelle. Si un de ces mécanismes ne se déclenche pas comme attendu chez toi, ouvre une issue.</span>
-  <span class="lang-en"><strong>Why beta:</strong> the Codex and Copilot ports (<code>.agents/skills/</code>) haven't yet been tried in a real session of either tool — built against their official docs, not tested in real conditions. The Gemini hooks (<code>.gemini/hooks/*.js</code>) are tested only locally against simulated payloads: the exact field names they read are the best available estimate from Gemini CLI's docs, not something confirmed in a real session. If one of these doesn't fire as expected for you, please open an issue.</span>
-</p>
-
-<div class="table-wrap" tabindex="0"><table>
-  <thead><tr>
-    <th><span class="lang-fr">Outil</span><span class="lang-en">Tool</span></th>
-    <th><span class="lang-fr">Lit <code>AGENTS.md</code> ?</span><span class="lang-en">Reads <code>AGENTS.md</code>?</span></th>
-    <th><span class="lang-fr">Compétences (Skills)</span><span class="lang-en">Skills</span></th>
-    <th><span class="lang-fr">Rappels automatiques</span><span class="lang-en">Automatic reminders</span></th>
-  </tr></thead>
-  <tbody>
-    <tr>
-      <td>Codex CLI</td>
-      <td><span class="lang-fr">Nativement, à la racine et imbriqué</span><span class="lang-en">Natively, root and nested</span></td>
-      <td><code>.agents/skills/</code> <span class="lang-fr">— chargées automatiquement, aucune installation</span><span class="lang-en">— auto-loaded, no install step</span></td>
-      <td><span class="lang-fr">Aucun — Codex n'a pas de système de hooks</span><span class="lang-en">None — Codex has no hooks system</span></td>
-    </tr>
-    <tr>
-      <td>GitHub Copilot <span class="lang-fr">(CLI et agent de codage)</span><span class="lang-en">(CLI and coding agent)</span></td>
-      <td><span class="lang-fr">Nativement, plus <code>.github/copilot-instructions.md</code></span><span class="lang-en">Natively, plus <code>.github/copilot-instructions.md</code></span></td>
-      <td><code>.agents/skills/</code> <span class="lang-fr">— même format que Codex, chargé automatiquement</span><span class="lang-en">— same format as Codex, auto-loaded</span></td>
-      <td><span class="lang-fr">Aucun — pas de système de hooks non plus</span><span class="lang-en">None — no hooks system either</span></td>
-    </tr>
-    <tr>
-      <td>Gemini CLI</td>
-      <td><span class="lang-fr">Pas nativement — via l'import <code>@AGENTS.md</code> dans <code>GEMINI.md</code></span><span class="lang-en">Not natively — via the <code>@AGENTS.md</code> import in <code>GEMINI.md</code></span></td>
-      <td><span class="lang-fr">Non empaqueté — le format d'extension de Gemini exige une installation explicite, donc ne suit pas le dépôt automatiquement</span><span class="lang-en">Not packaged — Gemini's extension format requires an explicit install step, so it doesn't travel with the repo automatically</span></td>
-      <td><code>.gemini/settings.json</code> <span class="lang-fr">— rappel ADR et rappel revue de patterns UX, natifs</span><span class="lang-en">— ADR and UX-pattern-review reminders, native</span></td>
-    </tr>
-  </tbody>
-</table></div>
-
-<p>
-  <span class="lang-fr">Cette parité n'est ni automatique ni garantie — <code>governance/ai-skills-reference.md</code> documente ce que chaque compétence Claude Code automatise et comment le reproduire ; <code>governance/tool-parity/</code> garde, pour chaque outil déjà intégré, une attestation signée par un humain listant explicitement ce qui est remplacé et ce qui est une absence acceptée. Un check CI (<code>tool-parity</code>) bloque toute config d'outil IA sans cette attestation.</span>
-  <span class="lang-en">This parity is neither automatic nor guaranteed — <code>governance/ai-skills-reference.md</code> documents what each Claude Code skill automates and how to reproduce it; <code>governance/tool-parity/</code> keeps, for every tool already integrated, a human-signed attestation explicitly listing what's replaced and what's an accepted absence. A CI check (<code>tool-parity</code>) blocks any AI-tool config that lacks that attestation.</span>
-</p>
-
-<div class="contrib-banner">
-  <div class="contrib-banner-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
-  <div class="contrib-banner-content">
-    <strong class="contrib-banner-title">
-      <span class="lang-fr">Contribuer à ce projet</span>
-      <span class="lang-en">Contribute to this project</span>
-    </strong>
-    <p class="contrib-banner-desc">
-      <span class="lang-fr">Ce système est ouvert aux contributions — tokens, composants, décisions architecturales, corrections d'accessibilité ou documentation. Toute amélioration est bienvenue.</span>
-      <span class="lang-en">This system welcomes contributions — tokens, components, architectural decisions, accessibility fixes, or documentation. Every improvement counts.</span>
-    </p>
-  </div>
-  <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-    <span class="lang-fr">Voir sur GitHub</span>
-    <span class="lang-en">View on GitHub</span>
-  </a>
-</div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
-</div>
-
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <a class="brand" href="../index.html" aria-label="Agentica — Accueil" style="margin-bottom:.5rem">
-        <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="40" width="192" loading="lazy">
-        <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="40" width="192" loading="lazy">
-      </a>
-      <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s" class="footer-linkedin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        Guilherme Negreiros
-      </a>
-      <a href="mailto:guilherme@gnegreiros.com" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s;margin-top:4px" class="footer-contact">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Contact
-      </a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Navigation</span>
-      <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
-      <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-      <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-      <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-      <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Documentation</span>
-      <a href="../pourquoi.html"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></a>
-      <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-      <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-      <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-      <a href="../tokens/index.html">Tokens</a>
-      <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-      <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Explorer</span>
-      <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-      <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-      <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="../audit.html">Audit</a>
-      <a href="../changelog.html">Changelog</a>
-      <a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
-      <a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Guilherme Negreiros</span>
-    <span><span class="lang-fr">Construit avec Claude Code.</span><span class="lang-en">Built with Claude Code.</span></span>
-  </div>
-</footer>
-<button class="back-to-top" aria-label="Retour en haut" data-back-to-top tabindex="-1">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+<button class="back-to-top" type="button" data-back-to-top>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
 </button>
+<footer class="site-footer">
+  <nav class="footer-grid" aria-labelledby="footer-name">
+    <span class="visually-hidden" id="footer-name"><span class="lang-fr">Pied de page</span><span class="lang-en">Footer</span></span>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
+      <ul><li><a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a></li><li><a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Construire</span><span class="lang-en">Build</span></h2>
+      <ul><li><a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a></li><li><a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li><li><a href="../tokens/index.html">Tokens</a></li><li><a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a></li><li><a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Consulter</span><span class="lang-en">Look up</span></h2>
+      <ul><li><a href="../documentation.html">Documentation</a></li><li><a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a></li><li><a href="../agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></a></li><li><a href="../pipelines/index.html">Pipelines</a></li><li><a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Suivre</span><span class="lang-en">Follow</span></h2>
+      <ul><li><a href="../audit.html">Audit</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a></li><li><a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI brief</span></a></li><li><a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a></li></ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <a class="footer-contact" href="mailto:guilherme@gnegreiros.com">Contact</a>
+    <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
 <script src="../site.js"></script>
+<script src="../marketing.js" defer></script>
 </body>
 
 </html>

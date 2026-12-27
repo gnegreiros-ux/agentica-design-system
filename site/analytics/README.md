@@ -4,7 +4,7 @@
 > **Type:** instruction
 > **Logical path:** site/analytics/README.md
 > **Read before:** governance/rules/foundation.md
-> **Relations:** site/build.js (`measurementJS()`, `buildPrivacy()`), site/analytics/gtm-container.json, tests/functional/audience-measurement.spec.js
+> **Relations:** site/build.js (`measurementJS()`), site/docs/reference.js (privacy.html), site/analytics/gtm-container.json, tests/functional/audience-measurement.spec.js
 
 ---
 

@@ -41,8 +41,7 @@ Special Gothic is not designed for low vision. That is why it never enters the p
 | **Weights to load** | 400 to 700, in one file. Page text uses 400 and 500; components also use 700 |
 | **Title weight** | Regular |
 
-See [ADR-117](../../decisions/ADR-117-marketing-typeface-special-gothic.md). The marketing pages
-online keep Atkinson Hyperlegible until the new pages ship.
+See [ADR-117](../../decisions/ADR-117-marketing-typeface-special-gothic.md).
 
 ---
 
@@ -118,10 +117,8 @@ sites, no longer have any hardcoded value).
 | `primitive.letterSpacing.widest` | 0.12em | Marketing eyebrow label |
 
 Each primitive has a `semantic.typography.letter-spacing.*` alias of the same name. The site
-consumes these tokens through a `--agtc-tracking-*` named scale (`site/build.js`) that reuses
-the same names except for two historical exceptions preserved to avoid touching call sites:
-`--agtc-tracking-wide` → `letter-spacing.relaxed` (0.04em) and `--agtc-tracking-wider` →
-`letter-spacing.wide` (0.06em) — see ADR-068 for the detail of this naming collision.
+gives a short name to the three it uses (`site/build.js`): `--agtc-tracking-tighter`,
+`--agtc-tracking-heading` and `--agtc-tracking-wider`, which reads `letter-spacing.wide` (0.06em).
 
 ---
 
@@ -144,7 +141,7 @@ Two more levels exist for marketing pages only:
 | Semantic token | Size | Weight | Line-height | Role |
 |-----------------|--------|---------|-------------|------|
 | `semantic.marketing.typography.hero` | 9xl (104px at most) | 400 | 1.0 | Page title |
-| `semantic.marketing.typography.display` | 6xl (60px at most) | 700, then 400 with the new pages | 1.0 | Section title |
+| `semantic.marketing.typography.display` | 6xl (60px at most) | 400 | 1.0 | Section title |
 
 ---
 

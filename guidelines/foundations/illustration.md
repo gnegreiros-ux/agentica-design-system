@@ -1,8 +1,8 @@
 # Foundation — Illustration
 
 > How Agentica illustrations are drawn: isometric volumes, built in code, colored by tokens.
-> **Status:** ✅ Approved (human, 2026-12-25) — ADR-118. The current site keeps its images until
-> the new pages ship.
+> **Status:** ✅ Approved (human, 2026-12-25) — ADR-118. The drawings of the site are in
+> `site/marketing/drawings.js`.
 > **Type:** guideline
 > **Logical path:** guidelines/foundations/illustration.md
 > **Read before:** AGENTS.md, DESIGN.md, governance/rules/tokens-system.md
@@ -93,5 +93,5 @@ A new material needs a Token Change Request (DESIGN.md section 5).
 | Period | Style | Decision |
 |--------|-------|----------|
 | 2026-06-06 | "Tactile Tech": flat shapes with grain. Three SVG diagrams, approved and never put on the site | ADR-051 |
-| Since 2026-07-10 | PNG images in `Brand/illustrations/`, still on the current site and in presentations | `governance/rules/illustrations-source.md` |
+| Since 2026-07-10 | PNG images in `Brand/illustrations/`, now only for presentations | `governance/rules/illustrations-source.md` |
 | Approved 2026-12-25 | Isometric drawings in code | ADR-118 |

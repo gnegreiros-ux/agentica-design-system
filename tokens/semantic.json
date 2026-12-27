@@ -1856,7 +1856,7 @@
             "$intent": "60px — Marketing hook title: homepage hero, landing page. Never in a Product context."
           },
           "weight": {
-            "$value": "{primitive.fontWeight.bold}",
+            "$value": "{primitive.fontWeight.regular}",
             "$type": "fontWeight"
           },
           "line-height": {

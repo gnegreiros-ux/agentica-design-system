@@ -68,7 +68,7 @@ Two surfaces are the most commonly missed because they live outside the changed
 files entirely — always check them explicitly, even for small changes:
 - **GitHub Projects (Backlog/board)** — was a chantier completed, started, or
   newly identified?
-- **Site changelog** (`buildChangelog()` in `site/build.js`) — was anything
+- **Site changelog** (`CHANGELOG` in `site/build.js`) — was anything
   user-visible shipped (feature, fix, decision)?
 
 Also check `.claude/skills/pipelines/adr-triggers.md` explicitly — governance

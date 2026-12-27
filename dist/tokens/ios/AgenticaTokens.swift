@@ -743,7 +743,7 @@ public class AgenticaTokens {
     public static let semanticMarketingSpaceSectionBreathing = 96px
     public static let semanticMarketingTypographyDisplayLineHeight = 1.0
     public static let semanticMarketingTypographyDisplaySize = 3.75rem
-    public static let semanticMarketingTypographyDisplayWeight = 700
+    public static let semanticMarketingTypographyDisplayWeight = 400
     public static let semanticMarketingTypographyEyebrowLetterSpacing = 0.12em
     public static let semanticMarketingTypographyEyebrowSize = 0.75rem
     public static let semanticMarketingTypographyEyebrowWeight = 700

@@ -32,89 +32,23 @@ paths:
 
 ---
 
-## Standard 1 — Large SVGs: mandatory lazy-load
+## Standard 1 — Drawings: never in the HTML
 
-Any SVG illustration **> 10 KB** must be lazy-loaded — never inlined in the HTML.
+A drawing or an SVG illustration **over 10 KB** never goes into the HTML: it would weigh on every
+visit before the text appears.
 
-> **Note (2026-07-10):** the 3 SVG diagrams (`pipeline-tokens.svg`, `human-last-word.svg`,
-> `multi-platform.svg`) that illustrated this standard were replaced by the PNG illustration
-> system (`Brand/illustrations/`, see `governance/rules/illustrations-source.md`) and
-> removed from the repository. The `illus-lazy`/`data-svg` pattern remains the mandatory
-> standard for any future SVG > 10 KB — the example below is generic, to be adapted to
-> the actual file name.
-
-### Mandatory pattern in `site/build.js`
-
-```js
-// ❌ FORBIDDEN — inlined in the HTML template
-const svgDiagram = read(path.join(ROOT, 'illustrations/illustration-name.svg'));
-// → injects the SVG's full weight into every HTTP response
-
-// ✅ REQUIRED — lazy-load placeholder
-const illusDiagram = `<div class="illus-block illus-lazy" data-svg="${base}img/illustration-name.svg"></div>`;
-```
-
-### Mandatory copy in `build()`
-
-```js
-ensureDir(path.join(DIST, 'img'));
-['illustration-name.svg'].forEach(f => {
-  const src = path.join(ROOT, 'illustrations', f);
-  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, 'img', f));
-});
-```
-
-### Mandatory loader in `siteJS()`
-
-```js
-const lazyIllusEls = document.querySelectorAll('.illus-lazy[data-svg]');
-if (lazyIllusEls.length && 'IntersectionObserver' in window) {
-  const illusObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      fetch(el.dataset.svg)
-        .then(r => r.ok ? r.text() : '')
-        .then(svg => { if (svg) { el.innerHTML = svg; el.removeAttribute('data-svg'); } })
-        .catch(() => {});
-      illusObs.unobserve(el);
-    });
-  }, { rootMargin: '400px' });
-  lazyIllusEls.forEach(el => illusObs.observe(el));
-}
-```
-
-**Why inject inline rather than an `<img>`?**
-Agentica SVGs use `var(--agtc-semantic-color-*)` for dark mode. An `<img>` creates an isolated context — the parent document's CSS custom properties don't apply. Inline injection via `fetch` + `innerHTML` preserves dark mode.
-
-### Anti-CLS placeholder CSS
-
-```css
-.illus-lazy[data-svg] {
-  aspect-ratio: 800/420;
-  width: 100%;
-  background: var(--agtc-semantic-color-background-subtle);
-  display: block;
-}
-```
-
-`aspect-ratio` must match the SVG's real dimensions to prevent any Cumulative Layout Shift (CLS).
-
----
-
-### Drawings built by a script (ADR-118)
-
-The drawings of the new site are not SVG files: a script builds them in the page. The rules are the
-same in spirit: nothing heavy in the HTML, no page jump.
+The drawings of the site are built by a script in the page (ADR-118). An `<img>` would not work: it
+is an isolated document, so the colors would not follow the tokens or the theme.
 
 ```
-✅ One script for all drawings, loaded with defer, only on pages that have a drawing
-✅ The container is empty in the HTML, with aria-hidden="true" and an aspect-ratio
+✅ One script for all drawings, site/marketing/drawings.js, loaded with defer, only on pages that have a drawing
+✅ The container is empty in the HTML, with aria-hidden="true"
+✅ The container has an aspect-ratio that matches the drawing, so nothing moves when it appears
 ✅ The page is complete without JavaScript: the drawing is decorative
 ❌ No drawing written into the HTML
 ```
 
-Reference: the nine drawings weigh 17 KB compressed. The images they replace weigh 4.9 MB.
+Reference: the nine drawings weigh 17 KB compressed. The images they replaced weighed 4.9 MB.
 
 ---
 
@@ -230,8 +164,8 @@ The bilingual FR/EN system doubles up visible text (`<span class="lang-fr">` +
 ## Rules for agents
 
 ```
-✅ Always use the illus-lazy pattern for SVG files > 10 KB
-✅ Always check index.html's size after modifying the home template
+✅ Always build a drawing with site/marketing/drawings.js, never in the HTML
+✅ Always check the page size after modifying site/marketing/pages.js
 ✅ Keep the <link rel="preconnect"> and <link rel="stylesheet"> tags for Google Fonts
 ❌ Never add @import in site.css
 ❌ Never inline an illustration SVG directly in an HTML template

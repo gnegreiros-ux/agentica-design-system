@@ -14,6 +14,8 @@ import { LitElement, html, css } from 'lit';
 // <button> with aria-current on the active segment, native Tab navigation
 // (NO arrow keys), immediate effect — recommended by Primer for an instant
 // setting (≠ radiogroup which implies submission, ≠ tablist which switches panels).
+// VoiceOver reads aria-current when it reaches a segment, but stays silent when it moves:
+// a status region says the segment that was just chosen.
 //
 // UX reference patterns applied (ADR-036/044, all approved SG1–SG8):
 //   Button group + aria-current + immediate effect — Primer:
@@ -40,6 +42,7 @@ class AgtcSegmented extends LitElement {
     label:      { type: String },
     /** Gives every segment the same width. */
     equalWidth: { type: Boolean, attribute: 'equal-width' },
+    _chosen:    { state: true },
   };
 
   constructor() {
@@ -47,6 +50,13 @@ class AgtcSegmented extends LitElement {
     this.options = [];
     this.value = '';
     this.equalWidth = false;
+    this._chosen = '';
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    clearTimeout(this._chosenTimer);
+    this._chosen = '';
   }
 
   updated() {
@@ -63,6 +73,10 @@ class AgtcSegmented extends LitElement {
   _select(value) {
     if (value === this.value) return;
     this.value = value;
+    // Said once, then removed: it would be one more stop after the group.
+    this._chosen = this.options.map((o) => this._opt(o)).find((o) => o.value === value)?.label ?? '';
+    clearTimeout(this._chosenTimer);
+    this._chosenTimer = setTimeout(() => { this._chosen = ''; }, 3000);
     this.dispatchEvent(new CustomEvent('change', { detail: { value }, bubbles: true, composed: true }));
   }
 
@@ -76,7 +90,7 @@ class AgtcSegmented extends LitElement {
   }
 
   static styles = css`
-    :host { display: inline-block; }
+    :host { display: inline-block; position: relative; }
 
     .track {
       display: inline-flex;
@@ -119,6 +133,19 @@ class AgtcSegmented extends LitElement {
       outline: 2px solid var(--agtc-component-segmented-default-border-focus);
       outline-offset: 2px;
     }
+
+    /* Kept at the start of the control: after the segments, it would widen a narrow page. */
+    .sr-only {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   `;
 
   render() {
@@ -136,6 +163,7 @@ class AgtcSegmented extends LitElement {
           </button>
         `)}
       </div>
+      <span class="sr-only" role="status">${this._chosen}</span>
     `;
   }
 }

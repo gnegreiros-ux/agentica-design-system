@@ -47,8 +47,8 @@ const pages = fs.existsSync(DIST) ? listPages(DIST) : [];
 // An HTML-comment marker (the source-file `lang-audit-ignore` convention used by
 // scripts/audit-language.js) doesn't work here — comments never reach innerText.
 const KNOWN_EXCEPTIONS = {
-  'agents/index.html': ['Interdit —'], // naming-rule code example: bilingual comment in one line, by design
   'changelog.html': ['Domaine'], // quoting the literal GitHub Projects custom field name
+  'changelog-archive.html': ['Domaine'],
   'decisions/adr-030.html': ['Densité'], // historical bug quote (the bug this ADR fixed)
   'decisions/adr-055.html': ['Copié', 'critères'], // quoting the site's bilingual UI strings
   'decisions/adr-071.html': ['Décideurs', 'Mon intention', 'francophones', 'seulement en anglais'], // literal field-label quote + verbatim human quote
@@ -77,7 +77,11 @@ test.describe('Language — English rendering has no French leftovers', () => {
       await page.goto(`/${pagePath}?lang=en`);
       await page.waitForLoadState('networkidle');
 
-      const visibleText = await page.evaluate(() => document.body.innerText);
+      const visibleText = await page.evaluate(() => {
+        // The language button is written in the language it leads to, by design.
+        document.querySelector('.lang-switch').remove();
+        return document.body.innerText;
+      });
       const exceptions = KNOWN_EXCEPTIONS[pagePath] || [];
       const hits = [];
       visibleText.split('\n').forEach((line, idx) => {
@@ -89,4 +93,32 @@ test.describe('Language — English rendering has no French leftovers', () => {
       expect(hits, `French content visible in ${pagePath} with data-lang=en:\n${hits.join('\n')}`).toEqual([]);
     });
   }
+});
+
+test.describe('Language — the choice follows the visit', () => {
+  // Addresses without .html: the test server drops ?lang= when it redirects.
+  const language = page => page.evaluate(() => document.documentElement.lang);
+
+  test('a shared French link keeps the next pages in French', async ({ page }) => {
+    await page.goto('/?lang=fr');
+    await page.locator('.site-nav a[href*="tokens"]').click();
+    await expect(page).toHaveURL(/tokens/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  });
+
+  test('without a choice, the site opens in English', async ({ page }) => {
+    await page.goto('/?lang=xx');
+    expect(await language(page)).toBe('en');
+    await page.goto('/privacy');
+    expect(await language(page)).toBe('en');
+  });
+
+  test('a French colon never starts a line', async ({ page }) => {
+    for (const url of ['/changelog', '/foundations/color', '/components/button']) {
+      await page.goto(`${url}?lang=fr`);
+      expect(await language(page), url).toBe('fr');
+      const loose = await page.evaluate(() => (document.querySelector('main').innerText.match(/.{0,20} [:;?!»](?=\s|$)/gm) || []));
+      expect(loose, url).toEqual([]);
+    }
+  });
 });

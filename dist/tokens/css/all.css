@@ -504,7 +504,7 @@
   --agtc-semantic-marketing-typography-eyebrow-weight: var(--agtc-primitive-fontWeight-bold);
   --agtc-semantic-marketing-typography-eyebrow-size: var(--agtc-primitive-fontSize-xs);
   --agtc-semantic-marketing-typography-display-line-height: var(--agtc-primitive-lineHeight-display);
-  --agtc-semantic-marketing-typography-display-weight: var(--agtc-primitive-fontWeight-bold);
+  --agtc-semantic-marketing-typography-display-weight: var(--agtc-primitive-fontWeight-regular);
   --agtc-semantic-marketing-typography-display-size: var(--agtc-primitive-fontSize-6xl);
   --agtc-semantic-marketing-typography-hero-line-height: var(--agtc-primitive-lineHeight-display);
   --agtc-semantic-marketing-typography-hero-weight: var(--agtc-primitive-fontWeight-regular);

@@ -1,145 +1,136 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Navigation — functional tests', () => {
-  // --- Mega menu (docs-panel) ---
-  // Tested on /documentation.html: the home page hides some header elements (data-page="home")
+  // --- Main menu ---
 
-  test.describe('docs-panel', () => {
-    test.beforeEach(async ({ page }) => {
-      await page.goto('/documentation.html');
-      await page.waitForLoadState('networkidle');
-    });
-
-    test('closed by default', async ({ page }) => {
-      // The panel uses the is-open CSS class, not the hidden attribute, for the open state
-      await expect(page.locator('[data-docs-panel]')).not.toHaveClass(/is-open/);
-    });
-
-    test('opens on hover of docs-trigger', async ({ page }) => {
-      // The trigger opens via mouseenter (UX hover), not via click
-      // click → closeDocs() (navigation to documentation.html)
-      const trigger = page.locator('[data-docs-trigger]');
-      const panel = page.locator('[data-docs-panel]');
-
-      await trigger.hover();
-      await page.waitForTimeout(100); // rAF + CSS transition
-
-      await expect(panel).toHaveClass(/is-open/);
-      await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-    });
-
-    test('closes on click outside the panel', async ({ page }) => {
-      // The trigger opens via mouseenter, closes only via outside click or Escape
-      const trigger = page.locator('[data-docs-trigger]');
-      const panel = page.locator('[data-docs-panel]');
-
-      await trigger.hover();
-      await expect(panel).toHaveClass(/is-open/);
-
-      // Click outside the panel (top-left corner of the page)
-      await page.mouse.click(10, 10);
-      await expect(panel).not.toHaveClass(/is-open/);
-      await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    });
-
-    test('closes with Escape', async ({ page }) => {
-      const trigger = page.locator('[data-docs-trigger]');
-      const panel = page.locator('[data-docs-panel]');
-
-      await trigger.hover();
-      await page.waitForTimeout(100); // rAF + transition
-      await expect(panel).toHaveClass(/is-open/);
-
-      await page.keyboard.press('Escape');
-      await expect(panel).not.toHaveClass(/is-open/);
-    });
+  test.describe('main menu', () => {
+    for (const [url, entry, current] of [
+      ['/pourquoi.html', 'Why', 'page'],
+      ['/components/', 'Components', 'page'],
+      ['/components/button.html', 'Components', 'true'],
+      ['/decisions/adr-047.html', 'Decisions', 'true'],
+    ]) {
+      test(`${url} marks "${entry}"`, async ({ page }) => {
+        await page.goto(url);
+        const marked = page.locator('[data-main-nav] [aria-current]');
+        await expect(marked).toHaveCount(1);
+        await expect(marked).toHaveText(entry, { useInnerText: true });
+        await expect(marked).toHaveAttribute('aria-current', current);
+      });
+    }
   });
 
   // --- Mobile menu ---
 
   test.describe('mobile menu', () => {
     test.beforeEach(async ({ page }) => {
-      await page.goto('/');
-      await page.waitForLoadState('networkidle');
-    });
-
-    test('button present in the DOM on desktop', async ({ page }) => {
-      await page.setViewportSize({ width: 1280, height: 800 });
-      await expect(page.locator('[data-menu-toggle]')).toBeAttached();
-    });
-
-    test('opens on mobile (375px)', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto('/');
+    });
+
+    test('closed by default, opens and closes with its button', async ({ page }) => {
+      const button = page.locator('[data-menu-toggle]');
+      const menu = page.locator('[data-main-nav]');
+      await expect(menu).toBeHidden();
+
+      await button.click();
+      await expect(button).toHaveAttribute('aria-expanded', 'true');
+      await expect(menu).toBeVisible();
+
+      await button.click();
+      await expect(button).toHaveAttribute('aria-expanded', 'false');
+      await expect(menu).toBeHidden();
+    });
+
+    test('Escape closes it and gives the focus back to the button', async ({ page }) => {
       await page.locator('[data-menu-toggle]').click();
-      await expect(page.locator('[data-menu-toggle]')).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.locator('[data-main-nav]')).toBeVisible();
+      await page.locator('[data-main-nav] a').first().focus();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('[data-main-nav]')).toBeHidden();
+      await expect(page.locator('[data-menu-toggle]')).toBeFocused();
     });
 
-    test('closes on second click (mobile)', async ({ page }) => {
-      await page.setViewportSize({ width: 375, height: 812 });
-      const btn = page.locator('[data-menu-toggle]');
+    test('the page behind is out of reach while it is open, even after a resize', async ({ page }) => {
+      const behind = page.locator('main a').first();
+      const reachable = () => behind.evaluate(link => !link.closest('[inert]'));
+      await page.locator('[data-menu-toggle]').click();
+      expect(await reachable()).toBe(false);
 
-      await btn.click();
-      await expect(btn).toHaveAttribute('aria-expanded', 'true');
-
-      await btn.click();
-      await expect(btn).toHaveAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // --- Theme toggle ---
-  // The home page hides the theme-toggle via [data-page="home"] .theme-toggle { display:none }
-  // → tests on documentation.html
-
-  test.describe('theme toggle', () => {
-    test.beforeEach(async ({ page }) => {
-      await page.goto('/documentation.html');
-      await page.waitForLoadState('networkidle');
-    });
-
-    test('switches from dark to light', async ({ page }) => {
-      await page.evaluate(() =>
-        document.documentElement.setAttribute('data-theme', 'dark')
-      );
-      await page.locator('[data-theme-toggle]').click();
-      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-    });
-
-    test('switches from light to dark', async ({ page }) => {
-      await page.evaluate(() =>
-        document.documentElement.setAttribute('data-theme', 'light')
-      );
-      await page.locator('[data-theme-toggle]').click();
-      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    });
-
-    test('persists in localStorage', async ({ page }) => {
-      await page.locator('[data-theme-toggle]').click();
-      const stored = await page.evaluate(() => localStorage.getItem('agtc-theme'));
-      expect(['light', 'dark']).toContain(stored);
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await expect.poll(reachable).toBe(true);
     });
   });
 
-  test.describe('visitor who prefers the light theme', () => {
-    test.beforeEach(async ({ page }) => {
-      await page.addInitScript(() => {
-        localStorage.setItem('agtc-theme', 'light');
-        window.themes = [];
-        new MutationObserver(() => window.themes.push(document.documentElement.dataset.theme))
-          .observe(document, { subtree: true, attributeFilter: ['data-theme'] });
-      });
-    });
+  // --- Theme (ADR-119) ---
+  // Every page has the theme button, the home page included. The theme is set before
+  // the first paint: a flash also made the contrast audit fail at random.
 
-    // The home page is always dark. A light flash also made the contrast audit fail at random.
-    test('the home page is dark from the first paint', async ({ page }) => {
+  test.describe('theme', () => {
+    for (const url of ['/', '/documentation.html']) {
+      for (const [source, chosen, device, expected] of [
+        ['the choice of the visitor', 'light', 'dark', 'light'],
+        ['the choice of the visitor', 'dark', 'light', 'dark'],
+        ['the device', null, 'dark', 'dark'],
+        ['the device', null, 'light', 'light'],
+      ]) {
+        test(`${url} is ${expected} from the first paint, from ${source}`, async ({ page }) => {
+          await page.emulateMedia({ colorScheme: device });
+          await page.addInitScript(theme => {
+            if (theme) localStorage.setItem('agtc-theme', theme);
+            window.painted = [];
+            requestAnimationFrame(function note() {
+              if (document.body) window.painted.push(document.documentElement.dataset.theme);
+              requestAnimationFrame(note);
+            });
+          }, chosen);
+          await page.goto(url);
+          await expect(page.locator('html')).toHaveAttribute('data-theme', expected);
+          await expect.poll(() => page.evaluate(() => window.painted.length)).toBeGreaterThan(0);
+          expect(new Set(await page.evaluate(() => window.painted))).toEqual(new Set([expected]));
+        });
+      }
+    }
+
+    test('the button changes the theme and keeps it on the next page', async ({ page }) => {
       await page.goto('/');
+      const button = page.locator('[data-theme-toggle]');
+      await expect(button).toHaveAttribute('aria-pressed', 'false');
+
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-      expect(await page.evaluate(() => window.themes)).not.toContain('light');
+
+      await page.goto('/documentation.html');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await page.locator('[data-theme-toggle]').click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    });
+  });
+
+  // --- Language ---
+
+  test.describe('language', () => {
+    test('the button leads to the other language and the next page keeps it', async ({ page }) => {
+      await page.goto('/documentation.html');
+      const button = page.locator('.lang-switch button');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(button).toHaveText('Français'); // lang-audit-ignore: name of the language, in that language
+
+      await button.click();
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+      await expect(button).toHaveText('English');
+      await expect(button).toHaveAttribute('lang', 'en');
+      expect(new URL(page.url()).searchParams.get('lang')).toBe('fr');
+
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
     });
 
-    test('the other pages are light', async ({ page }) => {
-      await page.goto('/documentation.html');
-      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    test('a link with ?lang=fr opens the page in French from the first paint', async ({ page }) => {
+      await page.route('**/site.js', route => route.abort());
+      await page.goto('/documentation?lang=fr'); // without .html: the test server redirects it and drops the query
+      await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+      await expect(page.locator('[data-main-nav]')).toContainText('Pourquoi', { useInnerText: true });
     });
   });
 
@@ -161,6 +152,16 @@ test.describe('Navigation — functional tests', () => {
       await page.evaluate(() => window.scrollBy(0, window.innerHeight + 50));
       await page.waitForTimeout(400);
       await expect(page.locator('[data-back-to-top]')).toHaveClass(/is-visible/);
+    });
+
+    test('never covers a link of the footer', async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await expect(page.locator('[data-back-to-top]')).toHaveClass(/is-visible/);
+      // The page scrolls smoothly: wait for the end, then measure both at the same moment.
+      await expect.poll(() => page.evaluate(() => Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight)).toBe(true);
+      const [button, footer] = await page.evaluate(() => ['[data-back-to-top]', '.site-footer'].map(name => document.querySelector(name).getBoundingClientRect().toJSON()));
+      expect(button.bottom).toBeLessThanOrEqual(footer.top);
     });
   });
 });

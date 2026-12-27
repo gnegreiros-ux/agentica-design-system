@@ -10,7 +10,7 @@
 
 This ADR is also the Token Change Request for typography (DESIGN.md section 5). The request for
 the illustration colors is in ADR-118. Both parts were approved by Guilherme Negreiros on
-2026-12-25. In force on `main` since #384 for part A; part B waits for the new pages.
+2026-12-25. In force on `main`: part A since #384, part B since the new pages of the site.
 
 ---
 
@@ -22,8 +22,8 @@ the illustration colors is in ADR-118. Both parts were approved by Guilherme Neg
 | **A** | Add 4 semantic tokens under `marketing.typography` | Design System Lead | Approved |
 | **B** | Change `marketing.typography.display.weight` from bold to regular | Design System Lead | Approved |
 
-Part A only adds names: no page changes its look. Part B changes the titles of the current site,
-so it ships with the new pages, not before.
+Part A only adds names: no page changed its look. Part B changes the titles of the marketing
+pages, so it shipped with the new pages, not before.
 
 ---
 

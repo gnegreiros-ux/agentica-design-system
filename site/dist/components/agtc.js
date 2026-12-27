@@ -294,13 +294,13 @@
 
         <span class="content">
           <slot name="prefix">
-            ${this.icon?p`<agtc-icon name="${this.icon}" size="control"></agtc-icon>`:""}
+            ${this.icon?p`<agtc-icon name="${this.icon}" size="control" ?decorative="${!this.iconOnly||!!this.label}"></agtc-icon>`:""}
           </slot>
           <span class="label">
             ${this._confirming?this.confirmLabel:p`<slot></slot>`}
           </span>
           <slot name="suffix">
-            ${this.iconSuffix?p`<agtc-icon name="${this.iconSuffix}" size="control"></agtc-icon>`:""}
+            ${this.iconSuffix?p`<agtc-icon name="${this.iconSuffix}" size="control" ?decorative="${!this.iconOnly||!!this.label}"></agtc-icon>`:""}
           </slot>
         </span>
 
@@ -553,8 +553,8 @@
         target="${i(a?"_blank":void 0)}"
         rel="${i(a?"noopener noreferrer":void 0)}"
       ><slot></slot>${a?p`<span class="external-icon"><agtc-icon name="arrow-up-right" size="inline" decorative></agtc-icon></span><span class="visually-hidden"> ${this.newTabLabel}</span>`:""}</a>
-    `}};customElements.define("agtc-link",k2);var H2=class extends s{static properties={options:{type:Array},value:{type:String},label:{type:String},equalWidth:{type:Boolean,attribute:"equal-width"}};constructor(){super(),this.options=[],this.value="",this.equalWidth=!1}updated(){this.label||console.warn('[agtc-segmented] no label \u2014 the group must be named for AT. Add label="\u2026".')}_opt(a){return typeof a=="string"?{value:a,label:a}:{value:a.value,label:a.label??a.value,icon:a.icon}}_select(a){a!==this.value&&(this.value=a,this.dispatchEvent(new CustomEvent("change",{detail:{value:a},bubbles:!0,composed:!0})))}focus(a){if(!this.isConnected)return;this.isUpdatePending&&this.performUpdate();let t=[...this.renderRoot.querySelectorAll("button")];(t.find(e=>e.ariaCurrent==="true")??t[0])?.focus(a)}static styles=f`
-    :host { display: inline-block; }
+    `}};customElements.define("agtc-link",k2);var H2=class extends s{static properties={options:{type:Array},value:{type:String},label:{type:String},equalWidth:{type:Boolean,attribute:"equal-width"},_chosen:{state:!0}};constructor(){super(),this.options=[],this.value="",this.equalWidth=!1,this._chosen=""}disconnectedCallback(){super.disconnectedCallback(),clearTimeout(this._chosenTimer),this._chosen=""}updated(){this.label||console.warn('[agtc-segmented] no label \u2014 the group must be named for AT. Add label="\u2026".')}_opt(a){return typeof a=="string"?{value:a,label:a}:{value:a.value,label:a.label??a.value,icon:a.icon}}_select(a){a!==this.value&&(this.value=a,this._chosen=this.options.map(t=>this._opt(t)).find(t=>t.value===a)?.label??"",clearTimeout(this._chosenTimer),this._chosenTimer=setTimeout(()=>{this._chosen=""},3e3),this.dispatchEvent(new CustomEvent("change",{detail:{value:a},bubbles:!0,composed:!0})))}focus(a){if(!this.isConnected)return;this.isUpdatePending&&this.performUpdate();let t=[...this.renderRoot.querySelectorAll("button")];(t.find(e=>e.ariaCurrent==="true")??t[0])?.focus(a)}static styles=f`
+    :host { display: inline-block; position: relative; }
 
     .track {
       display: inline-flex;
@@ -597,6 +597,19 @@
       outline: 2px solid var(--agtc-component-segmented-default-border-focus);
       outline-offset: 2px;
     }
+
+    /* Kept at the start of the control: after the segments, it would widen a narrow page. */
+    .sr-only {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   `;render(){let a=(this.options||[]).map(t=>this._opt(t));return p`
       <div class="track" role="group" aria-label="${this.label||""}">
         ${a.map(t=>p`
@@ -610,6 +623,7 @@
           </button>
         `)}
       </div>
+      <span class="sr-only" role="status">${this._chosen}</span>
     `}};customElements.define("agtc-segmented",H2);var H={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},Vb=o=>(...a)=>({_$litDirective$:o,values:a}),ea=class{constructor(a){}get _$AU(){return this._$AM._$AU}_$AT(a,t,e){this._$Ct=a,this._$AM=t,this._$Ci=e}_$AS(a,t){return this.update(a,t)}update(a,t){return this.render(...t)}};var{I:mwa}=e0;var Lb=o=>o.strings===void 0;var Qb={},Pb=(o,a=Qb)=>o._$AH=a;var Bb=Vb(class extends ea{constructor(o){if(super(o),o.type!==H.PROPERTY&&o.type!==H.ATTRIBUTE&&o.type!==H.BOOLEAN_ATTRIBUTE)throw Error("The `live` directive is not allowed on child or event bindings");if(!Lb(o))throw Error("`live` bindings can only contain a single expression")}render(o){return o}update(o,[a]){if(a===M||a===u)return a;let t=o.element,e=o.name;if(o.type===H.PROPERTY){if(a===t[e])return M}else if(o.type===H.BOOLEAN_ATTRIBUTE){if(!!a===t.hasAttribute(e))return M}else if(o.type===H.ATTRIBUTE&&t.getAttribute(e)===a+"")return M;return Pb(o),a}});var jb=0,V2=class extends s{static formAssociated=!0;static properties={type:{type:String},name:{type:String,reflect:!0},value:{type:String},label:{type:String},hideLabel:{type:Boolean,attribute:"hide-label"},placeholder:{type:String},helperText:{type:String,attribute:"helper-text"},errorMessage:{type:String,attribute:"error-message"},invalid:{type:Boolean,reflect:!0},disabled:{type:Boolean,reflect:!0},readonly:{type:Boolean,reflect:!0},required:{type:Boolean,reflect:!0},icon:{type:String},iconSuffix:{type:String,attribute:"icon-suffix"},maxlength:{type:Number},showPasswordLabel:{type:String,attribute:"show-password-label"},hidePasswordLabel:{type:String,attribute:"hide-password-label"},autocomplete:{type:String},_showPassword:{type:Boolean,state:!0}};constructor(){super(),this.type="text",this.value="",this.hideLabel=!1,this.invalid=!1,this.disabled=!1,this.readonly=!1,this.required=!1,this.showPasswordLabel="Show password",this.hidePasswordLabel="Hide password",this._showPassword=!1,this._id=`agtc-input-${++jb}`,this._helperId=`${this._id}-helper`,this._errorId=`${this._id}-error`,this._formDisabled=!1,this._internals=this.attachInternals?.()}requestUpdate(a,...t){super.requestUpdate(a,...t),a&&this._syncForm()}firstUpdated(){this._defaultValue=this.value??""}_syncForm(){if(!this._internals)return;this._internals.setFormValue(this.value??"");let a=this.shadowRoot?.querySelector("input");if(a)if(a.value!==(this.value??"")&&(a.value=this.value??""),a.required=this.required,!a.willValidate||a.validity.valid)this._internals.setValidity({});else{let t=this.invalid&&this.errorMessage?this.errorMessage:a.validationMessage;this._internals.setValidity(a.validity,t,a)}}formResetCallback(){this.value=this._defaultValue??""}willUpdate(a){a.has("disabled")&&this.toggleAttribute("disabled",!!this.disabled)}formDisabledCallback(a){this._formDisabled=a,this.requestUpdate()}formStateRestoreCallback(a){this.value=a??""}_handleKeydown(a){a.key!=="Enter"||a.isComposing||a.defaultPrevented||this._internals?.form?.requestSubmit()}updated(){this._syncForm(),this.label||console.warn('[agtc-input] missing label \u2014 inaccessible (WCAG 1.3.1). Always provide label="Field description".'),this.hideLabel&&!this.icon&&console.warn(`[agtc-input] hide-label without an icon \u2014 the field's purpose is no longer visually unambiguous (W3C ARIA14). Pair hide-label with icon="...".`)}_handleInput(a){this.value=a.target.value,this.dispatchEvent(new CustomEvent("agtc-input",{bubbles:!0,composed:!0,detail:{value:this.value,name:this.name}}))}_handleChange(a){this.value=a.target.value,this.dispatchEvent(new CustomEvent("agtc-change",{bubbles:!0,composed:!0,detail:{value:this.value,name:this.name}}))}_togglePassword(){this._showPassword=!this._showPassword}_describedBy(){let a=[];return this.helperText&&a.push(this._helperId),this.invalid&&this.errorMessage&&a.push(this._errorId),a.length?a.join(" "):void 0}focus(a){this.isConnected&&(this.isUpdatePending&&this.performUpdate(),this.renderRoot.querySelector("input")?.focus(a))}static styles=f`
     :host {
       display: block;
@@ -1241,8 +1255,8 @@
       display: block;
       /* Typography exposed via CSS custom properties — override via component tokens.
          Defaults match the Product SaaS context (14px/14px/12px).
-         In Marketing context (data-context="marketing" on <body>), the site overrides
-         these tokens via --agtc-component-card-typography-marketing-* in siteCSS(). */
+         In Marketing context (data-context="marketing" on <body>), a page overrides them in
+         its own stylesheet with --agtc-component-card-typography-marketing-*. */
       --card-title-size:       var(--agtc-component-card-typography-title-size,        var(--agtc-semantic-typography-label-size));
       --card-title-weight:     var(--agtc-component-card-typography-title-weight,      var(--agtc-semantic-fontWeight-bold));
       --card-title-line-height:var(--agtc-component-card-typography-title-line-height, var(--agtc-semantic-typography-label-bold-line-height));

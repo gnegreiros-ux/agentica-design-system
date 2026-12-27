@@ -617,7 +617,7 @@
   --agtc-semantic-marketing-typography-hero-weight: 400;
   --agtc-semantic-marketing-typography-hero-line-height: 1.0;
   --agtc-semantic-marketing-typography-display-size: 3.75rem;
-  --agtc-semantic-marketing-typography-display-weight: 700;
+  --agtc-semantic-marketing-typography-display-weight: 400;
   --agtc-semantic-marketing-typography-display-line-height: 1.0;
   --agtc-semantic-marketing-typography-eyebrow-size: 0.75rem;
   --agtc-semantic-marketing-typography-eyebrow-weight: 700;
@@ -822,52 +822,20 @@
   --agtc-component-image-fallback-text: var(--agtc-semantic-color-text-secondary);
 }
 
-/* ── Extension tokens : layout + gradients + shadows ── */
+/* ── Short names used by the site ── */
 :root {
   --agtc-space-1:4px;  --agtc-space-2:8px;  --agtc-space-3:12px; --agtc-space-4:16px;
   --agtc-space-5:24px; --agtc-space-6:32px; --agtc-space-7:48px; --agtc-space-8:64px;
-  --agtc-space-9:96px; --agtc-space-10:128px;
+  --agtc-space-9:96px;
   --agtc-header-height:64px;
-  /* Dimensions structurelles du site — tokens site-only */
-  --agtc-site-header-padding-x:24px;
-  --agtc-site-sidebar-width:236px;
-  --agtc-site-toc-width:208px;
-  --agtc-content-max:var(--agtc-semantic-layout-container-default, 1200px); /* alias — ADR-096 */
-  --agtc-shadow-glow:0 0 0 1px rgba(13,155,138,.20),0 12px 32px -8px rgba(13,155,138,.30);
-  --agtc-drop-shadow-sm:0 1px 2px rgba(0,0,0,.3);
-  --agtc-font-size-detail:.75rem;   --agtc-font-size-label:.875rem;
-  --agtc-font-size-body:1rem;       --agtc-font-size-h5:1.25rem;
-  --agtc-font-size-h4:1.5rem;       --agtc-font-size-h3:1.75rem;
-  --agtc-font-size-h2:2rem;         --agtc-font-size-h1:2.5rem;
-  --agtc-font-size-display:clamp(2.5rem,5vw,3.5rem);
-  --agtc-line-height-text:1.6;      --agtc-line-height-heading:1.05;
-  /* Brand gradients (teal -> crimson) — multi-stop blends across adjacent
-     primitive scale steps (teal-8/9/11, crimson-8/9/10/11), not individual UI
-     roles — no 1:1 semantic equivalent exists or is meaningful here. */
-  --agtc-gradient-brand:linear-gradient(115deg,var(--agtc-primitive-color-teal-11) 0%,var(--agtc-primitive-color-teal-9) 38%,var(--agtc-primitive-color-crimson-9) 78%,var(--agtc-primitive-color-crimson-10) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
-  --agtc-gradient-text:linear-gradient(100deg,var(--agtc-primitive-color-teal-8) 0%,var(--agtc-primitive-color-crimson-8) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
-  --agtc-gradient-text-light:linear-gradient(100deg,var(--agtc-primitive-color-teal-11) 0%,var(--agtc-primitive-color-crimson-11) 100%); /* audit-ignore: multi-stop gradient, not a UI role */
-  --agtc-gradient-aurora:radial-gradient(60% 50% at 18% 8%,rgba(18,165,148,.26) 0%,transparent 60%),radial-gradient(55% 50% at 88% 22%,rgba(233,61,130,.20) 0%,transparent 62%),radial-gradient(70% 60% at 60% 100%,rgba(67,48,43,.40) 0%,transparent 60%);
-  --agtc-surface-grid:rgba(11,216,182,.10);
-  /* Surfaces semi-transparentes pour fonds sombres (home-section-ink) */
-  --agtc-surface-glass:rgba(255,255,255,.06);
-  --agtc-surface-glass-border:rgba(255,255,255,.10);
-  --agtc-surface-glass-strong:rgba(255,255,255,.22);
-  --agtc-surface-glass-hover:rgba(255,255,255,.12);
-  --agtc-surface-glass-ghost-text:rgba(255,255,255,.85);
-  --agtc-surface-accent-border:rgba(233,61,130,.45);
+  /* Dimensions of the site itself */
+  --agtc-site-sidebar-width:200px;
+  --agtc-font-size-body:1rem;
   --agtc-surface-overlay:rgba(0,0,0,.40);
-  /* Tracking (letter-spacing) — échelle systémique, câblée sur semantic.typography.letter-spacing.* (ADR-068) */
+  /* Letter spacing (ADR-068) */
   --agtc-tracking-tighter:var(--agtc-semantic-typography-letter-spacing-tighter);
-  --agtc-tracking-tight:var(--agtc-semantic-typography-letter-spacing-tight);
-  --agtc-tracking-snug:var(--agtc-semantic-typography-letter-spacing-snug);
   --agtc-tracking-heading:var(--agtc-semantic-typography-letter-spacing-heading);
-  --agtc-tracking-wide:var(--agtc-semantic-typography-letter-spacing-relaxed);
   --agtc-tracking-wider:var(--agtc-semantic-typography-letter-spacing-wide);
-  --agtc-tracking-label:var(--agtc-semantic-typography-letter-spacing-label);
-  --agtc-tracking-loose:var(--agtc-semantic-typography-letter-spacing-loose);
-  --agtc-tracking-overline:var(--agtc-semantic-typography-letter-spacing-overline);
-  --agtc-tracking-eyebrow:var(--agtc-semantic-marketing-typography-eyebrow-letter-spacing);
   color-scheme:light;
 }
 /* ── Dark mode — semantic overrides only (generated from tokens/semantic.dark.json, ADR-085) ── */
@@ -945,6 +913,5 @@
   --agtc-semantic-shadow-header:0 2px 24px rgba(0,0,0,0.50);
   --agtc-semantic-shadow-raised:0 4px 16px rgba(0,0,0,0.50);
   --agtc-semantic-shadow-card:0 2px 4px rgba(0,0,0,0.50);
-  --agtc-shadow-glow:0 0 0 1px rgba(11,216,182,.28),0 14px 36px -8px rgba(11,216,182,.22);
   color-scheme:dark;
 }

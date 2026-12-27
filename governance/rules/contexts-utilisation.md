@@ -61,9 +61,9 @@ When in doubt: if the page contains component or token documentation → Product
 - Layout: controlled asymmetry — editorial hierarchy
 - Variation: controlled — max 3 sizes per section
 
-> **Until the new pages ship (ADR-117):** the marketing pages online keep Atkinson Hyperlegible and
-> a page title in `display` (60px, bold). Do not mix the two states on one page: a page moves to
-> the font, the `hero` title and the regular weight together.
+> **Where they live:** the nine marketing pages of the site are written in `site/marketing/pages.js`
+> and styled by `site/marketing/marketing.css`. The documentation pages are written in `site/docs/` and styled by
+> `site/docs/docs.css`. A page loads one of the two stylesheets, never both.
 
 **Allowed tokens:** all `semantic.*` tokens + `semantic.marketing.*`
 
@@ -81,8 +81,6 @@ When in doubt: if the page contains component or token documentation → Product
 ## Light and dark
 
 Both modes work in both themes, on every page (ADR-119). No page forces a theme.
-
-> **Until the new pages ship:** the current home page is always dark, because of its images.
 
 ---
 

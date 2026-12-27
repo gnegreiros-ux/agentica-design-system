@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
-<title>Code Block — Agentica</title>
+<title>Code block — Agentica</title>
+<meta name="agentica:title-fr" content="Bloc de code — Agentica">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
-<meta property="og:title" content="Code Block — Agentica">
-<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta property="og:title" content="Code block — Agentica">
+<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
 <meta property="og:image:height" content="681">
@@ -18,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/components/code-block.html">
-<meta name="twitter:title" content="Code Block — Agentica">
-<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="twitter:title" content="Code block — Agentica">
+<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/components/code-block.html#webpage","url":"https://agentica.design/components/code-block.html","mainEntityOfPage":"https://agentica.design/components/code-block.html","headline":"Code Block — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-25","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/components/code-block.html#webpage","url":"https://agentica.design/components/code-block.html","mainEntityOfPage":"https://agentica.design/components/code-block.html","headline":"Code block — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -31,9 +32,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
+<script>(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
 <script src="../components/agtc.js" defer></script>
 </head>
 <body>
@@ -41,229 +43,86 @@
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
 </a>
-<header class="site-header" role="banner" data-site-header>
-  <a class="brand" href="../index.html" aria-label="Agentica — Accueil">
-    <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="34" width="163" fetchpriority="high">
-    <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="34" width="163" fetchpriority="high">
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <img src="../img/logo-color.svg" alt="" class="logo-light" height="32" width="154" fetchpriority="high">
+    <img src="../img/logo-color-white.svg" alt="" class="logo-dark" height="32" width="154" fetchpriority="high">
+    <span class="visually-hidden">Agentica, <span class="lang-fr">accueil</span><span class="lang-en">home</span></span>
   </a>
-  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Navigation">
-    <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
-    </svg>
-    <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <line x1="5" y1="5" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <line x1="17" y1="5" x2="5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-open">Menu</span><span class="menu-close"><span class="lang-fr">Fermer</span><span class="lang-en">Close</span></span>
   </button>
-  <nav class="site-nav" id="main-nav" aria-label="Navigation principale" data-main-nav>
-    <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+  <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
+    <span class="visually-hidden" id="main-nav-name"><span class="lang-fr">Menu principal</span><span class="lang-en">Main menu</span></span>
     <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-    <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-    <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-    <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    <div class="docs-menu">
-      <a href="../documentation.html" class="docs-trigger" data-docs-trigger aria-expanded="false" aria-controls="docs-panel">
-        <span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span>
-      </a>
-      <div class="docs-panel" id="docs-panel" data-docs-panel hidden>
-        <div>
-          <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
-          <a href="../pourquoi.html"><span class="lang-fr">Introduction</span><span class="lang-en">Introduction</span></a>
-          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="../ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a>
-          <a href="../architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
-          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-          <a href="../tokens/index.html">Tokens</a>
-          <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-          <a href="../agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a>
-          <a href="../pipelines/index.html">Pipelines</a>
-          <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
-          <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-          <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-          <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="../audit.html">Audit</a>
-          <a href="../changelog.html">Changelog</a>
-        </div>
-      </div>
-    </div>
-    <a class="nav-cta" href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+    <a href="../tokens/index.html">Tokens</a>
+    <a href="../components/index.html" aria-current="true"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+    <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+    <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
-  <div class="site-header-tools" aria-label="Liens rapides">
-    <button class="theme-toggle" aria-label="Basculer thème sombre / Switch to dark theme" data-theme-toggle>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <div class="agtc-segmented lang-switch lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="fr" aria-current="false">FR</button>
-      <button type="button" data-lang="en" aria-current="true">EN</button>
-    </div>
-    <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer" class="storybook-btn" aria-label="Storybook — Catalogue interactif des composants">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>
-    </a>
-    <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub — Code source du projet">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-    </a>
-    <a href="https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system" target="_blank" rel="noopener noreferrer" class="figma-btn" aria-label="Figma — Librairie Agentica sur Figma Community">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
-    </a>
-  </div>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+    <span class="visually-hidden"><span class="lang-fr">Thème sombre</span><span class="lang-en">Dark theme</span></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+  </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
 </header>
 <div class="sidebar-overlay" aria-hidden="true"></div>
-<div class="layout" id="main-content">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></span><a href="../components/index.html"><span class="lang-fr">Vue d'ensemble</span><span class="lang-en">Overview</span></a><a href="../components/button.html">Button</a><a href="../components/icon.html">Icon</a><a href="../components/input.html">Input</a><a href="../components/badge.html">Badge</a><a href="../components/image.html">Image</a><a href="../components/card.html">Card</a><a href="../components/checkbox.html">Checkbox</a><a href="../components/radio.html">Radio</a><a href="../components/toggle.html">Toggle</a><a href="../components/table.html">Table</a><a href="../components/code-block.html" class="active">Code Block</a><a href="../components/banner.html">Banner</a><a href="../components/link.html">Link</a><a href="../components/segmented.html">Segmented</a><a href="../components/tabs.html">Tabs</a><a href="../components/feature-card.html">Feature Card</a><a href="../components/top-nav.html">Top-nav</a></div></aside>
-  <main class="content" role="main"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<h1>Code Block</h1>
-<p class="page-lead">
-  <span class="lang-fr">Bloc de code en lecture seule, copiable, avec indicateur de langue, sur surface sombre tokenisée. Bouton copier accessible (annonce aux lecteurs d'écran). Présent sur presque chaque page du système.</span>
-  <span class="lang-en">Read-only, copyable code block with a language indicator on a tokenized dark surface. Accessible copy button (announced to screen readers). Present on nearly every page of the system.</span>
-</p>
-
-<h2 class="first"><span class="lang-fr">Aperçu</span><span class="lang-en">Preview</span></h2>
-<p style="color:var(--agtc-semantic-color-text-secondary)">
-  <span class="lang-fr">Ce bloc ci-dessous est un <code>pre.code-block</code> réel — label de langue en haut à gauche, bouton « Copier » accessible en haut à droite.</span>
-  <span class="lang-en">The block below is a real <code>pre.code-block</code> — language label top-left, accessible "Copy" button top-right.</span>
-</p>
-<pre class="code-block"><code class="lang-html">&lt;agtc-code-block language="html" filename="example.html"&gt;
-  &lt;code&gt;&lt;agtc-badge variant="success"&gt;Approved&lt;/agtc-badge&gt;&lt;/code&gt;
-&lt;/agtc-code-block&gt;</code></pre>
-
-<h2><span class="lang-fr">Règles absolues</span><span class="lang-en">Absolute rules</span></h2>
-<ul>
-  <li><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr"><code>&lt;pre&gt;&lt;code&gt;</code> sémantique réel — jamais des <code>&lt;div&gt;</code></span><span class="lang-en">Real semantic <code>&lt;pre&gt;&lt;code&gt;</code> — never <code>&lt;div&gt;</code>s</span></li>
-  <li><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr">Bouton copier = <code>&lt;button&gt;</code> réel, <code>aria-label</code>, focus visible, succès annoncé (<code>aria-live</code>)</span><span class="lang-en">Copy button = real <code>&lt;button&gt;</code>, <code>aria-label</code>, visible focus, success announced (<code>aria-live</code>)</span></li>
-  <li><span class='icon-ok'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span> <span class="lang-fr">Lignes longues : scroll horizontal — jamais de wrap qui casse le code</span><span class="lang-en">Long lines: horizontal scroll — never wrap that breaks the code</span></li>
-  <li><span class='icon-no'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> <span class="lang-fr">Jamais de couleur/police codée en dur</span><span class="lang-en">Never hardcoded color/font</span></li>
-</ul>
-
-<h2><span class="lang-fr">Tokens de composant</span><span class="lang-en">Component tokens</span></h2>
-<div class="table-wrap" tabindex="0"><table class="token-table"><colgroup><col style="width:46%"><col style="width:34%"><col style="width:20%"></colgroup>
-  <thead><tr><th>Token CSS</th><th><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></th><th><span class="lang-fr">Valeur</span><span class="lang-en">Value</span></th></tr></thead>
-  <tbody><tr class="token-row"><td><code>--agtc-component-code-block-default-background</code></td><td><code>semantic.color.background.code</code></td><td class="mono-sm">#1c2024</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-text</code></td><td><code>semantic.color.text.on-code</code></td><td class="mono-sm">#e8e8ec</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-meta-text</code></td><td><code>semantic.color.text.on-code-muted</code></td><td class="mono-sm">#b9bbc6</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-copy-background</code></td><td><code>semantic.color.background.code-raised</code></td><td class="mono-sm">#60646c</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-copy-text</code></td><td><code>semantic.color.text.on-code-strong</code></td><td class="mono-sm">#fcfcfd</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-border-focus</code></td><td><code>semantic.color.border.focus</code></td><td class="mono-sm">#008573</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-font-size</code></td><td><code>semantic.typography.label.size</code></td><td class="mono-sm">0.875rem</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-padding-x</code></td><td><code>semantic.space.component.padding-xl</code></td><td class="mono-sm">20px</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-padding-y</code></td><td><code>semantic.space.component.padding-lg</code></td><td class="mono-sm">16px</td></tr></tbody>
-</table></div>
-
-<h2><span class="lang-fr">Accessibilité</span><span class="lang-en">Accessibility</span></h2>
-<ul>
-  <li><span class="lang-fr"><code>&lt;pre&gt;&lt;code&gt;</code> sémantique, le code reste sélectionnable</span><span class="lang-en">Semantic <code>&lt;pre&gt;&lt;code&gt;</code>, code stays selectable</span></li>
-  <li><span class="lang-fr">Bouton copier atteignable au clavier, <code>aria-label</code> (langue incluse), <code>:focus-visible</code></span><span class="lang-en">Copy button keyboard-reachable, <code>aria-label</code> (language included), <code>:focus-visible</code></span></li>
-  <li><span class="lang-fr">Copie annoncée aux AT via <code>role="status"</code> + <code>aria-live="polite"</code></span><span class="lang-en">Copy announced to AT via <code>role="status"</code> + <code>aria-live="polite"</code></span></li>
-  <li><span class="lang-fr">Contraste texte slate.4 sur slate.12 ≥ 13:1 ; bouton et langue ≥ 4.5:1</span><span class="lang-en">Contrast slate.4 on slate.12 ≥ 13:1; button and language ≥ 4.5:1</span></li>
-</ul>
-
-<h2><span class="lang-fr">Implémentation</span><span class="lang-en">Implementation</span></h2>
-<pre class="code-block"><code class="lang-html">&lt;!-- Slotted component --&gt;
-&lt;agtc-code-block language="javascript" filename="agtc-badge.js"&gt;
-  &lt;code&gt;import { LitElement } from 'lit';&lt;/code&gt;
-&lt;/agtc-code-block&gt;
-
-&lt;!-- Class on static HTML (site) --&gt;
-&lt;pre class="code-block"&gt;&lt;code class="lang-html"&gt;&amp;lt;agtc-badge&amp;gt;Approved&amp;lt;/agtc-badge&amp;gt;&lt;/code&gt;&lt;/pre&gt;</code></pre>
-
-<h2><span class="lang-fr">DOs et DON'Ts</span><span class="lang-en">DOs and DON'Ts</span></h2>
-<div class="dos-donts">
-  <div class="do-section">
-    <h3><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> <span class="lang-fr">À faire</span><span class="lang-en">Do</span></h3>
-    <ul>
-      <li><span class="lang-fr">Indiquer la langue (<code>language</code> ou <code>class="lang-…"</code>)</span><span class="lang-en">Indicate the language (<code>language</code> or <code>class="lang-…"</code>)</span></li>
-      <li><span class="lang-fr">Laisser les lignes longues défiler horizontalement</span><span class="lang-en">Let long lines scroll horizontally</span></li>
-      <li><span class="lang-fr">Garder le code échappé et sélectionnable</span><span class="lang-en">Keep code escaped and selectable</span></li>
-    </ul>
-  </div>
-  <div class="dont-section">
-    <h3><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> <span class="lang-fr">À éviter</span><span class="lang-en">Don't</span></h3>
-    <ul>
-      <li><span class="lang-fr">Un bouton copier sans <code>aria-label</code> ni feedback annoncé</span><span class="lang-en">A copy button without <code>aria-label</code> or announced feedback</span></li>
-      <li><span class="lang-fr">Attendre une coloration syntaxique — différée v1 (porte ouverte)</span><span class="lang-en">Expecting syntax highlighting — deferred v1 (door open)</span></li>
-      <li><span class="lang-fr">Des <code>&lt;div&gt;</code> stylés en code</span><span class="lang-en"><code>&lt;div&gt;</code>s styled as code</span></li>
-    </ul>
-  </div>
+<div class="layout">
+  <nav class="sidebar" id="site-sidebar" aria-labelledby="site-sidebar-name"><span class="sidebar-label" id="site-sidebar-name"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></span><ul role="list"><li><a href="../components/button.html"><span class="lang-fr">Bouton</span><span class="lang-en">Button</span></a></li><li><a href="../components/icon.html"><span class="lang-fr">Icône</span><span class="lang-en">Icon</span></a></li><li><a href="../components/input.html"><span class="lang-fr">Champ de saisie</span><span class="lang-en">Input</span></a></li><li><a href="../components/badge.html">Badge</a></li><li><a href="../components/image.html">Image</a></li><li><a href="../components/card.html"><span class="lang-fr">Carte</span><span class="lang-en">Card</span></a></li><li><a href="../components/checkbox.html"><span class="lang-fr">Case à cocher</span><span class="lang-en">Checkbox</span></a></li><li><a href="../components/radio.html"><span class="lang-fr">Bouton radio</span><span class="lang-en">Radio</span></a></li><li><a href="../components/toggle.html"><span class="lang-fr">Interrupteur</span><span class="lang-en">Toggle</span></a></li><li><a href="../components/table.html"><span class="lang-fr">Tableau</span><span class="lang-en">Table</span></a></li><li><a aria-current="page" href="../components/code-block.html"><span class="lang-fr">Bloc de code</span><span class="lang-en">Code block</span></a></li><li><a href="../components/banner.html"><span class="lang-fr">Bannière</span><span class="lang-en">Banner</span></a></li><li><a href="../components/link.html"><span class="lang-fr">Lien</span><span class="lang-en">Link</span></a></li><li><a href="../components/segmented.html"><span class="lang-fr">Contrôle segmenté</span><span class="lang-en">Segmented control</span></a></li><li><a href="../components/tabs.html"><span class="lang-fr">Onglets</span><span class="lang-en">Tabs</span></a></li><li><a href="../components/feature-card.html"><span class="lang-fr">Carte éditoriale</span><span class="lang-en">Feature card</span></a></li><li><a href="../components/top-nav.html"><span class="lang-fr">Barre de navigation</span><span class="lang-en">Top navigation</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="lang-fr">Toutes les pages</span><span class="lang-en">All pages</span></button><div class="component-top">
+<div><h1><span class="lang-fr">Bloc de code</span><span class="lang-en">Code block</span></h1><p class="lead"><span class="lang-fr">Du code à lire et à copier. Il garde un fond sombre dans les deux thèmes.</span><span class="lang-en">Code to read and copy. It keeps a dark background in both themes.</span></p></div>
+<div class="stage demo"><pre class="code-block"><code class="lang-html">&lt;agtc-badge variant=&quot;success&quot;&gt;
+  Approved
+&lt;/agtc-badge&gt;</code></pre></div>
 </div>
-<h2>UX Patterns Reference</h2>
-<blockquote><p>Patterns approved via the <code>ux-pattern-review</code> workflow (ADR-036/041). Decision: <strong>CD1–CD9 all approved</strong>.</p></blockquote>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Pattern</th><th>Source</th><th>Applied</th><th>Justification</th></tr></thead><tbody><tr><td>Semantic <code>&lt;pre&gt;&lt;code&gt;</code> + language class</td><td><a href="https://dev.to/whitep4nth3r/how-to-build-a-copy-code-snippet-button-and-why-it-matters-3en8">DEV — copy code button</a></td><td>✅</td><td>Slot for the code</td></tr><tr><td>Copy button + text feedback</td><td><a href="https://www.roboleary.net/2022/01/13/copy-code-to-clipboard-blog">roboleary</a></td><td>✅</td><td><code>Copy</code> → <code>Copied!</code></td></tr><tr><td>Accessible copy button (aria-label, focus-visible)</td><td><a href="https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-1/">Sara Soueidan</a></td><td>✅</td><td>Fixes the site's previous unlabeled, French-only button</td></tr><tr><td>Success announced to AT (<code>role="status"</code> / <code>aria-live</code>)</td><td><a href="https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-1/">Sara Soueidan</a></td><td>✅</td><td>Polite live region</td></tr><tr><td>Language indicator</td><td><a href="https://dev.to/whitep4nth3r/how-to-build-a-copy-code-snippet-button-and-why-it-matters-3en8">DEV</a></td><td>✅</td><td><code>language</code> attribute</td></tr><tr><td>Horizontal scroll for long lines</td><td><a href="https://www.nngroup.com/articles/design-pattern-guidelines/">NN/g</a></td><td>✅</td><td><code>overflow-x:auto</code></td></tr><tr><td>Syntax highlighting (WCAG contrast)</td><td><a href="https://www.nngroup.com/articles/design-pattern-guidelines/">NN/g</a></td><td>✅ (deferred)</td><td><strong>Out of v1 scope</strong>: high-contrast plain text with no dependency; API ready for future highlighting</td></tr><tr><td>Header (file name / title)</td><td><a href="https://dev.to/whitep4nth3r/how-to-build-a-copy-code-snippet-button-and-why-it-matters-3en8">DEV</a></td><td>✅</td><td>Optional <code>filename</code> attribute</td></tr><tr><td>Line numbers</td><td><a href="https://www.nngroup.com/articles/design-pattern-guidelines/">NN/g</a></td><td>❌</td><td>Out of v1 scope — visual noise; may be added later if needed</td></tr></tbody></table></div>
-<div class="contrib-banner">
-  <div class="contrib-banner-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
-  <div class="contrib-banner-content">
-    <strong class="contrib-banner-title">
-      <span class="lang-fr">Contribuer à ce projet</span>
-      <span class="lang-en">Contribute to this project</span>
-    </strong>
-    <p class="contrib-banner-desc">
-      <span class="lang-fr">Ce système est ouvert aux contributions — tokens, composants, décisions architecturales, corrections d'accessibilité ou documentation. Toute amélioration est bienvenue.</span>
-      <span class="lang-en">This system welcomes contributions — tokens, components, architectural decisions, accessibility fixes, or documentation. Every improvement counts.</span>
-    </p>
-  </div>
-  <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="cta-btn cta-btn-primary">
-    <span class="lang-fr">Voir sur GitHub</span>
-    <span class="lang-en">View on GitHub</span>
-  </a>
-</div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+<section><h2><span class="lang-fr">De la règle au code</span><span class="lang-en">From rule to code</span></h2><div class="table-wrap" data-rules><table class="rules"><colgroup><col style="width:33%"><col style="width:21%"><col style="width:21%"><col style="width:25%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Règle</span><span class="lang-en">Rule</span></th><th scope="col"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></th><th scope="col">Token</th><th scope="col">Code</th></tr></thead><tbody><tr><th scope="row"><h3><span class="lang-fr">Copier en un geste</span><span class="lang-en">Copy in one move</span></h3><p><span class="lang-fr">Le bouton dit «&nbsp;Copié&nbsp;», et les lecteurs d’écran l’annoncent.</span><span class="lang-en">The button says “Copied”, and screen readers announce it.</span></p><a href="../decisions/adr-041.html" class="ref"><span class="lang-fr">Décision&nbsp;041</span><span class="lang-en">Decision&nbsp;041</span></a></th><td><span class="cell-name"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></span><div><p><span class="lang-fr">Copié&nbsp;!</span><span class="lang-en">Copied!</span></p></div></td><td><span class="cell-name">Token</span><div><code role="text">component.<wbr>code-<wbr>block.<wbr>default.<wbr>copy-<wbr>background</code></div></td><td><span class="cell-name">Code</span><div><code role="text">&lt;agtc-<wbr>code-<wbr>block copy-<wbr>label="…"&gt;</code></div></td></tr><tr><th scope="row"><h3><span class="lang-fr">Ne jamais couper une ligne</span><span class="lang-en">Never break a line</span></h3><p><span class="lang-fr">Une ligne longue défile. Le code reste juste.</span><span class="lang-en">A long line scrolls. The code stays correct.</span></p><a href="../decisions/adr-041.html" class="ref"><span class="lang-fr">Décision&nbsp;041</span><span class="lang-en">Decision&nbsp;041</span></a></th><td><span class="cell-name"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></span><div><p><span class="lang-fr">Défilement horizontal</span><span class="lang-en">Horizontal scrolling</span></p></div></td><td><span class="cell-name">Token</span><div><p><span class="lang-fr">Aucun token&nbsp;: la règle porte sur le comportement.</span><span class="lang-en">No token: the rule is about behavior.</span></p></div></td><td><span class="cell-name">Code</span><div><code role="text">overflow-<wbr>x: auto</code></div></td></tr><tr><th scope="row"><h3><span class="lang-fr">Garder la même famille de lettres</span><span class="lang-en">Keep the same type family</span></h3><p><span class="lang-fr">Atkinson Hyperlegible Mono distingue le zéro et la lettre O.</span><span class="lang-en">Atkinson Hyperlegible Mono tells the digit zero from the letter O.</span></p><a href="../decisions/adr-028.html" class="ref"><span class="lang-fr">Décision&nbsp;028</span><span class="lang-en">Decision&nbsp;028</span></a></th><td><span class="cell-name"><span class="lang-fr">Rendu</span><span class="lang-en">Result</span></span><div><p><code>0 O 1 l I</code></p></div></td><td><span class="cell-name">Token</span><div><code role="text">semantic.<wbr>typography.<wbr>mono.<wbr>family</code></div></td><td><span class="cell-name">Code</span><div><code role="text">font-<wbr>family: var(--<wbr>agtc-<wbr>semantic-<wbr>typography-<wbr>mono-<wbr>family)</code></div></td></tr></tbody></table></div></section>
+<section><h2><span class="lang-fr">À faire, à éviter</span><span class="lang-en">Do and don’t</span></h2><div class="do"><div class="yes"><h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="lang-fr">À faire</span><span class="lang-en">Do</span></h3><div class="stage"><pre class="code-block"><code class="lang-html">npm install @agentica-ds/tokens</code></pre></div><p><span class="lang-fr">La commande est complète, prête à coller.</span><span class="lang-en">The command is complete, ready to paste.</span></p></div><div class="no"><h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><span class="lang-fr">À éviter</span><span class="lang-en">Don’t</span></h3><div class="stage"><pre class="code-block"><code class="lang-html">$ npm install …
+added 1 package</code></pre></div><p><span class="lang-fr">Le signe $ et la réponse se copient aussi.</span><span class="lang-en">The $ sign and the reply get copied too.</span></p></div></div></section>
+<section><h2><span class="lang-fr">Choisir la bonne forme</span><span class="lang-en">Choose the right form</span></h2><dl class="pick"><div><dt><code>agtc-code-block</code></dt><dd><span class="lang-fr">Dans une application, avec un nom de fichier si besoin.</span><span class="lang-en">In an application, with a file name if needed.</span></dd></div><div><dt><code>pre class="code-block"</code></dt><dd><span class="lang-fr">Dans une page HTML déjà écrite, comme ce site.</span><span class="lang-en">In an HTML page already written, like this site.</span></dd></div><div><dt><code>code</code></dt><dd><span class="lang-fr">Un nom ou une valeur, dans une phrase.</span><span class="lang-en">A name or a value, in a sentence.</span></dd></div></dl></section>
+<section><h2><span class="lang-fr">Ce que lisent les agents IA</span><span class="lang-en">What AI agents read</span></h2><p class="intro"><span class="lang-fr">Un agent qui écrit du code lit ce contrat avant de placer le composant.</span><span class="lang-en">An agent that writes code reads this contract before placing the component.</span></p><pre class="wrapped code-block"><code class="lang-json">"code-block": {
+  "intent": "Display a read-only, copyable code snippet with a language indicator — dark surface",
+  "owner": "design-system-team"
+}</code></pre></section>
+<section><h2><span class="lang-fr">D’où viennent ces règles</span><span class="lang-en">Where these rules come from</span></h2><p class="intro"><span class="lang-fr">Deux décisions ont façonné ce composant. Choisissez-en une pour voir ce qu’elle touche dans le reste du système.</span><span class="lang-en">Two decisions shaped this component. Choose one to see what it touches in the rest of the system.</span></p><div class="why"><div class="ring"><canvas data-ring="041 028" data-base="../decisions/" aria-hidden="true"></canvas></div><div><ul role="list"><li><button type="button" data-decision="041" aria-pressed="false"><b>041</b><strong><span class="lang-fr">Le bloc de code</span><span class="lang-en">The code block</span></strong><small><span class="lang-fr">3 juin 2026</span><span class="lang-en">June 3, 2026</span></small></button></li><li><button type="button" data-decision="028" aria-pressed="false"><b>028</b><strong><span class="lang-fr">Atkinson Hyperlegible Mono pour le code</span><span class="lang-en">Atkinson Hyperlegible Mono for code</span></strong><small><span class="lang-fr">30 mai 2026</span><span class="lang-en">May 30, 2026</span></small></button></li></ul><p class="ring-text" role="text"></p></div></div></section>
+<section id="reference"><h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2><div><details class="more"><summary><h3><span class="lang-fr">Attributs de <code>agtc-code-block</code></span><span class="lang-en">Attributes of <code>agtc-code-block</code></span></h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:24%"><col style="width:54%"><col style="width:22%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Attribut</span><span class="lang-en">Attribute</span></th><th scope="col"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></th><th scope="col"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></th></tr></thead><tbody><tr><th scope="row"><code>language</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Langage affiché, par exemple <code>html</code>, <code>json</code> ou <code>css</code>.</span><span class="lang-en">Language indicator, for example <code>html</code>, <code>json</code> or <code>css</code>.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><span aria-hidden="true">—</span><span class="visually-hidden"><span class="lang-fr">aucune</span><span class="lang-en">none</span></span></div></td></tr><tr><th scope="row"><code>filename</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Nom de fichier affiché en tête, facultatif.</span><span class="lang-en">Optional header showing a file name.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><span aria-hidden="true">—</span><span class="visually-hidden"><span class="lang-fr">aucune</span><span class="lang-en">none</span></span></div></td></tr><tr><th scope="row"><code>copy-label</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Libellé du bouton de copie.</span><span class="lang-en">Label of the copy button.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><code>Copy</code></div></td></tr><tr><th scope="row"><code>copied-label</code></th><td><span class="cell-name"><span class="lang-fr">Rôle</span><span class="lang-en">Role</span></span><div><span class="lang-fr">Texte lu après la copie.</span><span class="lang-en">Label announced after copying.</span></div></td><td><span class="cell-name"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></span><div><code>Copied!</code></div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3><span class="lang-fr">Contenus de <code>agtc-code-block</code></span><span class="lang-en">Slots of <code>agtc-code-block</code></span></h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th scope="col">Slot</th><th scope="col"><span class="lang-fr">Contenu</span><span class="lang-en">Content</span></th></tr></thead><tbody><tr><th scope="row"><span class="lang-fr">Par défaut</span><span class="lang-en">Default</span></th><td><div><span class="lang-fr">Le code, en HTML échappé.</span><span class="lang-en">The code, as escaped HTML.</span></div></td></tr></tbody></table></div></div></details><details class="more"><summary><h3>Tokens</h3></summary><div><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:46%"><col style="width:36%"><col style="width:18%"></colgroup><thead><tr><th scope="col"><span class="lang-fr">Variable CSS</span><span class="lang-en">CSS variable</span></th><th scope="col">Intention</th><th scope="col"><span class="lang-fr">Valeur en clair</span><span class="lang-en">Light value</span></th></tr></thead><tbody><tr class="token-row"><td><code>--agtc-component-code-block-default-background</code></td><td><code>semantic.color.background.code</code></td><td class="mono-sm">#1c2024</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-text</code></td><td><code>semantic.color.text.on-code</code></td><td class="mono-sm">#e8e8ec</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-meta-text</code></td><td><code>semantic.color.text.on-code-muted</code></td><td class="mono-sm">#b9bbc6</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-copy-background</code></td><td><code>semantic.color.background.code-raised</code></td><td class="mono-sm">#60646c</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-copy-background-hover</code></td><td><code>semantic.color.background.code-raised-hover</code></td><td class="mono-sm">#80838d</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-copy-text</code></td><td><code>semantic.color.text.on-code-strong</code></td><td class="mono-sm">#fcfcfd</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-border-focus</code></td><td><code>semantic.color.border.focus</code></td><td class="mono-sm">#008573</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-radius</code></td><td><code>semantic.radius.card</code></td><td class="mono-sm">8px</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-font-size</code></td><td><code>semantic.typography.label.size</code></td><td class="mono-sm">0.875rem</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-padding-x</code></td><td><code>semantic.space.component.padding-xl</code></td><td class="mono-sm">20px</td></tr><tr class="token-row"><td><code>--agtc-component-code-block-default-padding-y</code></td><td><code>semantic.space.component.padding-lg</code></td><td class="mono-sm">16px</td></tr></tbody></table></div></div></details><details class="more"><summary><h3><span class="lang-fr">Les pratiques étudiées</span><span class="lang-en">The practices we studied</span></h3></summary><div><p class="note lang-fr"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Ce relevé existe en anglais seulement.</span></p><div class="prose" lang="en"><blockquote><p>Patterns approved via the <code>ux-pattern-review</code> workflow (<a href="../decisions/adr-036.html">ADR-036</a>/041). Decision: <strong>CD1–CD9 all approved</strong>.</p></blockquote><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup><thead><tr><th scope="col">Pattern</th><th scope="col">Source</th><th scope="col">Applied</th><th scope="col">Justification</th></tr></thead><tbody><tr><th scope="row">Semantic <code>&lt;pre&gt;&lt;code&gt;</code> + language class</th><td><span class="cell-name">Source</span><div><a href="https://dev.to/whitep4nth3r/how-to-build-a-copy-code-snippet-button-and-why-it-matters-3en8" target="_blank" rel="noopener noreferrer">DEV — copy code button</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Slot for the code</div></td></tr><tr><th scope="row">Copy button + text feedback</th><td><span class="cell-name">Source</span><div><a href="https://www.roboleary.net/2022/01/13/copy-code-to-clipboard-blog" target="_blank" rel="noopener noreferrer">roboleary</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div><code>Copy</code> → <code>Copied!</code></div></td></tr><tr><th scope="row">Accessible copy button (aria-label, focus-visible)</th><td><span class="cell-name">Source</span><div><a href="https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-1/" target="_blank" rel="noopener noreferrer">Sara Soueidan</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Fixes the site's previous unlabeled, French-only button</div></td></tr><tr><th scope="row">Success announced to AT (<code>role="status"</code> / <code>aria-live</code>)</th><td><span class="cell-name">Source</span><div><a href="https://www.sarasoueidan.com/blog/accessible-notifications-with-aria-live-regions-part-1/" target="_blank" rel="noopener noreferrer">Sara Soueidan</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Polite live region</div></td></tr><tr><th scope="row">Language indicator</th><td><span class="cell-name">Source</span><div><a href="https://dev.to/whitep4nth3r/how-to-build-a-copy-code-snippet-button-and-why-it-matters-3en8" target="_blank" rel="noopener noreferrer">DEV</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div><code>language</code> attribute</div></td></tr><tr><th scope="row">Horizontal scroll for long lines</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div><code>overflow-x:auto</code></div></td></tr><tr><th scope="row">Syntax highlighting (WCAG contrast)</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g</a></div></td><td><span class="cell-name">Applied</span><div>✅ (deferred)</div></td><td><span class="cell-name">Justification</span><div><strong>Out of v1 scope</strong>: high-contrast plain text with no dependency; API ready for future highlighting</div></td></tr><tr><th scope="row">Header (file name / title)</th><td><span class="cell-name">Source</span><div><a href="https://dev.to/whitep4nth3r/how-to-build-a-copy-code-snippet-button-and-why-it-matters-3en8" target="_blank" rel="noopener noreferrer">DEV</a></div></td><td><span class="cell-name">Applied</span><div>✅</div></td><td><span class="cell-name">Justification</span><div>Optional <code>filename</code> attribute</div></td></tr><tr><th scope="row">Line numbers</th><td><span class="cell-name">Source</span><div><a href="https://www.nngroup.com/articles/design-pattern-guidelines/" target="_blank" rel="noopener noreferrer">NN/g</a></div></td><td><span class="cell-name">Applied</span><div>❌</div></td><td><span class="cell-name">Justification</span><div>Out of v1 scope — visual noise; may be added later if needed</div></td></tr></tbody></table></div></div></div></details></div></section>
+<div class="ending"><p class="next"><span><span class="lang-fr">Ensuite&nbsp;:</span><span class="lang-en">Next:</span></span> <a href="../components/banner.html"><span class="lang-fr">Bannière</span><span class="lang-en">Banner</span></a></p><p><a href="https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/code-block.md" target="_blank" rel="noopener noreferrer"><span class="lang-fr">Le guide complet, sur GitHub</span><span class="lang-en">The full guide, on GitHub</span></a></p></div></main>
 </div>
-
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <a class="brand" href="../index.html" aria-label="Agentica — Accueil" style="margin-bottom:.5rem">
-        <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="40" width="192" loading="lazy">
-        <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="40" width="192" loading="lazy">
-      </a>
-      <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s" class="footer-linkedin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        Guilherme Negreiros
-      </a>
-      <a href="mailto:guilherme@gnegreiros.com" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s;margin-top:4px" class="footer-contact">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Contact
-      </a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Navigation</span>
-      <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
-      <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-      <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-      <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-      <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Documentation</span>
-      <a href="../pourquoi.html"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></a>
-      <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-      <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-      <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-      <a href="../tokens/index.html">Tokens</a>
-      <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-      <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Explorer</span>
-      <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-      <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-      <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="../audit.html">Audit</a>
-      <a href="../changelog.html">Changelog</a>
-      <a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
-      <a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Guilherme Negreiros</span>
-    <span><span class="lang-fr">Construit avec Claude Code.</span><span class="lang-en">Built with Claude Code.</span></span>
-  </div>
-</footer>
-<button class="back-to-top" aria-label="Retour en haut" data-back-to-top tabindex="-1">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+<button class="back-to-top" type="button" data-back-to-top>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
 </button>
+<footer class="site-footer">
+  <nav class="footer-grid" aria-labelledby="footer-name">
+    <span class="visually-hidden" id="footer-name"><span class="lang-fr">Pied de page</span><span class="lang-en">Footer</span></span>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
+      <ul><li><a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a></li><li><a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Construire</span><span class="lang-en">Build</span></h2>
+      <ul><li><a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a></li><li><a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li><li><a href="../tokens/index.html">Tokens</a></li><li><a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a></li><li><a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Consulter</span><span class="lang-en">Look up</span></h2>
+      <ul><li><a href="../documentation.html">Documentation</a></li><li><a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a></li><li><a href="../agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></a></li><li><a href="../pipelines/index.html">Pipelines</a></li><li><a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Suivre</span><span class="lang-en">Follow</span></h2>
+      <ul><li><a href="../audit.html">Audit</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a></li><li><a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI brief</span></a></li><li><a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a></li></ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <a class="footer-contact" href="mailto:guilherme@gnegreiros.com">Contact</a>
+    <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
 <script src="../site.js"></script>
+<script src="../decisions.js" defer></script>
+<script src="../weave.js" defer></script>
+<script src="../docs.js" defer></script>
 </body>
 
 </html>

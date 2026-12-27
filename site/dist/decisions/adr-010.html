@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
-<title>Choosing Playwright for E2E and accessibility testing — Agentica</title>
+<title>010 Playwright tests journeys and accessibility — Agentica</title>
+<meta name="agentica:title-fr" content="010 Playwright teste les parcours et l’accessibilité — Agentica">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
-<meta property="og:title" content="Choosing Playwright for E2E and accessibility testing — Agentica">
-<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta property="og:title" content="010 Playwright tests journeys and accessibility — Agentica">
+<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
 <meta property="og:image:height" content="681">
@@ -18,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/decisions/adr-010.html">
-<meta name="twitter:title" content="Choosing Playwright for E2E and accessibility testing — Agentica">
-<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="twitter:title" content="010 Playwright tests journeys and accessibility — Agentica">
+<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-010.html#webpage","url":"https://agentica.design/decisions/adr-010.html","mainEntityOfPage":"https://agentica.design/decisions/adr-010.html","headline":"Choosing Playwright for E2E and accessibility testing — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-010.html#webpage","url":"https://agentica.design/decisions/adr-010.html","mainEntityOfPage":"https://agentica.design/decisions/adr-010.html","headline":"010 Playwright tests journeys and accessibility — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -31,9 +32,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
+<script>(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
 <script src="../components/agtc.js" defer></script>
 </head>
 <body>
@@ -41,233 +43,93 @@
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
 </a>
-<header class="site-header" role="banner" data-site-header>
-  <a class="brand" href="../index.html" aria-label="Agentica — Accueil">
-    <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="34" width="163" fetchpriority="high">
-    <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="34" width="163" fetchpriority="high">
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <img src="../img/logo-color.svg" alt="" class="logo-light" height="32" width="154" fetchpriority="high">
+    <img src="../img/logo-color-white.svg" alt="" class="logo-dark" height="32" width="154" fetchpriority="high">
+    <span class="visually-hidden">Agentica, <span class="lang-fr">accueil</span><span class="lang-en">home</span></span>
   </a>
-  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Navigation">
-    <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
-    </svg>
-    <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <line x1="5" y1="5" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <line x1="17" y1="5" x2="5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-open">Menu</span><span class="menu-close"><span class="lang-fr">Fermer</span><span class="lang-en">Close</span></span>
   </button>
-  <nav class="site-nav" id="main-nav" aria-label="Navigation principale" data-main-nav>
-    <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+  <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
+    <span class="visually-hidden" id="main-nav-name"><span class="lang-fr">Menu principal</span><span class="lang-en">Main menu</span></span>
     <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-    <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-    <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-    <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    <div class="docs-menu">
-      <a href="../documentation.html" class="docs-trigger" data-docs-trigger aria-expanded="false" aria-controls="docs-panel">
-        <span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span>
-      </a>
-      <div class="docs-panel" id="docs-panel" data-docs-panel hidden>
-        <div>
-          <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
-          <a href="../pourquoi.html"><span class="lang-fr">Introduction</span><span class="lang-en">Introduction</span></a>
-          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="../ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a>
-          <a href="../architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
-          <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-          <a href="../tokens/index.html">Tokens</a>
-          <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-          <a href="../agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a>
-          <a href="../pipelines/index.html">Pipelines</a>
-          <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
-          <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-          <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-          <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="../audit.html">Audit</a>
-          <a href="../changelog.html">Changelog</a>
-        </div>
-      </div>
-    </div>
-    <a class="nav-cta" href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+    <a href="../tokens/index.html">Tokens</a>
+    <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+    <a href="../decisions/index.html" aria-current="true"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+    <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
-  <div class="site-header-tools" aria-label="Liens rapides">
-    <button class="theme-toggle" aria-label="Basculer thème sombre / Switch to dark theme" data-theme-toggle>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <div class="agtc-segmented lang-switch lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="fr" aria-current="false">FR</button>
-      <button type="button" data-lang="en" aria-current="true">EN</button>
-    </div>
-    <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer" class="storybook-btn" aria-label="Storybook — Catalogue interactif des composants">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>
-    </a>
-    <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub — Code source du projet">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-    </a>
-    <a href="https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system" target="_blank" rel="noopener noreferrer" class="figma-btn" aria-label="Figma — Librairie Agentica sur Figma Community">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
-    </a>
-  </div>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+    <span class="visually-hidden"><span class="lang-fr">Thème sombre</span><span class="lang-en">Dark theme</span></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+  </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
 </header>
-<div class="sidebar-overlay" aria-hidden="true"></div>
-<div class="layout" id="main-content">
-  <aside class="sidebar" id="site-sidebar" role="navigation" aria-label="Secondary navigation / Navigation secondaire"><div class="sidebar-group"><span class="sidebar-label"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></span><a href="index.html"><span class="lang-fr">Index des ADRs</span><span class="lang-en">ADR index</span></a><a href="adr-001.html">ADR-001</a><a href="adr-002.html">ADR-002</a><a href="adr-003.html">ADR-003</a><a href="adr-004.html">ADR-004</a><a href="adr-005.html">ADR-005</a><a href="adr-006.html">ADR-006</a><a href="adr-007.html">ADR-007</a><a href="adr-008.html">ADR-008</a><a href="adr-009.html">ADR-009</a><a href="adr-010.html">ADR-010</a><a href="adr-011.html">ADR-011</a><a href="adr-012.html">ADR-012</a><a href="adr-013.html">ADR-013</a><a href="adr-014.html">ADR-014</a><a href="adr-015.html">ADR-015</a><a href="adr-016.html">ADR-016</a><a href="adr-017.html">ADR-017</a><a href="adr-018.html">ADR-018</a><a href="adr-019.html">ADR-019</a><a href="adr-020.html">ADR-020</a><a href="adr-021.html">ADR-021</a><a href="adr-022.html">ADR-022</a><a href="adr-023.html">ADR-023</a><a href="adr-024.html">ADR-024</a><a href="adr-025.html">ADR-025</a><a href="adr-026.html">ADR-026</a><a href="adr-027.html">ADR-027</a><a href="adr-028.html">ADR-028</a><a href="adr-029.html">ADR-029</a><a href="adr-030.html">ADR-030</a><a href="adr-031.html">ADR-031</a><a href="adr-032.html">ADR-032</a><a href="adr-033.html">ADR-033</a><a href="adr-034.html">ADR-034</a><a href="adr-035.html">ADR-035</a><a href="adr-036.html">ADR-036</a><a href="adr-037.html">ADR-037</a><a href="adr-038.html">ADR-038</a><a href="adr-039.html">ADR-039</a><a href="adr-040.html">ADR-040</a><a href="adr-041.html">ADR-041</a><a href="adr-042.html">ADR-042</a><a href="adr-043.html">ADR-043</a><a href="adr-044.html">ADR-044</a><a href="adr-045.html">ADR-045</a><a href="adr-046.html">ADR-046</a><a href="adr-047.html">ADR-047</a><a href="adr-048.html">ADR-048</a><a href="adr-049.html">ADR-049</a><a href="adr-050.html">ADR-050</a><a href="adr-051.html">ADR-051</a><a href="adr-052.html">ADR-052</a><a href="adr-053.html">ADR-053</a><a href="adr-054.html">ADR-054</a><a href="adr-055.html">ADR-055</a><a href="adr-056.html">ADR-056</a><a href="adr-057.html">ADR-057</a><a href="adr-058.html">ADR-058</a><a href="adr-059.html">ADR-059</a><a href="adr-060.html">ADR-060</a><a href="adr-061.html">ADR-061</a><a href="adr-062.html">ADR-062</a><a href="adr-063.html">ADR-063</a><a href="adr-064.html">ADR-064</a><a href="adr-065.html">ADR-065</a><a href="adr-066.html">ADR-066</a><a href="adr-067.html">ADR-067</a><a href="adr-068.html">ADR-068</a><a href="adr-069.html">ADR-069</a><a href="adr-070.html">ADR-070</a><a href="adr-071.html">ADR-071</a><a href="adr-072.html">ADR-072</a><a href="adr-073.html">ADR-073</a><a href="adr-074.html">ADR-074</a><a href="adr-075.html">ADR-075</a><a href="adr-076.html">ADR-076</a><a href="adr-077.html">ADR-077</a><a href="adr-078.html">ADR-078</a><a href="adr-079.html">ADR-079</a><a href="adr-080.html">ADR-080</a><a href="adr-081.html">ADR-081</a><a href="adr-082.html">ADR-082</a><a href="adr-083.html">ADR-083</a><a href="adr-084.html">ADR-084</a><a href="adr-085.html">ADR-085</a><a href="adr-086.html">ADR-086</a><a href="adr-087.html">ADR-087</a><a href="adr-088.html">ADR-088</a><a href="adr-089.html">ADR-089</a><a href="adr-090.html">ADR-090</a><a href="adr-091.html">ADR-091</a><a href="adr-092.html">ADR-092</a><a href="adr-093.html">ADR-093</a><a href="adr-094.html">ADR-094</a><a href="adr-095.html">ADR-095</a><a href="adr-096.html">ADR-096</a><a href="adr-097.html">ADR-097</a><a href="adr-098.html">ADR-098</a><a href="adr-099.html">ADR-099</a><a href="adr-100.html">ADR-100</a><a href="adr-101.html">ADR-101</a><a href="adr-102.html">ADR-102</a><a href="adr-103.html">ADR-103</a><a href="adr-104.html">ADR-104</a><a href="adr-105.html">ADR-105</a><a href="adr-106.html">ADR-106</a><a href="adr-107.html">ADR-107</a><a href="adr-108.html">ADR-108</a><a href="adr-109.html">ADR-109</a><a href="adr-110.html">ADR-110</a><a href="adr-111.html">ADR-111</a><a href="adr-112.html">ADR-112</a><a href="adr-113.html">ADR-113</a><a href="adr-114.html">ADR-114</a><a href="adr-115.html">ADR-115</a><a href="adr-116.html">ADR-116</a><a href="adr-117.html">ADR-117</a><a href="adr-118.html">ADR-118</a><a href="adr-119.html">ADR-119</a><a href="adr-120.html">ADR-120</a></div></aside>
-  <main class="content" role="main"><button class="sidebar-toggle" aria-label="Secondary navigation / Navigation secondaire" aria-expanded="false" aria-controls="site-sidebar" hidden><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="sidebar-toggle-label"><span class="lang-fr">Navigation</span><span class="lang-en">Navigation</span></span></button>
-<div class="adr-header">
-  <div class="adr-header-eyebrow">
-    <code class="adr-number">ADR-010</code>
-    <agtc-badge variant="success" size="sm"><span class="lang-fr">Actif</span><span class="lang-en">Active</span></agtc-badge>
-    <span class="adr-type">contract</span>
-  </div>
-  <h1 class="adr-page-title">Choosing Playwright for E2E and accessibility testing</h1>
-  <dl class="adr-meta">
-    <div class="adr-meta-item">
-      <dt><span class="lang-fr">Date</span><span class="lang-en">Date</span></dt>
-      <dd>2026-05-28</dd>
-    </div>
-    <div class="adr-meta-item">
-      <dt><span class="lang-fr">Décideurs</span><span class="lang-en">Decision makers</span></dt>
-      <dd>Tech Lead, Design System Lead</dd>
-    </div>
-  </dl>
-</div><div class="lang-en"><h2>Context</h2>
-<p>axe-core (ADR-007) audits components at the level of their semantic structure. Chromatic (ADR-006) audits their visual appearance in isolation. Neither tests a component's behavior in a real user journey: full keyboard navigation, focus-trap handling in a modal, or the correct triggering of a <code>critical</code> button's confirmation pattern.</p>
-<p>The question was:</p>
-<blockquote><p><strong>How do we test the interactions and full journeys that neither axe-core nor Chromatic can cover — in particular the keyboard behaviors and action sequences required by component contracts?</strong></p></blockquote>
-<hr>
-<h2>Decision</h2>
-<p>Adopt <strong>Playwright</strong> (Microsoft) for E2E tests and accessibility interaction tests, as a complement to axe-core.</p>
-<p>Playwright covers two cases the other tools can't address:</p>
-<p><strong>1. Accessibility interaction tests</strong> axe-core audits the static ARIA structure. Playwright tests dynamic behavior: does the <code>Tab</code> key move in the correct order? Does <code>Escape</code> close the right element? Does the screen-reader announcement fire after the action?</p>
-<pre class="code-block"><code class="lang-javascript">// Example: testing the critical button
-test('critical button requires confirmation before action', async ({ page }) =&gt; {
-  await page.click('agtc-button[variant="critical"]');
-  await expect(page.locator('[role="dialog"]')).toBeVisible(); // confirmation dialog
-  await page.keyboard.press('Escape');
-  await expect(page.locator('[role="dialog"]')).not.toBeVisible();
-});</code></pre>
-<p><strong>2. axe-core integration into full journeys</strong> Via <code>@axe-core/playwright</code>, axe-core can be run on entire pages in a real context — not just on isolated components in Storybook. Violations that only appear in an integration context are thus detected.</p>
-<hr>
-<h2>Rejected alternatives</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Reason for rejection</th></tr></thead><tbody><tr><td><strong>Cypress</strong></td><td>An excellent E2E tool, but slower and heavier than Playwright for Web Component tests. Less mature Web Component support. Playwright's API is closer to the native browser, an advantage for testing Shadow DOM and Custom Elements.</td></tr><tr><td><strong>Jest + Testing Library</strong></td><td>Excellent for React/Vue component unit tests. But JSDOM tests don't simulate a real browser — Web Components' Shadow DOM isn't natively supported. Keyboard accessibility tests in JSDOM are unreliable.</td></tr><tr><td><strong>WebDriverIO</strong></td><td>A wrapper around WebDriver/DevTools. More verbose than Playwright, more complex configuration. Playwright offers the same capabilities with a more modern API and better multi-browser support.</td></tr><tr><td><strong>Puppeteer</strong></td><td>Developed by Google, Chrome-only. Playwright supports Chrome, Firefox, and Safari in parallel — a broader guarantee of components' cross-browser compatibility.</td></tr><tr><td><strong>Manual testing only</strong></td><td>Not automatable in CI. Fully checking keyboard navigation for every component in every variant is unrealistic to verify manually on every PR.</td></tr></tbody></table></div>
-<hr>
-<h2>Consequences</h2>
-<p><strong>For CI/CD:</strong></p>
-<ul><li>Playwright tests run after the Storybook build — they test components within their stories to ensure the isolated context</li><li>The <code>--grep a11y</code> tag allows running only the accessibility tests (referenced in <code>How-to-devs.md</code>)</li><li>In CI mode, axe-core violations via Playwright block the merge the same way violations detected in Storybook do</li></ul>
-<p><strong>For AI agents:</strong></p>
-<ul><li>Playwright tests are the executable contract for components' <strong>behaviors</strong></li><li>An agent that generates a <code>critical</code> button implementation with no confirmation pattern will see the corresponding Playwright test fail — automatic feedback with no human intervention</li><li>Agents can read Playwright tests to understand a component's expected behaviors (a complement to the <code>.md</code> contract)</li></ul>
-<p><strong>For developers:</strong></p>
-<ul><li>Interaction tests partially replace behavioral documentation: the test states exactly what the component must do, not just what it must be</li><li>Playwright generates execution traces (screenshots + video) on failure — eases debugging without manual reproduction</li></ul>
-<p><strong>Scope vs. axe-core (ADR-007):</strong></p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>axe-core (Storybook)</th><th>Playwright + axe-core</th></tr></thead><tbody><tr><td><strong>Context</strong></td><td>Isolated component</td><td>Full page / journey</td></tr><tr><td><strong>Interactions</strong></td><td>Static</td><td>Dynamic (click, keyboard, focus)</td></tr><tr><td><strong>Speed</strong></td><td>Fast</td><td>Slower (real browser)</td></tr><tr><td><strong>Trigger</strong></td><td>Development + PR</td><td>PR + pre-deploy</td></tr></tbody></table></div>
-<p><strong>Accepted cost:</strong></p>
-<ul><li>Playwright tests are the slowest in the CI pipeline (full browser rendering)</li><li>Every critical component behavior must be explicitly tested — no automatic coverage the way axe-core provides</li></ul>
-<hr>
-<h2>Incidents or triggers</h2>
-<p>Foundational decision. The <code>critical</code> button's confirmation pattern (ADR-005) is the flagship use case: axe-core validates that the confirmation dialog has a correct ARIA role, but only Playwright can verify it actually appears when the button is clicked.</p></div><div class="lang-fr"><h2>Contexte</h2>
-<p>axe-core (ADR-007) audite les composants au niveau de leur structure sémantique. Chromatic (ADR-006) audite leur apparence visuelle en isolation. Aucun des deux ne teste le comportement d'un composant dans un parcours utilisateur réel : la navigation clavier complète, la gestion du focus trap dans une modale, ou le déclenchement correct du pattern de confirmation d'un bouton <code>critical</code>.</p>
-<p>La question posée était :</p>
-<blockquote><p><strong>Comment tester les interactions et parcours complets que ni axe-core ni Chromatic ne peuvent couvrir — notamment les comportements clavier et les séquences d'actions requises par les contrats de composants ?</strong></p></blockquote>
-<hr>
-<h2>Décision</h2>
-<p>Adoption de <strong>Playwright</strong> (Microsoft) pour les tests E2E et les tests d'interaction accessibilité, en complément d'axe-core.</p>
-<p>Playwright couvre deux cas que les autres outils ne peuvent pas adresser :</p>
-<p><strong>1. Tests d'interaction accessibilité</strong> axe-core audite la structure ARIA statique. Playwright teste le comportement dynamique : la touche <code>Tab</code> passe-t-elle dans le bon ordre ? <code>Escape</code> ferme-t-il le bon élément ? L'annonce du lecteur d'écran se déclenche-t-elle après l'action ?</p>
-<pre class="code-block"><code class="lang-javascript">// Exemple : test du bouton critical
-test('critical button requires confirmation before action', async ({ page }) =&gt; {
-  await page.click('agtc-button[variant="critical"]');
-  await expect(page.locator('[role="dialog"]')).toBeVisible(); // confirmation dialog
-  await page.keyboard.press('Escape');
-  await expect(page.locator('[role="dialog"]')).not.toBeVisible();
-});</code></pre>
-<p><strong>2. Intégration axe-core dans les parcours complets</strong> Via <code>@axe-core/playwright</code>, axe-core peut être exécuté sur des pages entières en contexte réel — pas seulement sur des composants isolés dans Storybook. Les violations qui n'apparaissent que dans un contexte d'intégration sont ainsi détectées.</p>
-<hr>
-<h2>Alternatives rejetées</h2>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th>Alternative</th><th>Raison du rejet</th></tr></thead><tbody><tr><td><strong>Cypress</strong></td><td>Excellent outil E2E, mais plus lent et plus lourd que Playwright pour les tests de composants Web. Support Web Components moins mature. L'API Playwright est plus proche du navigateur natif, ce qui est un avantage pour tester le Shadow DOM et les Custom Elements.</td></tr><tr><td><strong>Jest + Testing Library</strong></td><td>Excellents pour les tests unitaires de composants React/Vue. Mais les tests JSDOM ne simulent pas un vrai navigateur — le Shadow DOM des Web Components n'est pas supporté nativement. Les tests d'accessibilité clavier en JSDOM sont peu fiables.</td></tr><tr><td><strong>WebDriverIO</strong></td><td>Wrapper autour de WebDriver/DevTools. Plus verbeux que Playwright, configuration plus complexe. Playwright offre les mêmes capacités avec une API plus moderne et un meilleur support des navigateurs multiples.</td></tr><tr><td><strong>Puppeteer</strong></td><td>Développé par Google, basé sur Chrome uniquement. Playwright supporte Chrome, Firefox et Safari en parallèle — garantie plus large de la compatibilité cross-browser des composants.</td></tr><tr><td><strong>Tests manuels uniquement</strong></td><td>Non automatisables en CI. La navigation clavier complète de chaque composant dans chaque variante est irréaliste à vérifier manuellement à chaque PR.</td></tr></tbody></table></div>
-<hr>
-<h2>Conséquences</h2>
-<p><strong>Pour le CI/CD :</strong></p>
-<ul><li>Tests Playwright exécutés après le build Storybook — ils testent les composants dans leurs stories pour assurer le contexte isolé</li><li>Le tag <code>--grep a11y</code> permet d'exécuter uniquement les tests d'accessibilité (référencé dans <code>How-to-devs.md</code>)</li><li>En mode CI, les violations axe-core via Playwright bloquent le merge au même titre que les violations détectées dans Storybook</li></ul>
-<p><strong>Pour les agents IA :</strong></p>
-<ul><li>Les tests Playwright sont le contrat exécutable des <strong>comportements</strong> des composants</li><li>Un agent qui génère une implémentation de bouton <code>critical</code> sans pattern de confirmation verra le test Playwright correspondant échouer — feedback automatique sans intervention humaine</li><li>Les agents peuvent lire les tests Playwright pour comprendre les comportements attendus d'un composant (complément du contrat <code>.md</code>)</li></ul>
-<p><strong>Pour les développeurs :</strong></p>
-<ul><li>Les tests d'interaction remplacent partiellement la documentation comportementale : le test dit exactement ce que le composant doit faire, pas seulement ce qu'il doit être</li><li>Playwright génère des traces d'exécution (screenshots + vidéo) sur échec — facilite le debug sans reproduction manuelle</li></ul>
-<p><strong>Périmètre vs axe-core (ADR-007) :</strong></p>
-<div class="table-wrap" tabindex="0"><table><thead><tr><th></th><th>axe-core (Storybook)</th><th>Playwright + axe-core</th></tr></thead><tbody><tr><td><strong>Contexte</strong></td><td>Composant isolé</td><td>Page / parcours complet</td></tr><tr><td><strong>Interactions</strong></td><td>Statique</td><td>Dynamique (clic, clavier, focus)</td></tr><tr><td><strong>Vitesse</strong></td><td>Rapide</td><td>Plus lent (vrai navigateur)</td></tr><tr><td><strong>Déclenchement</strong></td><td>Développement + PR</td><td>PR + pre-deploy</td></tr></tbody></table></div>
-<p><strong>Coût accepté :</strong></p>
-<ul><li>Les tests Playwright sont les plus lents du pipeline CI (rendu navigateur complet)</li><li>Chaque comportement critique d'un composant doit être explicitement testé — pas de couverture automatique comme avec axe-core</li></ul>
-<hr>
-<h2>Incidents ou déclencheurs</h2>
-<p>Décision fondatrice. Le pattern de confirmation du bouton <code>critical</code> (ADR-005) est le cas d'usage emblématique : axe-core valide que le dialog de confirmation a un rôle ARIA correct, mais seul Playwright peut vérifier qu'il s'affiche effectivement quand le bouton est cliqué.</p></div><div style="display:flex;justify-content:space-between;margin-top:48px;padding-top:24px;border-top:1px solid var(--agtc-semantic-color-border-default)">
-    <a href="adr-009.html" class="agtc-button secondary">← ADR-009</a>
-    <a href="adr-011.html" class="agtc-button secondary">ADR-011 →</a>
-  </div></main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
+
+<div class="layout">
+  <nav class="contents" aria-labelledby="contents-name"><span class="visually-hidden" id="contents-name"><span class="lang-fr">Dans cette page</span><span class="lang-en">On this page</span></span><ul role="list"><li><a href="#decision"><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></a></li><li><a href="#why"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="#trigger"><span class="lang-fr">Ce qui l’a déclenchée</span><span class="lang-en">What triggered it</span></a></li><li><a href="#ruled-out"><span class="lang-fr">Ce qui a été écarté</span><span class="lang-en">What was ruled out</span></a></li><li><a href="#changes"><span class="lang-fr">Ce que ça change</span><span class="lang-en">What it changes</span></a></li><li><a href="#related"><span class="lang-fr">Décisions liées</span><span class="lang-en">Related decisions</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><div class="decision-top">
+<div><p class="decision-number" role="text"><span class="lang-fr">Décision</span><span class="lang-en">Decision</span> 010</p><h1><span class="lang-fr">Playwright teste les parcours et l’accessibilité</span><span class="lang-en">Playwright tests journeys and accessibility</span></h1><dl class="facts"><div class="on"><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="visually-hidden"><span class="lang-fr">État</span><span class="lang-en">Status</span></span></dt><dd>Active</dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span class="visually-hidden">Date</span></dt><dd><time datetime="2026-05-28"><span class="lang-fr">28 mai 2026</span><span class="lang-en">May 28, 2026</span></time></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visually-hidden"><span class="lang-fr">Décideurs</span><span class="lang-en">Decision-makers</span></span></dt><dd><span class="lang-fr">Décidée par Tech Lead, Design System Lead</span><span class="lang-en">Decided by Tech Lead, Design System Lead</span></dd></div></dl></div>
+<div><div class="ring"><canvas data-ring="010" aria-hidden="true"></canvas></div><p class="ring-text" role="text"></p></div>
 </div>
 
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <a class="brand" href="../index.html" aria-label="Agentica — Accueil" style="margin-bottom:.5rem">
-        <img src="../img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="40" width="192" loading="lazy">
-        <img src="../img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="40" width="192" loading="lazy">
-      </a>
-      <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s" class="footer-linkedin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        Guilherme Negreiros
-      </a>
-      <a href="mailto:guilherme@gnegreiros.com" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s;margin-top:4px" class="footer-contact">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Contact
-      </a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Navigation</span>
-      <a href="../index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
-      <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-      <a href="../architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-      <a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-      <a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Documentation</span>
-      <a href="../pourquoi.html"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></a>
-      <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-      <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-      <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-      <a href="../tokens/index.html">Tokens</a>
-      <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-      <a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Explorer</span>
-      <a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-      <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-      <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="../audit.html">Audit</a>
-      <a href="../changelog.html">Changelog</a>
-      <a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
-      <a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Guilherme Negreiros</span>
-    <span><span class="lang-fr">Construit avec Claude Code.</span><span class="lang-en">Built with Claude Code.</span></span>
-  </div>
-</footer>
-<button class="back-to-top" aria-label="Retour en haut" data-back-to-top tabindex="-1">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+<section id="decision"><h2><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></h2><div class="prose lang-fr" ><p>Adoption de <strong>Playwright</strong> (Microsoft) pour les tests E2E et les tests d'interaction accessibilité, en complément d'axe-core.</p><p>Playwright couvre deux cas que les autres outils ne peuvent pas adresser&nbsp;:</p><p><strong>1. Tests d'interaction accessibilité</strong> axe-core audite la structure ARIA statique. Playwright teste le comportement dynamique&nbsp;: la touche <code>Tab</code> passe-t-elle dans le bon ordre&nbsp;? <code>Escape</code> ferme-t-il le bon élément&nbsp;? L'annonce du lecteur d'écran se déclenche-t-elle après l'action&nbsp;?</p><pre class="code-block"><code class="lang-javascript">// Exemple : test du bouton critical
+test('critical button requires confirmation before action', async ({ page }) =&gt; {
+  await page.click('agtc-button[variant="critical"]');
+  await expect(page.locator('[role="dialog"]')).toBeVisible(); // confirmation dialog
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[role="dialog"]')).not.toBeVisible();
+});</code></pre><p><strong>2. Intégration axe-core dans les parcours complets</strong> Via <code>@axe-core/playwright</code>, axe-core peut être exécuté sur des pages entières en contexte réel — pas seulement sur des composants isolés dans Storybook. Les violations qui n'apparaissent que dans un contexte d'intégration sont ainsi détectées.</p></div><div class="prose lang-en" ><p>Adopt <strong>Playwright</strong> (Microsoft) for E2E tests and accessibility interaction tests, as a complement to axe-core.</p><p>Playwright covers two cases the other tools can't address:</p><p><strong>1. Accessibility interaction tests</strong> axe-core audits the static ARIA structure. Playwright tests dynamic behavior: does the <code>Tab</code> key move in the correct order? Does <code>Escape</code> close the right element? Does the screen-reader announcement fire after the action?</p><pre class="code-block"><code class="lang-javascript">// Example: testing the critical button
+test('critical button requires confirmation before action', async ({ page }) =&gt; {
+  await page.click('agtc-button[variant="critical"]');
+  await expect(page.locator('[role="dialog"]')).toBeVisible(); // confirmation dialog
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[role="dialog"]')).not.toBeVisible();
+});</code></pre><p><strong>2. axe-core integration into full journeys</strong> Via <code>@axe-core/playwright</code>, axe-core can be run on entire pages in a real context — not just on isolated components in Storybook. Violations that only appear in an integration context are thus detected.</p></div></section>
+<section id="why"><h2><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></h2><div class="prose lang-fr" ><p>axe-core (<a href="adr-007.html">ADR-007</a>) audite les composants au niveau de leur structure sémantique. Chromatic (<a href="adr-006.html">ADR-006</a>) audite leur apparence visuelle en isolation. Aucun des deux ne teste le comportement d'un composant dans un parcours utilisateur réel&nbsp;: la navigation clavier complète, la gestion du focus trap dans une modale, ou le déclenchement correct du pattern de confirmation d'un bouton <code>critical</code>.</p><p>La question posée était&nbsp;:</p><blockquote><p><strong>Comment tester les interactions et parcours complets que ni axe-core ni Chromatic ne peuvent couvrir — notamment les comportements clavier et les séquences d'actions requises par les contrats de composants&nbsp;?</strong></p></blockquote></div><div class="prose lang-en" ><p>axe-core (<a href="adr-007.html">ADR-007</a>) audits components at the level of their semantic structure. Chromatic (<a href="adr-006.html">ADR-006</a>) audits their visual appearance in isolation. Neither tests a component's behavior in a real user journey: full keyboard navigation, focus-trap handling in a modal, or the correct triggering of a <code>critical</code> button's confirmation pattern.</p><p>The question was:</p><blockquote><p><strong>How do we test the interactions and full journeys that neither axe-core nor Chromatic can cover — in particular the keyboard behaviors and action sequences required by component contracts?</strong></p></blockquote></div></section>
+<section id="trigger"><h2><span class="lang-fr">Ce qui l’a déclenchée</span><span class="lang-en">What triggered it</span></h2><div class="prose lang-fr" ><p>Décision fondatrice. Le pattern de confirmation du bouton <code>critical</code> (<a href="adr-005.html">ADR-005</a>) est le cas d'usage emblématique&nbsp;: axe-core valide que le dialog de confirmation a un rôle ARIA correct, mais seul Playwright peut vérifier qu'il s'affiche effectivement quand le bouton est cliqué.</p></div><div class="prose lang-en" ><p>Foundational decision. The <code>critical</code> button's confirmation pattern (<a href="adr-005.html">ADR-005</a>) is the flagship use case: axe-core validates that the confirmation dialog has a correct ARIA role, but only Playwright can verify it actually appears when the button is clicked.</p></div></section>
+<section id="ruled-out"><h2><span class="lang-fr">Ce qui a été écarté</span><span class="lang-en">What was ruled out</span></h2><div class="prose lang-fr" ><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Alternative</th><th scope="col">Raison du rejet</th></tr></thead><tbody><tr><th scope="row"><h3>Cypress</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Excellent outil E2E, mais plus lent et plus lourd que Playwright pour les tests de composants Web.</p><p>Support Web Components moins mature. L'API Playwright est plus proche du navigateur natif, ce qui est un avantage pour tester le Shadow DOM et les Custom Elements.</p></div></td></tr><tr><th scope="row"><h3>Jest + Testing Library</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Excellents pour les tests unitaires de composants React/Vue.</p><p>Mais les tests JSDOM ne simulent pas un vrai navigateur — le Shadow DOM des Web Components n'est pas supporté nativement. Les tests d'accessibilité clavier en JSDOM sont peu fiables.</p></div></td></tr><tr><th scope="row"><h3>WebDriverIO</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Wrapper autour de WebDriver/DevTools.</p><p>Plus verbeux que Playwright, configuration plus complexe. Playwright offre les mêmes capacités avec une API plus moderne et un meilleur support des navigateurs multiples.</p></div></td></tr><tr><th scope="row"><h3>Puppeteer</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Développé par Google, basé sur Chrome uniquement.</p><p>Playwright supporte Chrome, Firefox et Safari en parallèle — garantie plus large de la compatibilité cross-browser des composants.</p></div></td></tr><tr><th scope="row"><h3>Tests manuels uniquement</h3></th><td><span class="cell-name">Raison du rejet</span><div><p class="one">Non automatisables en CI.</p><p>La navigation clavier complète de chaque composant dans chaque variante est irréaliste à vérifier manuellement à chaque PR.</p></div></td></tr></tbody></table></div></div><div class="prose lang-en" ><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Alternative</th><th scope="col">Reason for rejection</th></tr></thead><tbody><tr><th scope="row"><h3>Cypress</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">An excellent E2E tool, but slower and heavier than Playwright for Web Component tests.</p><p>Less mature Web Component support. Playwright's API is closer to the native browser, an advantage for testing Shadow DOM and Custom Elements.</p></div></td></tr><tr><th scope="row"><h3>Jest + Testing Library</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">Excellent for React/Vue component unit tests.</p><p>But JSDOM tests don't simulate a real browser — Web Components' Shadow DOM isn't natively supported. Keyboard accessibility tests in JSDOM are unreliable.</p></div></td></tr><tr><th scope="row"><h3>WebDriverIO</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">A wrapper around WebDriver/DevTools.</p><p>More verbose than Playwright, more complex configuration. Playwright offers the same capabilities with a more modern API and better multi-browser support.</p></div></td></tr><tr><th scope="row"><h3>Puppeteer</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">Developed by Google, Chrome-only.</p><p>Playwright supports Chrome, Firefox, and Safari in parallel — a broader guarantee of components' cross-browser compatibility.</p></div></td></tr><tr><th scope="row"><h3>Manual testing only</h3></th><td><span class="cell-name">Reason for rejection</span><div><p class="one">Not automatable in CI.</p><p>Fully checking keyboard navigation for every component in every variant is unrealistic to verify manually on every PR.</p></div></td></tr></tbody></table></div></div></section>
+<section id="changes"><h2><span class="lang-fr">Ce que ça change</span><span class="lang-en">What it changes</span></h2><div class="prose lang-fr" ><dl class="groups"><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>CI/CD</dt><dd><ul><li>Tests Playwright exécutés après le build Storybook — ils testent les composants dans leurs stories pour assurer le contexte isolé</li><li>Le tag <code>--grep a11y</code> permet d'exécuter uniquement les tests d'accessibilité (référencé dans <code>How-to-devs.md</code>)</li><li>En mode CI, les violations axe-core via Playwright bloquent le merge au même titre que les violations détectées dans Storybook</li></ul></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>Agents IA</dt><dd><ul><li>Les tests Playwright sont le contrat exécutable des <strong>comportements</strong> des composants</li><li>Un agent qui génère une implémentation de bouton <code>critical</code> sans pattern de confirmation verra le test Playwright correspondant échouer — feedback automatique sans intervention humaine</li><li>Les agents peuvent lire les tests Playwright pour comprendre les comportements attendus d'un composant (complément du contrat <code>.md</code>)</li></ul></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Développeurs</dt><dd><ul><li>Les tests d'interaction remplacent partiellement la documentation comportementale&nbsp;: le test dit exactement ce que le composant doit faire, pas seulement ce qu'il doit être</li><li>Playwright génère des traces d'exécution (screenshots + vidéo) sur échec — facilite le debug sans reproduction manuelle</li></ul></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Périmètre vs axe-core (<a href="adr-007.html">ADR-007</a>)</dt><dd><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><td></td><th scope="col">axe-core (Storybook)</th><th scope="col">Playwright + axe-core</th></tr></thead><tbody><tr><th scope="row"><strong>Contexte</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Composant isolé</div></td><td><span class="cell-name">Playwright + axe-core</span><div>Page / parcours complet</div></td></tr><tr><th scope="row"><strong>Interactions</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Statique</div></td><td><span class="cell-name">Playwright + axe-core</span><div>Dynamique (clic, clavier, focus)</div></td></tr><tr><th scope="row"><strong>Vitesse</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Rapide</div></td><td><span class="cell-name">Playwright + axe-core</span><div>Plus lent (vrai navigateur)</div></td></tr><tr><th scope="row"><strong>Déclenchement</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Développement + PR</div></td><td><span class="cell-name">Playwright + axe-core</span><div>PR + pre-deploy</div></td></tr></tbody></table></div></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>Coût accepté</dt><dd><ul><li>Les tests Playwright sont les plus lents du pipeline CI (rendu navigateur complet)</li><li>Chaque comportement critique d'un composant doit être explicitement testé — pas de couverture automatique comme avec axe-core</li></ul></dd></div></dl></div><div class="prose lang-en" ><dl class="groups"><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>CI/CD</dt><dd><ul><li>Playwright tests run after the Storybook build — they test components within their stories to ensure the isolated context</li><li>The <code>--grep a11y</code> tag allows running only the accessibility tests (referenced in <code>How-to-devs.md</code>)</li><li>In CI mode, axe-core violations via Playwright block the merge the same way violations detected in Storybook do</li></ul></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>AI agents</dt><dd><ul><li>Playwright tests are the executable contract for components' <strong>behaviors</strong></li><li>An agent that generates a <code>critical</code> button implementation with no confirmation pattern will see the corresponding Playwright test fail — automatic feedback with no human intervention</li><li>Agents can read Playwright tests to understand a component's expected behaviors (a complement to the <code>.md</code> contract)</li></ul></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Developers</dt><dd><ul><li>Interaction tests partially replace behavioral documentation: the test states exactly what the component must do, not just what it must be</li><li>Playwright generates execution traces (screenshots + video) on failure — eases debugging without manual reproduction</li></ul></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Scope vs. axe-core (<a href="adr-007.html">ADR-007</a>)</dt><dd><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup><thead><tr><td></td><th scope="col">axe-core (Storybook)</th><th scope="col">Playwright + axe-core</th></tr></thead><tbody><tr><th scope="row"><strong>Context</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Isolated component</div></td><td><span class="cell-name">Playwright + axe-core</span><div>Full page / journey</div></td></tr><tr><th scope="row"><strong>Interactions</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Static</div></td><td><span class="cell-name">Playwright + axe-core</span><div>Dynamic (click, keyboard, focus)</div></td></tr><tr><th scope="row"><strong>Speed</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Fast</div></td><td><span class="cell-name">Playwright + axe-core</span><div>Slower (real browser)</div></td></tr><tr><th scope="row"><strong>Trigger</strong></th><td><span class="cell-name">axe-core (Storybook)</span><div>Development + PR</div></td><td><span class="cell-name">Playwright + axe-core</span><div>PR + pre-deploy</div></td></tr></tbody></table></div></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>Accepted cost</dt><dd><ul><li>Playwright tests are the slowest in the CI pipeline (full browser rendering)</li><li>Every critical component behavior must be explicitly tested — no automatic coverage the way axe-core provides</li></ul></dd></div></dl></div></section>
+<section id="related"><h2><span class="lang-fr">Décisions liées</span><span class="lang-en">Related decisions</span></h2><div class="related"><div><h3 class="before"><span class="lang-fr">Prises avant</span><span class="lang-en">Made before</span></h3><ul role="list"><li><a href="../decisions/adr-005.html" class="row"><b>005</b><span><span class="lang-fr">On ne dit plus danger, on dit critique</span><span class="lang-en">We no longer say danger, we say critical</span></span></a></li><li><a href="../decisions/adr-006.html" class="row"><b>006</b><span><span class="lang-fr">Chromatic pour les tests visuels</span><span class="lang-en">Chromatic for visual tests</span></span></a></li><li><a href="../decisions/adr-007.html" class="row"><b>007</b><span><span class="lang-fr">axe-core vérifie l’accessibilité</span><span class="lang-en">axe-core checks accessibility</span></span></a></li><li><a href="../decisions/adr-009.html" class="row"><b>009</b><span><span class="lang-fr">Storybook documente les composants</span><span class="lang-en">Storybook documents the components</span></span></a></li></ul></div></div></section>
+<nav class="steps" aria-labelledby="steps-name"><span class="visually-hidden" id="steps-name"><span class="lang-fr">Autres décisions</span><span class="lang-en">Other decisions</span></span><a href="../decisions/adr-009.html"><small><span class="lang-fr">Décision précédente</span><span class="lang-en">Previous decision</span></small><span><span class="lang-fr">Storybook documente les composants</span><span class="lang-en">Storybook documents the components</span></span></a><a href="../decisions/adr-011.html"><small><span class="lang-fr">Décision suivante</span><span class="lang-en">Next decision</span></small><span><span class="lang-fr">Tokens Studio relie Figma et le code</span><span class="lang-en">Tokens Studio links Figma and code</span></span></a></nav></main>
+</div>
+<button class="back-to-top" type="button" data-back-to-top>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
 </button>
+<footer class="site-footer">
+  <nav class="footer-grid" aria-labelledby="footer-name">
+    <span class="visually-hidden" id="footer-name"><span class="lang-fr">Pied de page</span><span class="lang-en">Footer</span></span>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
+      <ul><li><a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a></li><li><a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Construire</span><span class="lang-en">Build</span></h2>
+      <ul><li><a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a></li><li><a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li><li><a href="../tokens/index.html">Tokens</a></li><li><a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a></li><li><a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Consulter</span><span class="lang-en">Look up</span></h2>
+      <ul><li><a href="../documentation.html">Documentation</a></li><li><a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a></li><li><a href="../agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></a></li><li><a href="../pipelines/index.html">Pipelines</a></li><li><a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Suivre</span><span class="lang-en">Follow</span></h2>
+      <ul><li><a href="../audit.html">Audit</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a></li><li><a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI brief</span></a></li><li><a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a></li></ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <a class="footer-contact" href="mailto:guilherme@gnegreiros.com">Contact</a>
+    <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
 <script src="../site.js"></script>
+<script src="../decisions.js" defer></script>
+<script src="../weave.js" defer></script>
+<script src="../docs.js" defer></script>
 </body>
 
 </html>

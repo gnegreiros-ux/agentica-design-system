@@ -24,21 +24,21 @@ cd site && node build.js
 ```
 
 - [ ] The build completes without error
-- [ ] The file counter in the console output is consistent (`N + adrs.length`)
+- [ ] The page counter in the console output grew by the number of pages added
 - [ ] Verify the actual count: `find site/dist -name "*.html" | wc -l`
-- [ ] If there is a discrepancy, update `const total = N + adrs.length` in `build()`
 
 ---
 
 ## 3. New pages or sections
 
-For every new foundation or component page:
+For every new page of the documentation (`site/docs/`, see `governance/rules/layout-pattern.md`):
 
-- [ ] `buildXxx()` function created in `build.js`
-- [ ] Called in `build()` at the right place
-- [ ] Added to `sidebarFoundations()` or `sidebarComponents()`
-- [ ] The sidebar's `base` is `'../'` for any page in a subdirectory (`depth: 1`)
-- [ ] `layout({ depth: 1, ... })` used for pages in `foundations/`, `components/`, `decisions/`
+- [ ] Component: added to `COMPONENT_PAGES` in `site/build.js`, its texts and examples in `components-data.js`,
+      its French reference in `components-reference.json` (a missing one stops the build)
+- [ ] Pipeline: its rule in `.claude/skills/pipelines/`, its summary in `pipelines-data.js`
+- [ ] Decision: a short title, in French and in English, in `site/shared/decision-titles.json`
+- [ ] Any other page: written with `page()`, its address added to `buildRobotsAndSitemap()`
+- [ ] Every text goes through `t(french, english)`
 
 ---
 
@@ -46,8 +46,7 @@ For every new foundation or component page:
 
 - [ ] No UI emoji — only Lucide icons via `icon('name', size)`
 - [ ] No mention of "Inter" — the font is Atkinson Hyperlegible
-- [ ] Values in tables are resolved from `SEM['key']`, not hardcoded
-- [ ] ✅/❌ rules use `icon('circle-check', 16)` / `icon('circle-x', 16)` with `.icon-ok` / `.icon-no` classes
+- [ ] Values, counts and token names are read from the system, never typed
 
 ---
 
@@ -56,9 +55,9 @@ For every new foundation or component page:
 Test at least one page per depth level:
 
 - [ ] Root page (`index.html`) — links without `../`
-- [ ] Foundation page (`foundations/*.html`) — sidebar links with `../`
+- [ ] Foundation page (`foundations/*.html`) — links above the page with `../`
 - [ ] Component page (`components/*.html`) — sidebar links with `../`
-- [ ] Decision page (`decisions/*.html`) — local sidebar links
+- [ ] Decision page (`decisions/*.html`) — links to the linked decisions
 
 Sign of broken links: a doubled path like `foundations/foundations/color.html`.
 

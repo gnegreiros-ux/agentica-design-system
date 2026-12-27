@@ -49,6 +49,12 @@ Ask the tester for a screenshot of the VoiceOver caption panel: it shows the exa
 | Safari + VoiceOver do not read a field description whose element carries `role="alert"`. Shadow DOM is not the cause | Put `role="alert"` on a wrapper; `aria-describedby` points to an inner element without a role | `tests/functional/components/forms.spec.js` |
 | On a blocked submission the browser announces its own validation message, not the one displayed | While a field is `invalid` and the browser refuses it, pass `error-message` to `setValidity` | same file |
 | A required, empty checkbox or radio group is exposed as invalid from the start in Chromium | Same as native controls: not a defect | none |
+| Safari on iOS cuts a text at each `<wbr>`: a token name becomes one stop per word. Read from its accessibility tree on a simulated iPhone, not heard | `role="text"` on the element that holds the name | `tests/functional/screen-reader.spec.js` |
+| Safari + VoiceOver on macOS read `aria-current` when the cursor reaches a segment, and say nothing when it moves to another one (heard on 2026-12-26) | A `role="status"` region says the chosen label, once (heard on 2026-12-26) | `tests/functional/components/segmented.spec.js` |
+| Safari + VoiceOver on macOS read `aria-pressed` when the cursor reaches a button, and say nothing when it changes (heard on 2026-12-26) | The region `#site-status` says the change, once (heard on 2026-12-26) | `tests/functional/screen-reader.spec.js` |
+| Safari + VoiceOver on macOS say that `aria-expanded` changed: "condensed", then "expanded" (heard on 2026-12-26) | No region for a button that opens something | — |
+| A focused button that takes a new name is read again, before the status region. The name of the other language, then "Page in English", sounded reversed (heard on 2026-12-26) | The name says where the button leads: "Read in English" (heard on 2026-12-26) | `tests/functional/screen-reader.spec.js` |
+| An `agtc-icon` with neither `label` nor `decorative` is named after its file, such as "trash-2" | `decorative` when a text stands next to it | `tests/functional/components/strings.spec.js` |
 
 The three-field page that isolated the first finding:
 
@@ -65,6 +71,18 @@ macOS 15.8, Safari 27.2, French (Canada) voice, `agtc-input`, `agtc-checkbox`,
 navigation and, after the fix, the error message being read. Other announcements (mixed
 checkbox, switch state, radio arrows, disabled fields) were not confirmed one by one.
 NVDA, JAWS and mobile screen readers were not tried.
+
+## Scope of the second run
+
+2026-12-26, macOS 15.8, Safari 27.2, VoiceOver in French, on the pages of the new site: `agtc-segmented`, the theme and
+language buttons, the documentation search, a button that opens a detail, `agtc-button` with an icon. Each fix was heard
+again. Two traps cost a round each:
+
+- Safari kept the previous version of the test page. Serve it with `Cache-Control: no-store`, on a port not used before.
+- A test page written in one language made a correct announcement sound wrong. Write it in every language it can switch to.
+
+The color, gray and decision buttons use the same region as the theme button, but were not heard themselves. The iPhone,
+NVDA and JAWS were not tried.
 
 ## Component text
 

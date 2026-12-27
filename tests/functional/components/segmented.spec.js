@@ -52,8 +52,9 @@ test.describe('agtc-segmented — functional', () => {
     const initialValue = await seg.evaluate((el) => el.value);
 
     await seg.evaluate((el) => {
-      const btns = el.shadowRoot?.querySelectorAll('button') ?? [];
-      btns[1]?.click();
+      // The page chooses the example and its value: click a segment that is not the current one.
+      const btns = [...el.shadowRoot.querySelectorAll('button')];
+      btns.find((btn, i) => el.options[i].value !== el.value).click();
     });
 
     await page.waitForTimeout(100);
@@ -72,8 +73,9 @@ test.describe('agtc-segmented — functional', () => {
     );
 
     await seg.evaluate((el) => {
-      const btns = el.shadowRoot?.querySelectorAll('button') ?? [];
-      btns[1]?.click();
+      // The page chooses the example and its value: click a segment that is not the current one.
+      const btns = [...el.shadowRoot.querySelectorAll('button')];
+      btns.find((btn, i) => el.options[i].value !== el.value).click();
     });
 
     await page.waitForTimeout(100);
@@ -92,5 +94,31 @@ test.describe('agtc-segmented — functional', () => {
       el.shadowRoot?.activeElement?.tagName === 'BUTTON'
     );
     expect(isFocused).toBe(true);
+  });
+
+  // --- Screen reader ---
+
+  // aria-current is read when a segment is reached, not when it changes.
+  test('the chosen segment is announced once, then the text goes away', async ({ page }) => {
+    const seg = page.locator('agtc-segmented').first();
+    const status = seg.locator('[role="status"]');
+    await expect(status).toHaveText('');
+
+    const other = seg.locator('button[aria-current="false"]').first();
+    const label = (await other.innerText()).trim();
+    await other.focus();
+    await page.keyboard.press('Enter');
+    await expect(status).toHaveText(label);
+    await expect(seg.locator('button[aria-current="true"]')).toHaveText(label);
+    await expect(status).toHaveText('', { timeout: 5000 });
+  });
+
+  test('a value set by the page is not announced', async ({ page }) => {
+    const seg = page.locator('agtc-segmented').first();
+    await seg.evaluate(async (el) => {
+      el.value = el.options.map((o) => o.value ?? o).find((v) => v !== el.value);
+      await el.updateComplete;
+    });
+    await expect(seg.locator('[role="status"]')).toHaveText('');
   });
 });

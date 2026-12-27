@@ -69,6 +69,7 @@ fall back to generic semantic tokens — this is expected, not a bug.
 | Minimum contrast | 4.5:1 (WCAG AA) |
 | Keyboard navigation | Visible focus required |
 | Icon-only button | `aria-label` required |
+| Icon next to a text | Decorative: only the text is read |
 | Disabled state | `disabled` + `aria-disabled="true"` |
 | Loading state | `aria-busy="true"` + alternative text |
 

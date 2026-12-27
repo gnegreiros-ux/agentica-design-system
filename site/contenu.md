@@ -1,6 +1,69 @@
 # Contenus marketing 
 ## Site web
+### Les neuf pages du site : titre et introduction
+
+Le reste des textes de ces pages est dans `site/marketing/pages.js`, en français et en anglais côte à côte. Les nombres (décisions, tokens, pages vérifiées) y sont comptés à chaque construction du site, jamais écrits à la main.
+
+#### Accueil / Home
+
+**Un système de design bâti sur des décisions.** Agentica réunit des composants, des tokens et des règles d’accessibilité. Derrière chaque choix, vous retrouvez la décision : pourquoi, quand et par qui.
+
+**A design system built on decisions.** Agentica brings together components, tokens and accessibility rules. Behind every choice you find the decision: why, when and by whom.
+
+#### Pourquoi / Why
+
+**Qui a choisi ce turquoise, et pourquoi ?** Un produit numérique accumule des milliers de décisions invisibles. Agentica les garde, avec leur raison, lisibles par les équipes comme par les agents IA.
+
+**Who chose this teal, and why?** A digital product accumulates thousands of invisible decisions. Agentica keeps them, with their reason, readable by teams and AI agents alike.
+
+#### Architecture
+
+**Une valeur, trois niveaux.** Une couleur n’entre jamais directement dans un composant. Elle passe par une intention, que les équipes et les agents IA savent lire.
+
+**One value, three levels.** A color never goes straight into a component. It passes through an intention that teams and AI agents can read.
+
+#### Qualité / Quality
+
+**Rien n’entre sans contrôle.** Les tokens, l’accessibilité, l’apparence et la documentation passent des tests. Ensuite, une personne approuve.
+
+**Nothing gets in unchecked.** Tokens, accessibility, appearance and documentation go through tests. Then a person approves.
+
+#### IA / AI
+
+**Automatiser sans abandonner le contrôle.** Les agents IA écrivent, vérifient et proposent. Une personne garde le dernier mot, et la règle le dit noir sur blanc.
+
+**Automate without giving up control.** AI agents write, check and propose. A person keeps the final word, and the rule says so in writing.
+
+#### Démarrer / Get started
+
+**Un premier bouton en trois étapes.** Les paquets sont publiés sur npm. Les composants sont des éléments HTML : ils fonctionnent avec ou sans framework.
+
+**A first button in three steps.** The packages are on npm. The components are HTML elements: they work with or without a framework.
+
+#### Documentation
+
+**Tout est écrit.** Les règles, les fondations, les composants, les contrôles et les 120 décisions.
+
+**It is all written down.** The rules, the foundations, the components, the checks and all 120 decisions.
+
+#### Librairie Figma / Figma library
+
+**Le même bouton, dessiné et codé.** La librairie Figma porte les mêmes tokens et les mêmes noms que le code.
+
+**The same button, designed and coded.** The Figma library carries the same tokens and the same names as the code.
+
+#### Agents IA / AI agents
+
+**Les règles des agents IA.** Ce qu’un agent lit, ce qu’il peut faire et le moment où il doit s’arrêter.
+
+**The rules for AI agents.** What an agent reads, what it may do and when it must stop.
+
+---
+
 ### Hero / About
+
+*Texte long de présentation. Le site ne l'affiche plus ; il sert aux présentations.*
+
 #### FR 
 
 **Agentica est un système de design conçu pour deux types d'interlocuteurs : les humains qui décident, et les agents IA qui exécutent.**

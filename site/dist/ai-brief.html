@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
 <title>Agentica AI Brief — Structured context for AI agents</title>
+<meta name="agentica:title-fr" content="Brief pour votre IA — Agentica">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
 <meta property="og:title" content="Agentica AI Brief — Structured context for AI agents">
-<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta property="og:image" content="https://agentica.design/social.png">
 <meta property="og:image:width" content="1076">
 <meta property="og:image:height" content="681">
@@ -19,11 +20,11 @@
 <meta property="twitter:domain" content="agentica.design">
 <meta property="twitter:url" content="https://agentica.design/ai-brief.html">
 <meta name="twitter:title" content="Agentica AI Brief — Structured context for AI agents">
-<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.">
+<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/ai-brief.html#webpage","url":"https://agentica.design/ai-brief.html","mainEntityOfPage":"https://agentica.design/ai-brief.html","headline":"Agentica AI Brief — Structured context for AI agents","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.1.","dateModified":"2026-12-24","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/ai-brief.html#webpage","url":"https://agentica.design/ai-brief.html","mainEntityOfPage":"https://agentica.design/ai-brief.html","headline":"Agentica AI Brief — Structured context for AI agents","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -31,9 +32,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<script>(function(){var t=localStorage.getItem('agtc-theme')||( window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})()</script>
+<script>(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="docs.css">
 <script src="components/agtc.js" defer></script>
 </head>
 <body>
@@ -41,280 +43,293 @@
   <span class="lang-fr">Aller au contenu</span>
   <span class="lang-en">Skip to content</span>
 </a>
-<header class="site-header" role="banner" data-site-header>
-  <a class="brand" href="index.html" aria-label="Agentica — Accueil">
-    <img src="img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="34" width="163" fetchpriority="high">
-    <img src="img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="34" width="163" fetchpriority="high">
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img src="img/logo-color.svg" alt="" class="logo-light" height="32" width="154" fetchpriority="high">
+    <img src="img/logo-color-white.svg" alt="" class="logo-dark" height="32" width="154" fetchpriority="high">
+    <span class="visually-hidden">Agentica, <span class="lang-fr">accueil</span><span class="lang-en">home</span></span>
   </a>
-  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Navigation">
-    <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <rect x="2" y="5" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="10" width="18" height="2" rx="1" fill="currentColor"/>
-      <rect x="2" y="15" width="18" height="2" rx="1" fill="currentColor"/>
-    </svg>
-    <svg class="icon-close" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <line x1="5" y1="5" x2="17" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      <line x1="17" y1="5" x2="5" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-open">Menu</span><span class="menu-close"><span class="lang-fr">Fermer</span><span class="lang-en">Close</span></span>
   </button>
-  <nav class="site-nav" id="main-nav" aria-label="Navigation principale" data-main-nav>
-    <a href="index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+  <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
+    <span class="visually-hidden" id="main-nav-name"><span class="lang-fr">Menu principal</span><span class="lang-en">Main menu</span></span>
     <a href="pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-    <a href="architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-    <a href="qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-    <a href="ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    <div class="docs-menu">
-      <a href="documentation.html" class="docs-trigger" data-docs-trigger aria-expanded="false" aria-controls="docs-panel">
-        <span class="lang-fr">Documentation</span><span class="lang-en">Documentation</span>
-      </a>
-      <div class="docs-panel" id="docs-panel" data-docs-panel hidden>
-        <div>
-          <h2><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
-          <a href="pourquoi.html"><span class="lang-fr">Introduction</span><span class="lang-en">Introduction</span></a>
-          <a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="ia.html"><span class="lang-fr">Contrôle humain</span><span class="lang-en">Human control</span></a>
-          <a href="architecture.html"><span class="lang-fr">Source unique de vérité</span><span class="lang-en">Single source of truth</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></h2>
-          <a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-          <a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-          <a href="tokens/index.html">Tokens</a>
-          <a href="decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-          <a href="agents/index.html"><span class="lang-fr">Agents</span><span class="lang-en">Agents</span></a>
-          <a href="pipelines/index.html">Pipelines</a>
-          <a href="continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-        </div>
-        <div>
-          <h2><span class="lang-fr">Explorer</span><span class="lang-en">Explore</span></h2>
-          <a href="resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-          <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-          <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="audit.html">Audit</a>
-          <a href="changelog.html">Changelog</a>
-        </div>
-      </div>
-    </div>
-    <a class="nav-cta" href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+    <a href="tokens/index.html">Tokens</a>
+    <a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+    <a href="decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+    <a href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
-  <div class="site-header-tools" aria-label="Liens rapides">
-    <button class="theme-toggle" aria-label="Basculer thème sombre / Switch to dark theme" data-theme-toggle>
-      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
-    <div class="agtc-segmented lang-switch lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="fr" aria-current="false">FR</button>
-      <button type="button" data-lang="en" aria-current="true">EN</button>
-    </div>
-    <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer" class="storybook-btn" aria-label="Storybook — Catalogue interactif des composants">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg>
-    </a>
-    <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" class="github-btn" aria-label="GitHub — Code source du projet">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-    </a>
-    <a href="https://www.figma.com/community/file/1679894876003692613/agentica-agentic-design-system" target="_blank" rel="noopener noreferrer" class="figma-btn" aria-label="Figma — Librairie Agentica sur Figma Community">
-      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"/><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"/><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"/><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"/><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/></svg>
-    </a>
-  </div>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+    <span class="visually-hidden"><span class="lang-fr">Thème sombre</span><span class="lang-en">Dark theme</span></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+  </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
 </header>
 
-<div class="layout" id="main-content">
-  
-  <main class="content" role="main">
-<div class="content ai-brief">
+<div class="layout">
+  <nav class="contents" aria-labelledby="contents-name"><span class="visually-hidden" id="contents-name"><span class="lang-fr">Dans cette page</span><span class="lang-en">On this page</span></span><ul role="list"><li><a href="#usage"><span class="lang-fr">L’utiliser</span><span class="lang-en">Use it</span></a></li><li><a href="#examples"><span class="lang-fr">Ce qu’il permet</span><span class="lang-en">What it allows</span></a></li><li><a href="#brief"><span class="lang-fr">Le texte</span><span class="lang-en">The text</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><h1><span class="lang-fr">Brief pour votre IA</span><span class="lang-en">Brief for your AI</span></h1>
+<p class="lead"><span class="lang-fr">Un seul texte donne à votre assistant IA les règles, les composants et les décisions d’Agentica.</span><span class="lang-en">A single text gives your AI assistant the rules, components and decisions of Agentica.</span></p>
+<div class="actions"><agtc-button variant="primary" id="copy-brief-btn"><span class="lang-fr">Copier le brief</span><span class="lang-en">Copy the brief</span></agtc-button><a download="agentica-context.md" href="context.md"><span class="lang-fr">Télécharger le fichier</span><span class="lang-en">Download the file</span></a></div>
+<p class="copied" role="status"></p>
+<section id="usage"><h2><span class="lang-fr">L’utiliser</span><span class="lang-en">Use it</span></h2><ol class="in-order" role="list"><li><div><h3><span class="lang-fr">Copiez le brief</span><span class="lang-en">Copy the brief</span></h3><p><span class="lang-fr">Le texte entier est dans votre presse-papiers.</span><span class="lang-en">The whole text is in your clipboard.</span></p></div></li><li><div><h3><span class="lang-fr">Collez-le dans votre assistant</span><span class="lang-en">Paste it into your assistant</span></h3><p><span class="lang-fr">Claude, Copilot, ChatGPT, Gemini&nbsp;: c’est votre premier message.</span><span class="lang-en">Claude, Copilot, ChatGPT, Gemini: it is your first message.</span></p></div></li><li><div><h3><span class="lang-fr">Posez vos questions</span><span class="lang-en">Ask your questions</span></h3><p><span class="lang-fr">Demandez-lui de citer le token ou la décision, puis vérifiez.</span><span class="lang-en">Ask it to cite the token or the decision, then check.</span></p></div></li></ol></section>
+<section id="examples"><h2><span class="lang-fr">Ce qu’il permet</span><span class="lang-en">What it allows</span></h2><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:44%"><col style="width:56%"></colgroup><thead><tr><th scope="col">Question</th><th scope="col"><span class="lang-fr">Réponse attendue</span><span class="lang-en">Expected answer</span></th></tr></thead><tbody><tr><th scope="row"><span class="lang-fr">Quel token pour le fond d’un bouton primaire&nbsp;?</span><span class="lang-en">Which token for the background of a primary button?</span></th><td><div><code role="text">--<wbr>agtc-<wbr>component-<wbr>button-<wbr>primary-<wbr>background</code></div></td></tr><tr><th scope="row"><span class="lang-fr">Puis-je changer ce token&nbsp;?</span><span class="lang-en">Can I change this token?</span></th><td><div><span class="lang-fr">Pas seul. Un token de composant est un contrat&nbsp;: le Principal Designer doit approuver. <a href="decisions/adr-004.html" class="ref"><span class="lang-fr">Décision&nbsp;004</span><span class="lang-en">Decision&nbsp;004</span></a></span><span class="lang-en">Not alone. A component token is a contract: the Principal Designer must approve. <a href="decisions/adr-004.html" class="ref"><span class="lang-fr">Décision&nbsp;004</span><span class="lang-en">Decision&nbsp;004</span></a></span></div></td></tr><tr><th scope="row"><span class="lang-fr">Quel bouton pour supprimer un compte&nbsp;?</span><span class="lang-en">Which button to delete an account?</span></th><td><div><span class="lang-fr">La variante critique, avec une confirmation. <a href="decisions/adr-005.html" class="ref"><span class="lang-fr">Décision&nbsp;005</span><span class="lang-en">Decision&nbsp;005</span></a></span><span class="lang-en">The critical variant, with a confirmation. <a href="decisions/adr-005.html" class="ref"><span class="lang-fr">Décision&nbsp;005</span><span class="lang-en">Decision&nbsp;005</span></a></span></div></td></tr><tr><th scope="row"><span class="lang-fr">Pourquoi un lien visité garde-t-il sa couleur dans le menu&nbsp;?</span><span class="lang-en">Why does a visited link keep its color in the menu?</span></th><td><div><span class="lang-fr">Un menu n’est pas une liste de lectures. <a href="decisions/adr-047.html" class="ref"><span class="lang-fr">Décision&nbsp;047</span><span class="lang-en">Decision&nbsp;047</span></a></span><span class="lang-en">A menu is not a reading list. <a href="decisions/adr-047.html" class="ref"><span class="lang-fr">Décision&nbsp;047</span><span class="lang-en">Decision&nbsp;047</span></a></span></div></td></tr></tbody></table></div></section>
+<section id="brief"><h2><span class="lang-fr">Le texte</span><span class="lang-en">The text</span></h2><p class="intro"><span class="lang-fr">Il est en anglais, et il est refait à partir des fichiers du système à chaque construction du site.</span><span class="lang-en">It is rebuilt from the files of the system each time the site is built.</span></p><pre class="brief" id="brief-pre" tabindex="0" role="region" aria-labelledby="brief-name" lang="en"># Agentica: AI brief
 
-  <!-- Hero -->
-  <div class="ai-hero">
-    <p class="kicker"><span class="lang-fr">Intelligence artificielle</span><span class="lang-en">Artificial intelligence</span></p>
-    <h1>
-      <span class="lang-fr">Brief IA d'Agentica</span>
-      <span class="lang-en">Agentica AI Brief</span>
-    </h1>
-    <p class="ai-lead">
-      <span class="lang-fr">Un document de contexte structuré qui permet à n'importe quelle IA (Copilot, ChatGPT, Gemini, Claude…) de répondre avec précision aux questions sur le système de design, ses règles, ses tokens et ses décisions.</span>
-      <span class="lang-en">A structured context document that enables any AI (Copilot, ChatGPT, Gemini, Claude…) to answer questions about the design system, its rules, tokens and decisions with precision.</span>
-    </p>
-  </div>
+&gt; Agentica is a design system built on written decisions. Site: https://agentica.design. Source: https://github.com/gnegreiros-ux/agentica-design-system
 
-  <!-- Mode d'emploi -->
-  <section class="ai-steps" aria-labelledby="how-title">
-    <h2 id="how-title">
-      <span class="lang-fr">Comment utiliser ce brief</span>
-      <span class="lang-en">How to use this brief</span>
-    </h2>
-    <ol class="ai-step-list">
-      <li class="ai-step">
-        <span class="ai-step-num">1</span>
-        <div>
-          <strong><span class="lang-fr">Copiez le contexte</span><span class="lang-en">Copy the context</span></strong>
-          <p><span class="lang-fr">Cliquez sur « Copier » ci-dessous — l'intégralité du brief est dans votre presse-papier.</span><span class="lang-en">Click "Copy" below — the full brief is in your clipboard.</span></p>
-        </div>
-      </li>
-      <li class="ai-step">
-        <span class="ai-step-num">2</span>
-        <div>
-          <strong><span class="lang-fr">Collez dans votre IA</span><span class="lang-en">Paste into your AI</span></strong>
-          <p><span class="lang-fr">Ouvrez Microsoft Copilot, ChatGPT ou tout autre assistant IA accessible. Collez le brief comme premier message.</span><span class="lang-en">Open Microsoft Copilot, ChatGPT, or any accessible AI assistant. Paste the brief as your first message.</span></p>
-        </div>
-      </li>
-      <li class="ai-step">
-        <span class="ai-step-num">3</span>
-        <div>
-          <strong><span class="lang-fr">Posez vos questions</span><span class="lang-en">Ask your questions</span></strong>
-          <p><span class="lang-fr">L'IA connaît maintenant les règles, tokens, composants et décisions d'Agentica. Les réponses sont précises et traçables.</span><span class="lang-en">The AI now knows Agentica's rules, tokens, components and decisions. Answers are precise and traceable.</span></p>
-        </div>
-      </li>
-    </ol>
-  </section>
+Paste this whole file as the first message to your AI assistant. Its answers will then follow the rules of the system.
 
-  <!-- Exemples de précision -->
-  <section class="ai-examples" aria-labelledby="examples-title">
-    <h2 id="examples-title">
-      <span class="lang-fr">Exemples de précision</span>
-      <span class="lang-en">Precision examples</span>
-    </h2>
-    <p class="ai-examples-intro">
-      <span class="lang-fr">Ces réponses sont générées depuis le brief ci-dessous — aucune approximation, tout est traçable jusqu'au token ou à l'ADR source.</span>
-      <span class="lang-en">These answers are generated from the brief below — no approximation, everything traces back to a token or source ADR.</span>
-    </p>
-    <div class="ai-qa-grid">
+## 1. Four principles
 
-      <div class="ai-qa">
-        <p class="ai-question"><span class="lang-fr">Quel token CSS utiliser pour la couleur d'un bouton primaire ?</span><span class="lang-en">Which CSS token should I use for a primary button color?</span></p>
-        <div class="ai-answer">
-          <p><code>--agtc-component-button-primary-background</code></p>
-          <p><span class="lang-fr">Ce token résout vers <code>--agtc-semantic-color-action-primary</code>, qui vaut <code>#008573</code> en mode clair et <code>#0bd8b6</code> en mode sombre. Ratio de contraste vérifié ≥ 4.5:1. Source : <code>tokens/component.json</code> + ADR-050.</span><span class="lang-en">This token resolves to <code>--agtc-semantic-color-action-primary</code>, which equals <code>#008573</code> in light mode and <code>#0bd8b6</code> in dark mode. Contrast ratio verified ≥ 4.5:1. Source: <code>tokens/component.json</code> + ADR-050.</span></p> <!-- audit-ignore: resolved values cited in Q&A prose -->
-        </div>
-      </div>
+1. A human always has the final word. An agent proposes, a person approves.
+2. If it is not a token, it is not a decision. A value written by hand is debt.
+3. The documentation instructs machines as well as people.
+4. Tools, data and decisions stay under the control of the organization.
 
-      <div class="ai-qa">
-        <p class="ai-question"><span class="lang-fr">Puis-je modifier le token <code>button.critical.requiresConfirmation</code> ?</span><span class="lang-en">Can I modify the <code>button.critical.requiresConfirmation</code> token?</span></p>
-        <div class="ai-answer">
-          <p><span class="lang-fr">Non. Les tokens de composant sont des contrats institutionnels (ADR-004, règle tokens-system.md). Toute modification exige l'approbation du Principal Designer via une TCR (Token Change Request). Un agent ne peut pas faire ce changement seul.</span><span class="lang-en">No. Component tokens are institutional contracts (ADR-004, tokens-system.md rule). Any modification requires Principal Designer approval via a TCR (Token Change Request). An agent cannot make this change alone.</span></p>
-        </div>
-      </div>
+## 2. Tokens: three levels
 
-      <div class="ai-qa">
-        <p class="ai-question"><span class="lang-fr">Comment nommer un nouveau token pour l'état d'erreur d'un champ de saisie ?</span><span class="lang-en">How should I name a new token for the error state of an input field?</span></p>
-        <div class="ai-answer">
-          <p><span class="lang-fr">Format : <code>color.feedback.danger</code> (catégorie.rôle.variante) → CSS : <code>--agtc-semantic-color-feedback-danger</code>. Interdit : <code>red</code>, <code>errorColor</code>, <code>#ef4444</code>. Les tokens encodent l'intention, pas la valeur. Source : règle code-style.md + tokens-system.md.</span><span class="lang-en">Format: <code>color.feedback.danger</code> (category.role.variant) → CSS: <code>--agtc-semantic-color-feedback-danger</code>. Forbidden: <code>red</code>, <code>errorColor</code>, <code>#ef4444</code>. Tokens encode intent, not values. Source: code-style.md + tokens-system.md.</span></p> <!-- audit-ignore: forbidden-value example cited in Q&A prose -->
-        </div>
-      </div>
+| Level | File | Example |
+|---|---|---|
+| Primitive: a raw value | tokens/primitives.json | `primitive.color.teal.11` = #008573 |
+| Semantic: an intention | tokens/semantic.json | `semantic.color.action.primary` reads `primitive.color.teal.11` |
+| Component: a contract | tokens/component.json | `component.button.primary.background` reads `semantic.color.action.primary` |
 
-      <div class="ai-qa">
-        <p class="ai-question"><span class="lang-fr">Pourquoi les liens de navigation n'ont-ils pas d'état <code>:visited</code> distinct ?</span><span class="lang-en">Why don't navigation links have a distinct <code>:visited</code> state?</span></p>
-        <div class="ai-answer">
-          <p><span class="lang-fr">ADR-047 (2026-06-05) : la navigation n'est pas du contenu « lu/non lu ». L'état violet du navigateur casse la hiérarchie visuelle. La couleur <code>:visited</code> est réalignée sur la couleur non-visitée via un token sémantique. Exception Safari : WebKit bloque <code>var()</code> dans <code>:visited</code> → valeur hex littérale obligatoire en premier (ADR-059).</span><span class="lang-en">ADR-047 (2026-06-05): navigation is not "read/unread" content. The browser's violet state breaks visual hierarchy. The <code>:visited</code> color is realigned to the unvisited color via a semantic token. Safari exception: WebKit blocks <code>var()</code> in <code>:visited</code> → literal hex value required first (ADR-059).</span></p>
-        </div>
-      </div>
+In CSS, a token is a variable: `--agtc-component-button-primary-background`, `--agtc-semantic-color-action-primary`.
 
-    </div>
-  </section>
+- Never write a color, a spacing or a radius by hand.
+- Never use a primitive token in a component. Use the semantic token that says the intention.
+- Dark mode needs no extra code: the semantic tokens change value under `data-theme="dark"`.
+- The files follow the W3C Design Tokens format: https://www.designtokens.org/
 
-  <!-- Le brief complet -->
-  <section class="ai-brief-section" aria-labelledby="brief-title">
-    <div class="ai-brief-header">
-      <h2 id="brief-title">
-        <span class="lang-fr">Le brief complet</span>
-        <span class="lang-en">The full brief</span>
-      </h2>
-      <a class="cta-btn cta-btn-secondary" href="context.md" download="agentica-context.md">
-        <span class="lang-fr">Télécharger context.md</span>
-        <span class="lang-en">Download context.md</span>
-      </a>
-    </div>
-    <p class="ai-brief-note">
-      <span class="lang-fr">Ce document est généré automatiquement depuis les sources versionnées. Il est toujours synchronisé avec l'état réel du système.</span>
-      <span class="lang-en">This document is auto-generated from versioned sources. It is always in sync with the actual state of the system.</span>
-    </p>
-    <div class="brief-block">
-      <div class="brief-block-header">
-        <span class="brief-block-lang">MARKDOWN</span>
-        <button id="copy-brief-btn" class="brief-copy-btn" type="button">
-          <span class="lang-fr">Copier</span><span class="lang-en">Copy</span>
-        </button>
-      </div>
-      <pre id="brief-pre" class="brief-pre" tabindex="0"></pre>
-    </div>
-    <script>
-      (function(){
-        const raw = "# Agentica — AI Brief\n> Agentic design system. Version 1.0.0. Site: https://agentica.design\n> Last updated: 2026-06-30. Author: Guilherme Negreiros.\n\n## How to use this brief\n\nCopy this entire file and paste it as the first message to your AI (Claude, Copilot, ChatGPT, Gemini…). All following questions about Agentica will get accurate answers consistent with the versioned decisions.\n\n---\n\n## 1. Identity and mission\n\n**Name:** Agentica (technical prefix: agtc)\n**Organization:** GNegreiros.com\n**Site:** https://agentica.design\n\n**Mission:** Encode interface decisions in a format readable by both humans and AI agents — to guarantee consistency, accessibility, and digital sovereignty.\n\n**Guiding principles:**\n1. The human always has the final word. Agents propose, humans approve.\n2. If it isn't a token, it isn't a decision — any local value is debt.\n3. Documentation instructs machines, not just humans.\n4. Digital sovereignty: tools, data, and decisions stay under organizational control.\n\n---\n\n## 2. Token architecture (3 levels — absolute rule)\n\n```\nPrimitives → Semantic → Component\n(raw values)  (UX intent)  (UI contracts)\n```\n\n| Level | Source file | Example |\n|--------|---------------|---------|\n| Primitive | tokens/primitives.json | color.teal.9 = #12a594 |\n| Semantic | tokens/semantic.json | color.action.primary → teal.9 |\n| Component | tokens/component.json | button.critical.requiresConfirmation = true |\n\n**Absolute rules (violations = immediate debt):**\n- NEVER a hardcoded value (color, spacing, radius) in code\n- Primitive tokens are NEVER used directly in a component\n- Semantic tokens encode INTENT (e.g. `color.action.primary`), not the value (e.g. `teal`)\n- Component tokens are contracts — any change requires human approval\n\n**CSS naming convention:**\n```\n--agtc-[level]-[category]-[component]-[variant]-[property]\n\n--agtc-primitive-color-teal-9: #12a594\n--agtc-semantic-color-action-primary: var(--agtc-primitive-color-teal-9)\n--agtc-component-button-primary-background: var(--agtc-semantic-color-action-primary)\n```\n\n**Standard:** W3C DTCG format (Design Tokens Community Group) — https://www.designtokens.org/\n\n---\n\n## 3. Available components (17 Lit Web Components)\n\n| Component | Primary usage |\n|-----------|----------------|\n| agtc-button | Primary, secondary, critical, ghost action |\n| agtc-input | Text, email, password entry field |\n| agtc-badge | Status label (success/warning/danger/info/neutral/brand) |\n| agtc-banner | Inline informational message (6 variants, dismissible) |\n| agtc-card | Composable container for structured content |\n| agtc-feature-card | Glassmorphism marketing card with icon and title |\n| agtc-checkbox | Checkbox with indeterminate states |\n| agtc-radio / agtc-radio-group | Exclusive selection within a group |\n| agtc-toggle | Binary switch with immediate visual feedback |\n| agtc-table | Readable, read-only data table |\n| agtc-code-block | Code block with accessible copy (aria-live) |\n| agtc-tabs | Tabbed navigation with aria-selected |\n| agtc-segmented | Single-select segmented control (e.g. language, density) |\n| agtc-link | Link with automatic external detection (noopener + icon) |\n| agtc-icon | Tokenized Lucide icon |\n| agtc-top-nav | Main navigation, full-height visual tabs |\n\n### Critical rules — agtc-button\n\n- Maximum 1 `primary` button per section or form\n- The `critical` variant REQUIRES a confirmation pattern (requiresConfirmation: true token)\n- An explicit label is mandatory — never \"OK\" or \"Confirm\" alone on a critical action\n- Width preserved during async (loading) states\n- Allowed variants: `primary` | `secondary` | `critical` | `ghost`\n- FORBIDDEN: inventing a variant (`danger`, `destructive`) — escalate to a human\n\n---\n\n## 4. Accessibility — WCAG 2.1 AA (non-negotiable)\n\n| Rule | Standard | Token |\n|-------|----------|-------|\n| Normal text contrast | 4.5:1 minimum | color.text.primary on color.background.page |\n| Large text contrast | 3.0:1 minimum | — |\n| Visible focus | Mandatory on every interactive element | color.border.focus |\n| Keyboard navigation | 100% of interactions | — |\n| ARIA | Mandatory on every component | aria-label, aria-describedby, aria-expanded |\n| Touch targets | ≥ 24×24px (WCAG 2.5.8) | — |\n\nAutomated tests: axe-core (blocking in CI) + Playwright (E2E).\n\n---\n\n## 5. Token governance (Token Change Request)\n\n| Change type | Who can make it | Approval required |\n|---|---|---|\n| Primitive token value | Dev or agent | Principal Designer |\n| Adding a semantic token | Dev or agent (via PR) | Design System Lead |\n| Modifying a component token | Human only | Principal Designer |\n| Deleting a token | Human only | Principal Designer + impact audit |\n\nTCR flow: identify → document → assess impact → approve → modify → compile → test → communicate.\n\n---\n\n## 6. Editorial contexts\n\n**Product Mode** (default, no attribute):\n- Normal spacing, typography capped at heading.1 (40px), regular grid\n- Usage: component, token, and decision documentation\n\n**Marketing Mode** (`data-context=\"marketing\"`):\n- 96px section spacing, 120px hero gap, display typography (60px)\n- Usage: conviction and onboarding pages\n\nMarketing pages: index.html, get-started.html, agents/index.html\nEvery other page is in Product mode.\n\n---\n\n## 7. Key architectural decisions — 65 ADRs (as of 2026-06-30)\n\n| ADR | Decision | Impact |\n|-----|----------|--------|\n| ADR-001 | Three-level token architecture | Non-negotiable — the system's foundation |\n| ADR-004 | Human governance — the human always has the final word | All agents |\n| ADR-005 | The `critical` variant replaces `danger` for irreversible actions | agtc-button |\n| ADR-021 | Atkinson Hyperlegible as the main font | Typography |\n| ADR-047 | Never a :visited state on navigation elements | Global CSS |\n| ADR-052 | W3C DTCG compliance — the de facto token standard | tokens/*.json |\n| ADR-057 | Two editorial contexts: Product vs. Marketing | Site layout |\n| ADR-059 | Closing the three-level hierarchy (18 semantic tokens added) | Tokens |\n| ADR-065 | Dual-mode dark mode via semantic.dark.json + Style Dictionary | Storybook/Chromatic |\n\n---\n\n## 8. What an agent can and cannot do\n\n| ✅ Allowed | ❌ Forbidden without approval |\n|---|---|\n| Read and apply component contracts | Modify tokens/component.json |\n| Generate code from semantic tokens | Use hardcoded values |\n| Detect drift and propose fixes | Merge to main or develop |\n| Create fix/ docs/ feature/ branches | Push directly to main |\n| Open a PR with a complete description | Deploy to production alone |\n| Add or modify a semantic token (via PR) | Delete a token |\n\n---\n\n## 9. Tech stack\n\n| Layer | Technology |\n|--------|-------------|\n| Web Components | Lit (Google) |\n| Token compilation | Style Dictionary (W3C DTCG) |\n| Visual tests | Chromatic (Storybook) |\n| Accessibility tests | axe-core (blocking in CI) |\n| E2E tests | Playwright |\n| Documentation | Storybook |\n| Figma sync | Tokens Studio |\n| Site generator | Custom Node.js (site/build.js) |\n| CI/CD | GitHub Actions |\n\n---\n\n*This brief is automatically generated from Agentica's versioned sources.*\n*Any change goes through the repository: https://github.com/gnegreiros-ux/agentica-design-system*\n";
-        const pre = document.getElementById('brief-pre');
-        if(pre) pre.textContent = raw;
-        const btn = document.getElementById('copy-brief-btn');
-        if(btn) btn.addEventListener('click', function(){
-          navigator.clipboard.writeText(raw).then(function(){
-            window.agtcTrack?.('brief_copy');
-            btn.textContent = '✓';
-            setTimeout(function(){ btn.innerHTML = '<span class="lang-fr">Copier</span><span class="lang-en">Copy</span>'; }, 2000);
-          }).catch(function(){
-            btn.textContent = '✗';
-          });
-        });
-      })();
-    </script>
-  </section>
+| Change | Who can make it | Who approves it |
+|---|---|---|
+| Value of a primitive token | Developer or agent | Principal Designer |
+| New semantic token | Developer or agent, in a pull request | Design System Lead |
+| Component token | Human only | Principal Designer |
+| Token removed | Human only | Principal Designer, after an impact audit |
 
+## 3. Components: 17 native web components
+
+Install: `npm install @agentica-ds/tokens @agentica-ds/components lit`
+
+| Component | What it is for | Guide |
+|---|---|---|
+| `&lt;agtc-button&gt;` | It triggers an action. Four variants say how much that action matters. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/button.md |
+| `&lt;agtc-icon&gt;` | A drawing from the Lucide library, in three sizes. It carries a name, or stays silent. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/icon.md |
+| `&lt;agtc-input&gt;` | A line of text to fill in. Its label is always visible. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/input.md |
+| `&lt;agtc-badge&gt;` | A short label that says where something stands. It is not clickable. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/badge.md |
+| `&lt;agtc-image&gt;` | An image that keeps its place before it arrives. The page does not jump while loading. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/image.md |
+| `&lt;agtc-card&gt;` | A frame that brings together what belongs together. It is not clickable. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/card.md |
+| `&lt;agtc-checkbox&gt;` | One box per option. Check none, one or several. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/checkbox.md |
+| `&lt;agtc-radio&gt;` | Several options, a single answer. Radio buttons always come in a group. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/radio.md |
+| `&lt;agtc-toggle&gt;` | A setting that is on or off. It applies right away, with no Save button. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/toggle.md |
+| `&lt;agtc-table&gt;` | Data to read and compare. It comes as a component and as a class, on an HTML table. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/table.md |
+| `&lt;agtc-code-block&gt;` | Code to read and copy. It keeps a dark background in both themes. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/code-block.md |
+| `&lt;agtc-banner&gt;` | A message in the page: information, success, a warning or an error. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/banner.md |
+| `&lt;agtc-link&gt;` | It leads somewhere else. The underline says so, even without color. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/link.md |
+| `&lt;agtc-segmented&gt;` | A choice between two and five short options. The effect is immediate. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/segmented.md |
+| `&lt;agtc-tabs&gt;` | Several contents in the same place. A tab shows its own and hides the others. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/tabs.md |
+| `&lt;agtc-feature-card&gt;` | An idea in a few words, with a heading and an icon. It sits on a dark background. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/feature-card.md |
+| `&lt;agtc-top-nav&gt;` | The main menu of a site. Each entry opens a page. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/top-nav.md |
+
+Rules for `&lt;agtc-button&gt;`:
+
+- Its variants are `primary`, `critical`, `secondary`, `ghost`. Never invent another one, such as `danger`: ask a person.
+- One `primary` button at most per section or form.
+- `critical` is for an action that cannot be undone. It always asks for confirmation.
+- The label says the action. Never "OK" alone.
+
+## 4. Accessibility: WCAG 2.2 AA, not negotiable
+
+- Text contrast: 4.5 to 1 at least, 3 to 1 for large text. Icons, borders and focus outlines: 3 to 1.
+- A visible focus on every interactive element, and every action available from the keyboard.
+- Targets of 24 by 24 px at least.
+- No information carried by color alone.
+- Animations stop when the person asks for reduced motion.
+
+## 5. Two contexts
+
+- Product, by default: documentation and applications. Typeface: Atkinson Hyperlegible.
+- Marketing, with `data-context="marketing"`: pages that present or convince. Typeface: Special Gothic.
+
+On this site, the marketing pages are index.html, pourquoi.html, architecture.html, qualite.html, ia.html, get-started.html, documentation.html, resources.html, agents/index.html. Every other page is in the product context.
+
+## 6. What an agent can do
+
+| Allowed | Needs a person first |
+|---|---|
+| Read and apply the component contracts | Change tokens/component.json |
+| Write code with semantic tokens and components | Remove or rename a token |
+| Report drift and propose a fix | Merge into main |
+| Open a pull request with a clear description | Deploy to production |
+
+## 7. The 120 decisions
+
+Each one is at https://agentica.design/decisions/adr-NNN.html, with its context, its rejected options and its consequences.
+
+- 001: Three levels of tokens
+- 002: Components are Lit web components
+- 003: Style Dictionary compiles the tokens
+- 004: A human always has the final word
+- 005: We no longer say danger, we say critical
+- 006: Chromatic for visual tests (superseded)
+- 007: axe-core checks accessibility
+- 008: Radix Colors as the base palette
+- 009: Storybook documents the components
+- 010: Playwright tests journeys and accessibility
+- 011: Tokens Studio links Figma and code
+- 012: A script detects drift
+- 013: A portable contract, versioned with the code
+- 014: One format for commit messages
+- 015: A reminder before any critical change
+- 016: An automatic build log (superseded)
+- 017: Fixed contrast for disabled text
+- 018: One notation for color references
+- 019: Tokens are resolved at build time
+- 020: Everything is measured in multiples of 4 px
+- 021: Atkinson Hyperlegible as the main typeface
+- 022: Lucide as the icon library
+- 023: A type scale in minor thirds
+- 024: Brand palette: teal, rose, burgundy
+- 025: Spacing density follows the grid
+- 026: Syncing the brand palettes with Figma
+- 027: Impact analysis and human approval before each commit
+- 028: Atkinson Hyperlegible Mono for code
+- 029: A modular quality gate before each commit
+- 030: One build for every platform
+- 031: The button
+- 032: A convention for stories
+- 033: The input
+- 034: The badge
+- 035: The card
+- 036: Study UX patterns before publishing
+- 037: The checkbox
+- 038: The radio button and its group
+- 039: The toggle
+- 040: The table
+- 041: The code block
+- 042: The banner
+- 043: The link
+- 044: The segmented control
+- 045: The feedback color family is complete
+- 046: Inverse surfaces, shadows and decorative tokens
+- 047: No visited state in navigation
+- 048: A readable teal for actions
+- 049: The card shadow becomes a token
+- 050: Contrast is measured on the real surface
+- 051: An illustration style and its palette (superseded)
+- 052: Conformance to the open W3C standard
+- 053: The mobile menu becomes a drawer
+- 054: Tables scroll on small screens
+- 055: A visible focus everywhere, in both languages
+- 056: The tabs
+- 057: Two contexts: product and marketing
+- 058: The site moves to a dark theme
+- 059: No component skips a token level
+- 060: The navigation bar
+- 061: Bilingual, mobile navigation
+- 062: The site uses its own components
+- 063: The feature card
+- 064: Light mode, separate from dark mode
+- 065: Two modes, one source
+- 066: Two distinct test scopes
+- 067: Letter spacing becomes a token
+- 068: A complete scale for letter spacing
+- 069: Project tracking moves to GitHub Projects
+- 070: English, the default language of the repository
+- 071: English for all new content
+- 072: Two published packages: tokens and components
+- 073: A new name for the npm packages
+- 074: npm publishing is automated
+- 075: File names in English
+- 076: The main branches are protected
+- 077: Protection also applies to administrators
+- 078: Restricted write access for Tokens Studio
+- 079: A full Figma audit every week
+- 080: The brand identity stays private
+- 081: CC BY 4.0 license for the Figma file (superseded)
+- 082: The brand has its own Figma file
+- 083: The image
+- 084: Illustrations use the image component
+- 085: Sorting out the token debt
+- 086: A registry of relationships between components
+- 087: The navigation architecture is confirmed
+- 088: The logo colors are formalized
+- 089: Critical token debt reaches zero
+- 090: A Figma audit before closing each session
+- 091: Icon stroke and color per variant
+- 092: A Safari incident, documented once and for all
+- 093: A visible border for controls at rest
+- 094: Minimum and maximum widths for fields
+- 095: Apache 2.0 license for the code
+- 096: Semantic page widths
+- 097: A fixed address for each agent skill
+- 098: An error blocks any primitive used directly
+- 099: The version follows the published packages (deprecated)
+- 100: The compliance badge shows a real audit verdict
+- 101: Tests become mandatory on the main branch
+- 102: A schema to annotate tokens
+- 103: Shadows in dark mode
+- 104: Storybook is hosted with the site
+- 105: One word no longer means two things
+- 106: The site rebuilds after each merge (proposed)
+- 107: A rule for prototypes
+- 108: A registry to compare design systems
+- 109: Agentica owns its foundations
+- 110: A versioning and support policy
+- 111: Controls speak natively to forms
+- 112: The success green becomes Radix Grass
+- 113: The teal takes the exact Radix steps
+- 114: Every color comes from Radix, unmodified
+- 115: Built-in text can be replaced with attributes
+- 116: Focusing a component reaches its control
+- 117: Two typefaces: one for marketing, one for the product
+- 118: Illustrations drawn in code
+- 119: Every page in light and dark
+- 120: Closed token scales
+
+---
+
+Generated from the source files of the system. To change it: https://github.com/gnegreiros-ux/agentica-design-system
+</pre><span class="visually-hidden" id="brief-name"><span class="lang-fr">Texte du brief</span><span class="lang-en">Text of the brief</span></span></section>
+<div class="ending"><p class="next"><span><span class="lang-fr">Ensuite&nbsp;:</span><span class="lang-en">Next:</span></span> <a href="agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></a></p></div></main>
 </div>
-</main>
-  <nav class="toc" id="page-toc" aria-label="Table of contents / Table des matières"></nav>
-</div>
-
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <a class="brand" href="index.html" aria-label="Agentica — Accueil" style="margin-bottom:.5rem">
-        <img src="img/logo-color-white.svg" alt="Agentica" class="logo-dark" height="40" width="192" loading="lazy">
-        <img src="img/logo-color.svg" alt="" aria-hidden="true" class="logo-light" height="40" width="192" loading="lazy">
-      </a>
-      <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s" class="footer-linkedin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        Guilherme Negreiros
-      </a>
-      <a href="mailto:guilherme@gnegreiros.com" style="display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);color:var(--site-muted);text-decoration:none;font-size:.9rem;transition:color .12s;margin-top:4px" class="footer-contact">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Contact
-      </a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Navigation</span>
-      <a href="index.html"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
-      <a href="pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
-      <a href="architecture.html"><span class="lang-fr">Architecture</span><span class="lang-en">Architecture</span></a>
-      <a href="qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a>
-      <a href="ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Documentation</span>
-      <a href="pourquoi.html"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></a>
-      <a href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-      <a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
-      <a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
-      <a href="tokens/index.html">Tokens</a>
-      <a href="decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
-      <a href="continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a>
-    </div>
-    <div class="footer-col">
-      <span class="footer-heading">Explorer</span>
-      <a href="resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a>
-      <a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a>
-      <a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="audit.html">Audit</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI Brief</span></a>
-      <a href="privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Guilherme Negreiros</span>
-    <span><span class="lang-fr">Construit avec Claude Code.</span><span class="lang-en">Built with Claude Code.</span></span>
-  </div>
-</footer>
-<button class="back-to-top" aria-label="Retour en haut" data-back-to-top tabindex="-1">
-  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+<button class="back-to-top" type="button" data-back-to-top>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
 </button>
+<footer class="site-footer">
+  <nav class="footer-grid" aria-labelledby="footer-name">
+    <span class="visually-hidden" id="footer-name"><span class="lang-fr">Pied de page</span><span class="lang-en">Footer</span></span>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
+      <ul><li><a href="pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="architecture.html">Architecture</a></li><li><a href="qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a></li><li><a href="ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Construire</span><span class="lang-en">Build</span></h2>
+      <ul><li><a href="get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a></li><li><a href="foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li><li><a href="tokens/index.html">Tokens</a></li><li><a href="components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a></li><li><a href="resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Consulter</span><span class="lang-en">Look up</span></h2>
+      <ul><li><a href="documentation.html">Documentation</a></li><li><a href="decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a></li><li><a href="agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></a></li><li><a href="pipelines/index.html">Pipelines</a></li><li><a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Suivre</span><span class="lang-en">Follow</span></h2>
+      <ul><li><a href="audit.html">Audit</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a></li><li><a href="ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI brief</span></a></li><li><a href="privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a></li></ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <a class="footer-contact" href="mailto:guilherme@gnegreiros.com">Contact</a>
+    <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
 <script src="site.js"></script>
+<script src="docs.js" defer></script>
 </body>
 
 </html>

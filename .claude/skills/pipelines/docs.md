@@ -27,8 +27,8 @@
 | `governance/instructions/` | Orchestration methodology or agent-facing process change |
 | `How-to-devs.md` / `How-to-designers.md` | Workflow change for the team maintaining the system |
 | `How-to-without-agents.md` + `scripts/continuity/*.sh` | Change to a tool/process that has a documented manual fallback |
-| Website (`site/build.js`) | Any visible change on the site |
-| **Site changelog** (`site/build.js` → `buildChangelog()`) | Any user-visible feature, fix, or decision shipped — one bilingual bullet per notable change, added to the current unreleased version block |
+| Website (`site/build.js`, `site/marketing/`, `site/docs/`) | Any visible change on the site |
+| **Site changelog** (`CHANGELOG` in `site/build.js`) | Any user-visible feature, fix, or decision shipped — one bilingual bullet per notable change, added to the current unreleased version block |
 | **GitHub Projects (Backlog/board)** | Any chantier completed, started, or newly identified — status/domain/date fields, per ADR-069. Never tracked in a local versioned file instead |
 | `packages/tokens/README.md` / `packages/components/README.md` | Change to a published npm package's API, exports, or usage |
 | `framework-examples/README.md` | Change to the consumer-facing quickstart flow it demonstrates, or a new example app |
@@ -48,7 +48,7 @@
 
 ### Site changelog
 - ✅ One bilingual bullet per notable user-visible change, added to the current
-  `Unreleased` version block in `buildChangelog()` — not a new version block
+  `Unreleased` version block of `CHANGELOG` — not a new version block
   unless a human explicitly decides to cut a release
 - ✅ Grouped under an existing section title when one already fits (e.g.
   "Internationalization"), otherwise a new section for the chantier

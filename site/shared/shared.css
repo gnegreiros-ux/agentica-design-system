@@ -1,0 +1,81 @@
+
+/* ── SHARED BLOCKS ───────────────────────────────────────────
+   Used by the marketing pages and by the documentation. Each voice sets its own type
+   and its own weight (--medium) in marketing.css and docs.css. */
+:root{--line:1px solid var(--agtc-semantic-color-border-strong);--medium:var(--agtc-semantic-fontWeight-bold)}
+main a{text-underline-offset:.25em}
+
+/* A decision, cited beside its rule */
+.ref{display:inline-block;padding-block:var(--agtc-space-1);white-space:nowrap}
+:is(p,dd) .ref{padding-block:0}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--agtc-space-3) var(--agtc-space-5)}
+.actions a:not(.cta-btn){padding-block:var(--agtc-space-3)}
+
+/* ── Rules table: a row is a rule, read from left to right ── */
+main .table-wrap[data-rules]{container-type:inline-size;overflow:visible;margin:var(--agtc-space-7) 0 0}
+main .rules{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:var(--agtc-semantic-typography-body-size)}
+main .rules :is(th,td){
+  padding:var(--agtc-space-5) var(--agtc-space-5) var(--agtc-space-5) 0;border:0;background:none;
+  vertical-align:top;font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:normal;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:break-word;
+}
+main .rules code{word-break:normal}
+main .rules :is(th,td):last-child{padding-right:0}
+main .rules thead th{padding-top:0;padding-bottom:var(--agtc-space-3);color:var(--agtc-semantic-color-text-secondary)}
+main .rules tbody tr{border-top:var(--line);background:none}
+main .rules tbody tr:last-child{border-bottom:var(--line)}
+main .rules .strong{color:var(--agtc-semantic-color-text-primary)}
+.cell-name{display:none}
+@container(max-width:860px){
+  main .rules,main .rules :is(tbody,tr,th,td){display:block;width:100%}
+  main .rules thead{display:none}
+  main .rules tbody tr{padding-block:var(--agtc-space-5)}
+  main .rules :is(th,td){padding:0}
+  main .rules td{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 var(--agtc-space-4);margin-top:var(--agtc-space-4)}
+  main .rules td>*{grid-column:2;justify-self:start}
+  main .rules .cell-name{display:block;grid-area:1/1;color:var(--agtc-semantic-color-text-secondary)}
+}
+@container(max-width:420px){
+  main .rules td{display:block}
+  main .rules .cell-name{margin-bottom:var(--agtc-space-1)}
+}
+
+/* ── Lists ── */
+.lines li{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--agtc-space-5);margin:0;
+  padding-block:var(--agtc-space-3);border-top:var(--line);
+  color:var(--agtc-semantic-color-text-primary);font-size:var(--agtc-semantic-typography-body-size);
+}
+.lines li:last-child{border-bottom:var(--line)}
+.lines li>:is(span,code):last-child{color:var(--agtc-semantic-color-text-secondary)}
+.marks{margin-top:var(--agtc-space-4)}
+.marks li,.marked{display:flex;gap:var(--agtc-space-2);align-items:start;margin:0;padding-block:var(--agtc-space-1)}
+main .rules .marked{padding:0}
+.marks svg,.marked svg{flex:none;margin-top:.15em}
+
+/* Two columns to compare */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--agtc-space-7);border-block:var(--line)}
+.compare>div{padding:var(--agtc-space-5) var(--agtc-space-7) var(--agtc-space-6) 0}
+.compare>div+div{padding-inline:var(--agtc-space-7) 0;border-left:var(--line)}
+.compare .specimen{display:flex;align-items:center;min-height:44px;margin-block:var(--agtc-space-5)}
+main .compare>div>code{display:block;color:var(--agtc-semantic-color-text-primary)}
+
+@media(max-width:860px){
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .compare>div,.compare>div+div{padding-inline:0}
+  .compare>div+div{border-left:0;border-top:var(--line)}
+}
+
+/* A choice: the segmented control, then what it changes */
+.choice{max-width:100%;min-height:48px;padding:var(--agtc-space-1);margin:calc(var(--agtc-space-1)*-1);overflow-x:auto}
+[data-when][hidden]{display:none}
+
+.swatch{
+  display:inline-block;flex:none;width:var(--agtc-space-6);height:var(--agtc-space-6);
+  border:1px solid var(--agtc-semantic-color-border-strong);border-radius:var(--agtc-semantic-radius-control-tight);
+}
+:root[data-theme="dark"] .on-light,:root:not([data-theme="dark"]) .on-dark{display:none}
+.focus-shown{
+  display:inline-block;border-radius:var(--agtc-semantic-radius-control);
+  outline:2.5px solid var(--agtc-semantic-color-border-focus);outline-offset:2px;margin:var(--agtc-space-1);
+}
