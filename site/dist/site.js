@@ -6,6 +6,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Drawings and demos that read colors or words listen to this.
   const displayChanged = () => document.dispatchEvent(new Event('displaychange'));
 
+  // ── What just changed, said once ─────────────────────────
+  // VoiceOver reads the state of a button when it reaches it, and says nothing when the state changes.
+  // Every page has this region from the start; its text goes away, or it would be one more stop in the header.
+  const said = document.getElementById('site-status');
+  let saidTimer;
+  const say = window.agtcSay = ([fr, en]) => {
+    clearTimeout(saidTimer);
+    said.textContent = root.lang === 'fr' ? fr : en;
+    saidTimer = setTimeout(() => { said.textContent = ''; }, 3000);
+  };
+
   // ── Theme ────────────────────────────────────────────────
   // Set in <head> before the first paint; this only changes it (ADR-119).
   const themeToggle = document.querySelector('[data-theme-toggle]');
@@ -18,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggle.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
     localStorage.setItem('agtc-theme', root.dataset.theme);
+    say(root.dataset.theme === 'dark' ? ['Thème sombre activé', 'Dark theme on'] : ['Thème clair activé', 'Light theme on']);
     window.agtcTrack?.('theme_change');
   });
   // Without a choice, the page keeps following the device.
@@ -37,18 +49,23 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('[data-' + key + '-fr]').forEach(el => el.setAttribute(attribute, el.getAttribute('data-' + key + '-' + lang)));
     }
   }
-  // One button, written in the language it leads to.
+  // One button, written in the language it leads to. Its name is a full sentence: VoiceOver reads the new name
+  // right after the change, and "Français" alone sounded like the language the page had just taken.
   const langButton = document.querySelector('.lang-switch button');
+  const titles = { en: document.title, fr: document.querySelector('meta[name="agentica:title-fr"]')?.content };
   const showLang = lang => {
     root.lang = root.dataset.lang = lang;
+    document.title = titles[lang] || titles.en;
     langButton.lang = langButton.dataset.lang = lang === 'fr' ? 'en' : 'fr';
     langButton.textContent = lang === 'fr' ? 'English' : 'Français';
+    langButton.setAttribute('aria-label', lang === 'fr' ? 'Read in English' : 'Lire en français');
     syncLiveLabels(lang);
     displayChanged();
   };
   showLang(root.dataset.lang);
   langButton.addEventListener('click', () => {
     showLang(langButton.dataset.lang);
+    say(['La page est maintenant en français', 'The page is now in English']);
     sessionStorage.setItem('agtc-lang', root.lang);
     const url = new URL(window.location.href);
     url.searchParams.set('lang', root.lang);
@@ -104,17 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Code blocks: language label + accessible copy button (ADR-041) ──────────
-  // Single shared live region to announce "Copied!" to screen readers.
-  let copyLive = document.getElementById('agtc-copy-live');
-  if (!copyLive) {
-    copyLive = document.createElement('span');
-    copyLive.id = 'agtc-copy-live';
-    copyLive.setAttribute('role', 'status');
-    copyLive.setAttribute('aria-live', 'polite');
-    Object.assign(copyLive.style, {position:'absolute',width:'1px',height:'1px',padding:'0',margin:'-1px',overflow:'hidden',clip:'rect(0 0 0 0)',whiteSpace:'nowrap',border:'0'});
-    document.body.appendChild(copyLive);
-  }
-
   document.querySelectorAll('pre.code-block').forEach(pre => {
     const code = pre.querySelector('code');
 
@@ -145,8 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
       catch { return; }
       // Own event name for the install command: GA4 marks key events by name.
       window.agtcTrack?.((code?.textContent || '').includes('npm install @agentica-ds') ? 'install_copy' : 'code_copy', { code_language: lang || 'none' });
-      btn.textContent = copyLive.textContent = root.lang === 'en' ? 'Copied!' : 'Copié !';
-      setTimeout(() => { label(); copyLive.textContent = ''; }, 1600);
+      btn.textContent = root.lang === 'en' ? 'Copied!' : 'Copié !';
+      say(['Copié !', 'Copied!']);
+      setTimeout(label, 1600);
     });
   });
 

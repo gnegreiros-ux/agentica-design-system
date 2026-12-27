@@ -41,7 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
       box: canvas.parentElement, start: ids[0], onPick: show,
       ...(buttons.length ? { group: ids } : { around: true, onOpen: i => { if (i !== ids[0]) location.href = address(i); } }),
     });
-    buttons.forEach((button, i) => button.addEventListener('click', () => weave.pick(ids[i])));
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      weave.pick(ids[i]);
+      window.agtcSay([`Décision ${button.dataset.decision} choisie`, `Decision ${button.dataset.decision} selected`]);
+    }));
     document.addEventListener('displaychange', () => show(shown));
     show(shown);
   }
@@ -73,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
       rows.forEach(({ row, text }) => { row.hidden = !words.every(word => text.includes(word)); found += !row.hidden; });
       list.hidden = !found; none.hidden = found > 0;
       clearTimeout(later);
-      later = setTimeout(() => { status.textContent = `${found} ${inLang([found > 1 ? 'décisions' : 'décision', found === 1 ? 'decision' : 'decisions'])}`; }, 500);
+      later = setTimeout(() => { status.textContent = `${found} ${inLang([found > 1 ? 'décisions' : 'décision', found === 1 ? 'decision' : 'decisions'])}`; }, 1000);
     });
     document.querySelector('[data-choice="order"]').addEventListener('change', event => {
       const byLinks = event.detail.value === 'linked';

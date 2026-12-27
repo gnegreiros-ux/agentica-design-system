@@ -28,7 +28,7 @@ pre.code-block code{background:none;color:var(--agtc-component-code-block-defaul
 pre.code-block .code-lang{position:absolute;top:12px;left:18px;color:var(--agtc-component-code-block-default-meta-text);font-size:var(--agtc-semantic-typography-detail-size);text-transform:uppercase;letter-spacing:var(--agtc-tracking-wider);font-weight:var(--agtc-semantic-typography-label-weight);font-family:var(--agtc-semantic-typography-mono-family)}
 pre.code-block.has-lang{padding-top:38px}
 .code-copy{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);background:var(--agtc-component-code-block-default-copy-background);color:var(--agtc-component-code-block-default-copy-text);border:none;border-radius:var(--agtc-semantic-radius-control);padding:var(--agtc-space-1) 10px;font-size:var(--agtc-semantic-typography-detail-size);font-family:inherit;cursor:pointer;min-height:24px}
-.code-copy:hover{background:var(--agtc-component-code-block-default-copy-background-hover)}
+@media(hover:hover){.code-copy:hover{background:var(--agtc-component-code-block-default-copy-background-hover)}}
 .code-copy:focus-visible{outline:2px solid var(--agtc-component-code-block-default-border-focus);outline-offset:2px}
 
 /* A wide table scrolls on its own: the page never does. */
@@ -117,7 +117,8 @@ body{padding-bottom:var(--consent-bar-height,0px)}
   /* Side margins of every page: 20 to 64px, then the content stops at 1280px. */
   --site-gutter:max(clamp(var(--agtc-semantic-space-layout-component),4vw,var(--agtc-space-8)),calc((100% - var(--agtc-semantic-layout-container-wide))/2));
 }
-html{scroll-behavior:smooth;scroll-padding-top:var(--agtc-space-5)}
+/* On an iPhone held sideways, Safari would enlarge some texts and not others. */
+html{scroll-behavior:smooth;scroll-padding-top:var(--agtc-space-5);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{overflow-x:clip;overflow-wrap:break-word}
 body[data-context="marketing"]{font-family:var(--agtc-semantic-marketing-typography-family)}
@@ -156,8 +157,11 @@ main:focus{outline:none}
 }
 .site-nav a:visited{color:#60646c;color:var(--agtc-semantic-color-text-secondary)}
 :where([data-theme="dark"]) .site-nav a:visited{color:#b0b4ba;color:var(--agtc-semantic-color-text-secondary)}
-:is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):hover{
-  background:var(--agtc-component-top-nav-tab-background-hover);color:var(--agtc-component-top-nav-tab-color-hover);
+/* Hover backgrounds are for a mouse: on a touch screen they would stay after the tap. */
+@media(hover:hover){
+  :is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):hover{
+    background:var(--agtc-component-top-nav-tab-background-hover);color:var(--agtc-component-top-nav-tab-color-hover);
+  }
 }
 :is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):focus-visible{
   outline:2px solid var(--agtc-component-top-nav-tab-focus-ring);outline-offset:-4px;
@@ -178,6 +182,7 @@ main:focus{outline:none}
   max-height:100vh;overflow-y:auto;padding-block:var(--agtc-space-7);
 }
 .sidebar,.contents{width:var(--agtc-site-sidebar-width)}
+:is(.sidebar,.contents) ul{list-style:none}
 .sidebar-label{
   display:block;padding-block:var(--agtc-semantic-space-component-padding-xs);
   color:var(--agtc-semantic-color-text-primary);
@@ -190,7 +195,7 @@ main:focus{outline:none}
 }
 .sidebar a:visited,.contents a:visited{color:#60646c;color:var(--agtc-semantic-color-text-secondary)}
 :where([data-theme="dark"]) .sidebar a:visited,:where([data-theme="dark"]) .contents a:visited{color:#b0b4ba;color:var(--agtc-semantic-color-text-secondary)}
-:is(.sidebar,.contents) a:hover{color:var(--agtc-semantic-color-text-primary);border-left-color:var(--agtc-semantic-color-border-strong)}
+@media(hover:hover){:is(.sidebar,.contents) a:hover{color:var(--agtc-semantic-color-text-primary);border-left-color:var(--agtc-semantic-color-border-strong)}}
 :is(.sidebar,.contents) a:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:-2px}
 .sidebar a[aria-current]{
   color:var(--agtc-semantic-color-action-primary-text);font-weight:var(--agtc-semantic-typography-label-bold-weight);
@@ -205,7 +210,7 @@ main:focus{outline:none}
   background:none;color:var(--agtc-semantic-color-text-primary);cursor:pointer;
   font-family:inherit;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);
 }
-.sidebar-toggle:hover{background:var(--agtc-semantic-color-background-subtle)}
+@media(hover:hover){.sidebar-toggle:hover{background:var(--agtc-semantic-color-background-subtle)}}
 .sidebar-overlay{display:none;position:fixed;inset:0;z-index:110;background:var(--agtc-surface-overlay)}
 .sidebar-overlay.active{display:block}
 
@@ -238,7 +243,7 @@ main:focus{outline:none}
   background:var(--agtc-semantic-color-background-page);color:var(--agtc-semantic-color-text-primary);cursor:pointer;
   font-family:inherit;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);
 }
-.back-to-top:hover{background:var(--agtc-semantic-color-background-subtle)}
+@media(hover:hover){.back-to-top:hover{background:var(--agtc-semantic-color-background-subtle)}}
 .back-to-top:not(.is-visible){visibility:hidden}
 
 /* The menu becomes a full page below the header */
@@ -253,6 +258,8 @@ main:focus{outline:none}
   }
   .site-nav.is-open{display:flex}
   html:has(.site-nav.is-open){overflow:hidden}
+  /* Safari on an iPhone shows the page under its own bar, below the menu. */
+  .site-header:has(.site-nav.is-open)~[inert]{visibility:hidden}
   .site-nav a,.lang-switch button{
     padding:var(--agtc-semantic-space-component-padding-sm) 0;border:0;
     font-size:var(--agtc-semantic-typography-heading-4-size);

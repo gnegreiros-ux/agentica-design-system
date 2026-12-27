@@ -40,15 +40,17 @@
       grays.querySelector('.passes').hidden = !passes;
       grays.querySelector('.fails').hidden = passes;
       const text = ratio.toFixed(2);
-      both(grays.querySelector('[data-answer]'), [
+      const answer = [
         `${text.replace('.', ',')} pour 1. ${passes ? 'Le contrôle passe.' : 'Le contrôle échoue.'}`,
         `${text} to 1. ${passes ? 'The check passes.' : 'The check fails.'}`,
-      ]);
+      ];
+      both(grays.querySelector('[data-answer]'), answer);
+      return answer;
     };
     const steps = all('.grays button');
     steps.forEach(step => step.addEventListener('click', () => {
       steps.forEach(other => other.setAttribute('aria-pressed', String(other === step)));
-      measure();
+      window.agtcSay(measure());
     }));
     document.addEventListener('displaychange', measure);
     measure();
@@ -84,7 +86,8 @@
   const find = document.getElementById('find');
   if (find) {
     const plain = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    const shelves = document.getElementById('shelves'), found = document.getElementById('found');
+    const shelves = document.getElementById('shelves'), found = document.getElementById('found'), status = document.getElementById('find-status');
+    let later;
     const text = (element, lang) => (element.querySelector(`.lang-${lang}`) || element).textContent;
     const pages = [
       ...all('.shelf li a').map(a => {
@@ -99,9 +102,13 @@
       shelves.hidden = words.length > 0;
       found.hidden = !words.length;
       const n = results.length;
-      both(found.querySelector('h2'), n
+      const answer = n
         ? [`${n} page${n > 1 ? 's' : ''} trouvée${n > 1 ? 's' : ''}`, `${n} page${n > 1 ? 's' : ''} found`]
-        : ['Aucune page trouvée', 'No page found']);
+        : ['Aucune page trouvée', 'No page found'];
+      both(found.querySelector('h2'), answer);
+      // Said once, when the typing stops.
+      clearTimeout(later);
+      later = setTimeout(() => { status.textContent = words.length ? inLang(answer) : ''; }, 1000);
       found.querySelector('ul').replaceChildren(...results.slice(0, 30).map(page => {
         const item = document.createElement('li'), link = document.createElement('a'), kind = document.createElement('span');
         link.href = page.url;

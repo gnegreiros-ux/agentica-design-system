@@ -23,16 +23,18 @@
     if (fr === en) text.append(fr); else text.append(element('span', { className: 'lang-fr' }, fr), element('span', { className: 'lang-en' }, en));
     return text;
   };
-  // A long name may break after a dot or a hyphen. The copied text stays the same.
-  const name = (text, className = '') => element('code', { className }, ...text.split(/(?<=[.-])(?=\w)/).flatMap((part, i) => i ? [document.createElement('wbr'), part] : [part]));
-  const value = text => element('span', { className: 'value' }, ...(isColor(text) ? [element('i', { className: 'swatch', style: `background:${text}` })] : []), element('code', {}, text));
+  // A long name may break after a dot or a hyphen, a color after a comma. The copied text stays the same,
+  // and role="text" keeps it whole for VoiceOver.
+  const code = (text, after, className = '') => element('code', { className, role: 'text' }, ...text.split(after).flatMap((part, i) => i ? [document.createElement('wbr'), part] : [part]));
+  const name = (text, className) => code(text, /(?<=[.-])(?=\w)/, className);
+  const value = text => element('span', { className: 'value' }, ...(isColor(text) ? [element('i', { className: 'swatch', style: `background:${text}` })] : []), code(text, /(?<=,)(?=\S)/));
 
   // ── The loom ──
   const canvas = $('loom'), ctx = canvas.getContext('2d'), host = canvas.parentElement;
   const still = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   const rows = Object.fromEntries(['c', 's', 'p'].map(level => [level, tokens.filter(token => token.l === level)]));
   const top = {}, place = new Map();
-  let color, width = 0, height = 0, grown = still ? 1 : 0, frame = 0, last = 0, pinned = false;
+  let color, density = 1, width = 0, height = 0, grown = still ? 1 : 0, frame = 0, last = 0, pinned = false;
   let chosen = tokens.find(token => token.l === 's' && token.n === 'color.action.primary');
   const readColors = () => {
     const css = getComputedStyle(root), read = token => css.getPropertyValue(`--agtc-semantic-color-${token}`).trim();
@@ -59,6 +61,8 @@
   let path = pathOf(chosen);
   const line = (x0, y0, x1, y1) => { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
   const draw = () => {
+    // Set on every drawing: an iPhone short of memory empties the canvas, and its scale with it.
+    ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.clearRect(0, 0, width, height);
     const small = width < 600, bar = Math.max(1, (width - 16) / rows.p.length - .1);
     for (const token of rows.p) {
@@ -88,11 +92,12 @@
   };
   const redraw = () => { if (!frame && width) frame = requestAnimationFrame(tick); };
   new ResizeObserver(() => {
-    const density = Math.min(devicePixelRatio || 1, 2);
+    density = Math.min(devicePixelRatio || 1, 2);
     ({ width, height } = host.getBoundingClientRect());
-    canvas.width = width * density; canvas.height = height * density; ctx.setTransform(density, 0, 0, density, 0, 0);
+    canvas.width = width * density; canvas.height = height * density;
     layOut(); redraw();
   }).observe(host);
+  canvas.addEventListener('contextrestored', redraw);
   const under = event => {
     const box = canvas.getBoundingClientRect(), x = event.clientX - box.left, y = event.clientY - box.top;
     const level = Object.keys(top).find(key => Math.abs(y - top[key] - (key === 'p' ? 12 : 0)) < 28);
@@ -186,9 +191,9 @@
   };
   // A family is written when it opens: the page stays light.
   const groups = families.map(([ownLevel, fr, en], f) => {
-    const own = tokens.filter(token => token.f === f), counter = element('span', { className: 'count' });
-    const box = element('details', {}, element('summary', {}, element('span', {}, both(fr, en)), preview(own), counter));
-    const group = { level: ownLevel, own, box, counter, items: null };
+    const own = tokens.filter(token => token.f === f), counter = element('span', { className: 'count' }), unit = element('span', { className: 'visually-hidden' });
+    const box = element('details', {}, element('summary', {}, element('span', {}, both(fr, en)), preview(own), counter, unit));
+    const group = { level: ownLevel, own, box, counter, unit, items: null };
     group.show = () => {
       if (!group.items) {
         group.items = own.map(row);
@@ -213,13 +218,14 @@
       const own = group.own.filter(matches).length;
       group.box.hidden = !own;
       group.counter.textContent = own;
+      group.unit.textContent = own === 1 ? ' token' : ' tokens';
       if (words.length || start) group.box.open = words.length ? own > 0 && n <= 80 : i === 0;
       if (group.box.open) group.show();
     });
     list.hidden = !n; $('token-none').hidden = n > 0;
     label();
     clearTimeout(sayLater);
-    if (words.length) sayLater = setTimeout(() => $('token-status').replaceChildren(both(`${n} token${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}`, `${n} token${n === 1 ? '' : 's'} found`)), 500);
+    if (words.length) sayLater = setTimeout(() => $('token-status').replaceChildren(both(`${n} token${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}`, `${n} token${n === 1 ? '' : 's'} found`)), 1000);
   };
   field.addEventListener('agtc-input', event => {
     const text = event.detail.value.trim(), before = words.length;

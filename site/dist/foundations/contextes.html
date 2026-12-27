@@ -6,6 +6,7 @@
 <meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
 <meta name="author" content="Guilherme Negreiros">
 <title>Contexts — Agentica</title>
+<meta name="agentica:title-fr" content="Contextes — Agentica">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
 <meta property="og:title" content="Contexts — Agentica">
@@ -23,7 +24,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/foundations/contextes.html#webpage","url":"https://agentica.design/foundations/contextes.html","mainEntityOfPage":"https://agentica.design/foundations/contextes.html","headline":"Contexts — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-26","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/foundations/contextes.html#webpage","url":"https://agentica.design/foundations/contextes.html","mainEntityOfPage":"https://agentica.design/foundations/contextes.html","headline":"Contexts — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -31,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<script>(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
+<script>(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../docs.css">
@@ -59,12 +60,13 @@
     <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
     <a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
     <a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
-    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr">Français</button></span>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
   <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
     <span class="visually-hidden"><span class="lang-fr">Thème sombre</span><span class="lang-en">Dark theme</span></span>
     <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
   </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
 </header>
 <nav class="sub-nav" aria-labelledby="sub-nav-name"><span class="visually-hidden" id="sub-nav-name"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></span><ul role="list"><li><a href="../foundations/color.html"><span class="lang-fr">Couleur</span><span class="lang-en">Color</span></a></li><li><a href="../foundations/spacing.html"><span class="lang-fr">Espacement</span><span class="lang-en">Spacing</span></a></li><li><a href="../foundations/typography.html"><span class="lang-fr">Typographie</span><span class="lang-en">Typography</span></a></li><li><a href="../foundations/icons.html"><span class="lang-fr">Icônes</span><span class="lang-en">Icons</span></a></li><li><a aria-current="page" href="../foundations/contextes.html"><span class="lang-fr">Contextes</span><span class="lang-en">Contexts</span></a></li></ul></nav>
 <div>
@@ -74,7 +76,7 @@
   <div class="two">
   <div class="marketing"><h3>Marketing</h3><p><span class="lang-fr">Pour présenter une vision à quelqu’un qui découvre.</span><span class="lang-en">To present a vision to someone discovering it.</span></p>
 <div class="proof" aria-hidden="true"><span style="font-size:60px">Aa</span><i style="height:96px"></i></div>
-<dl class="pairs"><div><dt><span class="lang-fr">Police</span><span class="lang-en">Typeface</span></dt><dd>Special Gothic</dd></div><div><dt><span class="lang-fr">Plus grand titre de section</span><span class="lang-en">Largest section title</span></dt><dd>60 px</dd></div><div><dt><span class="lang-fr">Entre deux sections</span><span class="lang-en">Between two sections</span></dt><dd>96 px</dd></div></dl><code>data-<wbr>context="marketing"</code></div>
+<dl class="pairs"><div><dt><span class="lang-fr">Police</span><span class="lang-en">Typeface</span></dt><dd>Special Gothic</dd></div><div><dt><span class="lang-fr">Plus grand titre de section</span><span class="lang-en">Largest section title</span></dt><dd>60 px</dd></div><div><dt><span class="lang-fr">Entre deux sections</span><span class="lang-en">Between two sections</span></dt><dd>96 px</dd></div></dl><code role="text">data-<wbr>context="marketing"</code></div>
   <div class="product"><h3><span class="lang-fr">Produit</span><span class="lang-en">Product</span></h3><p><span class="lang-fr">Pour agir, chercher, travailler.</span><span class="lang-en">To act, search and work.</span></p>
 <div class="proof" aria-hidden="true"><span style="font-size:40px">Aa</span><i style="height:32px"></i></div>
 <dl class="pairs"><div><dt><span class="lang-fr">Police</span><span class="lang-en">Typeface</span></dt><dd>Atkinson Hyperlegible</dd></div><div><dt><span class="lang-fr">Plus grand titre de section</span><span class="lang-en">Largest section title</span></dt><dd>40 px</dd></div><div><dt><span class="lang-fr">Entre deux sections</span><span class="lang-en">Between two sections</span></dt><dd>32 px</dd></div></dl><p><span class="lang-fr">Par défaut, sans attribut</span><span class="lang-en">By default, no attribute</span></p></div>
