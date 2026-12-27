@@ -19,8 +19,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:8080',
     trace: 'on-first-retry',
-    // Disables animations for deterministic screenshots
-    reducedMotion: 'reduce',
+    // Pages are asked for no movement, for deterministic screenshots. The option only exists in contextOptions:
+    // written directly under `use`, it is ignored without a warning.
+    contextOptions: { reducedMotion: 'reduce' },
   },
 
   projects: [

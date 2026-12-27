@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { drawEverything } from './draw-everything.js';
 
 test.describe('Home — visual regressions', () => {
   for (const theme of ['light', 'dark']) {
@@ -11,6 +12,7 @@ test.describe('Home — visual regressions', () => {
       });
 
       test('full page', async ({ page }) => {
+        await drawEverything(page);
         await expect(page).toHaveScreenshot(`home-${theme}.png`, { fullPage: true });
       });
 
@@ -23,6 +25,7 @@ test.describe('Home — visual regressions', () => {
 
       test('mobile 375px', async ({ page }) => {
         await page.setViewportSize({ width: 375, height: 812 });
+        await drawEverything(page);
         await expect(page).toHaveScreenshot(`home-mobile-${theme}.png`, { fullPage: true });
       });
     });
