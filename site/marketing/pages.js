@@ -14,7 +14,7 @@ function buildMarketing(site) {
   const { root, dist, write, layout, l2: t, esc, icon, adrs, tokens, components, pipelines, urls } = site;
   const here = file => fs.readFileSync(path.join(__dirname, file), 'utf8');
 
-  const { nodes, links, linked, known, at, number, link, cta, ref, code, block, name, list, table, rule, choice, when } = site.shared;
+  const { nodes, links, linked, known, at, number, link, cta, ref, code, block, name, seen, sample, list, table, rule, choice, when } = site.shared;
   const DECISIONS = nodes.length;
 
   // ─── Helpers ───────────────────────────────────────────────────────────────
@@ -70,7 +70,7 @@ function buildMarketing(site) {
       <span class="number" data-text="number">${t(...first.number)}</span>
       <strong><a href="decisions/adr-${nodes[START].id}.html" data-text="title">${t(...first.title)}</a></strong>
       <p>${icon('user-round', 16)}<span data-text="author">${t(...first.author)}</span></p>
-      <p>${icon('waypoints', 16)}<span data-text="links">${t(...first.links)}</span></p>
+      <p>${icon('waypoints', 16)}<span data-text="links" role="text">${t(...first.links)}</span></p>
     </div>
     <span class="when" data-text="date" style="--at:${(START / (DECISIONS - 1)).toFixed(4)}" aria-hidden="true">${t(...first.date)}</span>
     ${name('time-name', 'Parcourir les décisions dans le temps', 'Browse the decisions over time')}
@@ -89,7 +89,7 @@ function buildMarketing(site) {
     [rule(t('On dit critique, pas danger.', 'We say critical, not danger.'), t('Le nom annonce ce que le système doit faire&nbsp;: demander confirmation.', 'The name says what the system must do: ask for confirmation.'), '005'),
       critical, code('component.button.critical'), code('<agtc-button variant="critical">'), code('"requires-confirmation": true')],
     [rule(t('Tout se mesure par multiples de 4&nbsp;px.', 'Everything is measured in multiples of 4&nbsp;px.'), t('Une seule unité, pour tous les produits.', 'One unit, for every product.'), '020'),
-      `<div class="scale" aria-hidden="true">${[4, 8, 12, 16, 20, 24, 32, 40].map(h => `<i style="height:${h}px"></i>`).join('')}</div>`,
+      `<div class="scale" aria-hidden="true">${[4, 8, 12, 16, 20, 24, 32, 40].map(h => `<i style="height:${h}px"></i>`).join('')}</div>${seen('Huit barres, de 4 à 40&nbsp;px', 'Eight bars, from 4 to 40&nbsp;px')}`,
       code('semantic.space.control.padding-x'), code('var(--agtc-semantic-space-control-padding-x)'), `<p>${t('Aucun espacement écrit en dur.', 'No hard-coded spacing.')}</p>`],
     [rule(t('Le focus se voit partout.', 'Focus is visible everywhere.'), t('Au clavier, chacun sait où il se trouve.', 'With a keyboard, everyone knows where they are.'), '055'),
       `<span class="focus-shown"><agtc-button variant="secondary">${t('Enregistrer', 'Save')}</agtc-button></span>`,
@@ -205,9 +205,9 @@ ${drawnOpening('title-above', t('Une valeur,<br>trois niveaux.', 'One value,<br>
   <h2>${t('De la valeur au composant.', 'From value to component.')}</h2>
   ${table([t('Niveau', 'Level'), t('Exemple', 'Example'), t('Valeur', 'Value'), t('Qui l’utilise', 'Who uses it')], [36, 27, 14, 23], [
     [rule(t('Primitif', 'Primitive'), `${t('La valeur brute&nbsp;: une couleur, un espacement, un rayon. Il y en a', 'The raw value: a color, a spacing, a radius. There are')} ${number(tokens.count.primitive)}.`, '098'),
-      code('primitive.color.teal.11'), '<span class="swatch" style="background:var(--agtc-semantic-color-action-primary)"></span>', `<p>${t('Aucun composant directement. Un token sémantique la choisit.', 'No component directly. A semantic token picks it.')}</p>`],
+      code('primitive.color.teal.11'), `<span class="swatch" style="background:var(--agtc-semantic-color-action-primary)"></span>${sample}`, `<p>${t('Aucun composant directement. Un token sémantique la choisit.', 'No component directly. A semantic token picks it.')}</p>`],
     [rule(t('Sémantique', 'Semantic'), `${t('L’intention&nbsp;: à quoi sert la valeur. Il y en a', 'The intention: what the value is for. There are')} ${number(tokens.count.semantic)}.`, '001'),
-      code('semantic.color.action.primary'), '<span class="swatch" style="background:var(--agtc-semantic-color-action-primary)"></span>', `<p>${t('Les composants, les pages et les agents IA.', 'Components, pages and AI agents.')}</p>`],
+      code('semantic.color.action.primary'), `<span class="swatch" style="background:var(--agtc-semantic-color-action-primary)"></span>${sample}`, `<p>${t('Les composants, les pages et les agents IA.', 'Components, pages and AI agents.')}</p>`],
     [rule(t('Composant', 'Component'), `${t('Le contrat&nbsp;: ce qu’un composant prend, et rien d’autre. Il y en a', 'The contract: what a component takes, and nothing else. There are')} ${number(tokens.count.component)}.`, '004'),
       code('component.button.primary.background'), `<agtc-button variant="primary">${t('Enregistrer', 'Save')}</agtc-button>`, `<p>${t('Le composant seul. Le modifier demande l’accord d’une personne.', 'That component only. Changing it takes a person’s approval.')}</p>`],
   ])}
@@ -270,7 +270,7 @@ ${drawnOpening('title-below', t('Rien n’entre<br>sans contrôle.', 'Nothing ge
     <p class="gray-sample" aria-hidden="true">${t('Lisible par tous', 'Readable by all')}</p>
     ${name('gray-name', 'Pas de gris', 'Gray step')}
     <div class="grays" role="group" aria-labelledby="gray-name">${Array.from({ length: 12 }, (_, i) => i + 1).map(step => `<button type="button" aria-pressed="${step === 11}"><i style="background:light-dark(${gray('light', step)},${gray('dark', step)})"></i><span class="visually-hidden">Slate </span>${step}</button>`).join('')}</div>
-    <p class="gray-answer" role="status"><span class="passes" hidden>${icon('circle-check', 24)}</span><span class="fails" hidden>${icon('circle-x', 24)}</span><span data-answer></span></p>
+    <p class="gray-answer"><span class="passes" hidden>${icon('circle-check', 24)}</span><span class="fails" hidden>${icon('circle-x', 24)}</span><span data-answer></span></p>
   </div>
 </section>
 <section class="aside">
@@ -380,9 +380,9 @@ ${opening(t('Un premier bouton en trois étapes.', 'A first button in three step
   <h2 class="visually-hidden">${t('Installer Agentica', 'Install Agentica')}</h2>
   ${choice('environment', 'Votre environnement', 'Your environment', environments.map(env => [env.value, env.label]))}
   ${list('steps', [
-    `<div><h3>${t('Installer', 'Install')}</h3><p>${t('Les tokens, les composants, Lit et les polices.', 'The tokens, the components, Lit and the fonts.')}</p></div><div>${block('bash', 'npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible \\\n  @fontsource/atkinson-hyperlegible-mono')}</div>`,
-    `<div><h3>${t('Charger', 'Load')}</h3>${each(env => `<p>${env.load}</p>`)}</div><div>${each(env => env.loadCode)}</div>`,
-    `<div><h3>${t('Écrire', 'Write')}</h3><p>${t('Le bouton critique demande une confirmation avant d’agir. Ce comportement est déjà dans le composant.', 'The critical button asks for confirmation before it acts. That behavior is already in the component.')} ${ref('005')}</p><div class="result"><agtc-button variant="primary">${t('Enregistrer', 'Save')}</agtc-button>${critical}</div></div><div>${each(env => `${env.writeCode}<p class="note">${env.note}</p>`)}</div>`,
+    `<div><h3>${t('1. Installer', '1. Install')}</h3><p>${t('Les tokens, les composants, Lit et les polices.', 'The tokens, the components, Lit and the fonts.')}</p></div><div>${block('bash', 'npm install @agentica-ds/tokens @agentica-ds/components lit\nnpm install @fontsource/atkinson-hyperlegible \\\n  @fontsource/atkinson-hyperlegible-mono')}</div>`,
+    `<div><h3>${t('2. Charger', '2. Load')}</h3>${each(env => `<p>${env.load}</p>`)}</div><div>${each(env => env.loadCode)}</div>`,
+    `<div><h3>${t('3. Écrire', '3. Write')}</h3><p>${t('Le bouton critique demande une confirmation avant d’agir. Ce comportement est déjà dans le composant.', 'The critical button asks for confirmation before it acts. That behavior is already in the component.')} ${ref('005')}</p><div class="result"><agtc-button variant="primary">${t('Enregistrer', 'Save')}</agtc-button>${critical}</div></div><div>${each(env => `${env.writeCode}<p class="note">${env.note}</p>`)}</div>`,
   ], 'ol')}
 </section>
 <section class="aside">
@@ -430,7 +430,8 @@ ${closing(t('Choisissez votre prochain composant.', 'Pick your next component.')
 ${drawnOpening('title-above', t('Tout est écrit.', 'It is all written down.'), t(`Les règles, les fondations, les composants, les contrôles et les ${DECISIONS} décisions.`, `The rules, the foundations, the components, the checks and all ${DECISIONS} decisions.`),
     '<agtc-input class="find" id="find" type="search" icon="search" autocomplete="off" label="Search for a page" data-label-fr="Chercher une page" data-label-en="Search for a page"></agtc-input>',
     drawing('stacks', { counts: [DECISIONS, parts, checks, foundations, understand + build] }))}
-<section id="found" hidden><h2 role="status"></h2><ul class="lines found" role="list"></ul></section>
+<p class="visually-hidden" id="find-status" role="status"></p>
+<section id="found" hidden><h2></h2><ul class="lines found" role="list"></ul></section>
 <section id="shelves">${shelves.map(shelf => `<div class="shelf"><div><h2>${shelf.title}</h2><p>${shelf.text}</p></div>${list('', shelf.pages.map(([url, label]) => link(url, label)))}</div>`).join('')}</section>
 ${closing(t('Première visite&nbsp;?', 'First visit?'), cta('get-started.html', t('Installer Agentica', 'Install Agentica')), link('pourquoi.html', t('Comprendre pourquoi il existe', 'Understand why it exists')))}`;
     },
@@ -470,9 +471,9 @@ ${drawnOpening('title-below', t('Le même bouton, dessiné et codé.', 'The same
 <section>
   <h2>${t('Trois gestes pour commencer.', 'Three moves to start.')}</h2>
   ${list('columns', [
-    [t('Dupliquer', 'Duplicate'), t('Ouvrez le fichier sur Figma Community et copiez-le dans votre espace.', 'Open the file on Figma Community and copy it to your workspace.')],
-    [t('Activer', 'Enable'), t('Publiez votre copie comme librairie, puis activez-la dans vos fichiers.', 'Publish your copy as a library, then enable it in your files.')],
-    [t('Suivre le guide', 'Follow the guide'), t('Chaque composant a une page qui dit quand l’utiliser et quand l’éviter.', 'Every component has a page that says when to use it and when to avoid it.')],
+    [t('1. Dupliquer', '1. Duplicate'), t('Ouvrez le fichier sur Figma Community et copiez-le dans votre espace.', 'Open the file on Figma Community and copy it to your workspace.')],
+    [t('2. Activer', '2. Enable'), t('Publiez votre copie comme librairie, puis activez-la dans vos fichiers.', 'Publish your copy as a library, then enable it in your files.')],
+    [t('3. Suivre le guide', '3. Follow the guide'), t('Chaque composant a une page qui dit quand l’utiliser et quand l’éviter.', 'Every component has a page that says when to use it and when to avoid it.')],
   ].map(([title, text]) => `<h3>${title}</h3><p>${text}</p>`), 'ol')}
 </section>
 <section>${split(t('Libre, avec attribution.', 'Free, with attribution.'), `${t('Le fichier Figma est sous licence CC&nbsp;BY&nbsp;4.0 et le code sous Apache&nbsp;2.0. Vous pouvez les modifier et vous en servir dans un produit commercial.', 'The Figma file is licensed under CC&nbsp;BY&nbsp;4.0 and the code under Apache&nbsp;2.0. You can change them and use them in commercial products.')} ${ref('095')}`)}</section>

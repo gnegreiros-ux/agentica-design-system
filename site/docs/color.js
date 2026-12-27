@@ -26,7 +26,12 @@ document.addEventListener('DOMContentLoaded', () => {
       control.dispatchEvent(new CustomEvent('change', { detail: { value: root.dataset.theme } }));
     } else show();
   };
-  document.querySelectorAll('[data-step]').forEach(step => step.addEventListener('click', () => { chosen = step.dataset.step; show(); }));
+  document.querySelectorAll('[data-step]').forEach(step => step.addEventListener('click', () => {
+    chosen = step.dataset.step;
+    show();
+    const { name, users: { length } } = COLOR_USES[scheme][chosen];
+    window.agtcSay([`${name}\u00a0: ${length} intention${length > 1 ? 's affichées' : ' affichée'}`, `${name}: ${length} intention${length === 1 ? '' : 's'} shown`]);
+  }));
   control.addEventListener('change', event => { scheme = event.detail.value; show(); });
   let theme;
   document.addEventListener('displaychange', () => {

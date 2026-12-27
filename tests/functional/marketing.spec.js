@@ -27,6 +27,26 @@ test.describe('Home', () => {
     await expect(title).not.toHaveAttribute('href', 'decisions/adr-001.html');
   });
 
+  // Safari on an iPhone empties a canvas when memory is short. The scale goes with the drawing.
+  test('the drawings come back at the same size after the browser empties them', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    for (const url of ['/', '/tokens/']) {
+      await page.goto(url);
+      const canvas = page.locator('main canvas').first();
+      await canvas.scrollIntoViewIfNeeded();
+      const image = () => canvas.evaluate(element => element.toDataURL());
+      await expect.poll(async () => await image() === await image()).toBe(true);
+      const before = await image();
+      await canvas.evaluate(element => {
+        element.getContext('2d').reset();
+        element.dispatchEvent(new Event('contextrestored'));
+      });
+      await expect.poll(async () => await image() === before, url).toBe(true);
+    }
+    await context.close();
+  });
+
   test('the critical button asks for confirmation before it deletes', async ({ page }) => {
     await page.goto('/');
     const button = page.locator('.rules agtc-button[variant=critical]');

@@ -105,6 +105,10 @@ const EXCLUDED_FUNCTIONAL_SPECS = [
     reason: 'Production-site header test (menu, theme, language) — same push-to-main-only matrix.',
   },
   {
+    path: 'tests/functional/screen-reader.spec.js',
+    reason: 'What the documentation and marketing pages hand to a screen reader — part of the push-to-main-only visual/functional matrix (ADR-076), unrelated to governance-accessibility gating.',
+  },
+  {
     path: 'tests/functional/sidebar.spec.js',
     reason: 'Production-site docs-sidebar test — same push-to-main-only matrix.',
   },

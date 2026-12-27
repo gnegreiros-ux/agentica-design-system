@@ -60,7 +60,7 @@ ${HUES.map(([hue, name, fr, en]) => `<div class="hue"><p><b>${name}</b><span>${t
   ${choice('scheme', 'Thème', 'Theme', [['light', 'Clair', 'Light'], ['dark', 'Sombre', 'Dark']])}</div>
   ${board(false)}
   ${board(true)}
-  <div class="picked" id="picked" role="status"></div>
+  <div class="picked" id="picked"></div>
 </section>
 ${section(t('Choisir une couleur', 'Choosing a color'), table(RULE, WIDTHS, [
     [rule(t('Un turquoise remplit, un autre écrit', 'One teal fills, another writes'), t('Le pas 11 porte les boutons. Le pas 12, plus foncé, garde les liens lisibles.', 'Step 11 carries the buttons. Step 12, darker, keeps links readable.'), '113'),
@@ -101,7 +101,7 @@ ${section(t('Choisir un espace', 'Choosing a space'), table(RULE, WIDTHS, [
   ];
   const line = ([key, fr, en]) => {
     const variable = part => `var(--agtc-semantic-typography-${key.replace('.', '-')}-${part})`;
-    return `<li><span style="font-size:${variable('size')};font-weight:${variable('weight')};line-height:${variable('line-height')}">${t(fr, en)}</span><span>${decimal(px(`s.typography.${key}.size`))}&nbsp;px, ${t('interligne', 'line height')} ${decimal(parseFloat(light(`s.typography.${key}.line-height`)))}</span>${code(`typography.${key}`)}</li>`;
+    return `<li><span style="font-size:${variable('size')};font-weight:${variable('weight')};line-height:${variable('line-height')}">${t(fr, en)}</span><span role="text">${decimal(px(`s.typography.${key}.size`))}&nbsp;px, ${t('interligne', 'line height')} ${decimal(parseFloat(light(`s.typography.${key}.line-height`)))}</span>${code(`typography.${key}`)}</li>`;
   };
   const LETTERS = t('I majuscule, l minuscule, chiffre 1, O majuscule, chiffre 0', 'Capital I, lowercase l, digit 1, capital O, digit 0');
   const face = (className, name, text, sample, facts) => `<div class="${className}"><h3>${name}</h3><p>${text}</p>${sample}${pairs(facts)}</div>`;

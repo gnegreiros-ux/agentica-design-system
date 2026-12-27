@@ -72,8 +72,6 @@ main .closing h2{max-width:16ch}
 .columns{--count:3}.columns.four{--count:4}
 .columns>*{margin:0;padding-top:var(--agtc-space-4);border-top:var(--line)}
 .columns :is(p,dd){margin-top:var(--agtc-space-2);max-width:40ch}
-ol.columns,.steps{counter-reset:step}
-ol.columns h3::before,.steps h3::before{counter-increment:step;content:counter(step) ". "}
 
 /* Steps: the text on the left, the code on the right */
 .steps{margin-top:var(--agtc-space-5)}

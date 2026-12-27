@@ -111,8 +111,8 @@ module.exports = function buildDecisions({ h, blocks, adrs, icon, esc, urls, wri
       file, title: node.title[1], pageTitle: `${node.id} ${node.title[1]} — Agentica`, scripts: ['decisions.js', 'weave.js', 'docs.js'],
       contents: [...kinds, ...(near[k].length ? ['related'] : [])].map(kind => [`#${IDS[kind]}`, t(...TITLES[kind])]),
       body: () => `<div class="decision-top">
-<div><p class="decision-number">${t('Décision', 'Decision')} ${node.id}</p><h1>${t(...node.title.map(esc))}</h1><dl class="facts">${facts()}</dl></div>
-<div><div class="ring"><canvas data-ring="${node.id}" aria-hidden="true"></canvas></div><p class="ring-text"></p></div>
+<div><p class="decision-number" role="text">${t('Décision', 'Decision')} ${node.id}</p><h1>${t(...node.title.map(esc))}</h1><dl class="facts">${facts()}</dl></div>
+<div><div class="ring"><canvas data-ring="${node.id}" aria-hidden="true"></canvas></div><p class="ring-text" role="text"></p></div>
 </div>
 ${french ? '' : `<p class="note lang-fr">${icon('languages', 20)}<span>Le texte de cette décision existe en anglais seulement.</span></p>`}
 ${kinds.map(kind => `<section id="${IDS[kind]}"><h2>${t(...TITLES[kind])}</h2>${written(kind)}</section>`).join('\n')}

@@ -51,7 +51,7 @@ module.exports = function buildComponents({ root, h, blocks, icon, esc, tokens, 
     const intentions = [...new Set([...source.matchAll(/var\((--agtc-semantic-[\w-]+)/g)].map(([, variable]) => variable))]
       .flatMap(variable => [...names].filter(([key]) => `--agtc-${key.replaceAll('.', '-')}` === variable || (key.startsWith('semantic.') && `--agtc-${key.replaceAll('.', '-')}`.startsWith(`${variable}-`))));
     const rows = own ? data.componentTokenRows(own)
-      : [...new Map(intentions)].map(([key, token]) => `<tr class="token-row"><td><code>--agtc-${key.replaceAll('.', '-')}</code></td><td><code>${key}</code></td><td>${esc(token.v)}</td></tr>`).join('');
+      : [...new Map(intentions)].map(([key, token]) => `<tr class="token-row"><td><code>--agtc-${key.replaceAll('.', '-')}</code></td><td><code>${key}</code></td><td>${esc(token.v).replace(/,(?=\S)/g, ',<wbr>')}</td></tr>`).join('');
     if (!rows) throw new Error(`components/${name}.html: no token found`);
     return more('Tokens', `<div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:46%"><col style="width:36%"><col style="width:18%"></colgroup><thead><tr><th scope="col">${t('Variable CSS', 'CSS variable')}</th><th scope="col">${t('Intention', 'Intention')}</th><th scope="col">${t('Valeur en clair', 'Light value')}</th></tr></thead><tbody>${rows}</tbody></table></div>`);
   };
@@ -91,13 +91,13 @@ module.exports = function buildComponents({ root, h, blocks, icon, esc, tokens, 
 </div>
 ${section(t('De la règle au code', 'From rule to code'), table(RULE, [33, 21, 21, 25], own.rules.map(([title, text, decision, result, token, source]) =>
     [rule(t(...title), t(...text), decision), result.replace('{contrast}', critical), token ? checked(token) : `<p>${t('Aucun token&nbsp;: la règle porte sur le comportement.', 'No token: the rule is about behavior.')}</p>`, both(source)])))}
-${section(t('À faire, à éviter', 'Do and don’t'), `<div class="do">${own.practice.map(([good, example, text]) => `<div class="${good ? 'yes' : 'no'}"><div class="${stage}">${example}</div><h3>${icon(good ? 'circle-check' : 'circle-x', 24)}${good ? t('À faire', 'Do') : t('À éviter', 'Don’t')}</h3><p>${t(...text)}</p></div>`).join('')}</div>`)}
+${section(t('À faire, à éviter', 'Do and don’t'), `<div class="do">${own.practice.map(([good, example, text]) => `<div class="${good ? 'yes' : 'no'}"><h3>${icon(good ? 'circle-check' : 'circle-x', 24)}${good ? t('À faire', 'Do') : t('À éviter', 'Don’t')}</h3><div class="${stage}">${example}</div><p>${t(...text)}</p></div>`).join('')}</div>`)}
 ${section(t(...own.chooseTitle), `<dl class="pick">${own.choose.map(([example, label, text]) => `<div><dt>${example ? `<div>${example}</div>` : ''}<code>${esc(label)}</code></dt><dd>${t(...text)}</dd></div>`).join('')}</dl>`)}
 ${agents(name)}
 ${section(t('D’où viennent ces règles', 'Where these rules come from'), `<div class="why"><div class="ring"><canvas data-ring="${own.decisions.join(' ')}" data-base="../decisions/" aria-hidden="true"></canvas></div><div><ul role="list">${own.decisions.map(n => {
     const node = nodes[known.get(n)];
     return `<li><button type="button" data-decision="${n}" aria-pressed="false"><b>${n}</b><strong>${t(...node.title.map(esc))}</strong><small>${h.day(node.date)}</small></button></li>`;
-  }).join('')}</ul><p class="ring-text"></p></div></div>`, { text: own.decisions.length > 1
+  }).join('')}</ul><p class="ring-text" role="text"></p></div></div>`, { text: own.decisions.length > 1
     ? t(`${NUMBERS.fr[own.decisions.length]} décisions ont façonné ce composant. Choisissez-en une pour voir ce qu’elle touche dans le reste du système.`, `${NUMBERS.en[own.decisions.length]} decisions shaped this component. Choose one to see what it touches in the rest of the system.`)
     : t('Une décision a façonné ce composant. Voyez ce qu’elle touche dans le reste du système.', 'One decision shaped this component. See what it touches in the rest of the system.') })}
 <section id="reference"><h2>${t('Référence', 'Reference')}</h2><div>${tags.map(reference).join('')}${own.keys ? more(t('Clavier', 'Keyboard'), grid([t('Touche', 'Key'), t('Effet', 'Effect')], own.keys.map(([keys, text]) => [keys.split(', ').map(key => key.split(' ').map(k => `<kbd>${k}</kbd>`).join(' ')).join(', '), t(...text)]), [30, 70])) : ''}${tokenTable(name)}${patterns(name)}</div></section>

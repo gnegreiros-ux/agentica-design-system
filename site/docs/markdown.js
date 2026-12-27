@@ -13,12 +13,16 @@ const cells = line => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|(?=(?:
 function createMarkdown({ esc, decision, repository, folder, french = false }) {
   const swatch = text => /^#[0-9a-f]{6}$/i.test(text) ? `<i class="chip" style="background:${text}"></i>${text}` : text;
 
+  // The name of a token or of a file may break after a dot or a slash. role="text": VoiceOver reads it in one piece.
+  const breakable = code => /^[\w{}.\/-]{20,}$/.test(code) ? code.replace(/(?<=\w[.\/])(?=\w)/g, '<wbr>') : code;
+  const whole = html => `<code${html.includes('<wbr>') ? ' role="text"' : ''}>${html}</code>`;
+
   // Inline text. kept: what is already HTML (code, links) waits aside, so that nothing rewrites it.
   function inline(text, kept = null) {
     const top = !kept;
     kept ??= [];
     const keep = html => `\0${kept.push(html) - 1}\0`;
-    let out = text.replace(/(`+)([\s\S]+?)\1/g, (_, ticks, code) => keep(`<code>${swatch(esc(code.trim()))}</code>`));
+    let out = text.replace(/(`+)([\s\S]+?)\1/g, (_, ticks, code) => keep(whole(breakable(swatch(esc(code.trim()))))));
     out = out.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s"[^"]*")?\)/g, (_, label, url) => {
       const number = url.match(/ADR-(\d{3})/)?.[1];
       const toDecision = number && decision(number, inline(label, kept));

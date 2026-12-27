@@ -94,3 +94,31 @@ test.describe('Language — English rendering has no French leftovers', () => {
     });
   }
 });
+
+test.describe('Language — the choice follows the visit', () => {
+  // Addresses without .html: the test server drops ?lang= when it redirects.
+  const language = page => page.evaluate(() => document.documentElement.lang);
+
+  test('a shared French link keeps the next pages in French', async ({ page }) => {
+    await page.goto('/?lang=fr');
+    await page.locator('.site-nav a[href*="tokens"]').click();
+    await expect(page).toHaveURL(/tokens/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  });
+
+  test('without a choice, the site opens in English', async ({ page }) => {
+    await page.goto('/?lang=xx');
+    expect(await language(page)).toBe('en');
+    await page.goto('/privacy');
+    expect(await language(page)).toBe('en');
+  });
+
+  test('a French colon never starts a line', async ({ page }) => {
+    for (const url of ['/changelog', '/foundations/color', '/components/button']) {
+      await page.goto(`${url}?lang=fr`);
+      expect(await language(page), url).toBe('fr');
+      const loose = await page.evaluate(() => (document.querySelector('main').innerText.match(/.{0,20} [:;?!»](?=\s|$)/gm) || []));
+      expect(loose, url).toEqual([]);
+    }
+  });
+});

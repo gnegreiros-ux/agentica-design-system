@@ -13,7 +13,7 @@ const DEC_DIR    = path.join(ROOT, 'decisions');
 const { execSync, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const { runAudit, MANUAL_CHECKS } = require('./audit-lib');
-const { createHelpers, SOURCES: SHARED_SOURCES } = require('./shared/helpers.js');
+const { createHelpers, keepTogetherInPage, SOURCES: SHARED_SOURCES } = require('./shared/helpers.js');
 const { buildMarketing, PAGES: MARKETING_PAGES, SOURCES: MARKETING_SOURCES } = require('./marketing/pages.js');
 const { buildDocs, docsSources } = require('./docs/pages.js');
 
@@ -60,7 +60,7 @@ const pagesWritten = new Set();
 const stampDate = (html, date) => html.split(DATE_MODIFIED_PLACEHOLDER).join(`"dateModified":"${date}"`);
 const write = (fp, c) => {
   ensureDir(path.dirname(fp));
-  if (fp.endsWith('.html')) pagesWritten.add(fp);
+  if (fp.endsWith('.html')) { pagesWritten.add(fp); c = keepTogetherInPage(c); }
   if (fp.endsWith('.html') && c.includes('__CANONICAL_URL__')) {
     c = markMenu(c.split('__CANONICAL_URL__').join(canonicalUrlFor(fp)), path.relative(DIST, fp).split(path.sep).join('/'));
   }
@@ -277,7 +277,7 @@ pre.code-block code{background:none;color:var(--agtc-component-code-block-defaul
 pre.code-block .code-lang{position:absolute;top:12px;left:18px;color:var(--agtc-component-code-block-default-meta-text);font-size:var(--agtc-semantic-typography-detail-size);text-transform:uppercase;letter-spacing:var(--agtc-tracking-wider);font-weight:var(--agtc-semantic-typography-label-weight);font-family:var(--agtc-semantic-typography-mono-family)}
 pre.code-block.has-lang{padding-top:38px}
 .code-copy{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:var(--agtc-semantic-space-component-padding-xs);background:var(--agtc-component-code-block-default-copy-background);color:var(--agtc-component-code-block-default-copy-text);border:none;border-radius:var(--agtc-semantic-radius-control);padding:var(--agtc-space-1) 10px;font-size:var(--agtc-semantic-typography-detail-size);font-family:inherit;cursor:pointer;min-height:24px}
-.code-copy:hover{background:var(--agtc-component-code-block-default-copy-background-hover)}
+@media(hover:hover){.code-copy:hover{background:var(--agtc-component-code-block-default-copy-background-hover)}}
 .code-copy:focus-visible{outline:2px solid var(--agtc-component-code-block-default-border-focus);outline-offset:2px}
 
 /* A wide table scrolls on its own: the page never does. */
@@ -370,6 +370,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Drawings and demos that read colors or words listen to this.
   const displayChanged = () => document.dispatchEvent(new Event('displaychange'));
 
+  // ── What just changed, said once ─────────────────────────
+  // VoiceOver reads the state of a button when it reaches it, and says nothing when the state changes.
+  // Every page has this region from the start; its text goes away, or it would be one more stop in the header.
+  const said = document.getElementById('site-status');
+  let saidTimer;
+  const say = window.agtcSay = ([fr, en]) => {
+    clearTimeout(saidTimer);
+    said.textContent = root.lang === 'fr' ? fr : en;
+    saidTimer = setTimeout(() => { said.textContent = ''; }, 3000);
+  };
+
   // ── Theme ────────────────────────────────────────────────
   // Set in <head> before the first paint; this only changes it (ADR-119).
   const themeToggle = document.querySelector('[data-theme-toggle]');
@@ -382,6 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggle.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
     localStorage.setItem('agtc-theme', root.dataset.theme);
+    say(root.dataset.theme === 'dark' ? ['Thème sombre activé', 'Dark theme on'] : ['Thème clair activé', 'Light theme on']);
     window.agtcTrack?.('theme_change');
   });
   // Without a choice, the page keeps following the device.
@@ -401,18 +413,23 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('[data-' + key + '-fr]').forEach(el => el.setAttribute(attribute, el.getAttribute('data-' + key + '-' + lang)));
     }
   }
-  // One button, written in the language it leads to.
+  // One button, written in the language it leads to. Its name is a full sentence: VoiceOver reads the new name
+  // right after the change, and "Français" alone sounded like the language the page had just taken.
   const langButton = document.querySelector('.lang-switch button');
+  const titles = { en: document.title, fr: document.querySelector('meta[name="agentica:title-fr"]')?.content };
   const showLang = lang => {
     root.lang = root.dataset.lang = lang;
+    document.title = titles[lang] || titles.en;
     langButton.lang = langButton.dataset.lang = lang === 'fr' ? 'en' : 'fr';
     langButton.textContent = lang === 'fr' ? 'English' : 'Français';
+    langButton.setAttribute('aria-label', lang === 'fr' ? 'Read in English' : 'Lire en français');
     syncLiveLabels(lang);
     displayChanged();
   };
   showLang(root.dataset.lang);
   langButton.addEventListener('click', () => {
     showLang(langButton.dataset.lang);
+    say(['La page est maintenant en français', 'The page is now in English']);
     sessionStorage.setItem('agtc-lang', root.lang);
     const url = new URL(window.location.href);
     url.searchParams.set('lang', root.lang);
@@ -468,17 +485,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Code blocks: language label + accessible copy button (ADR-041) ──────────
-  // Single shared live region to announce "Copied!" to screen readers.
-  let copyLive = document.getElementById('agtc-copy-live');
-  if (!copyLive) {
-    copyLive = document.createElement('span');
-    copyLive.id = 'agtc-copy-live';
-    copyLive.setAttribute('role', 'status');
-    copyLive.setAttribute('aria-live', 'polite');
-    Object.assign(copyLive.style, {position:'absolute',width:'1px',height:'1px',padding:'0',margin:'-1px',overflow:'hidden',clip:'rect(0 0 0 0)',whiteSpace:'nowrap',border:'0'});
-    document.body.appendChild(copyLive);
-  }
-
   document.querySelectorAll('pre.code-block').forEach(pre => {
     const code = pre.querySelector('code');
 
@@ -509,8 +515,9 @@ document.addEventListener('DOMContentLoaded', () => {
       catch { return; }
       // Own event name for the install command: GA4 marks key events by name.
       window.agtcTrack?.((code?.textContent || '').includes('npm install @agentica-ds') ? 'install_copy' : 'code_copy', { code_language: lang || 'none' });
-      btn.textContent = copyLive.textContent = root.lang === 'en' ? 'Copied!' : 'Copié !';
-      setTimeout(() => { label(); copyLive.textContent = ''; }, 1600);
+      btn.textContent = root.lang === 'en' ? 'Copied!' : 'Copié !';
+      say(['Copié !', 'Copied!']);
+      setTimeout(label, 1600);
     });
   });
 
@@ -738,7 +745,8 @@ function frameCSS() { return `
   /* Side margins of every page: 20 to 64px, then the content stops at 1280px. */
   --site-gutter:max(clamp(var(--agtc-semantic-space-layout-component),4vw,var(--agtc-space-8)),calc((100% - var(--agtc-semantic-layout-container-wide))/2));
 }
-html{scroll-behavior:smooth;scroll-padding-top:var(--agtc-space-5)}
+/* On an iPhone held sideways, Safari would enlarge some texts and not others. */
+html{scroll-behavior:smooth;scroll-padding-top:var(--agtc-space-5);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{overflow-x:clip;overflow-wrap:break-word}
 body[data-context="marketing"]{font-family:var(--agtc-semantic-marketing-typography-family)}
@@ -776,8 +784,11 @@ main:focus{outline:none}
   text-decoration:none;white-space:nowrap;cursor:pointer;
 }
 ${unvisited(['.site-nav a'], 'color-text-secondary')}
-:is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):hover{
-  background:var(--agtc-component-top-nav-tab-background-hover);color:var(--agtc-component-top-nav-tab-color-hover);
+/* Hover backgrounds are for a mouse: on a touch screen they would stay after the tap. */
+@media(hover:hover){
+  :is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):hover{
+    background:var(--agtc-component-top-nav-tab-background-hover);color:var(--agtc-component-top-nav-tab-color-hover);
+  }
 }
 :is(.site-nav a,.lang-switch button,.theme-toggle,.menu-btn):focus-visible{
   outline:2px solid var(--agtc-component-top-nav-tab-focus-ring);outline-offset:-4px;
@@ -798,6 +809,7 @@ ${unvisited(['.site-nav a'], 'color-text-secondary')}
   max-height:100vh;overflow-y:auto;padding-block:var(--agtc-space-7);
 }
 .sidebar,.contents{width:var(--agtc-site-sidebar-width)}
+:is(.sidebar,.contents) ul{list-style:none}
 .sidebar-label{
   display:block;padding-block:var(--agtc-semantic-space-component-padding-xs);
   color:var(--agtc-semantic-color-text-primary);
@@ -809,7 +821,7 @@ ${unvisited(['.site-nav a'], 'color-text-secondary')}
   color:var(--agtc-semantic-color-text-secondary);font-size:var(--agtc-semantic-typography-label-size);text-decoration:none;
 }
 ${unvisited(['.sidebar a', '.contents a'], 'color-text-secondary')}
-:is(.sidebar,.contents) a:hover{color:var(--agtc-semantic-color-text-primary);border-left-color:var(--agtc-semantic-color-border-strong)}
+@media(hover:hover){:is(.sidebar,.contents) a:hover{color:var(--agtc-semantic-color-text-primary);border-left-color:var(--agtc-semantic-color-border-strong)}}
 :is(.sidebar,.contents) a:focus-visible{outline:2px solid var(--agtc-semantic-color-border-focus);outline-offset:-2px}
 .sidebar a[aria-current]{
   color:var(--agtc-semantic-color-action-primary-text);font-weight:var(--agtc-semantic-typography-label-bold-weight);
@@ -824,7 +836,7 @@ ${unvisited(['.sidebar a', '.contents a'], 'color-text-secondary')}
   background:none;color:var(--agtc-semantic-color-text-primary);cursor:pointer;
   font-family:inherit;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);
 }
-.sidebar-toggle:hover{background:var(--agtc-semantic-color-background-subtle)}
+@media(hover:hover){.sidebar-toggle:hover{background:var(--agtc-semantic-color-background-subtle)}}
 .sidebar-overlay{display:none;position:fixed;inset:0;z-index:110;background:var(--agtc-surface-overlay)}
 .sidebar-overlay.active{display:block}
 
@@ -856,7 +868,7 @@ ${unvisited(['.site-footer a'], 'color-text-secondary')}
   background:var(--agtc-semantic-color-background-page);color:var(--agtc-semantic-color-text-primary);cursor:pointer;
   font-family:inherit;font-size:var(--agtc-semantic-typography-label-size);font-weight:var(--agtc-semantic-typography-label-weight);
 }
-.back-to-top:hover{background:var(--agtc-semantic-color-background-subtle)}
+@media(hover:hover){.back-to-top:hover{background:var(--agtc-semantic-color-background-subtle)}}
 .back-to-top:not(.is-visible){visibility:hidden}
 
 /* The menu becomes a full page below the header */
@@ -871,6 +883,8 @@ ${unvisited(['.site-footer a'], 'color-text-secondary')}
   }
   .site-nav.is-open{display:flex}
   html:has(.site-nav.is-open){overflow:hidden}
+  /* Safari on an iPhone shows the page under its own bar, below the menu. */
+  .site-header:has(.site-nav.is-open)~[inert]{visibility:hidden}
   .site-nav a,.lang-switch button{
     padding:var(--agtc-semantic-space-component-padding-sm) 0;border:0;
     font-size:var(--agtc-semantic-typography-heading-4-size);
@@ -900,7 +914,8 @@ ${unvisited(['.site-nav a:not([aria-current])'], 'color-text-primary')}
 
 // Runs in <head>, before the first paint: the visitor's choice, else the device (ADR-119),
 // and the language of the page, which screen readers use to pick a voice (WCAG 3.1.1).
-const firstPaintJS = `(function(d){var t,l;try{t=localStorage.getItem('agtc-theme');l=new URLSearchParams(location.search).get('lang')||sessionStorage.getItem('agtc-lang')}catch(e){}`
+// The language of a shared link (?lang=fr) stays on the next pages of the visit.
+const firstPaintJS = `(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}`
   + `d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';`
   + `d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)`;
 
@@ -970,12 +985,13 @@ function siteHeader(base) {
   <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
     <span class="visually-hidden" id="main-nav-name">${l2('Menu principal', 'Main menu')}</span>
     ${MENU.map(([fr, en, page]) => `<a href="${base}${page}" data-menu="${page}">${l2(fr, en)}</a>`).join('\n    ')}
-    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr">Français</button></span>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
   </nav>
   <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
     <span class="visually-hidden">${l2('Thème sombre', 'Dark theme')}</span>
     <span class="icon-moon">${icon('moon', 20)}</span><span class="icon-sun">${icon('sun', 20)}</span>
   </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
 </header>`;
 }
 
@@ -1003,6 +1019,10 @@ function siteFooter(base) {
 // contents: the sections of the page itself, on the left. Each is a list of links, already written.
 function layout({ title, pageTitle, depth = 0, subNav = '', sidebar = '', contents = '', body, context = '', styles = [], scripts = [] }) {
   const docTitle = esc(stripCodeSpans(pageTitle || `${title} — Agentica`));
+  // The French title comes from the French heading of the page; site.js sets it with the language.
+  const heading = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  const frenchHeading = (heading.match(/<span class="lang-fr">([\s\S]*?)<\/span>\s*<span class="lang-en">/)?.[1] ?? heading).replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\.$/, '');
+  const frenchTitle = `${pageTitle?.match(/^(?:\d{3} |Agentica — )/)?.[0] ?? ''}${frenchHeading}${pageTitle?.startsWith('Agentica — ') ? '' : ' — Agentica'}`.replace(/"/g, '&quot;');
   const base = depth > 0 ? '../' : '';
   const marketing = context === 'marketing';
 
@@ -1014,6 +1034,7 @@ function layout({ title, pageTitle, depth = 0, subNav = '', sidebar = '', conten
 <meta name="description" content="${DESCRIPTION}">
 <meta name="author" content="Guilherme Negreiros">
 <title>${docTitle}</title>
+<meta name="agentica:title-fr" content="${frenchTitle}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agentica">
 <meta property="og:title" content="${docTitle}">
@@ -1393,6 +1414,9 @@ const CHANGELOG = [
         {fr:'Nouvel en-tête, nouvelles listes latérales et nouveau pied de page, sur toutes les pages ; le menu mène directement aux fondations, aux tokens, aux composants et aux décisions',en:'New header, side lists and footer on every page; the menu leads straight to foundations, tokens, components and decisions'},
         {fr:'Chaque page suit le thème choisi, ou celui de l\'appareil, dès le premier affichage, page d\'accueil comprise (ADR-119)',en:'Every page follows the chosen theme, or the theme of the device, from the first paint, home page included (ADR-119)'},
         {fr:'Sur téléphone, plus aucun texte n\'est coupé sur le côté des pages Changelog, Couleurs, Typographie et Button',en:'On phones, the Changelog, Colors, Typography and Button pages no longer cut off text on the side'},
+        {fr:'Un lien partagé en français garde le français sur les pages suivantes, titre de la page compris',en:'A link shared in French keeps French on the next pages, page title included'},
+        {fr:'Avec un lecteur d\'écran, un nom de token se lit en une fois, et chaque exemple dessiné dit ce qu\'il montre',en:'With a screen reader, a token name is read in one go, and every drawn example says what it shows'},
+        {fr:'Changer de thème, de langue, de couleur ou de décision est annoncé par un lecteur d\'écran',en:'A change of theme, language, color or decision is announced by a screen reader'},
       ]},
       { fr:'Mesure d\'audience', en:'Audience measurement', items:[
         {fr:'Mesure d\'audience avec Google Analytics, seulement après accord ; nouvelle <a href="privacy.html">page de confidentialité</a>, où l\'on peut changer d\'avis',en:'Audience measurement with Google Analytics, only after consent; new <a href="privacy.html">privacy page</a>, where the answer can be changed'},
@@ -1400,6 +1424,12 @@ const CHANGELOG = [
       { fr:'Composants de formulaire', en:'Form components', items:[
         {fr:'Un bouton, un champ, une case à cocher ou un interrupteur réactivé avec <code>disabled = false</code> fonctionne de nouveau ; il restait bloqué depuis la version 1.2.0',en:'A button, input, checkbox or toggle enabled again with <code>disabled = false</code> works again; it had stayed blocked since version 1.2.0'},
         {fr:'Une case à cocher obligatoire et désactivée ne déclenche plus d\'erreur JavaScript',en:'A disabled required checkbox no longer raises a JavaScript error'},
+      ]},
+      { fr:'Bouton', en:'Button', items:[
+        {fr:'L\'icône placée à côté d\'un texte est muette : un lecteur d\'écran ne dit plus son nom interne, comme « trash-2 »',en:'The icon next to a text is silent: a screen reader no longer says its internal name, such as "trash-2"'},
+      ]},
+      { fr:'Contrôle segmenté', en:'Segmented control', items:[
+        {fr:'<code>agtc-segmented</code> : un lecteur d\'écran dit le choix qui vient d\'être fait',en:'<code>agtc-segmented</code>: a screen reader says the choice that was just made'},
       ]},
       { fr:'Focus des composants', en:'Component focus', items:[
         {fr:'<code>focus()</code> fonctionne sur huit composants : il place le focus sur le contrôle interne, ou sur l\'élément sélectionné d\'un groupe radio, d\'un segmenté ou d\'onglets (ADR-116)',en:'<code>focus()</code> works on eight components: it moves the focus to the inner control, or to the selected item of a radio group, a segmented control or tabs (ADR-116)'},

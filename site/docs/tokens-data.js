@@ -2,6 +2,7 @@
 // Read from tokens/*.json at every build. A new semantic token needs its text in token-texts.json.
 const fs = require('fs');
 const path = require('path');
+const { keepTogether } = require('../shared/helpers.js');
 
 // Families, in the order of the page: [names of the token, French, English].
 const SEMANTIC = [
@@ -28,7 +29,7 @@ function walk(node, name = [], out = {}) {
 }
 
 function tokenData({ primitives, semantic, dark, component, componentNames }) {
-  const texts = JSON.parse(fs.readFileSync(path.join(__dirname, 'token-texts.json'), 'utf8'));
+  const texts = JSON.parse(keepTogether(fs.readFileSync(path.join(__dirname, 'token-texts.json'), 'utf8')));
   const levels = { c: walk({ component }), s: walk(semantic), p: walk(primitives) };
   const darkTokens = walk(dark);
   const all = { ...levels.p, ...levels.s, ...levels.c };

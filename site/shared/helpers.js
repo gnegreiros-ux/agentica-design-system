@@ -5,9 +5,15 @@ const path = require('path');
 
 const SOURCES = ['helpers.js', 'shared.css', 'weave.js', 'decision-text.js', 'decision-titles.json'].map(file => `site/shared/${file}`);
 
+// A French colon or question mark never starts a line: the space before it does not break.
+const keepTogether = text => text.replace(/ (?=[:;?!»](?:[\s"]|$))|(?<=«) /g, '\u00a0');
+// The same for a whole page, outside the code and the attributes.
+const keepTogetherInPage = html => html.split(/(<(script|style|pre|code)\b[\s\S]*?<\/\2>|<[^>]+>)/)
+  .map((part, i) => i % 3 === 0 ? keepTogether(part) : i % 3 === 1 ? part : '').join('');
+
 function createHelpers({ l2: t, esc, adrs }) {
   // ─── Decisions ─────────────────────────────────────────────────────────────
-  const titles = JSON.parse(fs.readFileSync(path.join(__dirname, 'decision-titles.json'), 'utf8'));
+  const titles = JSON.parse(keepTogether(fs.readFileSync(path.join(__dirname, 'decision-titles.json'), 'utf8')));
   const id = adr => String(adr.num).padStart(3, '0');
   const known = new Map(adrs.map((adr, i) => [id(adr), i]));
   const untitled = adrs.map(id).filter(n => titles[n]?.length !== 2);
@@ -37,11 +43,16 @@ function createHelpers({ l2: t, esc, adrs }) {
     if (!known.has(n)) throw new Error(`Decision ${n} is cited on a page of the site but does not exist`);
     return link(`decisions/adr-${n}.html`, t(`Décision&nbsp;${n}`, `Decision&nbsp;${n}`), 'ref');
   };
-  // Long names break after a dot, a hyphen or a slash.
-  const code = text => `<code>${esc(text.replace(/(?<=[.(/-])(?=[a-z])/g, '\0')).replace(/\0/g, '<wbr>').replace(/var\(<wbr>/g, '<wbr>var(')}</code>`;
+  // Long names break after a dot, a hyphen or a slash. Safari hands each piece to VoiceOver as a text of its own:
+  // role="text" keeps the name whole.
+  const whole = html => `<code${html.includes('<wbr>') ? ' role="text"' : ''}>${html}</code>`;
+  const code = text => whole(esc(text.replace(/(?<=[.(/-])(?=[a-z])/g, '\0')).replace(/\0/g, '<wbr>').replace(/var\(<wbr>/g, '<wbr>var('));
   const block = (language, text) => `<pre class="code-block"><code class="lang-${language}">${esc(text)}</code></pre>`;
   // An attribute holds one language only: the name goes in a hidden element, which holds both.
   const name = (key, fr, en) => `<span class="visually-hidden" id="${key}">${t(fr, en)}</span>`;
+  // What a drawn example shows, for those who do not see it.
+  const seen = (fr, en) => `<span class="visually-hidden">${t(fr, en)}</span>`;
+  const sample = seen('Échantillon de la couleur', 'Color sample');
   const list = (className, items, tag = 'ul') => `<${tag} class="${className}" role="list">${items.map(item => `<li>${item}</li>`).join('')}</${tag}>`;
   const table = (columns, widths, rows) => `<div class="table-wrap" data-rules><table class="rules">`
     + `<colgroup>${widths.map(w => `<col style="width:${w}%">`).join('')}</colgroup>`
@@ -67,7 +78,7 @@ function createHelpers({ l2: t, esc, adrs }) {
     return t(`${ratio.replace('.', ',')}&nbsp;pour&nbsp;1`, `${ratio}&nbsp;to&nbsp;1`);
   };
 
-  return { t, esc, nodes, links, linked, known, at, number, link, cta, ref, code, block, name, list, table, rule, choice, when, day, contrast };
+  return { t, esc, nodes, links, linked, known, at, number, link, cta, ref, code, block, name, seen, sample, list, table, rule, choice, when, day, contrast };
 }
 
-module.exports = { createHelpers, SOURCES };
+module.exports = { createHelpers, keepTogether, keepTogetherInPage, SOURCES };

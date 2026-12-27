@@ -25,7 +25,7 @@ function createWeave(canvas, { nodes, links }, { box, start, group, around = fal
   const near = nodes.map(() => new Set());
   for (const [a, b] of links) { near[a].add(b); near[b].add(a); }
   const grouped = new Set(group);
-  let W, H, radius, centerX, centerY, wide = false;
+  let W, H, density, radius, centerX, centerY, wide = false;
   let chosen = start, mix = 1, grown = still.matches ? 1 : 0;
   let targetX = 0, targetY = 0, tiltX = 0, tiltY = 0;
   let frame = 0, last = 0, visible = true, pinned = false;
@@ -61,6 +61,8 @@ function createWeave(canvas, { nodes, links }, { box, start, group, around = fal
   const touches = (a, b) => a === chosen || b === chosen;
 
   function draw() {
+    // Set on every drawing: an iPhone short of memory empties the canvas, and its scale with it.
+    ctx.setTransform(density, 0, 0, density, 0, 0);
     ctx.clearRect(0, 0, W, H);
     const now = grown * (N + 14), share = i => Math.min(1, Math.max(0, (now - i) / 14));
     if (color.dark) ctx.globalCompositeOperation = 'lighter';
@@ -102,8 +104,9 @@ function createWeave(canvas, { nodes, links }, { box, start, group, around = fal
   }
   function redraw() { if (!frame && W && visible && !document.hidden) frame = requestAnimationFrame(tick); }
   function resize() {
-    const density = Math.min(devicePixelRatio || 1, 2), r = host.getBoundingClientRect(), b = box.getBoundingClientRect();
-    W = r.width; H = r.height; canvas.width = W * density; canvas.height = H * density; ctx.setTransform(density, 0, 0, density, 0, 0);
+    density = Math.min(devicePixelRatio || 1, 2);
+    const r = host.getBoundingClientRect(), b = box.getBoundingClientRect();
+    W = r.width; H = r.height; canvas.width = W * density; canvas.height = H * density;
     centerX = b.left - r.left + b.width / 2; centerY = b.top - r.top + b.height / 2;
     const half = Math.min(b.width, b.height) / 2;
     wide = !group && !around && half >= 260; radius = half - (wide ? 72 : around ? 88 : group ? 62 : 30);
@@ -146,6 +149,7 @@ function createWeave(canvas, { nodes, links }, { box, start, group, around = fal
   new ResizeObserver(resize).observe(host);
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; redraw(); }).observe(canvas);
   document.addEventListener('visibilitychange', redraw);
+  canvas.addEventListener('contextrestored', redraw);
   document.fonts.ready.then(redraw);
   return { pick: i => { pinned = true; pick(i); } };
 }

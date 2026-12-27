@@ -46,7 +46,7 @@ ${section(t('Les commandes', 'The commands'), grid([t('Tâche', 'Task'), t('Comm
     const changes = n => t(`${n} changement${n > 1 ? 's' : ''}`, `${n} change${n > 1 ? 's' : ''}`);
     const about = item.date ? `${day(item.date)}${item.badge ? `. ${t(item.badge.fr, item.badge.en)}` : ''}` : t(`Depuis la version ${latest.ver.slice(1)}`, `Since version ${latest.ver.slice(1)}`);
     return section(item.date ? item.ver : t('Prochaine version', 'Next version'), item.sections.map(group =>
-      more(`${t(group.fr, group.en)} <small>${changes(group.items.length)}</small>`, `<ul>${group.items.map(entry => `<li>${t(entry.fr, entry.en)}</li>`).join('')}</ul>`)).join(''), { id: item.id, text: about });
+      more(`${t(group.fr, group.en)} <small><span class="visually-hidden">, </span>${changes(group.items.length)}</small>`, `<ul>${group.items.map(entry => `<li>${t(entry.fr, entry.en)}</li>`).join('')}</ul>`)).join(''), { id: item.id, text: about });
   };
   const versions = changelog.map(item => ({ item, html: version(item) }));
   let weight = 0;
