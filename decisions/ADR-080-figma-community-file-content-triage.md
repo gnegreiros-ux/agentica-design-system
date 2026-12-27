@@ -95,3 +95,30 @@ work.
   actually executed, both rules must be applied: re-run the Rule 1 triage
   (new pages may exist by then) and run the Rule 2 component-embedding audit
   in full — neither is optional at that point.
+
+## Amendment 2026-12-27 — the cover is published with the file
+
+**Amends Rule 1:** the `↳ cover` page (`COVER` in the table above) is no longer excluded from the
+Community File. Every page of the main file is published.
+
+**Why:**
+- Figma publishes a snapshot of the whole file, and its documentation describes no way to leave a
+  page out. The exclusion meant deleting the page from the library before each update.
+- The page has a role in Figma: its frame is the preview of the file.
+- The mark was already public: the version online on 2026-12-27 shows it in the image of the
+  Community page and in the header of the Getting started page.
+
+**What does not change:**
+- The logo variants and the original `COVER` component stay in `Agentica | Brand` (ADR-082). The
+  page holds one instance of that component.
+- Rule 2 still applies before every update: no design system component or pattern may contain the
+  logo. Checked on 2026-12-27 on the 11 component pages: the only nested instances are Lucide icons.
+
+**Accepted cost:** anyone who duplicates the file gets the cover artwork, under the CC BY 4.0
+license of the file. That license grants no trademark rights (its section 2(b)(2)).
+
+**Rejected alternatives:**
+- **Delete the page before each update, then restore it.** One more manual step to remember, on the
+  file that every product file depends on.
+- **Publish a copy of the file without the page.** An update can only come from the
+  original file: the copy would be a second Community File.
