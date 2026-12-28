@@ -127,7 +127,7 @@ document.querySelector('agtc-top-nav').classList.toggle('open');
 | `--agtc-component-top-nav-tab-color-active` | `semantic.color.action.primary-text` | Active page link |
 | `--agtc-component-top-nav-tab-indicator-color` | `semantic.color.action.primary` | Indicator color |
 | `--agtc-component-top-nav-tab-indicator-width` | `2px` | Indicator thickness |
-| `--agtc-component-top-nav-tab-padding-x` | `14px` | Horizontal tab spacing |
+| `--agtc-component-top-nav-tab-padding-x` | `semantic.space.control.padding-x` | Horizontal tab spacing |
 | `--agtc-component-top-nav-tab-font-size` | `semantic.typography.label.size` | Text size |
 | `--agtc-component-top-nav-tab-font-weight` | `semantic.typography.label.weight` | Default weight |
 | `--agtc-component-top-nav-tab-font-weight-active` | `semantic.typography.label-bold.weight` | Active page weight |

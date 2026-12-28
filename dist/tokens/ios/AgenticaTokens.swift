@@ -878,5 +878,5 @@ public class AgenticaTokens {
     public static let topNavTabFontWeightActive = 700
     public static let topNavTabIndicatorColor = #008573
     public static let topNavTabIndicatorWidth = 2px
-    public static let topNavTabPaddingX = 14px
+    public static let topNavTabPaddingX = 16px
 }

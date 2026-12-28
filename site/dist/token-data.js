@@ -172,7 +172,7 @@ window.AGTC_TOKENS = {families:[["c","Bouton","Button"],["c","Champ de saisie","
 {"l":"c","n":"top-nav.tab.color-active","f":13,"v":"#0d3d38","d":"#0bd8b6","r":[190]},
 {"l":"c","n":"top-nav.tab.indicator-color","f":13,"v":"#008573","d":"#0bd8b6","r":[189]},
 {"l":"c","n":"top-nav.tab.indicator-width","f":13,"v":"2px"},
-{"l":"c","n":"top-nav.tab.padding-x","f":13,"v":"14px"},
+{"l":"c","n":"top-nav.tab.padding-x","f":13,"v":"16px","r":[299]},
 {"l":"c","n":"top-nav.tab.font-size","f":13,"v":"0.875rem","r":[335]},
 {"l":"c","n":"top-nav.tab.font-weight","f":13,"v":"500","r":[336]},
 {"l":"c","n":"top-nav.tab.font-weight-active","f":13,"v":"700","r":[339]},
