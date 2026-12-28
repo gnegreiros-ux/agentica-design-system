@@ -12,6 +12,8 @@ packages/components/agtc-*.d.ts
 packages/components/index.js
 packages/components/index.d.ts
 packages/components/custom-elements.json
+packages/components/SKILL.md
+packages/components/references/
 
 *storybook.log
 storybook-static

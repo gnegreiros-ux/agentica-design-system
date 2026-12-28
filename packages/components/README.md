@@ -68,6 +68,16 @@ input.addEventListener('agtc-change', (e) => e.detail.value); // detail: { value
 - Frameworks that need type information for custom elements (Angular without
   `CUSTOM_ELEMENTS_SCHEMA`, Vue, Lit-based tools, editors) can read the manifest.
 
+## Skill for AI agents
+
+The package also ships `SKILL.md` and a `references/` folder (one file per element) in the
+open Agent Skills format. They tell an agent how to consume Agentica: the rules (no
+invented component, no style of its own), installation, which component to choose, forms,
+events and dark mode, with the attributes, events, slots and parts of each element. The
+catalogue and the references are generated from `custom-elements.json`, so they match the
+installed version. Copy or link `node_modules/@agentica-ds/components/SKILL.md` where
+your agent tool loads skills.
+
 ## Components
 
 | Element | | Element |

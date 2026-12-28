@@ -31,7 +31,9 @@
     "agtc-*.d.ts",
     "index.js",
     "index.d.ts",
-    "custom-elements.json"
+    "custom-elements.json",
+    "SKILL.md",
+    "references"
   ],
   "exports": {
     ".": {
