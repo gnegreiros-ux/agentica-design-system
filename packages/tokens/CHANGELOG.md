@@ -1,5 +1,15 @@
 # @agentica-ds/tokens
 
+## 1.4.0
+
+### Minor Changes
+
+- 5774946: Two new semantic tokens: `semantic.space.component.padding-none` (0px) and `semantic.size.indicator.width` (2px). `card.padding-none`, `top-nav.tab.indicator-width` and `top-nav.cta.gap` now cite a semantic token instead of a raw size (ADR-120). Their values do not change.
+
+### Patch Changes
+
+- e4013e7: `top-nav.tab.padding-x` goes from 14px to 16px, a step of the spacing scale (ADR-120). Each link in `agtc-top-nav` is 4px wider, so check a menu that has little room left.
+
 ## 1.3.0
 
 ### Minor Changes
