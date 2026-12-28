@@ -315,6 +315,10 @@ test.describe('C3-09 — published package fidelity (local determinism, no netwo
           (d.members ?? []).filter((m) => m.name.startsWith('_')),
           `${d.tagName} must not expose internal members`
         ).toEqual([]);
+        expect(
+          (d.attributes ?? []).filter((a) => a.name.startsWith('_')),
+          `${d.tagName} must not expose internal attributes`
+        ).toEqual([]);
       }
 
       const tsc = join(ROOT, 'node_modules', '.bin', 'tsc');

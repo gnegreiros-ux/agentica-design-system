@@ -43,6 +43,8 @@ function dropInternalsPlugin() {
       for (const mod of customElementsManifest.modules ?? []) {
         for (const decl of mod.declarations ?? []) {
           if (decl.members) decl.members = decl.members.filter((m) => !m.name.startsWith('_'));
+          // The analyzer also lists them as attributes, so they leak from there too.
+          if (decl.attributes) decl.attributes = decl.attributes.filter((a) => !a.name.startsWith('_'));
         }
       }
     },
