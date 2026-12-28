@@ -907,9 +907,9 @@
         "$intent": "Indicator thickness — positioned at the bottom of the full-height header"
       },
       "padding-x": {
-        "$value": "14px",
+        "$value": "{semantic.space.control.padding-x}",
         "$type": "dimension",
-        "$intent": "Horizontal spacing of links — comfortable click zone (different from the standard control-padding-x)"
+        "$intent": "Horizontal spacing of links — same as every other control, including the CTA next to them"
       },
       "font-size": {
         "$value": "{semantic.typography.label.size}",

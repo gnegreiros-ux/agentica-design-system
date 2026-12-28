@@ -128,8 +128,8 @@
     "lastmod": "2026-12-27"
   },
   "components/top-nav.html": {
-    "hash": "2bb7f28dc535236d",
-    "lastmod": "2026-12-27"
+    "hash": "11d0dec6e153ec3d",
+    "lastmod": "2026-12-28"
   },
   "tokens/index.html": {
     "hash": "10a21bc0375e35a9",
@@ -636,8 +636,8 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-120.html": {
-    "hash": "3e970cd2146cfbdc",
-    "lastmod": "2026-12-27"
+    "hash": "613a68a83f2fdb41",
+    "lastmod": "2026-12-28"
   },
   "pipelines/quality-gate.html": {
     "hash": "12af918e7a22792c",

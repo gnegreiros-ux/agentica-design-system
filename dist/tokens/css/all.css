@@ -4,7 +4,6 @@
 
 :root {
   --agtc-component-top-nav-cta-gap: 8px;
-  --agtc-component-top-nav-tab-padding-x: 14px;
   --agtc-component-top-nav-tab-indicator-width: 2px;
   --agtc-component-card-padding-none: 0px;
   --agtc-component-card-flat-border: transparent;
@@ -714,6 +713,7 @@
   --agtc-component-top-nav-tab-font-weight-active: var(--agtc-semantic-typography-label-bold-weight);
   --agtc-component-top-nav-tab-font-weight: var(--agtc-semantic-typography-label-weight);
   --agtc-component-top-nav-tab-font-size: var(--agtc-semantic-typography-label-size);
+  --agtc-component-top-nav-tab-padding-x: var(--agtc-semantic-space-control-padding-x);
   --agtc-component-top-nav-tab-indicator-color: var(--agtc-semantic-color-action-primary);
   --agtc-component-top-nav-tab-color-active: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-top-nav-tab-background-hover: var(--agtc-semantic-color-background-subtle);
