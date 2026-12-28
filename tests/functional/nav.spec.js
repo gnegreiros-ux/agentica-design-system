@@ -56,7 +56,7 @@ test.describe('Navigation — functional tests', () => {
     for (const lang of ['fr', 'en']) {
       await page.goto(`/components/button.html?lang=${lang}`);
       const [brand, nav, theme] = await Promise.all(['.brand', '.site-nav', '.theme-toggle'].map(part => page.locator(`.site-header ${part}`).boundingBox()));
-      expect(nav.x).toBeGreaterThan(brand.x + brand.width);
+      expect(nav.x - (brand.x + brand.width)).toBeGreaterThanOrEqual(16);
       expect(theme.x + theme.width).toBeLessThanOrEqual(1024);
     }
   });
