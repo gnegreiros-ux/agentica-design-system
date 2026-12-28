@@ -1,5 +1,15 @@
 # @agentica-ds/components
 
+## 1.5.0
+
+### Minor Changes
+
+- 5013bf0: Ship an agent skill: `SKILL.md` and a `references/` folder (one file per element, with its attributes, events, slots and CSS parts). The catalogue and the references are generated from `custom-elements.json`; the rules, installation, forms and dark-mode guidance are written by hand.
+
+### Patch Changes
+
+- d03da26: Remove internal state from the `attributes` list of `custom-elements.json`. Fields such as `_hasHeader` or `_showPassword` were already hidden from the members but still listed as attributes, so editors and tools saw attributes that do not exist.
+
 ## 1.4.2
 
 ### Patch Changes
