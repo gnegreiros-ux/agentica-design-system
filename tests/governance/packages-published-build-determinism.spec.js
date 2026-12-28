@@ -262,6 +262,53 @@ test.describe('C3-09 — published package fidelity (local determinism, no netwo
     }
   });
 
+  // #320 — the package ships an agent skill (SKILL.md and one reference per element), generated // audit-ignore: issue number, not a color
+  // from the manifest. It must list every element, and every attribute and event of the manifest.
+  test('the components tarball ships an agent skill that covers every element of the manifest', () => {
+    rebuildPackages();
+
+    const pkgRoot = join(ROOT, 'packages', 'components');
+    const tmpRoot = mkdtempSync(join(tmpdir(), 'components-skill-'));
+    try {
+      const packOut = execFileSync('npm', ['pack', '--json', '--pack-destination', tmpRoot], {
+        cwd: pkgRoot,
+        encoding: 'utf8',
+      });
+      const [{ files }] = JSON.parse(packOut);
+      const shipped = files.map((f) => f.path);
+
+      const manifest = JSON.parse(readFileSync(join(pkgRoot, 'custom-elements.json'), 'utf8'));
+      const elements = manifest.modules.flatMap((m) => m.declarations ?? []).filter((d) => d.tagName);
+      expect(elements.length, 'the manifest must describe components').toBeGreaterThan(0);
+
+      expect(shipped, 'SKILL.md must be in the tarball').toContain('SKILL.md');
+      expect(shipped, 'skill sources are not published').not.toContain('build-skill.mjs');
+      expect(shipped.some((f) => f.startsWith('skill-src/')), 'skill-src/ is not published').toBe(false);
+
+      const skill = readFileSync(join(pkgRoot, 'SKILL.md'), 'utf8');
+      expect(skill, 'SKILL.md needs a name in its frontmatter').toMatch(/^---\nname: agentica\n/);
+      expect(skill, 'SKILL.md needs a description in its frontmatter').toMatch(/\ndescription: .{40,}\n---\n/);
+      expect(skill, 'a placeholder was left unreplaced').not.toMatch(/\{\{[A-Z]+\}\}/);
+      expect(skill, 'no local path in the skill').not.toMatch(/\/Users\/|\/home\//);
+
+      for (const d of elements) {
+        const ref = `references/${d.tagName}.md`;
+        expect(shipped, `${ref} must be in the tarball`).toContain(ref);
+        expect(skill, `SKILL.md must link ${ref}`).toContain(`](${ref})`);
+
+        const reference = readFileSync(join(pkgRoot, ref), 'utf8');
+        for (const a of d.attributes ?? []) {
+          expect(reference, `${ref} must document attribute "${a.name}"`).toContain(`| \`${a.name}\` |`);
+        }
+        for (const e of d.events ?? []) {
+          expect(reference, `${ref} must document event "${e.name}"`).toContain(`| \`${e.name}\` |`);
+        }
+      }
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
   // #314 — the package ships a Custom Elements Manifest and TypeScript declarations. Verified // audit-ignore: issue number, not a color
   // on the real tarball (`npm pack`), installed in an empty project, with `tsc --strict`.
   // Lives in this serial describe because it reads packages/components/ right after a rebuild.

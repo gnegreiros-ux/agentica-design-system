@@ -10,6 +10,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { buildMetadata } from './build-metadata.mjs';
+import { buildSkill } from './build-skill.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..', '..');
@@ -23,5 +24,6 @@ for (const f of files) {
 }
 
 const described = buildMetadata();
+buildSkill();
 
-console.log(`✓ @agentica-ds/components package content built (${files.length} files copied, manifest and types for ${described} components, in packages/components/)`);
+console.log(`✓ @agentica-ds/components package content built (${files.length} files copied, manifest, types and agent skill for ${described} components, in packages/components/)`);
