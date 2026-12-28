@@ -51,7 +51,7 @@ logged when it is:
 
 ## EXEC-020 — 2026-12-28 — The agent skill is shipped in the components package, generated from the manifest
 
-**Status:** Proposed (becomes Active once merged and published)
+**Status:** Active (merged in #401, published as `@agentica-ds/components` 1.5.0 on 2026-12-28)
 
 **Decision:** `@agentica-ds/components` ships `SKILL.md` and `references/<tag>.md`. Everything that
 describes an element's API (catalogue, attributes, events, slots, parts) is generated from
