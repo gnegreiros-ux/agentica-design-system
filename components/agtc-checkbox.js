@@ -34,7 +34,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 let _uid = 0;
 
 /**
- * Checkbox with a clickable label. Not form-associated: read the state from `agtc-change`.
+ * Checkbox with a clickable label. Form-associated: a native `<form>` submits its `value` when checked, resets it and checks `required`. Without a form, read the state from `agtc-change`.
  *
  * @summary Checkbox with a label.
  * @slot - Label content; falls back to the `label` property.

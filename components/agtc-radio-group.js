@@ -14,7 +14,7 @@ import { LitElement, html } from 'lit';
 // ────────────────────────────────────────────────────────────────────────────
 
 /**
- * Group of `agtc-radio` elements with exclusive selection and arrow-key navigation. Not form-associated: read the value from `agtc-change`.
+ * Group of `agtc-radio` elements with exclusive selection and arrow-key navigation. Form-associated: a native `<form>` submits the selected `value`, resets it and checks `required`. Without a form, read the value from `agtc-change`.
  *
  * @summary Group of radios.
  * @slot - `agtc-radio` elements.

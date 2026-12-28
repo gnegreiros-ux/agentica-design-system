@@ -27,7 +27,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 let _uid = 0;
 
 /**
- * Switch with a clickable label. Not form-associated: read the state from `agtc-change`.
+ * Switch with a clickable label. Form-associated: a native `<form>` submits its `value` when on and resets it. Without a form, read the state from `agtc-change`.
  *
  * @summary Switch.
  * @slot - Label content; falls back to the `label` property.
