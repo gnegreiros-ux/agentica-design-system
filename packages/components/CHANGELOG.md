@@ -1,5 +1,15 @@
 # @agentica-ds/components
 
+## 1.4.2
+
+### Patch Changes
+
+- cb1b684: List `agtc-image` in the package README.
+
+  The descriptions of `agtc-input`, `agtc-checkbox`, `agtc-toggle` and `agtc-radio-group` now
+  say that they take part in a native `<form>`. They still said the opposite. No behavior
+  change.
+
 ## 1.4.1
 
 ### Patch Changes
