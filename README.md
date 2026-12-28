@@ -64,9 +64,12 @@ body[data-context="marketing"] { font-family: var(--agtc-semantic-marketing-typo
 - Package references: [tokens](packages/tokens/README.md) · [components](packages/components/README.md)
 - [Versioning and support policy](VERSIONING.md)
 
-**Known limitation:** the components are not form-associated yet. A native `<form>`
-(and Angular `ngModel` or reactive forms) does not see their values; read them from
-component events ([issue 315](https://github.com/gnegreiros-ux/agentica-design-system/issues/315)).
+**Forms:** since components 1.2.0, `agtc-input`, `agtc-checkbox`, `agtc-toggle` and
+`agtc-radio-group` take part in a native `<form>`: submit, reset and validation. An
+`agtc-button` with `type="submit"` or `type="reset"` acts on that form
+([ADR-111](decisions/ADR-111-form-associated-components.md)). Angular `ngModel` and reactive
+forms also need value accessors, which the package does not ship: copy them from the
+[Angular example](framework-examples/angular-app/README.md#value-accessors-srcappagentica-formsts-forms-accessors).
 
 ---
 

@@ -80,6 +80,7 @@ input.addEventListener('agtc-change', (e) => e.detail.value); // detail: { value
 | `agtc-code-block` | | `agtc-toggle` |
 | `agtc-feature-card` | | `agtc-top-nav` |
 | `agtc-icon` | | |
+| `agtc-image` | | |
 | `agtc-input` | | |
 | `agtc-link` | | |
 

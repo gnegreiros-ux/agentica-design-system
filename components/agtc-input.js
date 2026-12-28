@@ -43,7 +43,7 @@ import { live } from 'lit/directives/live.js';
 let _uid = 0;
 
 /**
- * Text field with a required visible label, helper and error text, and optional icons. Not form-associated: read the value from `agtc-input` and `agtc-change`.
+ * Text field with a required visible label, helper and error text, and optional icons. Form-associated: a native `<form>` submits its `value`, resets it and validates it. Without a form, read the value from `agtc-input` and `agtc-change`.
  *
  * @summary Text input.
  * @slot prefix - Free content before the text (overrides `icon`).
