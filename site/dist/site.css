@@ -188,6 +188,8 @@ main:focus{outline:none}
 /* Storybook, GitHub, the language and the theme are not pages of the site: they stand apart from the menu. */
 .site-tools{display:flex;align-items:stretch;margin-inline-start:var(--agtc-space-7)}
 @media(max-width:1160px){.site-tools{margin-inline-start:var(--agtc-space-6)}}
+/* Just above the phone menu, tabs of 16px would push the menu against the logo. */
+@media(min-width:1024px) and (max-width:1060px){.site-nav>a:not(.start){padding-inline:var(--agtc-semantic-space-component-padding-md)}}
 /* On a wide screen the name of a tool is for screen readers and the tooltip; on a phone everyone reads it. */
 :is(.tool,.theme-toggle) svg{display:block;flex-shrink:0}
 @media(min-width:1024px){
