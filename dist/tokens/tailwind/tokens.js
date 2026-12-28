@@ -109,6 +109,7 @@ export default {
     "agtc-color-brand-logo-gray": "var(--agtc-semantic-color-brand-logo-gray)"
   },
   "spacing": {
+    "agtc-space-component-padding-none": "var(--agtc-semantic-space-component-padding-none)",
     "agtc-space-component-padding-2xs": "var(--agtc-semantic-space-component-padding-2xs)",
     "agtc-space-component-padding-xs": "var(--agtc-semantic-space-component-padding-xs)",
     "agtc-space-component-padding-sm": "var(--agtc-semantic-space-component-padding-sm)",

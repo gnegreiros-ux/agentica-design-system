@@ -349,7 +349,7 @@
       }
     },
     "padding-none": {
-      "$value": "0px",
+      "$value": "{semantic.space.component.padding-none}",
       "$type": "dimension"
     },
     "padding-sm": {
@@ -902,7 +902,7 @@
         "$intent": "Color of the active page's bottom-border indicator"
       },
       "indicator-width": {
-        "$value": "2px",
+        "$value": "{semantic.size.indicator.width}",
         "$type": "dimension",
         "$intent": "Indicator thickness — positioned at the bottom of the full-height header"
       },
@@ -934,7 +934,7 @@
     },
     "cta": {
       "gap": {
-        "$value": "8px",
+        "$value": "{semantic.space.control.gap}",
         "$type": "dimension",
         "$intent": "Visual separation between the nav tabs and the adoption CTA button"
       },

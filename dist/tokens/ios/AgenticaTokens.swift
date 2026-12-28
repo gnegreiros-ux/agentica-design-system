@@ -763,6 +763,7 @@ public class AgenticaTokens {
     public static let semanticSizeControlMaxWidth = 480px
     public static let semanticSizeControlMaxWidthMultiline = 640px
     public static let semanticSizeControlMinWidth = 64px
+    public static let semanticSizeIndicatorWidth = 2px
     public static let semanticSpaceComfortableControlGap = 12px
     public static let semanticSpaceComfortableControlPaddingX = 20px
     public static let semanticSpaceComfortableControlPaddingY = 12px
@@ -777,6 +778,7 @@ public class AgenticaTokens {
     public static let semanticSpaceComponentPadding2xs = 2px
     public static let semanticSpaceComponentPaddingLg = 16px
     public static let semanticSpaceComponentPaddingMd = 12px
+    public static let semanticSpaceComponentPaddingNone = 0px
     public static let semanticSpaceComponentPaddingSm = 8px
     public static let semanticSpaceComponentPaddingXl = 20px
     public static let semanticSpaceComponentPaddingXs = 4px

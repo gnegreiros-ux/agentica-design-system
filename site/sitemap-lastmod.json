@@ -12,8 +12,8 @@
     "lastmod": "2026-12-27"
   },
   "architecture.html": {
-    "hash": "49320a5e371752ee",
-    "lastmod": "2026-12-27"
+    "hash": "3cda268a81857efe",
+    "lastmod": "2026-12-28"
   },
   "qualite.html": {
     "hash": "d144a245791ba6ec",
@@ -76,8 +76,8 @@
     "lastmod": "2026-12-27"
   },
   "components/card.html": {
-    "hash": "fd9a5cb71f386ecb",
-    "lastmod": "2026-12-27"
+    "hash": "c9e0e31168938467",
+    "lastmod": "2026-12-28"
   },
   "components/checkbox.html": {
     "hash": "f4c0f197cb1d9f32",
@@ -128,12 +128,12 @@
     "lastmod": "2026-12-27"
   },
   "components/top-nav.html": {
-    "hash": "11d0dec6e153ec3d",
+    "hash": "026293a547f903a2",
     "lastmod": "2026-12-28"
   },
   "tokens/index.html": {
-    "hash": "10a21bc0375e35a9",
-    "lastmod": "2026-12-27"
+    "hash": "376200357735d7a0",
+    "lastmod": "2026-12-28"
   },
   "decisions/index.html": {
     "hash": "c4d8b5d0506de0b8",
@@ -636,7 +636,7 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-120.html": {
-    "hash": "613a68a83f2fdb41",
+    "hash": "58b82e0e49a19e3b",
     "lastmod": "2026-12-28"
   },
   "pipelines/quality-gate.html": {
