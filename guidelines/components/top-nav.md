@@ -126,13 +126,13 @@ document.querySelector('agtc-top-nav').classList.toggle('open');
 | `--agtc-component-top-nav-tab-background-hover` | `semantic.color.background.subtle` | Background on hover |
 | `--agtc-component-top-nav-tab-color-active` | `semantic.color.action.primary-text` | Active page link |
 | `--agtc-component-top-nav-tab-indicator-color` | `semantic.color.action.primary` | Indicator color |
-| `--agtc-component-top-nav-tab-indicator-width` | `2px` | Indicator thickness |
+| `--agtc-component-top-nav-tab-indicator-width` | `semantic.size.indicator.width` | Indicator thickness |
 | `--agtc-component-top-nav-tab-padding-x` | `semantic.space.control.padding-x` | Horizontal tab spacing |
 | `--agtc-component-top-nav-tab-font-size` | `semantic.typography.label.size` | Text size |
 | `--agtc-component-top-nav-tab-font-weight` | `semantic.typography.label.weight` | Default weight |
 | `--agtc-component-top-nav-tab-font-weight-active` | `semantic.typography.label-bold.weight` | Active page weight |
 | `--agtc-component-top-nav-tab-focus-ring` | `semantic.color.border.focus` | Keyboard focus ring |
-| `--agtc-component-top-nav-cta-gap` | `8px` | Tabs → CTA separation |
+| `--agtc-component-top-nav-cta-gap` | `semantic.space.control.gap` | Tabs → CTA separation |
 | `--agtc-component-top-nav-cta-background` | `semantic.color.action.primary` | CTA background |
 | `--agtc-component-top-nav-cta-background-hover` | `semantic.color.action.primary-hover` | CTA background hover |
 | `--agtc-component-top-nav-cta-color` | `semantic.color.text.on-action` | CTA text |

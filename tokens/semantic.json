@@ -1209,6 +1209,11 @@
         }
       },
       "component": {
+        "padding-none": {
+          "$value": "{primitive.space.none}",
+          "$type": "dimension",
+          "$intent": "0px — No inner spacing: content that goes to the edge of its container (card with an image or a table)"
+        },
         "padding-2xs": {
           "$value": "{primitive.space.0}",
           "$type": "dimension",
@@ -1398,6 +1403,24 @@
               "doNotUse": "Do not bind this to agtc-input or any single-line control — use size.control.max-width instead.",
               "components": [],
               "decision": "ADR-094"
+            }
+          }
+        }
+      },
+      "indicator": {
+        "width": {
+          "$value": "{primitive.space.0}",
+          "$type": "dimension",
+          "$intent": "Thickness of the line that marks the current item in a navigation.",
+          "$description": "2px. The line sits on the edge of the item and never changes its height.",
+          "$deprecated": false,
+          "$extensions": {
+            "com.agentica.usage": {
+              "role": "indicator-width",
+              "use": ["TopNav[tab] line under the current page"],
+              "doNotUse": "Focus rings, control outlines and separators — this token only marks the current item.",
+              "components": ["agtc-top-nav"],
+              "decision": "ADR-120"
             }
           }
         }

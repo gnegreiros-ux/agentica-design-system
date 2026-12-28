@@ -108,4 +108,5 @@ component token is renamed or removed.
 - An agent that needs a value picks one from the scale, or stops and asks for a decision.
 - `semantic.space.density.factor.*` has no use left: the three tokens are deprecated and leave in a major release.
 - Changing a density means editing five references instead of one multiplier.
-- Component tokens are not covered yet. Three still hold a raw size: `card.padding-none` (0px), `top-nav.tab.indicator-width` (2px) and `top-nav.cta.gap` (8px). Changing them needs its own approval. `top-nav.tab.padding-x` was the only one outside the scale: it went from 14px to 16px and cites `semantic.space.control.padding-x` (approved on 2026-12-26).
+- No component token holds a raw size any more. `top-nav.tab.padding-x` was the only one outside the scale: it went from 14px to 16px and cites `semantic.space.control.padding-x` (approved on 2026-12-26). The last three kept their value: `top-nav.cta.gap` (8px) cites `semantic.space.control.gap`, and two new semantic tokens name the other two, `semantic.space.component.padding-none` (0px, `card.padding-none`) and `semantic.size.indicator.width` (2px, `top-nav.tab.indicator-width`) (approved on 2026-12-28).
+- The audit does not block a raw size in a component token yet.

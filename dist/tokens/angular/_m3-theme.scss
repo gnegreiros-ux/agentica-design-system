@@ -181,6 +181,7 @@ $agtc-shadow-card: var(--agtc-semantic-shadow-card);
 $agtc-space-density-factor-compact: var(--agtc-semantic-space-density-factor-compact);
 $agtc-space-density-factor-normal: var(--agtc-semantic-space-density-factor-normal);
 $agtc-space-density-factor-comfortable: var(--agtc-semantic-space-density-factor-comfortable);
+$agtc-space-component-padding-none: var(--agtc-semantic-space-component-padding-none);
 $agtc-space-component-padding-2xs: var(--agtc-semantic-space-component-padding-2xs);
 $agtc-space-component-padding-xs: var(--agtc-semantic-space-component-padding-xs);
 $agtc-space-component-padding-sm: var(--agtc-semantic-space-component-padding-sm);
@@ -207,6 +208,7 @@ $agtc-space-comfortable-layout-component: var(--agtc-semantic-space-comfortable-
 $agtc-size-control-min-width: var(--agtc-semantic-size-control-min-width);
 $agtc-size-control-max-width: var(--agtc-semantic-size-control-max-width);
 $agtc-size-control-max-width-multiline: var(--agtc-semantic-size-control-max-width-multiline);
+$agtc-size-indicator-width: var(--agtc-semantic-size-indicator-width);
 $agtc-radius-control-tight: var(--agtc-semantic-radius-control-tight);
 $agtc-radius-control: var(--agtc-semantic-radius-control);
 $agtc-radius-card: var(--agtc-semantic-radius-card);
