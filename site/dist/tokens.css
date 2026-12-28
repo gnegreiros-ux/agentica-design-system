@@ -526,6 +526,7 @@
   --agtc-semantic-space-density-factor-compact: 0.75;
   --agtc-semantic-space-density-factor-normal: 1;
   --agtc-semantic-space-density-factor-comfortable: 1.25;
+  --agtc-semantic-space-component-padding-none: 0px;
   --agtc-semantic-space-component-padding-2xs: 2px;
   --agtc-semantic-space-component-padding-xs: 4px;
   --agtc-semantic-space-component-padding-sm: 8px;
@@ -552,6 +553,7 @@
   --agtc-semantic-size-control-min-width: 64px;
   --agtc-semantic-size-control-max-width: 480px;
   --agtc-semantic-size-control-max-width-multiline: 640px;
+  --agtc-semantic-size-indicator-width: 2px;
   --agtc-semantic-radius-control-tight: 2px;
   --agtc-semantic-radius-control: 4px;
   --agtc-semantic-radius-card: 8px;
@@ -696,7 +698,7 @@
   --agtc-component-card-elevated-shadow: var(--agtc-semantic-shadow-card);
   --agtc-component-card-flat-background: var(--agtc-semantic-color-background-subtle);
   --agtc-component-card-flat-border: transparent;
-  --agtc-component-card-padding-none: 0px;
+  --agtc-component-card-padding-none: var(--agtc-semantic-space-component-padding-none);
   --agtc-component-card-padding-sm: var(--agtc-semantic-space-component-padding-md);
   --agtc-component-card-padding-lg: var(--agtc-semantic-space-component-padding-2xl);
   --agtc-component-card-typography-title-size: var(--agtc-semantic-typography-label-size);
@@ -802,13 +804,13 @@
   --agtc-component-top-nav-tab-background-hover: var(--agtc-semantic-color-background-subtle);
   --agtc-component-top-nav-tab-color-active: var(--agtc-semantic-color-action-primary-text);
   --agtc-component-top-nav-tab-indicator-color: var(--agtc-semantic-color-action-primary);
-  --agtc-component-top-nav-tab-indicator-width: 2px;
+  --agtc-component-top-nav-tab-indicator-width: var(--agtc-semantic-size-indicator-width);
   --agtc-component-top-nav-tab-padding-x: var(--agtc-semantic-space-control-padding-x);
   --agtc-component-top-nav-tab-font-size: var(--agtc-semantic-typography-label-size);
   --agtc-component-top-nav-tab-font-weight: var(--agtc-semantic-typography-label-weight);
   --agtc-component-top-nav-tab-font-weight-active: var(--agtc-semantic-typography-label-bold-weight);
   --agtc-component-top-nav-tab-focus-ring: var(--agtc-semantic-color-border-focus);
-  --agtc-component-top-nav-cta-gap: 8px;
+  --agtc-component-top-nav-cta-gap: var(--agtc-semantic-space-control-gap);
   --agtc-component-top-nav-cta-background: var(--agtc-semantic-color-action-primary);
   --agtc-component-top-nav-cta-background-hover: var(--agtc-semantic-color-action-primary-hover);
   --agtc-component-top-nav-cta-color: var(--agtc-semantic-color-text-on-action);
