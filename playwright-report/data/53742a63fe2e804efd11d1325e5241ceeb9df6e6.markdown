@@ -1,0 +1,567 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/button.spec.js >> Button component — visual regressions >> page button — light
+- Location: tests/visual/components/button.spec.js:6:5
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  5902 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: button-page-light.png
+
+Call log:
+  - Expect "toHaveScreenshot(button-page-light.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 5902 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 5902 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e36]
+  - generic [ref=e37]:
+    - navigation "Components" [ref=e38]:
+      - generic [ref=e39]: Components
+      - list [ref=e40]:
+        - listitem [ref=e41]:
+          - link "Button" [ref=e42] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e43]:
+          - link "Icon" [ref=e44] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e45]:
+          - link "Input" [ref=e46] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e47]:
+          - link "Textarea" [ref=e48] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e49]:
+          - link "Badge" [ref=e50] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e51]:
+          - link "Image" [ref=e52] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e53]:
+          - link "Card" [ref=e54] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e55]:
+          - link "Checkbox" [ref=e56] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e57]:
+          - link "Radio" [ref=e58] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e59]:
+          - link "Toggle" [ref=e60] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e61]:
+          - link "Table" [ref=e62] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e63]:
+          - link "Code block" [ref=e64] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e65]:
+          - link "Banner" [ref=e66] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e67]:
+          - link "Link" [ref=e68] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e69]:
+          - link "Segmented control" [ref=e70] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e71]:
+          - link "Tabs" [ref=e72] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e73]:
+          - link "Feature card" [ref=e74] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e75]:
+          - link "Top navigation" [ref=e76] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e77]:
+      - generic [ref=e78]:
+        - generic [ref=e79]:
+          - heading "Button" [level=1] [ref=e80]
+          - paragraph [ref=e81]: It triggers an action. Four variants say how much that action matters.
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - generic [ref=e84]:
+              - button "Save" [ref=e85] [cursor=pointer]:
+                - generic [ref=e86]: Save
+              - status [ref=e87]
+            - generic [ref=e88]:
+              - button "Cancel" [ref=e89] [cursor=pointer]:
+                - generic [ref=e90]: Cancel
+              - status [ref=e91]
+            - generic [ref=e92]:
+              - button "Learn more" [ref=e93] [cursor=pointer]:
+                - generic [ref=e94]: Learn more
+              - status [ref=e95]
+          - generic [ref=e96]:
+            - button "Permanently delete the folder" [ref=e97] [cursor=pointer]:
+              - generic [ref=e98]:
+                - img [ref=e101]
+                - generic [ref=e104]: Permanently delete the folder
+            - status [ref=e105]
+          - paragraph [ref=e106]: "Try a double click on the last one: it asks, it does not delete."
+      - generic [ref=e107]:
+        - heading "From rule to code" [level=2] [ref=e108]
+        - table [ref=e110]:
+          - rowgroup [ref=e116]:
+            - row "Rule Result Token Code" [ref=e117]:
+              - columnheader "Rule" [ref=e118]
+              - columnheader "Result" [ref=e119]
+              - columnheader "Token" [ref=e120]
+              - columnheader "Code" [ref=e121]
+          - rowgroup [ref=e122]:
+            - row "Say critical, not danger The name says what the system must do, not the color it takes. Decision 005 Delete component.button.critical.background <agtc-button variant=\"critical\">" [ref=e123]:
+              - rowheader "Say critical, not danger The name says what the system must do, not the color it takes. Decision 005" [ref=e124]:
+                - heading "Say critical, not danger" [level=3] [ref=e125]
+                - paragraph [ref=e126]: The name says what the system must do, not the color it takes.
+                - link "Decision 005" [ref=e127] [cursor=pointer]:
+                  - /url: ../decisions/adr-005.html
+              - cell "Delete" [ref=e128]:
+                - generic [ref=e130]:
+                  - button "Delete" [ref=e131] [cursor=pointer]:
+                    - generic [ref=e132]: Delete
+                  - status [ref=e133]
+              - cell "component.button.critical.background" [ref=e134]:
+                - code [ref=e136]:
+                  - text: component.
+                  - text: button.
+                  - text: critical.
+                  - text: background
+              - cell "<agtc-button variant=\"critical\">" [ref=e137]:
+                - code [ref=e139]:
+                  - text: <agtc-
+                  - text: button variant="critical">
+            - 'row "Ask before acting The first click asks, the second acts. With no answer, everything resets after 3 seconds. Decision 031 First click Confirm? No token: the rule is about behavior. button.addEventListener(''agtc-confirm'', remove)" [ref=e140]':
+              - rowheader "Ask before acting The first click asks, the second acts. With no answer, everything resets after 3 seconds. Decision 031" [ref=e141]:
+                - heading "Ask before acting" [level=3] [ref=e142]
+                - paragraph [ref=e143]: The first click asks, the second acts. With no answer, everything resets after 3 seconds.
+                - link "Decision 031" [ref=e144] [cursor=pointer]:
+                  - /url: ../decisions/adr-031.html
+              - cell "First click Confirm?" [ref=e145]:
+                - generic [ref=e147]:
+                  - generic [ref=e148]: First click
+                  - generic [ref=e150]: Confirm?
+              - 'cell "No token: the rule is about behavior." [ref=e151]':
+                - paragraph [ref=e153]: "No token: the rule is about behavior."
+              - cell "button.addEventListener('agtc-confirm', remove)" [ref=e154]:
+                - code [ref=e157]:
+                  - text: button.
+                  - text: addEventListener('agtc-
+                  - text: confirm', remove)
+            - 'row "Stay readable A contrast of at least 4.5 to 1, measured on the real background. Decision 050 5.2 to 1 component.button.critical.text color: var(--agtc-component-button-critical-text)" [ref=e158]':
+              - rowheader "Stay readable A contrast of at least 4.5 to 1, measured on the real background. Decision 050" [ref=e159]:
+                - heading "Stay readable" [level=3] [ref=e160]
+                - paragraph [ref=e161]: A contrast of at least 4.5 to 1, measured on the real background.
+                - link "Decision 050" [ref=e162] [cursor=pointer]:
+                  - /url: ../decisions/adr-050.html
+              - cell "5.2 to 1" [ref=e163]:
+                - generic [ref=e165]: 5.2 to 1
+              - cell "component.button.critical.text" [ref=e166]:
+                - code [ref=e168]:
+                  - text: component.
+                  - text: button.
+                  - text: critical.
+                  - text: text
+              - 'cell "color: var(--agtc-component-button-critical-text)" [ref=e169]':
+                - code [ref=e171]:
+                  - text: "color: var(--"
+                  - text: agtc-
+                  - text: component-
+                  - text: button-
+                  - text: critical-
+                  - text: text)
+            - 'row "Show the focus With a keyboard, a clear outline surrounds the button. Decision 055 Save A button with an outline around it semantic.color.border.focus outline: 2px solid var(--agtc-semantic-color-border-focus)" [ref=e172]':
+              - rowheader "Show the focus With a keyboard, a clear outline surrounds the button. Decision 055" [ref=e173]:
+                - heading "Show the focus" [level=3] [ref=e174]
+                - paragraph [ref=e175]: With a keyboard, a clear outline surrounds the button.
+                - link "Decision 055" [ref=e176] [cursor=pointer]:
+                  - /url: ../decisions/adr-055.html
+              - cell "Save A button with an outline around it" [ref=e177]:
+                - generic [ref=e178]:
+                  - generic [ref=e180]:
+                    - button "Save" [ref=e181] [cursor=pointer]:
+                      - generic [ref=e182]: Save
+                    - status [ref=e183]
+                  - generic [ref=e184]: A button with an outline around it
+              - cell "semantic.color.border.focus" [ref=e185]:
+                - code [ref=e187]:
+                  - text: semantic.
+                  - text: color.
+                  - text: border.
+                  - text: focus
+              - 'cell "outline: 2px solid var(--agtc-semantic-color-border-focus)" [ref=e188]':
+                - code [ref=e190]:
+                  - text: "outline: 2px solid var(--"
+                  - text: agtc-
+                  - text: semantic-
+                  - text: color-
+                  - text: border-
+                  - text: focus)
+            - 'row "Act on the form It submits or resets the form around it, like a native button. Decision 111 Send No token: the rule is about behavior. <agtc-button type=\"submit\">" [ref=e191]':
+              - rowheader "Act on the form It submits or resets the form around it, like a native button. Decision 111" [ref=e192]:
+                - heading "Act on the form" [level=3] [ref=e193]
+                - paragraph [ref=e194]: It submits or resets the form around it, like a native button.
+                - link "Decision 111" [ref=e195] [cursor=pointer]:
+                  - /url: ../decisions/adr-111.html
+              - cell "Send" [ref=e196]:
+                - generic [ref=e198]:
+                  - button "Send" [ref=e199] [cursor=pointer]:
+                    - generic [ref=e200]: Send
+                  - status [ref=e201]
+              - 'cell "No token: the rule is about behavior." [ref=e202]':
+                - paragraph [ref=e204]: "No token: the rule is about behavior."
+              - cell "<agtc-button type=\"submit\">" [ref=e205]:
+                - code [ref=e207]:
+                  - text: <agtc-
+                  - text: button type="submit">
+      - generic [ref=e208]:
+        - heading "Do and don’t" [level=2] [ref=e209]
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - heading "Do" [level=3] [ref=e212]:
+              - img [ref=e213]
+              - generic [ref=e216]: Do
+            - generic [ref=e218]:
+              - button "Permanently delete the folder" [ref=e219] [cursor=pointer]:
+                - generic [ref=e220]: Permanently delete the folder
+              - status [ref=e221]
+            - paragraph [ref=e222]: The label says what will be lost.
+          - generic [ref=e223]:
+            - heading "Don’t" [level=3] [ref=e224]:
+              - img [ref=e225]
+              - generic [ref=e229]: Don’t
+            - generic [ref=e231]:
+              - button "OK" [ref=e232] [cursor=pointer]:
+                - generic:
+                  - generic:
+                    - generic: OK
+              - status [ref=e233]
+            - paragraph [ref=e234]: Nobody knows what will be lost.
+          - generic [ref=e235]:
+            - heading "Do" [level=3] [ref=e236]:
+              - img [ref=e237]
+              - generic [ref=e240]: Do
+            - generic [ref=e241]:
+              - generic [ref=e242]:
+                - button "Save" [ref=e243] [cursor=pointer]:
+                  - generic [ref=e244]: Save
+                - status [ref=e245]
+              - generic [ref=e246]:
+                - button "Cancel" [ref=e247] [cursor=pointer]:
+                  - generic [ref=e248]: Cancel
+                - status [ref=e249]
+            - paragraph [ref=e250]: One main action per section.
+          - generic [ref=e251]:
+            - heading "Don’t" [level=3] [ref=e252]:
+              - img [ref=e253]
+              - generic [ref=e257]: Don’t
+            - generic [ref=e258]:
+              - generic [ref=e259]:
+                - button "Save" [ref=e260] [cursor=pointer]:
+                  - generic [ref=e261]: Save
+                - status [ref=e262]
+              - generic [ref=e263]:
+                - button "Cancel" [ref=e264] [cursor=pointer]:
+                  - generic [ref=e265]: Cancel
+                - status [ref=e266]
+            - paragraph [ref=e267]: "Two main actions: neither stands out."
+      - generic [ref=e268]:
+        - heading "Choose the right variant" [level=2] [ref=e269]
+        - generic [ref=e270]:
+          - generic [ref=e271]:
+            - term [ref=e272]:
+              - generic [ref=e274]:
+                - button "Primary" [ref=e275] [cursor=pointer]:
+                  - generic [ref=e276]: Primary
+                - status [ref=e277]
+              - code [ref=e278]: primary
+            - definition [ref=e279]: The most important action on the page. Only one per context.
+          - generic [ref=e280]:
+            - term [ref=e281]:
+              - generic [ref=e283]:
+                - button "Secondary" [ref=e284] [cursor=pointer]:
+                  - generic [ref=e285]: Secondary
+                - status [ref=e286]
+              - code [ref=e287]: secondary
+            - definition [ref=e288]: Another option, less important.
+          - generic [ref=e289]:
+            - term [ref=e290]:
+              - generic [ref=e292]:
+                - button "Ghost" [ref=e293] [cursor=pointer]:
+                  - generic [ref=e294]: Ghost
+                - status [ref=e295]
+              - code [ref=e296]: ghost
+            - definition [ref=e297]: A supporting action, where the interface must stay calm.
+          - generic [ref=e298]:
+            - term [ref=e299]:
+              - generic [ref=e301]:
+                - button "Critical" [ref=e302] [cursor=pointer]:
+                  - generic [ref=e303]: Critical
+                - status [ref=e304]
+              - code [ref=e305]: critical
+            - definition [ref=e306]: A permanent deletion or cancellation.
+          - generic [ref=e307]:
+            - term [ref=e308]:
+              - generic [ref=e309]:
+                - generic:
+                  - button "Save" [disabled]:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: Save
+                  - status
+              - code [ref=e310]: disabled
+            - definition [ref=e311]: The action is not possible for now. The text beside it says why.
+          - generic [ref=e312]:
+            - term [ref=e313]:
+              - generic [ref=e315]:
+                - button "Edit" [ref=e316] [cursor=pointer]:
+                  - img [ref=e320]
+                - status [ref=e323]
+              - code [ref=e324]: icon-only
+            - definition [ref=e325]: Space is short. The name stays required, for screen readers.
+      - generic [ref=e326]:
+        - heading "What AI agents read" [level=2] [ref=e327]
+        - paragraph [ref=e328]: An agent that writes code reads this contract before placing the component.
+        - generic [ref=e329]:
+          - code [ref=e330]: "\"button.critical\": { \"role\": \"button-critical\", \"requires-confirmation\": true, \"prevents-double-click\": true, \"audit-log\": true, \"min-contrast\": \"4.5:1\", \"rule\": \"Any irreversible action MUST use this variant. Never use primary for destructive actions.\", \"doNotUse\": \"Normal, non-destructive actions — use button.primary. Never apply to a button with no visible confirmation pattern. Never style critical buttons with button.primary tokens (mixed semantics).\", \"decision\": \"ADR-005\" }"
+          - generic [ref=e331]: json
+          - button "Copy code (json)" [ref=e332] [cursor=pointer]: Copy
+      - generic [ref=e333]:
+        - heading "Where these rules come from" [level=2] [ref=e334]
+        - paragraph [ref=e335]: Five decisions shaped this component. Choose one to see what it touches in the rest of the system.
+        - generic [ref=e339]:
+          - list [ref=e340]:
+            - listitem [ref=e341]:
+              - button "005 We no longer say danger, we say critical May 28, 2026" [pressed] [ref=e342] [cursor=pointer]:
+                - generic [ref=e343]: "005"
+                - strong [ref=e344]: We no longer say danger, we say critical
+                - generic [ref=e345]: May 28, 2026
+            - listitem [ref=e346]:
+              - button "031 The button May 30, 2026" [ref=e347] [cursor=pointer]:
+                - generic [ref=e348]: "031"
+                - strong [ref=e349]: The button
+                - generic [ref=e350]: May 30, 2026
+            - listitem [ref=e351]:
+              - button "050 Contrast is measured on the real surface June 6, 2026" [ref=e352] [cursor=pointer]:
+                - generic [ref=e353]: "050"
+                - strong [ref=e354]: Contrast is measured on the real surface
+                - generic [ref=e355]: June 6, 2026
+            - listitem [ref=e356]:
+              - button "055 A visible focus everywhere, in both languages June 10, 2026" [ref=e357] [cursor=pointer]:
+                - generic [ref=e358]: "055"
+                - strong [ref=e359]: A visible focus everywhere, in both languages
+                - generic [ref=e360]: June 10, 2026
+            - listitem [ref=e361]:
+              - button "111 Controls speak natively to forms December 22, 2026" [ref=e362] [cursor=pointer]:
+                - generic [ref=e363]: "111"
+                - strong [ref=e364]: Controls speak natively to forms
+                - generic [ref=e365]: December 22, 2026
+          - paragraph [ref=e366]:
+            - link "Decision 005, We no longer say danger, we say critical" [ref=e367] [cursor=pointer]:
+              - /url: ../decisions/adr-005.html
+      - generic [ref=e368]:
+        - heading "Reference" [level=2] [ref=e369]
+        - generic [ref=e370]:
+          - group [ref=e371]:
+            - generic "Attributes of agtc-button" [ref=e372] [cursor=pointer]:
+              - heading "Attributes of agtc-button" [level=3] [ref=e373]:
+                - generic [ref=e374]:
+                  - text: Attributes of
+                  - code [ref=e375]: agtc-button
+          - group [ref=e376]:
+            - generic "Events of agtc-button" [ref=e377] [cursor=pointer]:
+              - heading "Events of agtc-button" [level=3] [ref=e378]:
+                - generic [ref=e379]:
+                  - text: Events of
+                  - code [ref=e380]: agtc-button
+          - group [ref=e381]:
+            - generic "Slots of agtc-button" [ref=e382] [cursor=pointer]:
+              - heading "Slots of agtc-button" [level=3] [ref=e383]:
+                - generic [ref=e384]:
+                  - text: Slots of
+                  - code [ref=e385]: agtc-button
+          - group [ref=e386]:
+            - generic "Keyboard" [ref=e387] [cursor=pointer]:
+              - heading "Keyboard" [level=3] [ref=e388]
+          - group [ref=e389]:
+            - generic "Tokens" [ref=e390] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e391]
+          - group [ref=e392]:
+            - generic "The practices we studied" [ref=e393] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e394]
+      - generic [ref=e395]:
+        - paragraph [ref=e396]:
+          - generic [ref=e397]: "Next:"
+          - link "Icon" [ref=e398] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - paragraph [ref=e399]:
+          - link "The full guide, on GitHub" [ref=e400] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/button.md
+  - contentinfo [ref=e401]:
+    - navigation "Footer" [ref=e402]:
+      - generic [ref=e403]: Footer
+      - generic [ref=e404]:
+        - heading "Understand" [level=2] [ref=e405]
+        - list [ref=e406]:
+          - listitem [ref=e407]:
+            - link "Why" [ref=e408] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e409]:
+            - link "Architecture" [ref=e410] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e411]:
+            - link "Quality" [ref=e412] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e413]:
+            - link "AI" [ref=e414] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e415]:
+        - heading "Build" [level=2] [ref=e416]
+        - list [ref=e417]:
+          - listitem [ref=e418]:
+            - link "Get started" [ref=e419] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e420]:
+            - link "Foundations" [ref=e421] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e422]:
+            - link "Tokens" [ref=e423] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e424]:
+            - link "Components" [ref=e425] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e426]:
+            - link "Figma library" [ref=e427] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e428]:
+        - heading "Look up" [level=2] [ref=e429]
+        - list [ref=e430]:
+          - listitem [ref=e431]:
+            - link "Documentation" [ref=e432] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e433]:
+            - link "Decisions" [ref=e434] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e435]:
+            - link "AI agents" [ref=e436] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e437]:
+            - link "Pipelines" [ref=e438] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e439]:
+            - link "Storybook" [ref=e440] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e441]:
+            - link "GitHub" [ref=e442] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e443]:
+        - heading "Follow" [level=2] [ref=e444]
+        - list [ref=e445]:
+          - listitem [ref=e446]:
+            - link "Audit" [ref=e447] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e448]:
+            - link "Changelog" [ref=e449] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e450]:
+            - link "Continuity" [ref=e451] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e452]:
+            - link "AI brief" [ref=e453] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e454]:
+            - link "Privacy" [ref=e455] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e456]:
+      - generic [ref=e457]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e458] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e459] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | test.describe('Button component — visual regressions', () => {
+  5  |   for (const theme of ['light', 'dark']) {
+  6  |     test(`page button — ${theme}`, async ({ page }) => {
+  7  |       // Set before the page loads: the drawings read their colors when they are built.
+  8  |       await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  9  |       await page.goto('/components/button.html');
+  10 |       await page.waitForLoadState('networkidle');
+  11 |       await drawEverything(page);
+> 12 |       await expect(page).toHaveScreenshot(`button-page-${theme}.png`, { fullPage: true });
+     |                          ^ Error: expect(page).toHaveScreenshot(expected) failed
+  13 |     });
+  14 |   }
+  15 | });
+  16 | 
+```
