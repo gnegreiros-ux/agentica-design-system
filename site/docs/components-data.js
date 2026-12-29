@@ -106,6 +106,26 @@ module.exports = function componentTexts({ t, esc: escape, seen, sample }) {
       ],
       decisions: ['033', '093', '094', '111'],
     },
+    textarea: {
+      lead: ['Plusieurs lignes de texte à remplir. Une limite de caractères est possible, et elle ne bloque jamais la frappe.', 'Several lines of text to fill in. A character limit is optional, and it never blocks typing.'],
+      demo: `<agtc-textarea${label('Parlez-nous de vous', 'About you')}${say('helper', 'Quelques phrases suffisent.', 'A few sentences are enough.', 'helper-text')} maxlength="200"></agtc-textarea>`,
+      rules: [
+        [['Une seule limite, sans blocage', 'One limit, no blocking'], ['Au-delà de la limite, on peut encore écrire ou coller. Le champ devient rouge et dit combien de caractères sont en trop.', 'Past the limit, you can still type or paste. The field turns red and says how many characters are too many.'], '121', `<agtc-textarea${label('Biographie', 'Bio')} maxlength="20" value="${esc(t('Un texte plus long que la limite.', 'A text longer than the limit.'))}" rows="2"></agtc-textarea>`, 'component.input.default.border-error', ['<agtc-textarea label="Biographie" maxlength="280">', '<agtc-textarea label="Bio" maxlength="280">']],
+        [['Compter pour tout le monde', 'Count for everyone'], ['Le compteur se voit, et une phrase le dit aux lecteurs d’écran quand on s’arrête d’écrire, pas à chaque touche.', 'The counter is visible, and a sentence tells screen readers once you stop typing, not on every key.'], '121', `<p>${t('120 / 500', '120 / 500')}</p>`, 'semantic.color.text.secondary', 'color: var(--agtc-semantic-color-text-secondary)'],
+        [['Garder une largeur de lecture', 'Keep a reading width'], ['Le champ ne dépasse jamais 640&nbsp;px, environ 70&nbsp;caractères par ligne.', 'The field never goes past 640&nbsp;px, about 70&nbsp;characters a line.'], '094', `<p>${t('De 64 à 640&nbsp;px', 'From 64 to 640&nbsp;px')}</p>`, 'semantic.size.control.max-width-multiline', 'max-width: var(--agtc-semantic-size-control-max-width-multiline)'],
+      ],
+      practice: [
+        [true, `<agtc-textarea${label('Décrivez le problème', 'Describe the problem')}${say('helper', 'Qu’attendiez-vous, et que s’est-il passé&nbsp;?', 'What did you expect, and what happened?', 'helper-text').replaceAll('&amp;', '&')} rows="3"></agtc-textarea>`, ['L’aide dit quoi écrire, et la hauteur suit la longueur attendue.', 'The help says what to write, and the height follows the expected length.']],
+        [false, `<agtc-textarea${label('Commentaire', 'Comment')} maxlength="10" rows="2"></agtc-textarea>`, ['Une limite trop courte pousse à couper ce qu’on voulait dire. Mieux vaut pas de limite.', 'A limit that is too short makes people cut what they meant. No limit is better.']],
+      ],
+      chooseTitle: ['Choisir la taille', 'Choose the size'],
+      choose: [
+        [null, 'rows', ['La hauteur de départ, en lignes. Quatre par défaut.', 'The starting height, in lines. Four by default.']],
+        [null, 'resizable', ['Une poignée tire le champ vers le bas, jamais sur les côtés. À éviter dans une mise en page serrée.', 'A handle pulls the field down, never sideways. Avoid it in a tight layout.']],
+        [null, 'maxlength', ['Une vraie limite, de la base de données ou du métier. Sans limite réelle, ne la mettez pas.', 'A real limit, from the database or the business. With no real limit, leave it out.']],
+      ],
+      decisions: ['094', '111', '115', '121'],
+    },
     badge: {
       lead: ['Une étiquette courte qui dit où en est une chose. Elle ne se clique pas.', 'A short label that says where something stands. It is not clickable.'],
       demo: pair(badge('success', 'Actif', 'Active'), badge('warning', 'En attente', 'Pending'), badge('danger', 'Refusé', 'Rejected'), badge('info', 'En cours', 'In progress'), badge('brand', 'Bêta', 'Beta'), badge('neutral', 'Brouillon', 'Draft')),

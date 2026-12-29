@@ -93,3 +93,12 @@ read, which is expected.
 The confirmation request of a `critical` button (`role="status"`, guarded by
 `tests/functional/components/strings.spec.js`) was confirmed by ear on 2026-12-23 with
 VoiceOver and a French page. The other translated strings have not been listened to.
+
+## Still to hear: `agtc-textarea` (ticket 407)
+
+Not verified by a person yet. Automated tests cover the structure (the label, the description
+that carries the count, the live region that updates once typing pauses, `aria-invalid` over the
+limit), but not what VoiceOver says. To do before the release: with VoiceOver in Safari, focus the
+field and check that the count is read with the description; type past `maxlength`, stop, and
+check that the count is announced once, not on each key; submit over the limit and check that the
+refusal message is read.

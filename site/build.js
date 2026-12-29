@@ -1167,6 +1167,7 @@ const COMPONENT_PAGES = [
   ['button.html', 'Bouton', 'Button'],
   ['icon.html', 'Icône', 'Icon'],
   ['input.html', 'Champ de saisie', 'Input'],
+  ['textarea.html', 'Zone de texte', 'Textarea'],
   ['badge.html', 'Badge', 'Badge'],
   ['image.html', 'Image', 'Image'],
   ['card.html', 'Carte', 'Card'],
@@ -1533,6 +1534,11 @@ const CHANGELOG = [
       ]},
       { fr:'Documentation pour les équipes consommatrices', en:'Consumer documentation', items:[
         {fr:'Le chargement des polices Atkinson Hyperlegible, que les paquets ne livrent pas, est documenté sur la page Démarrer et dans les READMEs ; le README racine commence par l\'installation depuis npm',en:'Loading the Atkinson Hyperlegible fonts, which the packages do not ship, is now documented on the Get started page and in the READMEs; the root README starts with the npm install'},
+      ]},
+      { fr:'Nouveau composant — zone de texte', en:'New component — textarea', items:[
+        {fr:'<code>agtc-textarea</code> : champ de plusieurs lignes, de la même famille qu\'<code>agtc-input</code> (mêmes tokens, libellé, aide et erreur, association aux formulaires). <code>rows</code> règle la hauteur, <code>resizable</code> ajoute une poignée verticale (ADR-121)',en:'<code>agtc-textarea</code>: a multi-line field of the same family as <code>agtc-input</code> (same tokens, label, help and error, form association). <code>rows</code> sets the height, <code>resizable</code> adds a vertical handle (ADR-121)'},
+        {fr:'Une seule limite, <code>maxlength</code> : elle affiche un compteur et ne bloque jamais la frappe. Au-delà, le champ devient rouge, dit combien de caractères sont en trop, et le formulaire refuse l\'envoi. Les lecteurs d\'écran entendent le compte quand on s\'arrête d\'écrire',en:'One limit, <code>maxlength</code>: it shows a counter and never blocks typing. Past it, the field turns red, says how many characters are too many, and the form refuses to submit. Screen readers hear the count when you stop typing'},
+        {fr:'Revue de patterns faite sur GOV.UK, Atlassian, Material 3, USWDS, NYSDS, Web Awesome et Carbon ; page du composant, histoires Storybook et tests ajoutés',en:'Pattern review done on GOV.UK, Atlassian, Material 3, USWDS, NYSDS, Web Awesome and Carbon; component page, Storybook stories and tests added'},
       ]},
       { fr:'Paquet components — skill pour agents', en:'Components package — agent skill', items:[
         {fr:'<code>@agentica-ds/components</code> publie désormais un <code>SKILL.md</code> et un dossier <code>references/</code> (un fichier par élément : attributs, événements avec leur <code>detail</code>, slots, parts). Le catalogue et les fiches sont générés depuis <code>custom-elements.json</code> à chaque build ; seul le texte éditorial (règles, installation, formulaires, thème sombre) est écrit à la main. Un test de gouvernance échoue si un élément du manifeste manque au skill',en:'<code>@agentica-ds/components</code> now publishes a <code>SKILL.md</code> and a <code>references/</code> folder (one file per element: attributes, events with their <code>detail</code>, slots, parts). The catalogue and the references are generated from <code>custom-elements.json</code> on every build; only the editorial text (rules, installation, forms, dark mode) is written by hand. A governance test fails if an element of the manifest is missing from the skill'},

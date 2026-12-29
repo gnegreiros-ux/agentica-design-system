@@ -4,6 +4,7 @@ import './global.css';
 import '../components/agtc-icon.js';
 import '../components/agtc-button.js';
 import '../components/agtc-input.js';
+import '../components/agtc-textarea.js';
 import '../components/agtc-badge.js';
 import '../components/agtc-card.js';
 import '../components/agtc-checkbox.js';

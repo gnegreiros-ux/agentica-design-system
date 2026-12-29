@@ -119,6 +119,28 @@
     "events": { "agtc-input": "Émis à chaque frappe.", "agtc-change": "Émis quand le champ perd le focus." },
     "slots": { "prefix": "Contenu libre avant le texte, à la place de `icon`.", "suffix": "Contenu libre après le texte, à la place de `icon-suffix`." }
   },
+  "agtc-textarea": {
+    "attributes": {
+      "name": "Nom envoyé, et repris dans les événements.",
+      "value": "Valeur du champ.",
+      "label": "Libellé visible, obligatoire.",
+      "placeholder": "Exemple de saisie. Il ne remplace jamais le libellé.",
+      "helper-text": "Aide toujours visible, remplacée par l’erreur quand il y en a une.",
+      "error-message": "Texte de l’erreur, affiché avec `invalid`.",
+      "invalid": "Champ en erreur.",
+      "disabled": "Bloque l’interaction.",
+      "readonly": "Empêche la modification.",
+      "required": "Rend la réponse obligatoire.",
+      "rows": "Hauteur de départ, en lignes de texte. Quatre par défaut.",
+      "resizable": "Ajoute une poignée pour changer la hauteur. Jamais la largeur.",
+      "maxlength": "Nombre maximal de caractères. Affiche un compteur. La frappe n’est pas bloquée : au-delà, le champ est en erreur.",
+      "remaining-label": "Phrase du compteur sous la limite. `{count}` est le nombre de caractères restants.",
+      "over-label": "Phrase du compteur au-delà de la limite. `{count}` est le nombre de caractères en trop.",
+      "autocomplete": "Indication de remplissage automatique, comme en HTML."
+    },
+    "events": { "agtc-input": "Émis à chaque frappe.", "agtc-change": "Émis quand le champ perd le focus." },
+    "slots": {}
+  },
   "agtc-link": {
     "attributes": {
       "href": "Adresse de destination.",

@@ -12,6 +12,7 @@ test.beforeEach(async ({ page }) => {
       <agtc-link id="link" href="#x">Terms of use</agtc-link>
       <agtc-input id="input" label="Name" helper-text="As written on your card"></agtc-input>
       <agtc-input id="password" label="Password" type="password"></agtc-input>
+      <agtc-textarea id="textarea" label="Notes"></agtc-textarea>
       <agtc-checkbox id="checkbox" label="Terms"></agtc-checkbox>
       <agtc-toggle id="toggle" label="Alerts"></agtc-toggle>
       <agtc-radio-group id="radio" label="Plan">
@@ -46,7 +47,7 @@ test.beforeEach(async ({ page }) => {
 const focusOn = (page, id) => page.evaluate((id) => window.focusOn(id), id);
 const set = (page, id, props) => page.evaluate(([id, props]) => { Object.assign(document.getElementById(id), props); }, [id, props]);
 
-for (const [id, control] of [['link', 'a'], ['input', 'input'], ['checkbox', 'input'], ['toggle', 'input']]) {
+for (const [id, control] of [['link', 'a'], ['input', 'input'], ['textarea', 'textarea'], ['checkbox', 'input'], ['toggle', 'input']]) {
   test(`${id}: focus() reaches the inner control`, async ({ page }) => {
     expect(await focusOn(page, id)).toBe(`#${id} > ${control}`);
   });
@@ -130,6 +131,7 @@ test('focus() right after an insertion does not need a delay', async ({ page }) 
       'agtc-button': '<agtc-button id="new">New</agtc-button>',
       'agtc-link': '<agtc-link id="new" href="#n">New</agtc-link>',
       'agtc-input': '<agtc-input id="new" label="New"></agtc-input>',
+      'agtc-textarea': '<agtc-textarea id="new" label="New"></agtc-textarea>',
       'agtc-checkbox': '<agtc-checkbox id="new" label="New"></agtc-checkbox>',
       'agtc-toggle': '<agtc-toggle id="new" label="New"></agtc-toggle>',
       'agtc-radio-group': '<agtc-radio-group id="new" label="New" value="b"><agtc-radio value="a" label="A"></agtc-radio><agtc-radio value="b" label="B"></agtc-radio></agtc-radio-group>',
@@ -150,7 +152,7 @@ test('focus() right after an insertion does not need a delay', async ({ page }) 
     });
   });
   expect(results).toEqual([
-    '#new > button', '#new > a', '#new > input', '#new > input', '#new > input',
+    '#new > button', '#new > a', '#new > input', '#new > textarea', '#new > input', '#new > input',
     'agtc-radio B', '#new > button B', '#new > button B',
   ]);
 });
