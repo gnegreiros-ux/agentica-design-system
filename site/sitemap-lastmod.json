@@ -1,7 +1,7 @@
 {
   "index.html": {
-    "hash": "6b8bfb0f114a0671",
-    "lastmod": "2026-12-27"
+    "hash": "30a373fa370f1b4f",
+    "lastmod": "2026-12-29"
   },
   "get-started.html": {
     "hash": "89a6b2e5829619cd",
@@ -16,16 +16,16 @@
     "lastmod": "2026-12-28"
   },
   "qualite.html": {
-    "hash": "d144a245791ba6ec",
-    "lastmod": "2026-12-27"
+    "hash": "c821209852958445",
+    "lastmod": "2026-12-29"
   },
   "ia.html": {
     "hash": "934d27b3f687a731",
     "lastmod": "2026-12-27"
   },
   "documentation.html": {
-    "hash": "6a52a3b4306bb758",
-    "lastmod": "2026-12-27"
+    "hash": "50b2dc8f05ada3c3",
+    "lastmod": "2026-12-29"
   },
   "continuite.html": {
     "hash": "d39af81dd2741cbf",
@@ -60,84 +60,84 @@
     "lastmod": "2026-12-27"
   },
   "components/index.html": {
-    "hash": "61427fdb8497dce4",
-    "lastmod": "2026-12-27"
+    "hash": "27f72a6a3f216189",
+    "lastmod": "2026-12-29"
   },
   "components/button.html": {
-    "hash": "ee490e1537b2b06d",
-    "lastmod": "2026-12-27"
+    "hash": "0c8f48c0399af1e2",
+    "lastmod": "2026-12-29"
   },
   "components/input.html": {
-    "hash": "242483885ffcadb1",
-    "lastmod": "2026-12-27"
+    "hash": "933fd8a21d1551d5",
+    "lastmod": "2026-12-29"
   },
   "components/badge.html": {
-    "hash": "c41fdbfd56f34308",
-    "lastmod": "2026-12-27"
+    "hash": "5205bf89e7083653",
+    "lastmod": "2026-12-29"
   },
   "components/card.html": {
-    "hash": "c9e0e31168938467",
-    "lastmod": "2026-12-28"
+    "hash": "be9e0851dd4a7ee2",
+    "lastmod": "2026-12-29"
   },
   "components/checkbox.html": {
-    "hash": "f4c0f197cb1d9f32",
-    "lastmod": "2026-12-27"
+    "hash": "37330a8a5c88a467",
+    "lastmod": "2026-12-29"
   },
   "components/radio.html": {
-    "hash": "dbd2c850b689f2e4",
-    "lastmod": "2026-12-27"
+    "hash": "f08c18654f117b7c",
+    "lastmod": "2026-12-29"
   },
   "components/toggle.html": {
-    "hash": "9d954b680ba71673",
-    "lastmod": "2026-12-27"
+    "hash": "5efca2f2ceb4fadf",
+    "lastmod": "2026-12-29"
   },
   "components/table.html": {
-    "hash": "3ebf306e6bae92e9",
-    "lastmod": "2026-12-27"
+    "hash": "948f7ddb138b838d",
+    "lastmod": "2026-12-29"
   },
   "components/code-block.html": {
-    "hash": "2e1deb369dea3034",
-    "lastmod": "2026-12-27"
+    "hash": "0b015a33630e1d78",
+    "lastmod": "2026-12-29"
   },
   "components/banner.html": {
-    "hash": "19b1ceff4404f106",
-    "lastmod": "2026-12-27"
+    "hash": "ec7df6f92a4e415e",
+    "lastmod": "2026-12-29"
   },
   "components/link.html": {
-    "hash": "5894e7f5168f760c",
-    "lastmod": "2026-12-27"
+    "hash": "da9085d6fbe6dc41",
+    "lastmod": "2026-12-29"
   },
   "components/segmented.html": {
-    "hash": "2a706dc24f1007a3",
-    "lastmod": "2026-12-27"
+    "hash": "f350b6dfd9967568",
+    "lastmod": "2026-12-29"
   },
   "components/tabs.html": {
-    "hash": "d84357cb71403bb9",
-    "lastmod": "2026-12-27"
+    "hash": "a85f5c71b77feec4",
+    "lastmod": "2026-12-29"
   },
   "components/icon.html": {
-    "hash": "8ea056943c33926a",
-    "lastmod": "2026-12-27"
+    "hash": "ef37b369403debc7",
+    "lastmod": "2026-12-29"
   },
   "components/image.html": {
-    "hash": "49b30eecc0c10447",
-    "lastmod": "2026-12-27"
+    "hash": "de749148678a0516",
+    "lastmod": "2026-12-29"
   },
   "components/feature-card.html": {
-    "hash": "080f359cc14b76d4",
-    "lastmod": "2026-12-27"
+    "hash": "d03a48595f3fb8b8",
+    "lastmod": "2026-12-29"
   },
   "components/top-nav.html": {
-    "hash": "026293a547f903a2",
-    "lastmod": "2026-12-28"
+    "hash": "54b496ca7f575419",
+    "lastmod": "2026-12-29"
   },
   "tokens/index.html": {
     "hash": "376200357735d7a0",
     "lastmod": "2026-12-28"
   },
   "decisions/index.html": {
-    "hash": "c4d8b5d0506de0b8",
-    "lastmod": "2026-12-27"
+    "hash": "1c1c30c09b129a96",
+    "lastmod": "2026-12-29"
   },
   "agents/index.html": {
     "hash": "8c0f190b354feccf",
@@ -148,8 +148,8 @@
     "lastmod": "2026-12-27"
   },
   "changelog.html": {
-    "hash": "c86378bdf0d8ca83",
-    "lastmod": "2026-12-28"
+    "hash": "ebd3f4123ca6aefb",
+    "lastmod": "2026-12-29"
   },
   "changelog-archive.html": {
     "hash": "dfe73978d217b43c",
@@ -288,8 +288,8 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-033.html": {
-    "hash": "7d2cbdff39621707",
-    "lastmod": "2026-12-27"
+    "hash": "b6152826ac8bd53d",
+    "lastmod": "2026-12-29"
   },
   "decisions/adr-034.html": {
     "hash": "838bf7a0c9c3f351",
@@ -300,8 +300,8 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-036.html": {
-    "hash": "b798535015ff2dd0",
-    "lastmod": "2026-12-27"
+    "hash": "043fc2017fdfbe51",
+    "lastmod": "2026-12-29"
   },
   "decisions/adr-037.html": {
     "hash": "57774ebaebf9ffaf",
@@ -532,8 +532,8 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-094.html": {
-    "hash": "cf0686dfcf4da780",
-    "lastmod": "2026-12-27"
+    "hash": "5441878381fdcf2b",
+    "lastmod": "2026-12-29"
   },
   "decisions/adr-095.html": {
     "hash": "122ddb71407c64c2",
@@ -600,8 +600,8 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-111.html": {
-    "hash": "b6de186a0b3434bb",
-    "lastmod": "2026-12-27"
+    "hash": "6d0ef027e30617ae",
+    "lastmod": "2026-12-29"
   },
   "decisions/adr-112.html": {
     "hash": "20b16b1ace8b350c",
@@ -616,12 +616,12 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-115.html": {
-    "hash": "ae4c796ba2a99106",
-    "lastmod": "2026-12-27"
+    "hash": "17b51bf606b4823b",
+    "lastmod": "2026-12-29"
   },
   "decisions/adr-116.html": {
-    "hash": "21146bd103dd9880",
-    "lastmod": "2026-12-27"
+    "hash": "b83a7bed3c814408",
+    "lastmod": "2026-12-29"
   },
   "decisions/adr-117.html": {
     "hash": "2c8b7dc10e460d4d",
@@ -636,8 +636,12 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-120.html": {
-    "hash": "58b82e0e49a19e3b",
-    "lastmod": "2026-12-28"
+    "hash": "808aec5493bfe8e0",
+    "lastmod": "2026-12-29"
+  },
+  "decisions/adr-121.html": {
+    "hash": "402d7cefb04b1d4f",
+    "lastmod": "2026-12-29"
   },
   "pipelines/quality-gate.html": {
     "hash": "12af918e7a22792c",
@@ -700,7 +704,11 @@
     "lastmod": "2026-12-27"
   },
   "ai-brief.html": {
-    "hash": "2f18e76e9ff77eb3",
-    "lastmod": "2026-12-27"
+    "hash": "f58c2810a8887898",
+    "lastmod": "2026-12-29"
+  },
+  "components/textarea.html": {
+    "hash": "88fd15c3447028ed",
+    "lastmod": "2026-12-29"
   }
 }

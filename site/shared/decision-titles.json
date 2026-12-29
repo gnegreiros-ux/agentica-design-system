@@ -118,5 +118,6 @@
   "117": ["Deux polices : une pour le marketing, une pour le produit", "Two typefaces: one for marketing, one for the product"],
   "118": ["Des illustrations dessinées en code", "Illustrations drawn in code"],
   "119": ["Chaque page en clair et en sombre", "Every page in light and dark"],
-  "120": ["Des échelles de tokens fermées", "Closed token scales"]
+  "120": ["Des échelles de tokens fermées", "Closed token scales"],
+  "121": ["Un champ multiligne dont la limite ne bloque jamais la frappe", "A multi-line field whose limit never blocks typing"]
 }

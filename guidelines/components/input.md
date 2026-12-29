@@ -105,10 +105,10 @@ Allow the user to enter textual or structured data in a form.
 ❌ Derive a custom min-width from a viewport calculation — 64px is a squeeze-floor, not "mobile full width"
 ```
 
-> A future `agtc-textarea` has a **reserved** (not yet consumed) ceiling —
+> `agtc-textarea` uses its own ceiling —
 > `semantic.size.control.max-width-multiline` (640px, ≈70 characters at `typography.body`) — sized
 > from WCAG 1.4.8's 80-character hard limit and the 45–75-character readability sweet spot
-> (Baymard, UXPin). See ADR-094 for the full research trail before building that component.
+> (Baymard, UXPin). See ADR-094 for the research trail and `guidelines/components/textarea.md`.
 
 ---
 

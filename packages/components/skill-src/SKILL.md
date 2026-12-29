@@ -103,7 +103,7 @@ of `agtc-tabs`, `columns` and `rows` of `agtc-table`) are set as JavaScript prop
 
 ## Not available in this version
 
-There is no element for: select or dropdown, multi-line text area, date picker, modal or
+There is no element for: select or dropdown, date picker, modal or
 dialog, tooltip, menu, pagination, accordion, progress or spinner, avatar, breadcrumb.
 Treat each as a gap (rule 3).
 

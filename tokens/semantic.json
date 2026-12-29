@@ -1393,15 +1393,15 @@
         "max-width-multiline": {
           "$value": "{primitive.width.160}",
           "$type": "dimension",
-          "$intent": "Ceiling width for a future multi-line control (textarea) so wrapped lines stay within the readable/WCAG range — not yet consumed by any component (no agtc-textarea exists yet, ADR-094).",
+          "$intent": "Ceiling width for a multi-line control (textarea) so wrapped lines stay within the readable/WCAG range (ADR-094, consumed by agtc-textarea, ADR-121).",
           "$description": "640px, a px approximation of ~70 characters at typography.body (16px) — WCAG 1.4.8 hard ceiling is 80 characters, best-practice readability sweet spot is 45–75. Code implementation should prefer `max-width: 70ch` directly (font-relative, robust to zoom/font-size) over this px value where the platform supports it; this token exists for Figma (px-only) and any context needing a fixed fallback.",
           "$deprecated": false,
           "$extensions": {
             "com.agentica.usage": {
               "role": "control-max-width-multiline",
-              "use": ["Reserved for a future agtc-textarea max-width — not consumed by any component yet"],
+              "use": ["Textarea[field/control wrapper] max-width"],
               "doNotUse": "Do not bind this to agtc-input or any single-line control — use size.control.max-width instead.",
-              "components": [],
+              "components": ["agtc-textarea"],
               "decision": "ADR-094"
             }
           }

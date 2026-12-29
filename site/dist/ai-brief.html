@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://agentica.design/social.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/ai-brief.html#webpage","url":"https://agentica.design/ai-brief.html","mainEntityOfPage":"https://agentica.design/ai-brief.html","headline":"Agentica AI Brief — Structured context for AI agents","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-27","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/ai-brief.html#webpage","url":"https://agentica.design/ai-brief.html","mainEntityOfPage":"https://agentica.design/ai-brief.html","headline":"Agentica AI Brief — Structured context for AI agents","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -116,7 +116,7 @@ In CSS, a token is a variable: `--agtc-component-button-primary-background`, `--
 | Component token | Human only | Principal Designer |
 | Token removed | Human only | Principal Designer, after an impact audit |
 
-## 3. Components: 17 native web components
+## 3. Components: 18 native web components
 
 Install: `npm install @agentica-ds/tokens @agentica-ds/components lit`
 
@@ -125,6 +125,7 @@ Install: `npm install @agentica-ds/tokens @agentica-ds/components lit`
 | `&lt;agtc-button&gt;` | It triggers an action. Four variants say how much that action matters. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/button.md |
 | `&lt;agtc-icon&gt;` | A drawing from the Lucide library, in three sizes. It carries a name, or stays silent. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/icon.md |
 | `&lt;agtc-input&gt;` | A line of text to fill in. Its label is always visible. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/input.md |
+| `&lt;agtc-textarea&gt;` | Several lines of text to fill in. A character limit is optional, and it never blocks typing. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/textarea.md |
 | `&lt;agtc-badge&gt;` | A short label that says where something stands. It is not clickable. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/badge.md |
 | `&lt;agtc-image&gt;` | An image that keeps its place before it arrives. The page does not jump while loading. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/image.md |
 | `&lt;agtc-card&gt;` | A frame that brings together what belongs together. It is not clickable. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/card.md |
@@ -171,7 +172,7 @@ On this site, the marketing pages are index.html, pourquoi.html, architecture.ht
 | Report drift and propose a fix | Merge into main |
 | Open a pull request with a clear description | Deploy to production |
 
-## 7. The 120 decisions
+## 7. The 121 decisions
 
 Each one is at https://agentica.design/decisions/adr-NNN.html, with its context, its rejected options and its consequences.
 
@@ -295,6 +296,7 @@ Each one is at https://agentica.design/decisions/adr-NNN.html, with its context,
 - 118: Illustrations drawn in code
 - 119: Every page in light and dark
 - 120: Closed token scales
+- 121: A multi-line field whose limit never blocks typing (proposed)
 
 ---
 

@@ -8,6 +8,7 @@ import './agtc-banner.js';
 import './agtc-link.js';
 import './agtc-segmented.js';
 import './agtc-input.js';
+import './agtc-textarea.js';
 import './agtc-checkbox.js';
 import './agtc-radio.js';
 import './agtc-radio-group.js';
