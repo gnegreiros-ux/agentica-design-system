@@ -291,6 +291,13 @@ test.describe('C3-09 — published package fidelity (local determinism, no netwo
       expect(skill, 'a placeholder was left unreplaced').not.toMatch(/\{\{[A-Z]+\}\}/);
       expect(skill, 'no local path in the skill').not.toMatch(/\/Users\/|\/home\//);
 
+      // A token named in the skill must exist in the tokens package (a prefix ending in "-" is a pattern).
+      const tokensCss = readFileSync(join(ROOT, 'packages', 'tokens', 'css', 'all.css'), 'utf8');
+      const cited = [...new Set(skill.match(/--agtc-[a-zA-Z0-9-]+/g) ?? [])].filter((n) => !n.endsWith('-'));
+      for (const name of cited) {
+        expect(tokensCss, `SKILL.md cites ${name}, which is not in @agentica-ds/tokens`).toContain(`${name}:`);
+      }
+
       for (const d of elements) {
         const ref = `references/${d.tagName}.md`;
         expect(shipped, `${ref} must be in the tarball`).toContain(ref);
