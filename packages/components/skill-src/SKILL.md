@@ -42,11 +42,41 @@ import '@agentica-ds/components'; // registers every agtc-* element
 To load a single element, import it by name without an extension, for example
 `import '@agentica-ds/components/agtc-button';`.
 
-Fonts are installed separately from `@fontsource`: follow the get-started page of the
-documentation site (Atkinson Hyperlegible for product screens, Special Gothic for marketing).
+The packages do not ship the fonts. Without them the text falls back to the browser's serif
+font. Install them from `@fontsource` and import them in your entry file:
+
+```bash
+npm install @fontsource/atkinson-hyperlegible @fontsource/atkinson-hyperlegible-mono
+```
+
+```js
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/atkinson-hyperlegible-mono/700.css';
+```
+
+Components inherit the font of the page, so also set it once on the body:
+
+```css
+body {
+  font-family: var(--agtc-semantic-typography-fontFamily);
+}
+```
+
+That is the font of product screens. Marketing pages also use Special Gothic
+(`@fontsource/special-gothic`, weights 400, 500 and 700) through
+`var(--agtc-semantic-marketing-typography-family)`.
 
 TypeScript types ship with the package (`index.d.ts`, one `.d.ts` per element, and
-`custom-elements.json` for editors).
+`custom-elements.json` for editors). They cover the components, not the two stylesheet
+imports: with `strict` TypeScript, `import '@agentica-ds/tokens/css'` fails with TS2882
+(no declaration). Add a declaration file to the project, for example `src/styles.d.ts`:
+
+```ts
+declare module '@agentica-ds/tokens/css';
+declare module '@agentica-ds/tokens/css/dark';
+```
 
 ## Choose a component
 
@@ -67,11 +97,40 @@ Close calls:
 - **`agtc-card` or `agtc-feature-card`.** A card groups arbitrary content; a feature card
   pairs an icon with a short title and description.
 
+Array-valued properties (`items` of `agtc-top-nav`, `options` of `agtc-segmented`, `tabs`
+of `agtc-tabs`, `columns` and `rows` of `agtc-table`) are set as JavaScript properties
+(`element.items = [...]`), not written as HTML attributes.
+
 ## Not available in this version
 
 There is no element for: select or dropdown, multi-line text area, date picker, modal or
 dialog, tooltip, menu, pagination, accordion, progress or spinner, avatar, breadcrumb.
 Treat each as a gap (rule 3).
+
+## Layout and spacing
+
+Components are inline elements and have no outer margin, so they sit against each other until
+you lay them out. Use layout properties only (`display`, `flex`, `grid`, `gap`, `margin`,
+`padding`, `max-width`), and give every value from a token (rule 2):
+
+- `var(--agtc-semantic-space-layout-component)`: the gap between components, for example
+  between the fields of a form or the items of a card.
+- `var(--agtc-semantic-space-layout-section)`: the gap between sections of a page.
+- `var(--agtc-semantic-layout-container-default)`: the maximum width of the page content
+  (`-container-wide`, `-container-docs`, `-container-intro` and `-container-cta` are narrower or
+  wider variants).
+
+For example, a form with its fields stacked:
+
+```css
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--agtc-semantic-space-layout-component);
+}
+```
+
+If no token fits, that is a gap (rule 3); do not pick a pixel value.
 
 ## Forms
 
