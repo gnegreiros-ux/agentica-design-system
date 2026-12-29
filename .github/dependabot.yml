@@ -1,0 +1,22 @@
+# Keeps the framework examples on the latest published @agentica-ds packages.
+# The examples install from the npm registry, so their lockfiles pin an exact
+# version: without this, a new component (or a release) leaves the kitchen-sink
+# test failing until someone remembers to refresh the lockfiles by hand.
+# lockfile-only: bump package-lock.json, never the ranges in package.json.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /framework-examples/angular-app
+      - /framework-examples/vanilla-vite
+    schedule:
+      interval: daily
+    versioning-strategy: lockfile-only
+    allow:
+      - dependency-name: "@agentica-ds/*"
+    groups:
+      agentica-packages:
+        patterns:
+          - "@agentica-ds/*"
+    commit-message:
+      prefix: "chore(examples)"
