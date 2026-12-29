@@ -1,0 +1,501 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/all-components.spec.js >> checkbox — visual regressions >> page checkbox — dark
+- Location: tests/visual/components/all-components.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  2 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: checkbox-dark.png
+
+Call log:
+  - Expect "toHaveScreenshot(checkbox-dark.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 2 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 2 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [pressed] [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e40]
+  - generic [ref=e41]:
+    - navigation "Components" [ref=e42]:
+      - generic [ref=e43]: Components
+      - list [ref=e44]:
+        - listitem [ref=e45]:
+          - link "Button" [ref=e46] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e47]:
+          - link "Icon" [ref=e48] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e49]:
+          - link "Input" [ref=e50] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e51]:
+          - link "Textarea" [ref=e52] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e53]:
+          - link "Badge" [ref=e54] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e55]:
+          - link "Image" [ref=e56] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e57]:
+          - link "Card" [ref=e58] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e59]:
+          - link "Checkbox" [ref=e60] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e61]:
+          - link "Radio" [ref=e62] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e63]:
+          - link "Toggle" [ref=e64] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e65]:
+          - link "Table" [ref=e66] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e67]:
+          - link "Code block" [ref=e68] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e69]:
+          - link "Banner" [ref=e70] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e71]:
+          - link "Link" [ref=e72] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e73]:
+          - link "Segmented control" [ref=e74] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e75]:
+          - link "Tabs" [ref=e76] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e77]:
+          - link "Feature card" [ref=e78] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e79]:
+          - link "Top navigation" [ref=e80] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e81]:
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - heading "Checkbox" [level=1] [ref=e84]
+          - paragraph [ref=e85]: One box per option. Check none, one or several.
+        - generic [ref=e87]:
+          - generic [ref=e89] [cursor=pointer]:
+            - checkbox "Receipts by email" [checked]
+            - generic [ref=e90]:
+              - generic:
+                - img
+              - generic:
+                - img
+            - generic [ref=e92]: Receipts by email
+          - generic [ref=e94] [cursor=pointer]:
+            - checkbox "Payment reminders"
+            - generic [ref=e95]:
+              - generic:
+                - img
+              - generic:
+                - img
+            - generic [ref=e97]: Payment reminders
+          - generic [ref=e99] [cursor=pointer]:
+            - checkbox "News"
+            - generic [ref=e100]:
+              - generic:
+                - img
+              - generic:
+                - img
+            - generic [ref=e102]: News
+      - generic [ref=e103]:
+        - heading "From rule to code" [level=2] [ref=e104]
+        - table [ref=e106]:
+          - rowgroup [ref=e112]:
+            - row "Rule Result Token Code" [ref=e113]:
+              - columnheader "Rule" [ref=e114]
+              - columnheader "Result" [ref=e115]
+              - columnheader "Token" [ref=e116]
+              - columnheader "Code" [ref=e117]
+          - rowgroup [ref=e118]:
+            - row "Keep it square A circle announces a single choice. A square allows several. Decision 037 Reminders component.checkbox.default.radius <agtc-checkbox label=\"Reminders\">" [ref=e119]:
+              - rowheader "Keep it square A circle announces a single choice. A square allows several. Decision 037" [ref=e120]:
+                - heading "Keep it square" [level=3] [ref=e121]
+                - paragraph [ref=e122]: A circle announces a single choice. A square allows several.
+                - link "Decision 037" [ref=e123] [cursor=pointer]:
+                  - /url: ../decisions/adr-037.html
+              - cell "Reminders" [ref=e124]:
+                - generic [ref=e127] [cursor=pointer]:
+                  - checkbox "Reminders" [checked]
+                  - generic [ref=e128]:
+                    - generic:
+                      - img
+                    - generic:
+                      - img
+                  - generic [ref=e130]: Reminders
+              - cell "component.checkbox.default.radius" [ref=e131]:
+                - code [ref=e133]:
+                  - text: component.
+                  - text: checkbox.
+                  - text: default.
+                  - text: radius
+              - cell "<agtc-checkbox label=\"Reminders\">" [ref=e134]:
+                - code [ref=e137]:
+                  - text: <agtc-
+                  - text: checkbox label="Reminders">
+            - 'row "Stay visible at rest The outline of the empty box shows at 3 to 1 or more. Decision 093 News component.checkbox.default.border border-color: var(--agtc-component-checkbox-default-border)" [ref=e138]':
+              - rowheader "Stay visible at rest The outline of the empty box shows at 3 to 1 or more. Decision 093" [ref=e139]:
+                - heading "Stay visible at rest" [level=3] [ref=e140]
+                - paragraph [ref=e141]: The outline of the empty box shows at 3 to 1 or more.
+                - link "Decision 093" [ref=e142] [cursor=pointer]:
+                  - /url: ../decisions/adr-093.html
+              - cell "News" [ref=e143]:
+                - generic [ref=e146] [cursor=pointer]:
+                  - checkbox "News"
+                  - generic [ref=e147]:
+                    - generic:
+                      - img
+                    - generic:
+                      - img
+                  - generic [ref=e149]: News
+              - cell "component.checkbox.default.border" [ref=e150]:
+                - code [ref=e152]:
+                  - text: component.
+                  - text: checkbox.
+                  - text: default.
+                  - text: border
+              - 'cell "border-color: var(--agtc-component-checkbox-default-border)" [ref=e153]':
+                - code [ref=e155]:
+                  - text: border-
+                  - text: "color: var(--"
+                  - text: agtc-
+                  - text: component-
+                  - text: checkbox-
+                  - text: default-
+                  - text: border)
+            - 'row "Go with the form When checked, it submits its name and value, like a native box. Decision 111 news=on No token: the rule is about behavior. <agtc-checkbox name=\"news\">" [ref=e156]':
+              - rowheader "Go with the form When checked, it submits its name and value, like a native box. Decision 111" [ref=e157]:
+                - heading "Go with the form" [level=3] [ref=e158]
+                - paragraph [ref=e159]: When checked, it submits its name and value, like a native box.
+                - link "Decision 111" [ref=e160] [cursor=pointer]:
+                  - /url: ../decisions/adr-111.html
+              - cell "news=on" [ref=e161]:
+                - paragraph [ref=e163]:
+                  - code [ref=e164]: news=on
+              - 'cell "No token: the rule is about behavior." [ref=e165]':
+                - paragraph [ref=e167]: "No token: the rule is about behavior."
+              - cell "<agtc-checkbox name=\"news\">" [ref=e168]:
+                - code [ref=e170]:
+                  - text: <agtc-
+                  - text: checkbox name="news">
+      - generic [ref=e171]:
+        - heading "Do and don’t" [level=2] [ref=e172]
+        - generic [ref=e173]:
+          - generic [ref=e174]:
+            - heading "Do" [level=3] [ref=e175]:
+              - img [ref=e176]
+              - generic [ref=e179]: Do
+            - generic [ref=e182] [cursor=pointer]:
+              - checkbox "Receive the news"
+              - generic [ref=e183]:
+                - generic:
+                  - img
+                - generic:
+                  - img
+              - generic [ref=e185]: Receive the news
+            - paragraph [ref=e186]: The sentence is positive, and the box starts empty.
+          - generic [ref=e187]:
+            - heading "Don’t" [level=3] [ref=e188]:
+              - img [ref=e189]
+              - generic [ref=e193]: Don’t
+            - generic [ref=e196] [cursor=pointer]:
+              - checkbox "Do not receive the news" [checked]
+              - generic [ref=e197]:
+                - generic:
+                  - img
+                - generic:
+                  - img
+              - generic [ref=e199]: Do not receive the news
+            - paragraph [ref=e200]: You have to think twice to understand what you accept.
+      - generic [ref=e201]:
+        - heading "Choose the right control" [level=2] [ref=e202]
+        - generic [ref=e203]:
+          - generic [ref=e204]:
+            - term [ref=e205]:
+              - generic [ref=e208] [cursor=pointer]:
+                - checkbox "Reminders" [checked]
+                - generic [ref=e209]:
+                  - generic:
+                    - img
+                  - generic:
+                    - img
+                - generic [ref=e211]: Reminders
+              - code [ref=e212]: agtc-checkbox
+            - definition [ref=e213]: Several answers possible, taken into account on submit.
+          - generic [ref=e214]:
+            - term [ref=e215]:
+              - generic [ref=e218] [cursor=pointer]:
+                - switch "Reminders" [checked]
+                - generic [ref=e222]: Reminders
+              - code [ref=e223]: agtc-toggle
+            - definition [ref=e224]: A setting that applies right away.
+          - generic [ref=e225]:
+            - term [ref=e226]:
+              - radiogroup "Reminder" [ref=e228]:
+                - radio "Email" [checked] [ref=e229] [cursor=pointer]:
+                  - generic [ref=e232]:
+                    - generic: Email
+              - code [ref=e233]: agtc-radio-group
+            - definition [ref=e234]: A single answer among several.
+          - generic [ref=e235]:
+            - term [ref=e236]:
+              - generic [ref=e239] [cursor=pointer]:
+                - checkbox "Select all" [checked=mixed]
+                - generic [ref=e240]:
+                  - generic:
+                    - img
+                  - generic:
+                    - img
+                - generic [ref=e242]: Select all
+              - code [ref=e243]: indeterminate
+            - definition [ref=e244]: The box of a group where only some are checked.
+      - generic [ref=e245]:
+        - heading "What AI agents read" [level=2] [ref=e246]
+        - paragraph [ref=e247]: An agent that writes code reads this contract before placing the component.
+        - generic [ref=e248]:
+          - code [ref=e249]: "\"checkbox\": { \"intent\": \"Independent binary selection — check/uncheck an option or mark a task done\", \"owner\": \"design-system-team\" }"
+          - generic [ref=e250]: json
+          - button "Copy code (json)" [ref=e251] [cursor=pointer]: Copy
+      - generic [ref=e252]:
+        - heading "Where these rules come from" [level=2] [ref=e253]
+        - paragraph [ref=e254]: Three decisions shaped this component. Choose one to see what it touches in the rest of the system.
+        - generic [ref=e258]:
+          - list [ref=e259]:
+            - listitem [ref=e260]:
+              - button "037 The checkbox June 1, 2026" [pressed] [ref=e261] [cursor=pointer]:
+                - generic [ref=e262]: "037"
+                - strong [ref=e263]: The checkbox
+                - generic [ref=e264]: June 1, 2026
+            - listitem [ref=e265]:
+              - button "093 A visible border for controls at rest September 9, 2026" [ref=e266] [cursor=pointer]:
+                - generic [ref=e267]: "093"
+                - strong [ref=e268]: A visible border for controls at rest
+                - generic [ref=e269]: September 9, 2026
+            - listitem [ref=e270]:
+              - button "111 Controls speak natively to forms December 22, 2026" [ref=e271] [cursor=pointer]:
+                - generic [ref=e272]: "111"
+                - strong [ref=e273]: Controls speak natively to forms
+                - generic [ref=e274]: December 22, 2026
+          - paragraph [ref=e275]:
+            - link "Decision 037, The checkbox" [ref=e276] [cursor=pointer]:
+              - /url: ../decisions/adr-037.html
+      - generic [ref=e277]:
+        - heading "Reference" [level=2] [ref=e278]
+        - generic [ref=e279]:
+          - group [ref=e280]:
+            - generic "Attributes of agtc-checkbox" [ref=e281] [cursor=pointer]:
+              - heading "Attributes of agtc-checkbox" [level=3] [ref=e282]:
+                - generic [ref=e283]:
+                  - text: Attributes of
+                  - code [ref=e284]: agtc-checkbox
+          - group [ref=e285]:
+            - generic "Events of agtc-checkbox" [ref=e286] [cursor=pointer]:
+              - heading "Events of agtc-checkbox" [level=3] [ref=e287]:
+                - generic [ref=e288]:
+                  - text: Events of
+                  - code [ref=e289]: agtc-checkbox
+          - group [ref=e290]:
+            - generic "Slots of agtc-checkbox" [ref=e291] [cursor=pointer]:
+              - heading "Slots of agtc-checkbox" [level=3] [ref=e292]:
+                - generic [ref=e293]:
+                  - text: Slots of
+                  - code [ref=e294]: agtc-checkbox
+          - group [ref=e295]:
+            - generic "Keyboard" [ref=e296] [cursor=pointer]:
+              - heading "Keyboard" [level=3] [ref=e297]
+          - group [ref=e298]:
+            - generic "Tokens" [ref=e299] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e300]
+          - group [ref=e301]:
+            - generic "The practices we studied" [ref=e302] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e303]
+      - generic [ref=e304]:
+        - paragraph [ref=e305]:
+          - generic [ref=e306]: "Next:"
+          - link "Radio" [ref=e307] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - paragraph [ref=e308]:
+          - link "The full guide, on GitHub" [ref=e309] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/checkbox.md
+  - contentinfo [ref=e310]:
+    - navigation "Footer" [ref=e311]:
+      - generic [ref=e312]: Footer
+      - generic [ref=e313]:
+        - heading "Understand" [level=2] [ref=e314]
+        - list [ref=e315]:
+          - listitem [ref=e316]:
+            - link "Why" [ref=e317] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e318]:
+            - link "Architecture" [ref=e319] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e320]:
+            - link "Quality" [ref=e321] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e322]:
+            - link "AI" [ref=e323] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e324]:
+        - heading "Build" [level=2] [ref=e325]
+        - list [ref=e326]:
+          - listitem [ref=e327]:
+            - link "Get started" [ref=e328] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e329]:
+            - link "Foundations" [ref=e330] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e331]:
+            - link "Tokens" [ref=e332] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e333]:
+            - link "Components" [ref=e334] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e335]:
+            - link "Figma library" [ref=e336] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e337]:
+        - heading "Look up" [level=2] [ref=e338]
+        - list [ref=e339]:
+          - listitem [ref=e340]:
+            - link "Documentation" [ref=e341] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e342]:
+            - link "Decisions" [ref=e343] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e344]:
+            - link "AI agents" [ref=e345] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e346]:
+            - link "Pipelines" [ref=e347] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e348]:
+            - link "Storybook" [ref=e349] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e350]:
+            - link "GitHub" [ref=e351] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e352]:
+        - heading "Follow" [level=2] [ref=e353]
+        - list [ref=e354]:
+          - listitem [ref=e355]:
+            - link "Audit" [ref=e356] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e357]:
+            - link "Changelog" [ref=e358] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e359]:
+            - link "Continuity" [ref=e360] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e361]:
+            - link "AI brief" [ref=e362] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e363]:
+            - link "Privacy" [ref=e364] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e365]:
+      - generic [ref=e366]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e367] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e368] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | // Visual regressions for every component page (except button.html, already covered)
+  5  | const PAGES = [
+  6  |   'badge', 'banner', 'card', 'checkbox', 'code-block',
+  7  |   'icon', 'input', 'textarea', 'link', 'radio', 'segmented',
+  8  |   'table', 'tabs', 'toggle',
+  9  | ];
+  10 | 
+  11 | for (const name of PAGES) {
+  12 |   test.describe(`${name} — visual regressions`, () => {
+  13 |     for (const theme of ['light', 'dark']) {
+  14 |       test(`page ${name} — ${theme}`, async ({ page }) => {
+  15 |         // Set before the page loads: the drawings read their colors when they are built.
+  16 |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  17 |         await page.goto(`/components/${name}.html`);
+  18 |         await page.waitForLoadState('networkidle');
+  19 |         await drawEverything(page);
+> 20 |         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  21 |       });
+  22 |     }
+  23 |   });
+  24 | }
+  25 | 
+```
