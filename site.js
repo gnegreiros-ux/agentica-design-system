@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // A component writes its texts in its shadow DOM, where the French and English spans of the page cannot go.
   // An element that needs a translated attribute holds both: data-label-fr and data-label-en for label, and so on.
   const LIVE_TEXTS = {
-    label: 'label', helper: 'helper-text', error: 'error-message', placeholder: 'placeholder', confirm: 'confirm-label',
+    label: 'label', helper: 'helper-text', error: 'error-message', placeholder: 'placeholder', value: 'value', confirm: 'confirm-label',
     heading: 'heading', severity: 'severity-label', tab: 'new-tab-label', alt: 'alt', nav: 'nav-label',
   };
   function syncLiveLabels(lang) {

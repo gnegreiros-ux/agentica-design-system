@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
+<meta name="author" content="Guilherme Negreiros">
+<title>121 A multi-line field whose limit never blocks typing — Agentica</title>
+<meta name="agentica:title-fr" content="121 Un champ multiligne dont la limite ne bloque jamais la frappe — Agentica">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentica">
+<meta property="og:title" content="121 A multi-line field whose limit never blocks typing — Agentica">
+<meta property="og:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
+<meta property="og:image" content="https://agentica.design/social.png">
+<meta property="og:image:width" content="1076">
+<meta property="og:image:height" content="681">
+<meta property="og:url" content="https://agentica.design/decisions/adr-121.html">
+<link rel="canonical" href="https://agentica.design/decisions/adr-121.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="twitter:domain" content="agentica.design">
+<meta property="twitter:url" content="https://agentica.design/decisions/adr-121.html">
+<meta name="twitter:title" content="121 A multi-line field whose limit never blocks typing — Agentica">
+<meta name="twitter:description" content="Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.">
+<meta name="twitter:image" content="https://agentica.design/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agentica","url":"https://agentica.design","logo":"https://agentica.design/favicon-32x32.png","email":"guilherme@gnegreiros.com","sameAs":["https://github.com/gnegreiros-ux/agentica-design-system"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Agentica","url":"https://agentica.design","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://agentica.design/decisions/adr-121.html#webpage","url":"https://agentica.design/decisions/adr-121.html","mainEntityOfPage":"https://agentica.design/decisions/adr-121.html","headline":"121 A multi-line field whose limit never blocks typing — Agentica","description":"Agentica — a design system built for humans who decide and AI agents who execute. Tokens, components, governance, and WCAG 2.2.","dateModified":"2026-12-29","isPartOf":{"@type":"WebSite","name":"Agentica","url":"https://agentica.design"},"author":{"@type":"Person","name":"Guilherme Negreiros","url":"https://www.linkedin.com/in/gnegreiros/","sameAs":["https://github.com/gnegreiros-ux"]},"publisher":{"@type":"Organization","name":"Agentica","url":"https://agentica.design"}}</script>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Atkinson+Hyperlegible+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<script>(function(d){var t,q,l;try{t=localStorage.getItem('agtc-theme');q=new URLSearchParams(location.search).get('lang');l=q||sessionStorage.getItem('agtc-lang');if(q==='fr'||q==='en')sessionStorage.setItem('agtc-lang',q)}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.lang=d.dataset.lang=l==='fr'?'fr':'en'})(document.documentElement)</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../docs.css">
+<script src="../components/agtc.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">
+  <span class="lang-fr">Aller au contenu</span>
+  <span class="lang-en">Skip to content</span>
+</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <img src="../img/logo-color.svg" alt="" class="logo-light" height="32" width="154" fetchpriority="high">
+    <img src="../img/logo-color-white.svg" alt="" class="logo-dark" height="32" width="154" fetchpriority="high">
+    <span class="visually-hidden">Agentica, <span class="lang-fr">accueil</span><span class="lang-en">home</span></span>
+  </a>
+  <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-open">Menu</span><span class="menu-close"><span class="lang-fr">Fermer</span><span class="lang-en">Close</span></span>
+  </button>
+  <nav class="site-nav" id="main-nav" aria-labelledby="main-nav-name" data-main-nav>
+    <span class="visually-hidden" id="main-nav-name"><span class="lang-fr">Menu principal</span><span class="lang-en">Main menu</span></span>
+    <a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a>
+    <a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a>
+    <a href="../tokens/index.html">Tokens</a>
+    <a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a>
+    <a href="../decisions/index.html" aria-current="true"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a>
+    <a class="start" href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a>
+    <span class="site-tools">
+    <a class="tool" href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer" title="Storybook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.34.24l-.12 2.71a.18.18 0 0 0 .29.15l1.06-.8.9.7a.18.18 0 0 0 .28-.14L18.65.1l1.33-.1a1.2 1.2 0 0 1 1.28 1.2v21.6A1.2 1.2 0 0 1 20 24l-16.1-.72a1.2 1.2 0 0 1-1.15-1.16L2 2.32a1.2 1.2 0 0 1 1.13-1.27l13.2-.83.01.02zM13.27 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.86-4.89-3.15 0-4.9 1.72-4.9 4.29 0 4.45 6 4.53 6 6.96 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.65-.48-3.77 0-.27 4.03 2.23 5.2 5.1 5.2 2.79 0 4.97-1.49 4.97-4.18 0-4.77-6.1-4.64-6.1-7 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></svg><span class="tool-name">Storybook</span></a>
+    <a class="tool" href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer" title="GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span class="tool-name">GitHub</span></a>
+    <span class="lang-switch"><button type="button" data-lang="fr" lang="fr" aria-label="Lire en français">Français</button></span>
+    </span>
+  </nav>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+    <span class="visually-hidden"><span class="lang-fr">Thème sombre</span><span class="lang-en">Dark theme</span></span>
+    <span class="icon-moon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="icon-sun"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+  </button>
+  <span class="visually-hidden" id="site-status" role="status"></span>
+</header>
+
+<div class="layout">
+  <nav class="contents" aria-labelledby="contents-name"><span class="visually-hidden" id="contents-name"><span class="lang-fr">Dans cette page</span><span class="lang-en">On this page</span></span><ul role="list"><li><a href="#decision"><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></a></li><li><a href="#why"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="#changes"><span class="lang-fr">Ce que ça change</span><span class="lang-en">What it changes</span></a></li><li><a href="#details"><span class="lang-fr">Dans le détail</span><span class="lang-en">In detail</span></a></li><li><a href="#related"><span class="lang-fr">Décisions liées</span><span class="lang-en">Related decisions</span></a></li></ul></nav>
+  <main class="content" id="main-content" tabindex="-1"><div class="decision-top">
+<div><p class="decision-number" role="text"><span class="lang-fr">Décision</span><span class="lang-en">Decision</span> 121</p><h1><span class="lang-fr">Un champ multiligne dont la limite ne bloque jamais la frappe</span><span class="lang-en">A multi-line field whose limit never blocks typing</span></h1><dl class="facts"><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span class="visually-hidden"><span class="lang-fr">État</span><span class="lang-en">Status</span></span></dt><dd><span class="lang-fr">Proposée, pas encore en vigueur</span><span class="lang-en">Proposed, not yet in force</span></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span class="visually-hidden">Date</span></dt><dd><time datetime="2026-12-28"><span class="lang-fr">28 décembre 2026</span><span class="lang-en">December 28, 2026</span></time></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span class="visually-hidden"><span class="lang-fr">Décideurs</span><span class="lang-en">Decision-makers</span></span></dt><dd><span class="lang-fr">Proposée par Guilherme Negreiros, Design System Lead</span><span class="lang-en">Proposed by Guilherme Negreiros, Design System Lead</span></dd></div><div><dt><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg><span class="visually-hidden"><span class="lang-fr">Composants concernés</span><span class="lang-en">Components concerned</span></span></dt><dd><a href="../components/textarea.html"><span class="lang-fr">Zone de texte</span><span class="lang-en">Textarea</span></a>, <a href="../components/input.html"><span class="lang-fr">Champ de saisie</span><span class="lang-en">Input</span></a></dd></div></dl></div>
+<div><div class="ring"><canvas data-ring="121" aria-hidden="true"></canvas></div><p class="ring-text" role="text"></p></div>
+</div>
+<p class="note lang-fr"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Le texte de cette décision existe en anglais seulement.</span></p>
+<section id="decision"><h2><span class="lang-fr">La décision</span><span class="lang-en">The decision</span></h2><div class="prose " lang="en"><p>Add <code>agtc-textarea</code>, the multi-line sibling of <code>agtc-input</code>, form-associated (<a href="adr-111.html">ADR-111</a>), with a public <code>focus()</code> (<a href="adr-116.html">ADR-116</a>) and overridable strings (<a href="adr-115.html">ADR-115</a>).</p><div class="table-wrap" data-grid><table class="grid"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Part</th><th scope="col">Decision</th></tr></thead><tbody><tr><th scope="row">Size</th><td><span class="cell-name">Decision</span><div><code>rows</code> (default 4). <code>resizable</code> (boolean, default off) shows a <strong>vertical</strong> handle only</div></td></tr><tr><th scope="row">Limit</th><td><span class="cell-name">Decision</span><div>One attribute, <code>maxlength</code>. Absent: no limit, no counter. Present: a counter <code>120 / 500</code></div></td></tr><tr><th scope="row">Over the limit</th><td><span class="cell-name">Decision</span><div><strong>Typing is not blocked.</strong> The field turns red, the error text says how many characters are too many, and the form refuses to submit (<code>tooLong</code>)</div></td></tr><tr><th scope="row">Native <code>maxlength</code></th><td><span class="cell-name">Decision</span><div>Not passed to the inner <code>&lt;textarea&gt;</code>: it would cut a long paste in silence</div></td></tr><tr><th scope="row">Counter for screen readers</th><td><span class="cell-name">Decision</span><div>The visible pair of numbers is hidden from them. A sentence is linked by <code>aria-describedby</code> and announced by a polite live region once typing pauses (1 s)</div></td></tr><tr><th scope="row">Strings</th><td><span class="cell-name">Decision</span><div><code>remaining-label</code>, <code>over-label</code>, with a <code>{count}</code> placeholder; English defaults</div></td></tr><tr><th scope="row">Tokens</th><td><span class="cell-name">Decision</span><div>The input's component tokens, and <code role="text">semantic.<wbr>size.<wbr>control.<wbr>max-width-multiline</code> (reserved by <a href="adr-094.html">ADR-094</a>, now consumed). No new token</div></td></tr></tbody></table></div></div></section>
+<section id="why"><h2><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></h2><div class="prose " lang="en"><p>A product team could not build an ordinary profile or comment form: there was no multi-line field. The gap showed in two independent runs of the agent skill (#320), and <a href="adr-033.html">ADR-033</a> had left <code>agtc-textarea</code> out of the first version of <code>agtc-input</code>. <a href="adr-094.html">ADR-094</a> had already reserved a width ceiling for it. The work is ticket #407, part of #404.</p></div></section>
+<section id="changes"><h2><span class="lang-fr">Ce que ça change</span><span class="lang-en">What it changes</span></h2><div class="prose " lang="en"><ul><li>The skill and its references describe the component without a manual edit: they are generated.</li><li>Length counts UTF-16 code units, like the native attribute; an emoji can count as two. Documented in the guideline.</li><li>Not read in the benchmark: Polaris and Spectrum (no usable page), Material's Specs and Accessibility tabs. A screen-reader check by a person (VoiceOver at least) is still due before release.</li><li>The Figma component is a follow-up: no Figma file was touched.</li></ul></div></section>
+<section id="details"><h2><span class="lang-fr">Dans le détail</span><span class="lang-en">In detail</span></h2><div class="prose " lang="en"><details class="more"><summary><h3>Rationale</h3></summary><div><p>The patterns come from the UX pattern review of 2026-12-28, with the design-systems benchmark. All nine proposed rows were approved.</p><ul><li><strong>Limit that does not block:</strong> <a href="https://design-system.service.gov.uk/components/character-count/" target="_blank" rel="noopener noreferrer">GOV.UK character count</a> and <a href="https://atlassian.design/components/form/examples" target="_blank" rel="noopener noreferrer">Atlassian</a> allow the overrun so a paste is never lost. <a href="https://carbondesignsystem.com/building-blocks/core/components/text-input" target="_blank" rel="noopener noreferrer">Carbon</a> blocks instead; not followed.</li><li><strong>Announcement when typing pauses:</strong> GOV.UK and <a href="https://designsystem.digital.gov/components/character-count/" target="_blank" rel="noopener noreferrer">USWDS</a>. USWDS notes that people struggle to notice the overrun, so the over-limit sentence is also the error text.</li><li><strong>Resize and rows:</strong> <a href="https://designsystem.ny.gov/components/textarea/" target="_blank" rel="noopener noreferrer">NYSDS</a> and <a href="https://webawesome.com/docs/components/textarea/" target="_blank" rel="noopener noreferrer">Web Awesome</a>: vertical by default, 4 rows.</li><li><strong>Counter only with a limit, error replacing the helper text:</strong> <a href="https://m3.material.io/components/text-fields/guidelines" target="_blank" rel="noopener noreferrer">Material 3</a>.</li><li><strong>Validation on blur and on submit, live counter as the exception:</strong> <a href="https://www.smashingmagazine.com/2022/09/inline-validation-web-forms-ux/" target="_blank" rel="noopener noreferrer">Smashing</a>, <a href="https://www.nngroup.com/articles/errors-forms-design-guidelines/" target="_blank" rel="noopener noreferrer">NN/g</a>.</li></ul><p>Divergences from the benchmark, each justified in the guideline: a boolean <code>resizable</code> instead of a <code>resize</code> enum (only the vertical handle is allowed), <code>maxlength</code> alone switching the counter on instead of a <code>with-count</code> switch, and <code>helper-text</code> / <code>error-message</code> instead of <code>hint</code> / <code>description</code>, to stay consistent with <code>agtc-input</code>.</p></div></details></div></section>
+<section id="related"><h2><span class="lang-fr">Décisions liées</span><span class="lang-en">Related decisions</span></h2><div class="related"><div><h3 class="before"><span class="lang-fr">Prises avant</span><span class="lang-en">Made before</span></h3><ul role="list"><li><a href="../decisions/adr-033.html" class="row"><b>033</b><span><span class="lang-fr">Le champ de saisie</span><span class="lang-en">The input</span></span></a></li><li><a href="../decisions/adr-036.html" class="row"><b>036</b><span><span class="lang-fr">Étudier les patterns UX avant de publier</span><span class="lang-en">Study UX patterns before publishing</span></span></a></li><li><a href="../decisions/adr-094.html" class="row"><b>094</b><span><span class="lang-fr">Largeurs minimale et maximale des champs</span><span class="lang-en">Minimum and maximum widths for fields</span></span></a></li><li><a href="../decisions/adr-111.html" class="row"><b>111</b><span><span class="lang-fr">Les contrôles parlent nativement aux formulaires</span><span class="lang-en">Controls speak natively to forms</span></span></a></li><li><a href="../decisions/adr-115.html" class="row"><b>115</b><span><span class="lang-fr">Les textes intégrés se remplacent par des attributs</span><span class="lang-en">Built-in text can be replaced with attributes</span></span></a></li><li><a href="../decisions/adr-116.html" class="row"><b>116</b><span><span class="lang-fr">Donner le focus à un composant atteint son contrôle</span><span class="lang-en">Focusing a component reaches its control</span></span></a></li></ul></div></div></section>
+<nav class="steps" aria-labelledby="steps-name"><span class="visually-hidden" id="steps-name"><span class="lang-fr">Autres décisions</span><span class="lang-en">Other decisions</span></span><a href="../decisions/adr-120.html"><small><span class="lang-fr">Décision précédente</span><span class="lang-en">Previous decision</span></small><span><span class="lang-fr">Des échelles de tokens fermées</span><span class="lang-en">Closed token scales</span></span></a><span></span></nav></main>
+</div>
+<button class="back-to-top" type="button" data-back-to-top>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  <span class="lang-fr">Haut</span><span class="lang-en">Top</span>
+</button>
+<footer class="site-footer">
+  <nav class="footer-grid" aria-labelledby="footer-name">
+    <span class="visually-hidden" id="footer-name"><span class="lang-fr">Pied de page</span><span class="lang-en">Footer</span></span>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Comprendre</span><span class="lang-en">Understand</span></h2>
+      <ul><li><a href="../pourquoi.html"><span class="lang-fr">Pourquoi</span><span class="lang-en">Why</span></a></li><li><a href="../architecture.html">Architecture</a></li><li><a href="../qualite.html"><span class="lang-fr">Qualité</span><span class="lang-en">Quality</span></a></li><li><a href="../ia.html"><span class="lang-fr">IA</span><span class="lang-en">AI</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Construire</span><span class="lang-en">Build</span></h2>
+      <ul><li><a href="../get-started.html"><span class="lang-fr">Démarrer</span><span class="lang-en">Get started</span></a></li><li><a href="../foundations/index.html"><span class="lang-fr">Fondations</span><span class="lang-en">Foundations</span></a></li><li><a href="../tokens/index.html">Tokens</a></li><li><a href="../components/index.html"><span class="lang-fr">Composants</span><span class="lang-en">Components</span></a></li><li><a href="../resources.html"><span class="lang-fr">Librairie Figma</span><span class="lang-en">Figma library</span></a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Consulter</span><span class="lang-en">Look up</span></h2>
+      <ul><li><a href="../documentation.html">Documentation</a></li><li><a href="../decisions/index.html"><span class="lang-fr">Décisions</span><span class="lang-en">Decisions</span></a></li><li><a href="../agents/index.html"><span class="lang-fr">Agents IA</span><span class="lang-en">AI agents</span></a></li><li><a href="../pipelines/index.html">Pipelines</a></li><li><a href="https://agentica.design/storybook/" target="_blank" rel="noopener noreferrer">Storybook</a></li><li><a href="https://github.com/gnegreiros-ux/agentica-design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading"><span class="lang-fr">Suivre</span><span class="lang-en">Follow</span></h2>
+      <ul><li><a href="../audit.html">Audit</a></li><li><a href="../changelog.html">Changelog</a></li><li><a href="../continuite.html"><span class="lang-fr">Continuité</span><span class="lang-en">Continuity</span></a></li><li><a href="../ai-brief.html"><span class="lang-fr">Brief IA</span><span class="lang-en">AI brief</span></a></li><li><a href="../privacy.html"><span class="lang-fr">Confidentialité</span><span class="lang-en">Privacy</span></a></li></ul>
+    </div>
+  </nav>
+  <div class="footer-bottom">
+    <span>© 2026 Guilherme Negreiros</span>
+    <a class="footer-contact" href="mailto:guilherme@gnegreiros.com">Contact</a>
+    <a href="https://www.linkedin.com/in/gnegreiros/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script src="../decisions.js" defer></script>
+<script src="../weave.js" defer></script>
+<script src="../docs.js" defer></script>
+</body>
+
+</html>
