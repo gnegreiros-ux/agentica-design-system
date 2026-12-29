@@ -1,5 +1,11 @@
 # @agentica-ds/tokens
 
+## 1.4.1
+
+### Patch Changes
+
+- 4467c54: `semantic.size.control.max-width-multiline` is no longer reserved: its intent and usage metadata now say it is consumed by `agtc-textarea` (ADR-121). The value (640px) is unchanged.
+
 ## 1.4.0
 
 ### Minor Changes
