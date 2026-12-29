@@ -1,7 +1,7 @@
 # ADR-121 — `agtc-textarea`: a multi-line field whose limit never blocks typing
 
 > **Date:** 2026-12-28
-> **Status:** 🟡 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** component
 > **Logical path:** decisions/ADR-121-agtc-textarea-implementation.md
