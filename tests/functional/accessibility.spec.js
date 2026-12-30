@@ -20,6 +20,7 @@ const PAGES = [
   { path: '/components/badge.html',      label: 'badge' },
   { path: '/components/input.html',      label: 'input' },
   { path: '/components/textarea.html',   label: 'textarea' },
+  { path: '/components/select.html',     label: 'select' },
   { path: '/components/tabs.html',       label: 'tabs' },
   { path: '/components/toggle.html',     label: 'toggle' },
 ];

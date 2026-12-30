@@ -21,7 +21,7 @@ help and error anatomy, and its form association.
 **This component is not:**
 - A single-line field (use `<agtc-input>`)
 - A rich-text editor (no formatting, no toolbar)
-- A selector (use `<agtc-select>` once it exists, ticket 408)
+- A selector (use `<agtc-select>`)
 
 ---
 

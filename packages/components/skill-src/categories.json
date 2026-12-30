@@ -1,6 +1,6 @@
 {
   "Actions and links": ["agtc-button", "agtc-link"],
-  "Form controls": ["agtc-input", "agtc-textarea", "agtc-checkbox", "agtc-toggle", "agtc-radio-group", "agtc-radio", "agtc-segmented"],
+  "Form controls": ["agtc-input", "agtc-textarea", "agtc-select", "agtc-checkbox", "agtc-toggle", "agtc-radio-group", "agtc-radio", "agtc-segmented"],
   "Feedback and status": ["agtc-banner", "agtc-badge"],
   "Content and layout": ["agtc-card", "agtc-feature-card", "agtc-image", "agtc-icon", "agtc-code-block", "agtc-table"],
   "Navigation": ["agtc-top-nav", "agtc-tabs"]

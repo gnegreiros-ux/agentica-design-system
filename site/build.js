@@ -451,6 +451,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ── The options of a select, in both languages ───────────
+  // data-options holds [value, French, English, disabled]; English and disabled are optional.
+  document.querySelectorAll('agtc-select[data-options]').forEach(control => {
+    const options = JSON.parse(control.dataset.options);
+    const label = () => { control.options = options.map(([value, fr, en = fr, disabled = false]) => ({ value, label: root.lang === 'fr' ? fr : en, disabled })); };
+    label();
+    document.addEventListener('displaychange', label);
+  });
+
   // ── Sidebar drawer (mobile) ──────────────────────────────
   const sidebarToggle = document.querySelector('.sidebar-toggle');
   const sidebar = document.getElementById('site-sidebar');
@@ -1168,6 +1177,7 @@ const COMPONENT_PAGES = [
   ['icon.html', 'Icône', 'Icon'],
   ['input.html', 'Champ de saisie', 'Input'],
   ['textarea.html', 'Zone de texte', 'Textarea'],
+  ['select.html', 'Liste de choix', 'Select'],
   ['badge.html', 'Badge', 'Badge'],
   ['image.html', 'Image', 'Image'],
   ['card.html', 'Carte', 'Card'],
@@ -1534,6 +1544,11 @@ const CHANGELOG = [
       ]},
       { fr:'Documentation pour les équipes consommatrices', en:'Consumer documentation', items:[
         {fr:'Le chargement des polices Atkinson Hyperlegible, que les paquets ne livrent pas, est documenté sur la page Démarrer et dans les READMEs ; le README racine commence par l\'installation depuis npm',en:'Loading the Atkinson Hyperlegible fonts, which the packages do not ship, is now documented on the Get started page and in the READMEs; the root README starts with the npm install'},
+      ]},
+      { fr:'Nouveau composant — liste de choix', en:'New component — select', items:[
+        {fr:'<code>agtc-select</code> : un choix parmi une liste, de la même famille qu\'<code>agtc-input</code>. La liste ouverte est entièrement aux couleurs d\'Agentica, et non celle du système d\'exploitation. Elle suit le modèle ARIA « select-only combobox » : clavier complet, recherche par frappe, options désactivées, groupes (ADR-122)',en:'<code>agtc-select</code>: a choice from a list, of the same family as <code>agtc-input</code>. The open list is fully in Agentica\'s colors, not the operating system\'s. It follows the ARIA select-only combobox model: full keyboard, type-ahead, disabled options, groups (ADR-122)'},
+        {fr:'La valeur choisie porte une coche, la ligne en cours un fond et un cadre : les deux ne se confondent pas. La liste s\'ouvre sous le champ, ou au-dessus quand la place manque. Les options viennent de la propriété <code>options</code>',en:'The chosen value carries a checkmark, the current row a background and a frame: the two are never mistaken. The list opens below the field, or above it when there is no room. Options come from the <code>options</code> property'},
+        {fr:'Revue de patterns faite sur le W3C (APG), NN/g, GOV.UK, NYSDS, Carbon, Atlassian et Material 3 ; une vérification au lecteur d\'écran par une personne reste à faire avant la livraison',en:'Pattern review done on the W3C (APG), NN/g, GOV.UK, NYSDS, Carbon, Atlassian and Material 3; a screen-reader check by a person is still due before release'},
       ]},
       { fr:'Nouveau composant — zone de texte', en:'New component — textarea', items:[
         {fr:'<code>agtc-textarea</code> : champ de plusieurs lignes, de la même famille qu\'<code>agtc-input</code> (mêmes tokens, libellé, aide et erreur, association aux formulaires). <code>rows</code> règle la hauteur, <code>resizable</code> ajoute une poignée verticale (ADR-121)',en:'<code>agtc-textarea</code>: a multi-line field of the same family as <code>agtc-input</code> (same tokens, label, help and error, form association). <code>rows</code> sets the height, <code>resizable</code> adds a vertical handle (ADR-121)'},

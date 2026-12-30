@@ -25,6 +25,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
       </div>
       <agtc-input label="Full name" name="fullname"></agtc-input>
       <agtc-textarea label="About you" name="about" maxlength="200"></agtc-textarea>
+      <agtc-select label="Fruit" name="fruit"></agtc-select>
       <agtc-checkbox label="Accept" name="accept"></agtc-checkbox>
       <agtc-radio-group label="Plan" name="plan">
         <agtc-radio value="monthly" label="Monthly"></agtc-radio>

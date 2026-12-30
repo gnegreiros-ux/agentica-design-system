@@ -74,7 +74,7 @@ Production build, Angular 21, raw / gzip:
 |---|---|
 | none | 257 kB / 68 kB |
 | one, via `@agentica-ds/components/agtc-button` | 282 kB / 75 kB |
-| all 19, via `@agentica-ds/components` | 855 kB / 174 kB (this app) |
+| all 20, via `@agentica-ds/components` | 855 kB / 174 kB (this app) |
 
 The barrel import is a side effect and is not tree-shaken. The package already exposes one entry
 per component (`exports: "./*": "./*.js"`), so an app using a few components should import them

@@ -119,5 +119,6 @@
   "118": ["Des illustrations dessinées en code", "Illustrations drawn in code"],
   "119": ["Chaque page en clair et en sombre", "Every page in light and dark"],
   "120": ["Des échelles de tokens fermées", "Closed token scales"],
-  "121": ["Un champ multiligne dont la limite ne bloque jamais la frappe", "A multi-line field whose limit never blocks typing"]
+  "121": ["Un champ multiligne dont la limite ne bloque jamais la frappe", "A multi-line field whose limit never blocks typing"],
+  "122": ["Une liste de choix entièrement stylée, sur le modèle ARIA du select-only combobox", "A fully styled single-choice list on the select-only combobox model"]
 }
