@@ -3,9 +3,6 @@ name: Screen reader (NVDA)
 # Manual only. Runs a real NVDA on Windows through Guidepup and uploads what it said.
 on:
   workflow_dispatch:
-  # Temporary, to run the prototype from its branch: remove before merging.
-  push:
-    branches: [test/screen-reader-nvda]
 
 permissions:
   contents: read
