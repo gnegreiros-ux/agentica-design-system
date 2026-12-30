@@ -1,7 +1,7 @@
 # ADR-122 — `agtc-select`: a fully styled single-choice list on the select-only combobox model
 
 > **Date:** 2026-12-29
-> **Status:** 🟡 Proposed
+> **Status:** ✅ Active
 > **Decision-makers:** Guilherme Negreiros — Design System Lead
 > **Type:** component
 > **Logical path:** decisions/ADR-122-agtc-select-implementation.md

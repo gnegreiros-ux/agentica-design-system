@@ -215,7 +215,7 @@ Each one is at https://agentica.design/decisions/adr-NNN.html, with its context,
 - 119: Every page in light and dark
 - 120: Closed token scales
 - 121: A multi-line field whose limit never blocks typing
-- 122: A fully styled single-choice list on the select-only combobox model (proposed)
+- 122: A fully styled single-choice list on the select-only combobox model
 
 ---
 
