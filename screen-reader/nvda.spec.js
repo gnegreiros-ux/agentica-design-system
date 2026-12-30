@@ -89,3 +89,35 @@ test('textarea: NVDA reads the field, then the count after a pause', async ({ pa
   save('textarea', { marks, all: await nvda.spokenPhraseLog() });
   expect(marks[0].count).toBeGreaterThan(0);
 });
+
+// Control: does this NVDA setup speak a plain live region at all, with the focus in a
+// text field? Tells a component defect from an environment limit.
+test('control: plain live regions next to a native textarea', async ({ page, nvda }) => {
+  await mount(page, `<button id="before">Before</button>
+    <label>Native <textarea id="t"></textarea></label>
+    <div id="hidden" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+    <div id="visible" role="status" aria-live="polite"></div>
+    <div id="host"></div>`);
+  // The same live region inside a shadow root, like the component.
+  await page.evaluate(() => {
+    const root = document.querySelector('#host').attachShadow({ mode: 'open' });
+    root.innerHTML = '<span id="shadow" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>';
+  });
+  await nvda.navigateToWebContent();
+  await page.locator('#before').focus();
+  await nvda.press('Tab');
+  await nvda.clearSpokenPhraseLog();
+  const set = (sel, text) => page.evaluate(([s, t]) => {
+    const el = s === 'shadow' ? document.querySelector('#host').shadowRoot.querySelector('#shadow') : document.querySelector(s);
+    el.textContent = t;
+  }, [sel, text]);
+  const out = [];
+  for (const [sel, text] of [['#hidden', 'hidden light dom'], ['#visible', 'visible light dom'], ['shadow', 'hidden shadow dom']]) {
+    const before = (await nvda.spokenPhraseLog()).length;
+    await set(sel, text);
+    await page.waitForTimeout(2500);
+    const log = await nvda.spokenPhraseLog();
+    out.push({ region: sel, text, spoken: log.slice(before) });
+  }
+  save('control', out);
+});
