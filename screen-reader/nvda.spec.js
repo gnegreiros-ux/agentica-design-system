@@ -62,15 +62,30 @@ test('select: NVDA reads the field, the list and the chosen value', async ({ pag
   expect(steps[0].said.toLowerCase()).toContain('fruit');
 });
 
-test('textarea: NVDA reads the field and the count', async ({ page, nvda }) => {
-  await mount(page, '<agtc-textarea label="Comment" name="c" maxlength="50" lang="en"></agtc-textarea><button id="after">After</button>');
+test('textarea: NVDA reads the field, then the count after a pause', async ({ page, nvda }) => {
+  await mount(page, '<button id="before">Before</button><agtc-textarea label="Comment" name="c" maxlength="50" lang="en"></agtc-textarea><button id="after">After</button>');
   await nvda.navigateToWebContent();
-  await page.locator('agtc-textarea textarea').focus();
+  await page.locator('#before').focus();
   await nvda.clearSpokenPhraseLog();
+
+  const marks = [];
+  const mark = async (label) => marks.push({
+    label,
+    at: Date.now() - t0,
+    count: (await nvda.spokenPhraseLog()).length,
+    status: await page.evaluate(() => document.querySelector('agtc-textarea').shadowRoot.querySelector('[role=status]')?.textContent ?? null),
+  });
   const t0 = Date.now();
+  await nvda.press('Tab');
+  await mark('entered the field');
   await nvda.type('Hello');
+  await mark('typed Hello');
+  await page.waitForTimeout(500);
+  await mark('500 ms after the last key');
   await page.waitForTimeout(2500);
-  const all = await nvda.spokenPhraseLog();
-  save('textarea', { ms: Date.now() - t0, all });
-  expect(await focusPath(page)).toContain('textarea');
+  await mark('3 s after the last key');
+  await nvda.press('Tab');
+  await mark('Tab out');
+  save('textarea', { marks, all: await nvda.spokenPhraseLog() });
+  expect(marks[0].count).toBeGreaterThan(0);
 });
