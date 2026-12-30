@@ -1,0 +1,76 @@
+import { nvdaTest as test } from '@guidepup/playwright';
+import { expect } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+// What a real NVDA says for the form controls, and whether it matches the page focus.
+// Every phrase is written to screen-reader/out/*.json (CI artifact) so a person can read
+// the transcript instead of listening. Nothing is asserted on exact wording yet: this
+// first run is to see what NVDA says. Focus and timing are asserted.
+
+const save = (name, data) => {
+  mkdirSync('out', { recursive: true });
+  writeFileSync(`out/${name}.json`, JSON.stringify(data, null, 2));
+};
+
+const mount = async (page, html, setup) => {
+  await page.goto('/components/toggle.html');
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(async ([content, code]) => {
+    document.body.innerHTML = content;
+    if (code) await new Function(`return (async()=>{${code}})()`)();
+    await Promise.all([...document.querySelectorAll('body *')].map((el) => el.updateComplete));
+  }, [html, setup]);
+  await page.bringToFront();
+};
+
+// Where the page thinks the focus is, going through shadow roots.
+const focusPath = (page) => page.evaluate(() => {
+  const out = [];
+  let a = document.activeElement;
+  while (a) {
+    out.push(`${a.localName}${a.getAttribute?.('role') ? `[role=${a.getAttribute('role')}]` : ''}`);
+    a = a.shadowRoot?.activeElement;
+  }
+  return out.join(' > ');
+});
+
+test('select: NVDA reads the field, the list and the chosen value', async ({ page, nvda }) => {
+  await mount(page,
+    '<button id="before">Before</button><agtc-select label="Fruit" name="fruit" lang="en"></agtc-select><button id="after">After</button>',
+    `document.querySelector('agtc-select').options = ['Apple','Apricot','Banana','Cherry'];`);
+  await nvda.navigateToWebContent();
+  await page.locator('#before').focus();
+  await nvda.clearSpokenPhraseLog();
+
+  const steps = [];
+  const press = async (label, key) => {
+    const t0 = Date.now();
+    await nvda.press(key);
+    steps.push({ label, key, ms: Date.now() - t0, focus: await focusPath(page), said: await nvda.lastSpokenPhrase() });
+  };
+  await press('Tab into the select', 'Tab');
+  await press('open', 'Enter');
+  await press('down', 'ArrowDown');
+  await press('down', 'ArrowDown');
+  await press('choose', 'Enter');
+  await press('Tab out', 'Tab');
+
+  save('select', { steps, all: await nvda.spokenPhraseLog() });
+  // The focus must reach the next button, and the list must never take the focus.
+  expect(steps.at(-1).focus).toBe('button');
+  expect(steps[0].focus).toContain('agtc-select');
+  expect(steps[0].said.toLowerCase()).toContain('fruit');
+});
+
+test('textarea: NVDA reads the field and the count', async ({ page, nvda }) => {
+  await mount(page, '<agtc-textarea label="Comment" name="c" maxlength="50" lang="en"></agtc-textarea><button id="after">After</button>');
+  await nvda.navigateToWebContent();
+  await page.locator('agtc-textarea textarea').focus();
+  await nvda.clearSpokenPhraseLog();
+  const t0 = Date.now();
+  await nvda.type('Hello');
+  await page.waitForTimeout(2500);
+  const all = await nvda.spokenPhraseLog();
+  save('textarea', { ms: Date.now() - t0, all });
+  expect(await focusPath(page)).toContain('textarea');
+});

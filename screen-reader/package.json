@@ -1,0 +1,12 @@
+{
+  "name": "agentica-screen-reader-checks",
+  "private": true,
+  "type": "module",
+  "description": "Real NVDA checks (Guidepup). Own package: Guidepup needs a newer Playwright than the main test suite.",
+  "devDependencies": {
+    "@guidepup/guidepup": "^0.40.0",
+    "@guidepup/playwright": "^0.21.0",
+    "@playwright/test": "^1.62.1",
+    "serve": "^14.2.4"
+  }
+}
