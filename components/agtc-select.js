@@ -240,19 +240,13 @@ class AgtcSelect extends LitElement {
     window.addEventListener('scroll', this._onViewport, true);
   }
 
-  /**
-   * Closes the list. With `afterFocusMoves`, the top layer is released one task later: on Tab the
-   * browser moves the focus right after the key handler, and Firefox must not be asked to hide a
-   * popover in the middle of that move.
-   */
-  _close(afterFocusMoves = false) {
+  _close() {
     this._unlisten();
     if (!this._open) return;
     this._open = false;
     this._active = -1;
     const list = this.renderRoot?.querySelector('.list');
-    const hide = () => { try { list?.hidePopover?.(); } catch { /* already closed */ } };
-    if (afterFocusMoves) setTimeout(hide); else hide();
+    try { list?.hidePopover?.(); } catch { /* already closed */ }
   }
 
   _unlisten() {
@@ -261,12 +255,12 @@ class AgtcSelect extends LitElement {
     window.removeEventListener('scroll', this._onViewport, true);
   }
 
-  _choose(index, afterFocusMoves = false) {
+  _choose(index) {
     const option = this._flat[index];
     if (!option || option.disabled) return;
     const changed = option.value !== this.value;
     this.value = option.value;
-    this._close(afterFocusMoves);
+    this._close();
     if (changed) {
       this.dispatchEvent(new CustomEvent('agtc-change', {
         bubbles: true,
@@ -291,7 +285,10 @@ class AgtcSelect extends LitElement {
     list.style.minWidth = `${rect.width}px`;
     const row = list.querySelector('[role="option"]')?.getBoundingClientRect().height || 0;
     const cap = row ? Math.round(row * VISIBLE_ROWS) : Infinity;
-    const natural = Math.min(list.scrollHeight, cap);
+    // scrollHeight leaves out the borders: without them the list would scroll by two pixels
+    // when everything fits, and Firefox makes a scrollable box a stop of the Tab key.
+    const chrome = list.offsetHeight - list.clientHeight;
+    const natural = Math.min(list.scrollHeight + chrome, cap + chrome);
     const below = vh - rect.bottom - GAP - EDGE;
     const above = rect.top - GAP - EDGE;
     const openUp = natural > below && above > below;
@@ -395,7 +392,7 @@ class AgtcSelect extends LitElement {
     else if (key === 'Enter' || isSpaceChoice) { e.preventDefault(); this._choose(this._active); }
     else if (key === 'Escape') { e.preventDefault(); this._close(); }
     // Tab chooses the highlighted option, then lets the browser move the focus on (APG).
-    else if (key === 'Tab') { this._choose(this._active, true); this._close(true); }
+    else if (key === 'Tab') { this._choose(this._active); this._close(); }
     else if (printable) {
       e.preventDefault();
       const hit = this._typeahead(key);
@@ -718,6 +715,7 @@ class AgtcSelect extends LitElement {
           class="list ${this._open ? 'is-open' : ''}"
           role="listbox"
           popover="manual"
+          tabindex="-1"
           aria-labelledby="${ifDefined(this.label ? this._labelId : undefined)}"
           @mousedown="${(e) => e.preventDefault()}"
         >

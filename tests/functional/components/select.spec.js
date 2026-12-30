@@ -228,6 +228,30 @@ test.describe('agtc-select — keyboard, open', () => {
   });
 });
 
+test.describe('agtc-select — the list is never a Tab stop', () => {
+  // Firefox (and recent Chromium) make a scrollable box keyboard-focusable: it must not take the Tab key.
+  for (const [name, count] of [['a short list that fits', 5], ['a long list that scrolls', 40]]) {
+    test(`Tab leaves the field with ${name}`, async ({ page }) => {
+      await mount(page, `<agtc-select label="Fruit" name="fruit"></agtc-select><button id="next">Next</button>`);
+      await page.evaluate(async (n) => {
+        const el = document.querySelector('agtc-select');
+        el.options = Array.from({ length: n }, (_, i) => `Option ${i + 1}`);
+        await el.updateComplete;
+      }, count);
+      await trigger(page).focus();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#next')).toBeFocused();
+    });
+  }
+
+  test('a list that fits does not scroll', async ({ page }) => {
+    await mountSelect(page);
+    await trigger(page).click();
+    expect(await list(page).evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
+  });
+});
+
 test.describe('agtc-select — mouse', () => {
   test('a click on the trigger toggles the list', async ({ page }) => {
     await mountSelect(page);
