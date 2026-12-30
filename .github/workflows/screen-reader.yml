@@ -23,8 +23,10 @@ jobs:
           cache-dependency-path: screen-reader/package-lock.json
       - run: npm ci
         working-directory: screen-reader
-      - run: node site/build.js
-        working-directory: .
+      - name: Build the site (the pages NVDA reads)
+        run: |
+          npm install --no-audit --no-fund
+          node site/build.js
       - name: Set up NVDA
         working-directory: screen-reader
         run: |
