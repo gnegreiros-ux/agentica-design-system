@@ -44,7 +44,7 @@ framework. They rely on:
   `Click me`, tab `Tokens`);
 - `data-testid="submitted-values"` and `data-testid="event-log"` for the two read-outs.
 
-`shared-tests/tags.js` lists the 19 components of the package. Adding a component to the
+`shared-tests/tags.js` lists the 20 components of the package. Adding a component to the
 package means adding its tag there: every example then fails until it renders it.
 
 ## Notes from building the first example

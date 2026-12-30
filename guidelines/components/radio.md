@@ -19,7 +19,7 @@ Allow choosing **exactly one** option in a mutually exclusive set.
 **This component is not:**
 - An independent multiple selection (use `<agtc-checkbox>`)
 - An on/off setting with immediate effect (use `<agtc-toggle>`)
-- A selector for many options (prefer a future `<agtc-select>` beyond ~7 choices)
+- A selector for many options (prefer `<agtc-select>` beyond ~7 choices)
 
 ---
 

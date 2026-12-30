@@ -141,6 +141,24 @@
     "events": { "agtc-input": "Émis à chaque frappe.", "agtc-change": "Émis quand le champ perd le focus." },
     "slots": {}
   },
+  "agtc-select": {
+    "attributes": {
+      "options": "Les choix : des textes, des objets avec `value`, `label` et `disabled`, ou des groupes `{ label, options }`.",
+      "name": "Nom envoyé, et repris dans les événements.",
+      "value": "Valeur de l’option choisie.",
+      "label": "Libellé visible, obligatoire.",
+      "placeholder": "Texte affiché tant que rien n’est choisi. Il ne remplace jamais le libellé.",
+      "helper-text": "Aide toujours visible, remplacée par l’erreur quand il y en a une.",
+      "error-message": "Texte de l’erreur, affiché avec `invalid`.",
+      "invalid": "Champ en erreur.",
+      "disabled": "Bloque l’interaction.",
+      "readonly": "Garde la valeur, mais la liste ne s’ouvre jamais.",
+      "required": "Rend la réponse obligatoire.",
+      "required-message": "Message de la vérification du formulaire quand rien n’est choisi. « Choose an option. » par défaut."
+    },
+    "events": { "agtc-change": "Émis quand on choisit une autre option." },
+    "slots": {}
+  },
   "agtc-link": {
     "attributes": {
       "href": "Adresse de destination.",

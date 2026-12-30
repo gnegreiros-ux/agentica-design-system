@@ -16,6 +16,7 @@ module.exports = function componentTexts({ t, esc: escape, seen, sample }) {
   const toggle = (fr, en, rest = '') => `<agtc-toggle${label(fr, en)}${rest}></agtc-toggle>`;
   const field = (fr, en, rest = '') => `<agtc-input${label(fr, en)}${rest}></agtc-input>`;
   const radios = (name, value, fr, en, options) => `<agtc-radio-group name="${name}" value="${value}"${label(fr, en)}>${options.map(([v, f, e, rest = '']) => `<agtc-radio value="${v}"${rest}>${t(f, e)}</agtc-radio>`).join('')}</agtc-radio-group>`;
+  const dropdown = (fr, en, options, rest = '') => `<agtc-select${label(fr, en)} data-options="${esc(JSON.stringify(options))}"${rest}></agtc-select>`;
   const segmented = (value, fr, en, options) => `<agtc-segmented value="${value}"${label(fr, en)} data-options="${esc(JSON.stringify(options))}"></agtc-segmented>`;
   const banner = (variant, title, text, rest = '') => `<agtc-banner variant="${variant}"${say('severity', ...{ info: ['Information&nbsp;: ', 'Information: '], success: ['Réussite&nbsp;: ', 'Success: '], warning: ['Attention&nbsp;: ', 'Warning: '], danger: ['Erreur&nbsp;: ', 'Error: '] }[variant], 'severity-label').replaceAll('&amp;', '&')}${title ? say('heading', ...title) : ''}${rest}>${t(...text)}</agtc-banner>`;
   const link = (url, fr, en, rest = '') => `<agtc-link href="${url}"${rest}>${t(fr, en)}</agtc-link>`;
@@ -125,6 +126,27 @@ module.exports = function componentTexts({ t, esc: escape, seen, sample }) {
         [null, 'maxlength', ['Une vraie limite, de la base de données ou du métier. Sans limite réelle, ne la mettez pas.', 'A real limit, from the database or the business. With no real limit, leave it out.']],
       ],
       decisions: ['094', '111', '115', '121'],
+    },
+    select: {
+      lead: ['Un choix parmi une liste, quand il y a trop d’options pour des boutons radio. La liste ouverte suit les couleurs d’Agentica.', 'A choice from a list, when there are too many options for radio buttons. The open list follows Agentica’s colors.'],
+      demo: dropdown('Pays', 'Country', [['fr', 'France'], ['ca', 'Canada'], ['br', 'Brésil', 'Brazil'], ['jp', 'Japon', 'Japan'], ['ke', 'Kenya'], ['pe', 'Pérou', 'Peru'], ['no', 'Norvège', 'Norway']], `${say('placeholder', 'Choisir un pays', 'Choose a country')}${say('helper', 'Le pays où vous vivez.', 'The country where you live.', 'helper-text')}`),
+      rules: [
+        [['La valeur choisie se voit autrement que par la couleur', 'The chosen value shows with more than color'], ['Une coche marque la valeur choisie. La ligne en cours de survol a un fond et un cadre&nbsp;: les deux ne se confondent pas.', 'A checkmark marks the chosen value. The row you are on has a background and a frame: the two are never mistaken.'], '122', dropdown('Plan', 'Plan', [['free', 'Gratuit', 'Free'], ['pro', 'Pro']], ' value="pro"'), 'semantic.color.action.primary-text', 'color: var(--agtc-semantic-color-action-primary-text)'],
+        [['Les options indisponibles restent visibles', 'Unavailable options stay visible'], ['Une option qui ne peut pas être choisie reste dans la liste, grisée, et le clavier la saute. La liste ne change pas de forme.', 'An option that cannot be chosen stays in the list, greyed, and the keyboard skips it. The list does not change shape.'], '122', dropdown('Offre', 'Offer', [['a', 'Mensuelle', 'Monthly'], ['b', 'Annuelle', 'Yearly', true]]), 'semantic.color.text.disabled', 'color: var(--agtc-semantic-color-text-disabled)'],
+        [['S’ouvrir là où il y a de la place', 'Open where there is room'], ['Sous le champ, ou au-dessus quand le bas de l’écran est trop proche. Après six options, la liste défile, et la dernière ligne coupée en deux le montre.', 'Below the field, or above it when the bottom of the screen is too close. After six options the list scrolls, and the last row cut in half shows it.'], '122', `<p>${t('Sous le champ, sinon au-dessus', 'Below the field, otherwise above')}</p>`, 'semantic.shadow.raised', 'box-shadow: var(--agtc-semantic-shadow-raised)'],
+      ],
+      practice: [
+        [true, dropdown('Pays', 'Country', [['fr', 'France'], ['ca', 'Canada'], ['br', 'Brésil', 'Brazil'], ['jp', 'Japon', 'Japan'], ['ke', 'Kenya'], ['pe', 'Pérou', 'Peru'], ['no', 'Norvège', 'Norway']], say('placeholder', 'Choisir un pays', 'Choose a country')), ['Sept options ou plus, une seule réponse&nbsp;: une liste est le bon outil.', 'Seven options or more, one answer: a list is the right tool.']],
+        [false, dropdown('Recevoir les alertes', 'Receive alerts', [['yes', 'Oui', 'Yes'], ['no', 'Non']]), ['Deux options&nbsp;: des boutons radio montrent les deux et se choisissent en un clic.', 'Two options: radio buttons show both and take one click.']],
+      ],
+      chooseTitle: ['Choisir la bonne liste', 'Choose the right control'],
+      choose: [
+        [null, 'agtc-radio-group', ['Deux à sept options, toutes visibles à la fois, dans un formulaire.', 'Two to seven options, all visible at once, in a form.']],
+        [null, 'agtc-segmented', ['Deux à cinq options courtes dont l’effet est immédiat.', 'Two to five short options with an immediate effect.']],
+        [null, 'agtc-select', ['Plus de sept options, une seule réponse.', 'More than seven options, one answer.']],
+      ],
+      keys: [['Tab', ['Atteint le champ. Liste ouverte, choisit la ligne en cours et passe au champ suivant.', 'Reaches the field. With the list open, chooses the current row and moves on.']], ['↓, Enter, Space', ['Ouvre la liste. Les flèches ne changent jamais la valeur sans l’ouvrir.', 'Opens the list. The arrows never change the value without opening it.']], ['↑ ↓, Home, End', ['Passent d’une option à l’autre, ou à la première et à la dernière.', 'Move from option to option, or to the first and the last.']], ['Enter, Space', ['Choisit la ligne en cours et ferme la liste.', 'Chooses the current row and closes the list.']], ['Escape', ['Ferme la liste sans changer la valeur.', 'Closes the list without changing the value.']], ['A – Z', ['Va à la prochaine option qui commence par cette lettre.', 'Goes to the next option that starts with that letter.']]],
+      decisions: ['094', '111', '115', '122'],
     },
     badge: {
       lead: ['Une étiquette courte qui dit où en est une chose. Elle ne se clique pas.', 'A short label that says where something stands. It is not clickable.'],

@@ -102,3 +102,16 @@ limit), but not what VoiceOver says. To do before the release: with VoiceOver in
 field and check that the count is read with the description; type past `maxlength`, stop, and
 check that the count is announced once, not on each key; submit over the limit and check that the
 refusal message is read.
+
+## Still to hear: `agtc-select` (ticket 408)
+
+Not verified by a person yet, and this is the component most at risk: the open list is a custom
+ARIA widget (the select-only combobox). Automated tests cover the structure (roles, `aria-expanded`,
+`aria-activedescendant`, `aria-selected`, the keyboard table), not what VoiceOver says. To do before
+the release, with VoiceOver in Safari (and, if possible, NVDA in Firefox): tab to the field and check
+that the label, the role and the current value are read; open it with the arrow and check that each
+option is read with its position and that the highlight moves with the voice; choose with Enter and
+check that the new value is read; check a disabled option, a group title, and the error message.
+The first thing to hear is `aria-selected`: it marks the chosen value here, not the highlighted option
+as in the APG example. If VoiceOver reads the highlighted option as "not selected" in a confusing
+way, that choice is to be revisited.

@@ -183,6 +183,7 @@ decisions that were already settled.
 | [ADR-119](ADR-119-every-page-light-and-dark.md) | Every page in light and in dark, home included; no page forces a theme (amends ADR-058 for the home page) | 2026-12-25 | ✅ Active |
 | [ADR-120](ADR-120-closed-token-scales.md) | Every semantic token cites a primitive, with no raw value or calculation; closed scales for spacing, radii (2, 4, 8, 10000px) and widths; shadows as DTCG objects | 2026-12-26 | ✅ Active |
 | [ADR-121](ADR-121-agtc-textarea-implementation.md) | `agtc-textarea`: multi-line field, vertical-only opt-in resize, one `maxlength` attribute whose limit never blocks typing, counter announced when typing pauses |
+| [ADR-122](ADR-122-agtc-select-implementation.md) | `agtc-select`: fully styled single-choice list on the select-only combobox model, highlight distinct from the chosen value, Tab chooses, placed in script |
 
 ---
 
