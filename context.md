@@ -33,7 +33,7 @@ In CSS, a token is a variable: `--agtc-component-button-primary-background`, `--
 | Component token | Human only | Principal Designer |
 | Token removed | Human only | Principal Designer, after an impact audit |
 
-## 3. Components: 18 native web components
+## 3. Components: 19 native web components
 
 Install: `npm install @agentica-ds/tokens @agentica-ds/components lit`
 
@@ -43,6 +43,7 @@ Install: `npm install @agentica-ds/tokens @agentica-ds/components lit`
 | `<agtc-icon>` | A drawing from the Lucide library, in three sizes. It carries a name, or stays silent. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/icon.md |
 | `<agtc-input>` | A line of text to fill in. Its label is always visible. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/input.md |
 | `<agtc-textarea>` | Several lines of text to fill in. A character limit is optional, and it never blocks typing. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/textarea.md |
+| `<agtc-select>` | A choice from a list, when there are too many options for radio buttons. The open list follows Agentica’s colors. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/select.md |
 | `<agtc-badge>` | A short label that says where something stands. It is not clickable. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/badge.md |
 | `<agtc-image>` | An image that keeps its place before it arrives. The page does not jump while loading. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/image.md |
 | `<agtc-card>` | A frame that brings together what belongs together. It is not clickable. | https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/card.md |
@@ -89,7 +90,7 @@ On this site, the marketing pages are index.html, pourquoi.html, architecture.ht
 | Report drift and propose a fix | Merge into main |
 | Open a pull request with a clear description | Deploy to production |
 
-## 7. The 121 decisions
+## 7. The 122 decisions
 
 Each one is at https://agentica.design/decisions/adr-NNN.html, with its context, its rejected options and its consequences.
 
@@ -214,6 +215,7 @@ Each one is at https://agentica.design/decisions/adr-NNN.html, with its context,
 - 119: Every page in light and dark
 - 120: Closed token scales
 - 121: A multi-line field whose limit never blocks typing
+- 122: A fully styled single-choice list on the select-only combobox model (proposed)
 
 ---
 

@@ -85,6 +85,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ── The options of a select, in both languages ───────────
+  // data-options holds [value, French, English, disabled]; English and disabled are optional.
+  document.querySelectorAll('agtc-select[data-options]').forEach(control => {
+    const options = JSON.parse(control.dataset.options);
+    const label = () => { control.options = options.map(([value, fr, en = fr, disabled = false]) => ({ value, label: root.lang === 'fr' ? fr : en, disabled })); };
+    label();
+    document.addEventListener('displaychange', label);
+  });
+
   // ── Sidebar drawer (mobile) ──────────────────────────────
   const sidebarToggle = document.querySelector('.sidebar-toggle');
   const sidebar = document.getElementById('site-sidebar');
