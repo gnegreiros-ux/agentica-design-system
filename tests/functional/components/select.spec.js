@@ -185,7 +185,13 @@ test.describe('agtc-select — keyboard, open', () => {
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Tab');
     expect(await valueOf(page)).toBe('Apricot');
-    await expect(page.locator('#next')).toBeFocused();
+    // Say where the focus went, in case it did not reach the next button.
+    const where = await page.evaluate(() => {
+      const a = document.activeElement;
+      const inner = a?.shadowRoot?.activeElement;
+      return `${a?.localName}#${a?.id}${inner ? ` > ${inner.localName}.${inner.className}` : ''}`;
+    });
+    expect(where, 'the focus after Tab').toBe('button#next');
   });
 
   test('Home, End and PageDown jump through the list', async ({ page }) => {

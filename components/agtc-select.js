@@ -240,13 +240,19 @@ class AgtcSelect extends LitElement {
     window.addEventListener('scroll', this._onViewport, true);
   }
 
-  _close() {
+  /**
+   * Closes the list. With `afterFocusMoves`, the top layer is released one task later: on Tab the
+   * browser moves the focus right after the key handler, and Firefox must not be asked to hide a
+   * popover in the middle of that move.
+   */
+  _close(afterFocusMoves = false) {
     this._unlisten();
     if (!this._open) return;
     this._open = false;
     this._active = -1;
     const list = this.renderRoot?.querySelector('.list');
-    try { list?.hidePopover?.(); } catch { /* already closed */ }
+    const hide = () => { try { list?.hidePopover?.(); } catch { /* already closed */ } };
+    if (afterFocusMoves) setTimeout(hide); else hide();
   }
 
   _unlisten() {
@@ -255,12 +261,12 @@ class AgtcSelect extends LitElement {
     window.removeEventListener('scroll', this._onViewport, true);
   }
 
-  _choose(index) {
+  _choose(index, afterFocusMoves = false) {
     const option = this._flat[index];
     if (!option || option.disabled) return;
     const changed = option.value !== this.value;
     this.value = option.value;
-    this._close();
+    this._close(afterFocusMoves);
     if (changed) {
       this.dispatchEvent(new CustomEvent('agtc-change', {
         bubbles: true,
@@ -389,7 +395,7 @@ class AgtcSelect extends LitElement {
     else if (key === 'Enter' || isSpaceChoice) { e.preventDefault(); this._choose(this._active); }
     else if (key === 'Escape') { e.preventDefault(); this._close(); }
     // Tab chooses the highlighted option, then lets the browser move the focus on (APG).
-    else if (key === 'Tab') { this._choose(this._active); this._close(); }
+    else if (key === 'Tab') { this._choose(this._active, true); this._close(true); }
     else if (printable) {
       e.preventDefault();
       const hit = this._typeahead(key);
