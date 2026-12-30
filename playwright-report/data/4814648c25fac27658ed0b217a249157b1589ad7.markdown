@@ -1,0 +1,439 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/all-components.spec.js >> segmented — visual regressions >> page segmented — dark
+- Location: tests/visual/components/all-components.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  5 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: segmented-dark.png
+
+Call log:
+  - Expect "toHaveScreenshot(segmented-dark.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [pressed] [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e40]
+  - generic [ref=e41]:
+    - navigation "Components" [ref=e42]:
+      - generic [ref=e43]: Components
+      - list [ref=e44]:
+        - listitem [ref=e45]:
+          - link "Button" [ref=e46] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e47]:
+          - link "Icon" [ref=e48] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e49]:
+          - link "Input" [ref=e50] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e51]:
+          - link "Textarea" [ref=e52] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e53]:
+          - link "Select" [ref=e54] [cursor=pointer]:
+            - /url: ../components/select.html
+        - listitem [ref=e55]:
+          - link "Badge" [ref=e56] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e57]:
+          - link "Image" [ref=e58] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e59]:
+          - link "Card" [ref=e60] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e61]:
+          - link "Checkbox" [ref=e62] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e63]:
+          - link "Radio" [ref=e64] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e65]:
+          - link "Toggle" [ref=e66] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e67]:
+          - link "Table" [ref=e68] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e69]:
+          - link "Code block" [ref=e70] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e71]:
+          - link "Banner" [ref=e72] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e73]:
+          - link "Link" [ref=e74] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e75]:
+          - link "Segmented control" [ref=e76] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e77]:
+          - link "Tabs" [ref=e78] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e79]:
+          - link "Feature card" [ref=e80] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e81]:
+          - link "Top navigation" [ref=e82] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e83]:
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading "Segmented control" [level=1] [ref=e86]
+          - paragraph [ref=e87]: A choice between two and five short options. The effect is immediate.
+        - generic [ref=e89]:
+          - group "Period" [ref=e90]:
+            - button "Day" [ref=e91] [cursor=pointer]
+            - button "Week" [ref=e92] [cursor=pointer]
+            - button "Month" [ref=e93] [cursor=pointer]
+          - status [ref=e94]
+      - generic [ref=e95]:
+        - heading "From rule to code" [level=2] [ref=e96]
+        - table [ref=e98]:
+          - rowgroup [ref=e104]:
+            - row "Rule Result Token Code" [ref=e105]:
+              - columnheader "Rule" [ref=e106]
+              - columnheader "Result" [ref=e107]
+              - columnheader "Token" [ref=e108]
+              - columnheader "Code" [ref=e109]
+          - rowgroup [ref=e110]:
+            - row "Always one active choice There is an answer from the start, and never two. Decision 044 View component.segmented.default.selected-background <agtc-segmented value=\"list\">" [ref=e111]:
+              - rowheader "Always one active choice There is an answer from the start, and never two. Decision 044" [ref=e112]:
+                - heading "Always one active choice" [level=3] [ref=e113]
+                - paragraph [ref=e114]: There is an answer from the start, and never two.
+                - link "Decision 044" [ref=e115] [cursor=pointer]:
+                  - /url: ../decisions/adr-044.html
+              - cell "View" [ref=e116]:
+                - generic [ref=e118]:
+                  - group "View" [ref=e119]:
+                    - button "List" [ref=e120] [cursor=pointer]
+                    - button "Grid" [ref=e121] [cursor=pointer]
+                  - status [ref=e122]
+              - cell "component.segmented.default.selected-background" [ref=e123]:
+                - code [ref=e125]:
+                  - text: component.
+                  - text: segmented.
+                  - text: default.
+                  - text: selected-
+                  - text: background
+              - cell "<agtc-segmented value=\"list\">" [ref=e126]:
+                - code [ref=e128]:
+                  - text: <agtc-
+                  - text: segmented value="list">
+            - row "Show the choice with more than color A solid background and bolder text. Decision 044 Language component.segmented.default.selected-text aria-current=\"true\"" [ref=e129]:
+              - rowheader "Show the choice with more than color A solid background and bolder text. Decision 044" [ref=e130]:
+                - heading "Show the choice with more than color" [level=3] [ref=e131]
+                - paragraph [ref=e132]: A solid background and bolder text.
+                - link "Decision 044" [ref=e133] [cursor=pointer]:
+                  - /url: ../decisions/adr-044.html
+              - cell "Language" [ref=e134]:
+                - generic [ref=e136]:
+                  - group "Language" [ref=e137]:
+                    - button "FR" [ref=e138] [cursor=pointer]
+                    - button "EN" [ref=e139] [cursor=pointer]
+                  - status [ref=e140]
+              - cell "component.segmented.default.selected-text" [ref=e141]:
+                - code [ref=e143]:
+                  - text: component.
+                  - text: segmented.
+                  - text: default.
+                  - text: selected-
+                  - text: text
+              - cell "aria-current=\"true\"" [ref=e144]:
+                - code [ref=e146]:
+                  - text: aria-
+                  - text: current="true"
+            - 'row "Name the group The name says what is being set. It is read before the options. Decision 044 Period No token: the rule is about behavior. <agtc-segmented label=\"Period\">" [ref=e147]':
+              - rowheader "Name the group The name says what is being set. It is read before the options. Decision 044" [ref=e148]:
+                - heading "Name the group" [level=3] [ref=e149]
+                - paragraph [ref=e150]: The name says what is being set. It is read before the options.
+                - link "Decision 044" [ref=e151] [cursor=pointer]:
+                  - /url: ../decisions/adr-044.html
+              - cell "Period" [ref=e152]:
+                - paragraph [ref=e154]: Period
+              - 'cell "No token: the rule is about behavior." [ref=e155]':
+                - paragraph [ref=e157]: "No token: the rule is about behavior."
+              - cell "<agtc-segmented label=\"Period\">" [ref=e158]:
+                - code [ref=e161]:
+                  - text: <agtc-
+                  - text: segmented label="Period">
+      - generic [ref=e162]:
+        - heading "Do and don’t" [level=2] [ref=e163]
+        - generic [ref=e164]:
+          - generic [ref=e165]:
+            - heading "Do" [level=3] [ref=e166]:
+              - img [ref=e167]
+              - generic [ref=e170]: Do
+            - generic [ref=e172]:
+              - group "Density" [ref=e173]:
+                - button "Compact" [ref=e174] [cursor=pointer]
+                - button "Normal" [ref=e175] [cursor=pointer]
+              - status [ref=e176]
+            - paragraph [ref=e177]: Short words, of similar length.
+          - generic [ref=e178]:
+            - heading "Don’t" [level=3] [ref=e179]:
+              - img [ref=e180]
+              - generic [ref=e184]: Don’t
+            - generic [ref=e186]:
+              - group "Density" [ref=e187]:
+                - button "As compact as possible" [ref=e188] [cursor=pointer]
+                - button "Normal" [ref=e189] [cursor=pointer]
+              - status [ref=e190]
+            - paragraph [ref=e191]: A label that is too long unbalances the control.
+      - generic [ref=e192]:
+        - heading "Choose the right control" [level=2] [ref=e193]
+        - generic [ref=e194]:
+          - generic [ref=e195]:
+            - term [ref=e196]:
+              - generic [ref=e198]:
+                - group "View" [ref=e199]:
+                  - button "List" [ref=e200] [cursor=pointer]
+                  - button "Grid" [ref=e201] [cursor=pointer]
+                - status [ref=e202]
+              - code [ref=e203]: agtc-segmented
+            - definition [ref=e204]: Change a display, right away.
+          - generic [ref=e205]:
+            - term [ref=e206]:
+              - radiogroup "Reminder" [ref=e208]:
+                - generic:
+                  - radio "Email" [checked] [ref=e209] [cursor=pointer]:
+                    - generic [ref=e212]:
+                      - generic: Email
+                  - radio "Text" [ref=e213] [cursor=pointer]:
+                    - generic [ref=e215]:
+                      - generic: Text
+              - code [ref=e216]: agtc-radio-group
+            - definition [ref=e217]: Answer in a form.
+          - generic [ref=e218]:
+            - term [ref=e219]:
+              - code [ref=e220]: agtc-tabs
+            - definition [ref=e221]: Change the content shown below.
+      - generic [ref=e222]:
+        - heading "What AI agents read" [level=2] [ref=e223]
+        - paragraph [ref=e224]: An agent that writes code reads this contract before placing the component.
+        - generic [ref=e225]:
+          - code [ref=e226]: "\"segmented\": { \"intent\": \"Single-select segmented control with immediate effect (2-5 short options)\", \"owner\": \"design-system-team\" }"
+          - generic [ref=e227]: json
+          - button "Copy code (json)" [ref=e228] [cursor=pointer]: Copy
+      - generic [ref=e229]:
+        - heading "Where these rules come from" [level=2] [ref=e230]
+        - paragraph [ref=e231]: One decision shaped this component. See what it touches in the rest of the system.
+        - generic [ref=e235]:
+          - list [ref=e236]:
+            - listitem [ref=e237]:
+              - button "044 The segmented control June 4, 2026" [pressed] [ref=e238] [cursor=pointer]:
+                - generic [ref=e239]: "044"
+                - strong [ref=e240]: The segmented control
+                - generic [ref=e241]: June 4, 2026
+          - paragraph [ref=e242]:
+            - link "Decision 044, The segmented control" [ref=e243] [cursor=pointer]:
+              - /url: ../decisions/adr-044.html
+      - generic [ref=e244]:
+        - heading "Reference" [level=2] [ref=e245]
+        - generic [ref=e246]:
+          - group [ref=e247]:
+            - generic "Attributes of agtc-segmented" [ref=e248] [cursor=pointer]:
+              - heading "Attributes of agtc-segmented" [level=3] [ref=e249]:
+                - generic [ref=e250]:
+                  - text: Attributes of
+                  - code [ref=e251]: agtc-segmented
+          - group [ref=e252]:
+            - generic "Events of agtc-segmented" [ref=e253] [cursor=pointer]:
+              - heading "Events of agtc-segmented" [level=3] [ref=e254]:
+                - generic [ref=e255]:
+                  - text: Events of
+                  - code [ref=e256]: agtc-segmented
+          - group [ref=e257]:
+            - generic "Keyboard" [ref=e258] [cursor=pointer]:
+              - heading "Keyboard" [level=3] [ref=e259]
+          - group [ref=e260]:
+            - generic "Tokens" [ref=e261] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e262]
+          - group [ref=e263]:
+            - generic "The practices we studied" [ref=e264] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e265]
+      - generic [ref=e266]:
+        - paragraph [ref=e267]:
+          - generic [ref=e268]: "Next:"
+          - link "Tabs" [ref=e269] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - paragraph [ref=e270]:
+          - link "The full guide, on GitHub" [ref=e271] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/segmented.md
+  - contentinfo [ref=e272]:
+    - navigation "Footer" [ref=e273]:
+      - generic [ref=e274]: Footer
+      - generic [ref=e275]:
+        - heading "Understand" [level=2] [ref=e276]
+        - list [ref=e277]:
+          - listitem [ref=e278]:
+            - link "Why" [ref=e279] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e280]:
+            - link "Architecture" [ref=e281] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e282]:
+            - link "Quality" [ref=e283] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e284]:
+            - link "AI" [ref=e285] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e286]:
+        - heading "Build" [level=2] [ref=e287]
+        - list [ref=e288]:
+          - listitem [ref=e289]:
+            - link "Get started" [ref=e290] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e291]:
+            - link "Foundations" [ref=e292] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e293]:
+            - link "Tokens" [ref=e294] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e295]:
+            - link "Components" [ref=e296] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e297]:
+            - link "Figma library" [ref=e298] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e299]:
+        - heading "Look up" [level=2] [ref=e300]
+        - list [ref=e301]:
+          - listitem [ref=e302]:
+            - link "Documentation" [ref=e303] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e304]:
+            - link "Decisions" [ref=e305] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e306]:
+            - link "AI agents" [ref=e307] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e308]:
+            - link "Pipelines" [ref=e309] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e310]:
+            - link "Storybook" [ref=e311] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e312]:
+            - link "GitHub" [ref=e313] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e314]:
+        - heading "Follow" [level=2] [ref=e315]
+        - list [ref=e316]:
+          - listitem [ref=e317]:
+            - link "Audit" [ref=e318] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e319]:
+            - link "Changelog" [ref=e320] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e321]:
+            - link "Continuity" [ref=e322] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e323]:
+            - link "AI brief" [ref=e324] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e325]:
+            - link "Privacy" [ref=e326] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e327]:
+      - generic [ref=e328]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e329] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e330] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | // Visual regressions for every component page (except button.html, already covered)
+  5  | const PAGES = [
+  6  |   'badge', 'banner', 'card', 'checkbox', 'code-block',
+  7  |   'icon', 'input', 'textarea', 'select', 'link', 'radio', 'segmented',
+  8  |   'table', 'tabs', 'toggle',
+  9  | ];
+  10 | 
+  11 | for (const name of PAGES) {
+  12 |   test.describe(`${name} — visual regressions`, () => {
+  13 |     for (const theme of ['light', 'dark']) {
+  14 |       test(`page ${name} — ${theme}`, async ({ page }) => {
+  15 |         // Set before the page loads: the drawings read their colors when they are built.
+  16 |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  17 |         await page.goto(`/components/${name}.html`);
+  18 |         await page.waitForLoadState('networkidle');
+  19 |         await drawEverything(page);
+> 20 |         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  21 |       });
+  22 |     }
+  23 |   });
+  24 | }
+  25 | 
+```

@@ -1,0 +1,409 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/home.spec.js >> Home — visual regressions >> dark >> full page
+- Location: tests/visual/home.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  8 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: home-dark.png
+
+Call log:
+  - Expect "toHaveScreenshot(home-dark.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 8 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 8 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [pressed] [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e40]
+  - main [ref=e42]:
+    - generic [ref=e43]:
+      - generic:
+        - heading "A design system built on decisions." [level=1]
+        - paragraph: "Agentica brings together components, tokens and accessibility rules. Behind every choice you find the decision: why, when and by whom."
+        - generic:
+          - link "Explore the components" [ref=e45] [cursor=pointer]:
+            - /url: components/index.html
+            - generic [ref=e46]: Explore the components
+          - link "Read the decisions" [ref=e47] [cursor=pointer]:
+            - /url: decisions/index.html
+      - generic:
+        - generic [ref=e48]:
+          - generic [ref=e49]: Decision 062
+          - strong [ref=e50]:
+            - link "The site uses its own components" [ref=e51] [cursor=pointer]:
+              - /url: decisions/adr-062.html
+          - paragraph [ref=e52]:
+            - img [ref=e53]
+            - generic [ref=e56]: Decided by Design System Lead
+          - paragraph [ref=e57]:
+            - img [ref=e58]
+            - generic [ref=e66]: Linked to 7 decisions before it and 1 after
+        - generic [ref=e67]: June 15, 2026
+        - generic [ref=e68]: Browse the decisions over time
+        - slider "Browse the decisions over time" [ref=e69]: "62"
+        - generic [ref=e70]:
+          - generic [ref=e71]: First decision May 28, 2026
+          - generic [ref=e72]: Latest decision December 29, 2026
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - heading "Teams accumulate invisible decisions." [level=2] [ref=e75]
+        - paragraph [ref=e76]: They scatter across Figma, GitHub, Slack and Confluence. Documentation ages, the reason gets lost, and a few experts become indispensable.
+      - figure [ref=e77]:
+        - img [ref=e78]
+    - generic [ref=e954]:
+      - heading "Every rule reads all the way to the code." [level=2] [ref=e955]
+      - paragraph [ref=e956]: A library gives you a button. Agentica also gives you the reason, the token and the instruction AI agents follow.
+      - table [ref=e958]:
+        - rowgroup [ref=e965]:
+          - row "Decision Result Token Code AI agents" [ref=e966]:
+            - columnheader "Decision" [ref=e967]
+            - columnheader "Result" [ref=e968]
+            - columnheader "Token" [ref=e969]
+            - columnheader "Code" [ref=e970]
+            - columnheader "AI agents" [ref=e971]
+        - rowgroup [ref=e972]:
+          - 'row "We say critical, not danger. The name says what the system must do: ask for confirmation. Decision 005 Delete the folder component.button.critical <agtc-button variant=\"critical\"> \"requires-confirmation\": true" [ref=e973]':
+            - 'rowheader "We say critical, not danger. The name says what the system must do: ask for confirmation. Decision 005" [ref=e974]':
+              - heading "We say critical, not danger." [level=3] [ref=e975]
+              - paragraph [ref=e976]: "The name says what the system must do: ask for confirmation."
+              - link "Decision 005" [ref=e977] [cursor=pointer]:
+                - /url: decisions/adr-005.html
+            - cell "Delete the folder" [ref=e978]:
+              - generic [ref=e980]:
+                - button "Delete the folder" [ref=e981] [cursor=pointer]:
+                  - generic [ref=e982]: Delete the folder
+                - status [ref=e983]
+            - cell "component.button.critical" [ref=e984]:
+              - code [ref=e986]:
+                - text: component.
+                - text: button.
+                - text: critical
+            - cell "<agtc-button variant=\"critical\">" [ref=e987]:
+              - code [ref=e989]:
+                - text: <agtc-
+                - text: button variant="critical">
+            - 'cell "\"requires-confirmation\": true" [ref=e990]':
+              - code [ref=e992]:
+                - text: "\"requires-"
+                - text: "confirmation\": true"
+          - row "Everything is measured in multiples of 4 px. One unit, for every product. Decision 020 Eight bars, from 4 to 40 px semantic.space.control.padding-x var(--agtc-semantic-space-control-padding-x) No hard-coded spacing." [ref=e993]:
+            - rowheader "Everything is measured in multiples of 4 px. One unit, for every product. Decision 020" [ref=e994]:
+              - heading "Everything is measured in multiples of 4 px." [level=3] [ref=e995]
+              - paragraph [ref=e996]: One unit, for every product.
+              - link "Decision 020" [ref=e997] [cursor=pointer]:
+                - /url: decisions/adr-020.html
+            - cell "Eight bars, from 4 to 40 px" [ref=e998]:
+              - generic [ref=e1009]: Eight bars, from 4 to 40 px
+            - cell "semantic.space.control.padding-x" [ref=e1010]:
+              - code [ref=e1012]:
+                - text: semantic.
+                - text: space.
+                - text: control.
+                - text: padding-
+                - text: x
+            - cell "var(--agtc-semantic-space-control-padding-x)" [ref=e1013]:
+              - code [ref=e1015]:
+                - text: var(--
+                - text: agtc-
+                - text: semantic-
+                - text: space-
+                - text: control-
+                - text: padding-
+                - text: x)
+            - cell "No hard-coded spacing." [ref=e1016]:
+              - paragraph [ref=e1018]: No hard-coded spacing.
+          - 'row "Focus is visible everywhere. With a keyboard, everyone knows where they are. Decision 055 Save semantic.color.border.focus outline-color: var(--agtc-semantic-color-border-focus) No interactive element without a visible focus." [ref=e1019]':
+            - rowheader "Focus is visible everywhere. With a keyboard, everyone knows where they are. Decision 055" [ref=e1020]:
+              - heading "Focus is visible everywhere." [level=3] [ref=e1021]
+              - paragraph [ref=e1022]: With a keyboard, everyone knows where they are.
+              - link "Decision 055" [ref=e1023] [cursor=pointer]:
+                - /url: decisions/adr-055.html
+            - cell "Save" [ref=e1024]:
+              - generic [ref=e1027]:
+                - button "Save" [ref=e1028] [cursor=pointer]:
+                  - generic [ref=e1029]: Save
+                - status [ref=e1030]
+            - cell "semantic.color.border.focus" [ref=e1031]:
+              - code [ref=e1033]:
+                - text: semantic.
+                - text: color.
+                - text: border.
+                - text: focus
+            - 'cell "outline-color: var(--agtc-semantic-color-border-focus)" [ref=e1034]':
+              - code [ref=e1036]:
+                - text: outline-
+                - text: "color: var(--"
+                - text: agtc-
+                - text: semantic-
+                - text: color-
+                - text: border-
+                - text: focus)
+            - cell "No interactive element without a visible focus." [ref=e1037]:
+              - paragraph [ref=e1039]: No interactive element without a visible focus.
+    - generic [ref=e1040]:
+      - figure [ref=e1041]:
+        - img [ref=e1042]
+      - generic [ref=e1639]:
+        - heading "Agents propose, a person decides." [level=2] [ref=e1640]
+        - generic [ref=e1641]:
+          - generic [ref=e1642]:
+            - term [ref=e1643]:
+              - img [ref=e1644]
+              - text: A contract AI agents can read
+            - definition [ref=e1647]:
+              - text: Each variant says when to use it and when not to.
+              - link "Decision 102" [ref=e1648] [cursor=pointer]:
+                - /url: decisions/adr-102.html
+          - generic [ref=e1649]:
+            - term [ref=e1650]:
+              - img [ref=e1651]
+              - text: A person has the final word
+            - definition [ref=e1655]:
+              - text: Agents flag deviations. A human approves, and the decision joins the weave.
+              - link "Decision 004" [ref=e1656] [cursor=pointer]:
+                - /url: decisions/adr-004.html
+    - generic [ref=e1657]:
+      - heading "Frameworks come and go, decisions stay." [level=2] [ref=e1658]
+      - figure [ref=e1659]:
+        - img [ref=e1660]
+      - generic [ref=e2986]:
+        - generic [ref=e2987]:
+          - term [ref=e2988]:
+            - img [ref=e2989]
+            - text: Native web components
+          - definition [ref=e2992]:
+            - text: The same button works in an HTML page and in an Angular app. Changing framework does not change the rule.
+            - link "Decision 002" [ref=e2993] [cursor=pointer]:
+              - /url: decisions/adr-002.html
+        - generic [ref=e2994]:
+          - term [ref=e2995]:
+            - img [ref=e2996]
+            - text: Tokens in an open standard
+          - definition [ref=e2999]:
+            - text: The W3C format, compiled to CSS variables, JavaScript and Tailwind.
+            - link "Decision 052" [ref=e3000] [cursor=pointer]:
+              - /url: decisions/adr-052.html
+    - generic [ref=e3001]:
+      - heading "Two crafts, one source." [level=2] [ref=e3002]
+      - list [ref=e3003]:
+        - listitem [ref=e3004]:
+          - heading "Designers" [level=3] [ref=e3005]:
+            - img [ref=e3006]
+            - text: Designers
+          - paragraph [ref=e3011]: Design with the components and variables of the Figma library.
+          - list [ref=e3012]:
+            - listitem [ref=e3013]:
+              - link "Get started in Figma" [ref=e3014] [cursor=pointer]:
+                - /url: get-started.html#designers
+            - listitem [ref=e3015]:
+              - link "See the Figma library" [ref=e3016] [cursor=pointer]:
+                - /url: resources.html
+            - listitem [ref=e3017]:
+              - link "Browse the foundations" [ref=e3018] [cursor=pointer]:
+                - /url: foundations/index.html
+        - listitem [ref=e3019]:
+          - heading "Developers" [level=3] [ref=e3020]:
+            - img [ref=e3021]
+            - text: Developers
+          - paragraph [ref=e3024]: Install the npm packages in an HTML, Angular, Vue or React page.
+          - list [ref=e3025]:
+            - listitem [ref=e3026]:
+              - link "Install the packages" [ref=e3027] [cursor=pointer]:
+                - /url: get-started.html#developers
+            - listitem [ref=e3028]:
+              - link "Explore the tokens" [ref=e3029] [cursor=pointer]:
+                - /url: tokens/index.html
+            - listitem [ref=e3030]:
+              - link "Open Storybook" [ref=e3031] [cursor=pointer]:
+                - /url: https://agentica.design/storybook/
+    - generic [ref=e3032]:
+      - heading "See one rule up close." [level=2] [ref=e3033]
+      - link "Open the button page" [ref=e3035] [cursor=pointer]:
+        - /url: components/button.html
+        - generic [ref=e3036]: Open the button page
+  - contentinfo [ref=e3037]:
+    - navigation "Footer" [ref=e3038]:
+      - generic [ref=e3039]: Footer
+      - generic [ref=e3040]:
+        - heading "Understand" [level=2] [ref=e3041]
+        - list [ref=e3042]:
+          - listitem [ref=e3043]:
+            - link "Why" [ref=e3044] [cursor=pointer]:
+              - /url: pourquoi.html
+          - listitem [ref=e3045]:
+            - link "Architecture" [ref=e3046] [cursor=pointer]:
+              - /url: architecture.html
+          - listitem [ref=e3047]:
+            - link "Quality" [ref=e3048] [cursor=pointer]:
+              - /url: qualite.html
+          - listitem [ref=e3049]:
+            - link "AI" [ref=e3050] [cursor=pointer]:
+              - /url: ia.html
+      - generic [ref=e3051]:
+        - heading "Build" [level=2] [ref=e3052]
+        - list [ref=e3053]:
+          - listitem [ref=e3054]:
+            - link "Get started" [ref=e3055] [cursor=pointer]:
+              - /url: get-started.html
+          - listitem [ref=e3056]:
+            - link "Foundations" [ref=e3057] [cursor=pointer]:
+              - /url: foundations/index.html
+          - listitem [ref=e3058]:
+            - link "Tokens" [ref=e3059] [cursor=pointer]:
+              - /url: tokens/index.html
+          - listitem [ref=e3060]:
+            - link "Components" [ref=e3061] [cursor=pointer]:
+              - /url: components/index.html
+          - listitem [ref=e3062]:
+            - link "Figma library" [ref=e3063] [cursor=pointer]:
+              - /url: resources.html
+      - generic [ref=e3064]:
+        - heading "Look up" [level=2] [ref=e3065]
+        - list [ref=e3066]:
+          - listitem [ref=e3067]:
+            - link "Documentation" [ref=e3068] [cursor=pointer]:
+              - /url: documentation.html
+          - listitem [ref=e3069]:
+            - link "Decisions" [ref=e3070] [cursor=pointer]:
+              - /url: decisions/index.html
+          - listitem [ref=e3071]:
+            - link "AI agents" [ref=e3072] [cursor=pointer]:
+              - /url: agents/index.html
+          - listitem [ref=e3073]:
+            - link "Pipelines" [ref=e3074] [cursor=pointer]:
+              - /url: pipelines/index.html
+          - listitem [ref=e3075]:
+            - link "Storybook" [ref=e3076] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e3077]:
+            - link "GitHub" [ref=e3078] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e3079]:
+        - heading "Follow" [level=2] [ref=e3080]
+        - list [ref=e3081]:
+          - listitem [ref=e3082]:
+            - link "Audit" [ref=e3083] [cursor=pointer]:
+              - /url: audit.html
+          - listitem [ref=e3084]:
+            - link "Changelog" [ref=e3085] [cursor=pointer]:
+              - /url: changelog.html
+          - listitem [ref=e3086]:
+            - link "Continuity" [ref=e3087] [cursor=pointer]:
+              - /url: continuite.html
+          - listitem [ref=e3088]:
+            - link "AI brief" [ref=e3089] [cursor=pointer]:
+              - /url: ai-brief.html
+          - listitem [ref=e3090]:
+            - link "Privacy" [ref=e3091] [cursor=pointer]:
+              - /url: privacy.html
+    - generic [ref=e3092]:
+      - generic [ref=e3093]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e3094] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e3095] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from './draw-everything.js';
+  3  | 
+  4  | test.describe('Home — visual regressions', () => {
+  5  |   for (const theme of ['light', 'dark']) {
+  6  |     test.describe(theme, () => {
+  7  |       test.beforeEach(async ({ page }) => {
+  8  |         // Set before the page loads: the drawings read their colors when they are built.
+  9  |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  10 |         await page.goto('/');
+  11 |         await page.waitForLoadState('networkidle');
+  12 |       });
+  13 | 
+  14 |       test('full page', async ({ page }) => {
+  15 |         await drawEverything(page);
+> 16 |         await expect(page).toHaveScreenshot(`home-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  17 |       });
+  18 | 
+  19 |       test('hero above the fold', async ({ page }) => {
+  20 |         await page.setViewportSize({ width: 1440, height: 900 });
+  21 |         await expect(page).toHaveScreenshot(`home-hero-${theme}.png`, {
+  22 |           clip: { x: 0, y: 0, width: 1440, height: 900 },
+  23 |         });
+  24 |       });
+  25 | 
+  26 |       test('mobile 375px', async ({ page }) => {
+  27 |         await page.setViewportSize({ width: 375, height: 812 });
+  28 |         await drawEverything(page);
+  29 |         await expect(page).toHaveScreenshot(`home-mobile-${theme}.png`, { fullPage: true });
+  30 |       });
+  31 |     });
+  32 |   }
+  33 | });
+  34 | 
+```

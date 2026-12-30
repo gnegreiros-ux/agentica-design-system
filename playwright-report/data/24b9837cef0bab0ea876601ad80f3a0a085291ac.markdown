@@ -1,0 +1,433 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/all-components.spec.js >> card — visual regressions >> page card — light
+- Location: tests/visual/components/all-components.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  5 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: card-light.png
+
+Call log:
+  - Expect "toHaveScreenshot(card-light.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e36]
+  - generic [ref=e37]:
+    - navigation "Components" [ref=e38]:
+      - generic [ref=e39]: Components
+      - list [ref=e40]:
+        - listitem [ref=e41]:
+          - link "Button" [ref=e42] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e43]:
+          - link "Icon" [ref=e44] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e45]:
+          - link "Input" [ref=e46] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e47]:
+          - link "Textarea" [ref=e48] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e49]:
+          - link "Select" [ref=e50] [cursor=pointer]:
+            - /url: ../components/select.html
+        - listitem [ref=e51]:
+          - link "Badge" [ref=e52] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e53]:
+          - link "Image" [ref=e54] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e55]:
+          - link "Card" [ref=e56] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e57]:
+          - link "Checkbox" [ref=e58] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e59]:
+          - link "Radio" [ref=e60] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e61]:
+          - link "Toggle" [ref=e62] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e63]:
+          - link "Table" [ref=e64] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e65]:
+          - link "Code block" [ref=e66] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e67]:
+          - link "Banner" [ref=e68] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e69]:
+          - link "Link" [ref=e70] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e71]:
+          - link "Segmented control" [ref=e72] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e73]:
+          - link "Tabs" [ref=e74] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e75]:
+          - link "Feature card" [ref=e76] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e77]:
+          - link "Top navigation" [ref=e78] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - heading "Card" [level=1] [ref=e82]
+          - paragraph [ref=e83]: A frame that brings together what belongs together. It is not clickable.
+        - generic [ref=e86]:
+          - generic [ref=e88]: Account
+          - paragraph [ref=e90]: Your personal information and your language.
+          - generic [ref=e92]:
+            - button "Edit" [ref=e93] [cursor=pointer]:
+              - generic [ref=e94]: Edit
+            - status [ref=e95]
+      - generic [ref=e96]:
+        - heading "From rule to code" [level=2] [ref=e97]
+        - table [ref=e99]:
+          - rowgroup [ref=e105]:
+            - row "Rule Result Token Code" [ref=e106]:
+              - columnheader "Rule" [ref=e107]
+              - columnheader "Result" [ref=e108]
+              - columnheader "Token" [ref=e109]
+              - columnheader "Code" [ref=e110]
+          - rowgroup [ref=e111]:
+            - row "Let the card draw its lines The header and the footer add their separator as soon as they hold content. Decision 035 Header Body component.card.default.border <div slot=\"header\">" [ref=e112]:
+              - rowheader "Let the card draw its lines The header and the footer add their separator as soon as they hold content. Decision 035" [ref=e113]:
+                - heading "Let the card draw its lines" [level=3] [ref=e114]
+                - paragraph [ref=e115]: The header and the footer add their separator as soon as they hold content.
+                - link "Decision 035" [ref=e116] [cursor=pointer]:
+                  - /url: ../decisions/adr-035.html
+              - cell "Header Body" [ref=e117]:
+                - generic [ref=e120]:
+                  - generic [ref=e122]: Header
+                  - generic [ref=e123]:
+                    - generic: Body
+              - cell "component.card.default.border" [ref=e124]:
+                - code [ref=e126]:
+                  - text: component.
+                  - text: card.
+                  - text: default.
+                  - text: border
+              - cell "<div slot=\"header\">" [ref=e127]:
+                - code [ref=e129]: <div slot="header">
+            - 'row "Take one of the four paddings No free value: the cards on a page stay aligned. Decision 035 Large padding component.card.padding-lg <agtc-card padding=\"lg\">" [ref=e130]':
+              - 'rowheader "Take one of the four paddings No free value: the cards on a page stay aligned. Decision 035" [ref=e131]':
+                - heading "Take one of the four paddings" [level=3] [ref=e132]
+                - paragraph [ref=e133]: "No free value: the cards on a page stay aligned."
+                - link "Decision 035" [ref=e134] [cursor=pointer]:
+                  - /url: ../decisions/adr-035.html
+              - cell "Large padding" [ref=e135]:
+                - generic [ref=e139]:
+                  - generic: Large padding
+              - cell "component.card.padding-lg" [ref=e140]:
+                - code [ref=e142]:
+                  - text: component.
+                  - text: card.
+                  - text: padding-
+                  - text: lg
+              - cell "<agtc-card padding=\"lg\">" [ref=e143]:
+                - code [ref=e145]:
+                  - text: <agtc-
+                  - text: card padding="lg">
+            - row "Cast a shadow only when raised The shadow is a token. It changes with the theme. Decision 049 Raised component.card.elevated.shadow <agtc-card variant=\"elevated\">" [ref=e146]:
+              - rowheader "Cast a shadow only when raised The shadow is a token. It changes with the theme. Decision 049" [ref=e147]:
+                - heading "Cast a shadow only when raised" [level=3] [ref=e148]
+                - paragraph [ref=e149]: The shadow is a token. It changes with the theme.
+                - link "Decision 049" [ref=e150] [cursor=pointer]:
+                  - /url: ../decisions/adr-049.html
+              - cell "Raised" [ref=e151]:
+                - generic [ref=e155]:
+                  - generic: Raised
+              - cell "component.card.elevated.shadow" [ref=e156]:
+                - code [ref=e158]:
+                  - text: component.
+                  - text: card.
+                  - text: elevated.
+                  - text: shadow
+              - cell "<agtc-card variant=\"elevated\">" [ref=e159]:
+                - code [ref=e161]:
+                  - text: <agtc-
+                  - text: card variant="elevated">
+      - generic [ref=e162]:
+        - heading "Do and don’t" [level=2] [ref=e163]
+        - generic [ref=e164]:
+          - generic [ref=e165]:
+            - heading "Do" [level=3] [ref=e166]:
+              - img [ref=e167]
+              - generic [ref=e170]: Do
+            - link "See the March invoice" [ref=e176] [cursor=pointer]:
+              - /url: "#card"
+              - generic: See the March invoice
+            - paragraph [ref=e177]: A real link, with clear text, inside the card.
+          - generic [ref=e178]:
+            - heading "Don’t" [level=3] [ref=e179]:
+              - img [ref=e180]
+              - generic [ref=e184]: Don’t
+            - generic [ref=e191]:
+              - generic: A card inside a card
+            - paragraph [ref=e192]: "Frames inside frames: it is no longer clear what belongs together."
+      - generic [ref=e193]:
+        - heading "Choose the right variant" [level=2] [ref=e194]
+        - generic [ref=e195]:
+          - generic [ref=e196]:
+            - term [ref=e197]:
+              - generic [ref=e201]:
+                - generic:
+                  - generic [ref=e202]: Border
+                  - paragraph [ref=e203]: A thin line
+              - code [ref=e204]: default
+            - definition [ref=e205]: Everyday use.
+          - generic [ref=e206]:
+            - term [ref=e207]:
+              - generic [ref=e211]:
+                - generic:
+                  - generic [ref=e212]: Raised
+                  - paragraph [ref=e213]: A shadow
+              - code [ref=e214]: elevated
+            - definition [ref=e215]: Content to notice first.
+          - generic [ref=e216]:
+            - term [ref=e217]:
+              - generic [ref=e221]:
+                - generic:
+                  - generic [ref=e222]: Background
+                  - paragraph [ref=e223]: A soft background
+              - code [ref=e224]: flat
+            - definition [ref=e225]: Secondary content, with no outline.
+      - generic [ref=e226]:
+        - heading "What AI agents read" [level=2] [ref=e227]
+        - paragraph [ref=e228]: An agent that writes code reads this contract before placing the component.
+        - generic [ref=e229]:
+          - code [ref=e230]: "\"card\": { \"intent\": \"Group related information in a distinct visual container\", \"owner\": \"design-system-team\" }"
+          - generic [ref=e231]: json
+          - button "Copy code (json)" [ref=e232] [cursor=pointer]: Copy
+      - generic [ref=e233]:
+        - heading "Where these rules come from" [level=2] [ref=e234]
+        - paragraph [ref=e235]: Two decisions shaped this component. Choose one to see what it touches in the rest of the system.
+        - generic [ref=e239]:
+          - list [ref=e240]:
+            - listitem [ref=e241]:
+              - button "035 The card May 31, 2026" [pressed] [ref=e242] [cursor=pointer]:
+                - generic [ref=e243]: "035"
+                - strong [ref=e244]: The card
+                - generic [ref=e245]: May 31, 2026
+            - listitem [ref=e246]:
+              - button "049 The card shadow becomes a token June 5, 2026" [ref=e247] [cursor=pointer]:
+                - generic [ref=e248]: "049"
+                - strong [ref=e249]: The card shadow becomes a token
+                - generic [ref=e250]: June 5, 2026
+          - paragraph [ref=e251]:
+            - link "Decision 035, The card" [ref=e252] [cursor=pointer]:
+              - /url: ../decisions/adr-035.html
+      - generic [ref=e253]:
+        - heading "Reference" [level=2] [ref=e254]
+        - generic [ref=e255]:
+          - group [ref=e256]:
+            - generic "Attributes of agtc-card" [ref=e257] [cursor=pointer]:
+              - heading "Attributes of agtc-card" [level=3] [ref=e258]:
+                - generic [ref=e259]:
+                  - text: Attributes of
+                  - code [ref=e260]: agtc-card
+          - group [ref=e261]:
+            - generic "Slots of agtc-card" [ref=e262] [cursor=pointer]:
+              - heading "Slots of agtc-card" [level=3] [ref=e263]:
+                - generic [ref=e264]:
+                  - text: Slots of
+                  - code [ref=e265]: agtc-card
+          - group [ref=e266]:
+            - generic "Tokens" [ref=e267] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e268]
+          - group [ref=e269]:
+            - generic "The practices we studied" [ref=e270] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e271]
+      - generic [ref=e272]:
+        - paragraph [ref=e273]:
+          - generic [ref=e274]: "Next:"
+          - link "Checkbox" [ref=e275] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - paragraph [ref=e276]:
+          - link "The full guide, on GitHub" [ref=e277] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/card.md
+  - contentinfo [ref=e278]:
+    - navigation "Footer" [ref=e279]:
+      - generic [ref=e280]: Footer
+      - generic [ref=e281]:
+        - heading "Understand" [level=2] [ref=e282]
+        - list [ref=e283]:
+          - listitem [ref=e284]:
+            - link "Why" [ref=e285] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e286]:
+            - link "Architecture" [ref=e287] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e288]:
+            - link "Quality" [ref=e289] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e290]:
+            - link "AI" [ref=e291] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e292]:
+        - heading "Build" [level=2] [ref=e293]
+        - list [ref=e294]:
+          - listitem [ref=e295]:
+            - link "Get started" [ref=e296] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e297]:
+            - link "Foundations" [ref=e298] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e299]:
+            - link "Tokens" [ref=e300] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e301]:
+            - link "Components" [ref=e302] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e303]:
+            - link "Figma library" [ref=e304] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e305]:
+        - heading "Look up" [level=2] [ref=e306]
+        - list [ref=e307]:
+          - listitem [ref=e308]:
+            - link "Documentation" [ref=e309] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e310]:
+            - link "Decisions" [ref=e311] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e312]:
+            - link "AI agents" [ref=e313] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e314]:
+            - link "Pipelines" [ref=e315] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e316]:
+            - link "Storybook" [ref=e317] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e318]:
+            - link "GitHub" [ref=e319] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e320]:
+        - heading "Follow" [level=2] [ref=e321]
+        - list [ref=e322]:
+          - listitem [ref=e323]:
+            - link "Audit" [ref=e324] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e325]:
+            - link "Changelog" [ref=e326] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e327]:
+            - link "Continuity" [ref=e328] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e329]:
+            - link "AI brief" [ref=e330] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e331]:
+            - link "Privacy" [ref=e332] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e333]:
+      - generic [ref=e334]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e335] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e336] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | // Visual regressions for every component page (except button.html, already covered)
+  5  | const PAGES = [
+  6  |   'badge', 'banner', 'card', 'checkbox', 'code-block',
+  7  |   'icon', 'input', 'textarea', 'select', 'link', 'radio', 'segmented',
+  8  |   'table', 'tabs', 'toggle',
+  9  | ];
+  10 | 
+  11 | for (const name of PAGES) {
+  12 |   test.describe(`${name} — visual regressions`, () => {
+  13 |     for (const theme of ['light', 'dark']) {
+  14 |       test(`page ${name} — ${theme}`, async ({ page }) => {
+  15 |         // Set before the page loads: the drawings read their colors when they are built.
+  16 |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  17 |         await page.goto(`/components/${name}.html`);
+  18 |         await page.waitForLoadState('networkidle');
+  19 |         await drawEverything(page);
+> 20 |         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  21 |       });
+  22 |     }
+  23 |   });
+  24 | }
+  25 | 
+```

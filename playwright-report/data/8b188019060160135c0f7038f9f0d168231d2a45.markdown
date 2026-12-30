@@ -1,0 +1,457 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/all-components.spec.js >> banner — visual regressions >> page banner — dark
+- Location: tests/visual/components/all-components.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  5 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: banner-dark.png
+
+Call log:
+  - Expect "toHaveScreenshot(banner-dark.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [pressed] [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e40]
+  - generic [ref=e41]:
+    - navigation "Components" [ref=e42]:
+      - generic [ref=e43]: Components
+      - list [ref=e44]:
+        - listitem [ref=e45]:
+          - link "Button" [ref=e46] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e47]:
+          - link "Icon" [ref=e48] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e49]:
+          - link "Input" [ref=e50] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e51]:
+          - link "Textarea" [ref=e52] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e53]:
+          - link "Select" [ref=e54] [cursor=pointer]:
+            - /url: ../components/select.html
+        - listitem [ref=e55]:
+          - link "Badge" [ref=e56] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e57]:
+          - link "Image" [ref=e58] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e59]:
+          - link "Card" [ref=e60] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e61]:
+          - link "Checkbox" [ref=e62] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e63]:
+          - link "Radio" [ref=e64] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e65]:
+          - link "Toggle" [ref=e66] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e67]:
+          - link "Table" [ref=e68] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e69]:
+          - link "Code block" [ref=e70] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e71]:
+          - link "Banner" [ref=e72] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e73]:
+          - link "Link" [ref=e74] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e75]:
+          - link "Segmented control" [ref=e76] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e77]:
+          - link "Tabs" [ref=e78] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e79]:
+          - link "Feature card" [ref=e80] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e81]:
+          - link "Top navigation" [ref=e82] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e83]:
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading "Banner" [level=1] [ref=e86]
+          - paragraph [ref=e87]: "A message in the page: information, success, a warning or an error."
+        - generic [ref=e90]:
+          - generic [ref=e91]: "Warning:"
+          - img [ref=e94]
+          - generic [ref=e96]:
+            - strong [ref=e97]: Late payment
+            - generic [ref=e98]:
+              - generic: The March invoice is still to be paid.
+      - generic [ref=e99]:
+        - heading "From rule to code" [level=2] [ref=e100]
+        - table [ref=e102]:
+          - rowgroup [ref=e108]:
+            - row "Rule Result Token Code" [ref=e109]:
+              - columnheader "Rule" [ref=e110]
+              - columnheader "Result" [ref=e111]
+              - columnheader "Token" [ref=e112]
+              - columnheader "Code" [ref=e113]
+          - rowgroup [ref=e114]:
+            - 'row "Say the severity in words An icon for the eye, a word for screen readers. Color only repeats it. Decision 042 Error: Payment rejected. component.banner.danger.accent <agtc-banner variant=\"danger\">" [ref=e115]':
+              - rowheader "Say the severity in words An icon for the eye, a word for screen readers. Color only repeats it. Decision 042" [ref=e116]:
+                - heading "Say the severity in words" [level=3] [ref=e117]
+                - paragraph [ref=e118]: An icon for the eye, a word for screen readers. Color only repeats it.
+                - link "Decision 042" [ref=e119] [cursor=pointer]:
+                  - /url: ../decisions/adr-042.html
+              - 'cell "Error: Payment rejected." [ref=e120]':
+                - generic [ref=e123]:
+                  - generic [ref=e124]: "Error:"
+                  - img [ref=e127]
+                  - generic [ref=e130]:
+                    - generic: Payment rejected.
+              - cell "component.banner.danger.accent" [ref=e131]:
+                - code [ref=e133]:
+                  - text: component.
+                  - text: banner.
+                  - text: danger.
+                  - text: accent
+              - cell "<agtc-banner variant=\"danger\">" [ref=e134]:
+                - code [ref=e136]:
+                  - text: <agtc-
+                  - text: banner variant="danger">
+            - 'row "Announce only what just happened A message present from the start does not interrupt reading. Decision 042 Success: Changes saved. No token: the rule is about behavior. <agtc-banner live=\"polite\">" [ref=e137]':
+              - rowheader "Announce only what just happened A message present from the start does not interrupt reading. Decision 042" [ref=e138]:
+                - heading "Announce only what just happened" [level=3] [ref=e139]
+                - paragraph [ref=e140]: A message present from the start does not interrupt reading.
+                - link "Decision 042" [ref=e141] [cursor=pointer]:
+                  - /url: ../decisions/adr-042.html
+              - 'cell "Success: Changes saved." [ref=e142]':
+                - generic [ref=e145]:
+                  - generic [ref=e146]: "Success:"
+                  - img [ref=e149]
+                  - generic [ref=e153]:
+                    - generic: Changes saved.
+              - 'cell "No token: the rule is about behavior." [ref=e154]':
+                - paragraph [ref=e156]: "No token: the rule is about behavior."
+              - cell "<agtc-banner live=\"polite\">" [ref=e157]:
+                - code [ref=e159]:
+                  - text: <agtc-
+                  - text: banner live="polite">
+            - 'row "Leave the error in place An error never disappears on its own. Decision 045 Closed by the person, never by a timer No token: the rule is about behavior. <agtc-banner dismissible>" [ref=e160]':
+              - rowheader "Leave the error in place An error never disappears on its own. Decision 045" [ref=e161]:
+                - heading "Leave the error in place" [level=3] [ref=e162]
+                - paragraph [ref=e163]: An error never disappears on its own.
+                - link "Decision 045" [ref=e164] [cursor=pointer]:
+                  - /url: ../decisions/adr-045.html
+              - cell "Closed by the person, never by a timer" [ref=e165]:
+                - paragraph [ref=e167]: Closed by the person, never by a timer
+              - 'cell "No token: the rule is about behavior." [ref=e168]':
+                - paragraph [ref=e170]: "No token: the rule is about behavior."
+              - cell "<agtc-banner dismissible>" [ref=e171]:
+                - code [ref=e173]:
+                  - text: <agtc-
+                  - text: banner dismissible>
+      - generic [ref=e174]:
+        - heading "Do and don’t" [level=2] [ref=e175]
+        - generic [ref=e176]:
+          - generic [ref=e177]:
+            - heading "Do" [level=3] [ref=e178]:
+              - img [ref=e179]
+              - generic [ref=e182]: Do
+            - generic [ref=e185]:
+              - generic [ref=e186]: "Error:"
+              - img [ref=e189]
+              - generic [ref=e191]:
+                - strong [ref=e192]: Connection lost
+                - generic [ref=e193]:
+                  - generic: Your changes are kept. Try again in a moment.
+            - paragraph [ref=e194]: What is happening, then what to do.
+          - generic [ref=e195]:
+            - heading "Don’t" [level=3] [ref=e196]:
+              - img [ref=e197]
+              - generic [ref=e201]: Don’t
+            - generic [ref=e204]:
+              - generic [ref=e205]: "Error:"
+              - img [ref=e208]
+              - generic [ref=e210]:
+                - strong [ref=e211]: Error
+                - generic [ref=e212]:
+                  - generic: An error occurred.
+            - paragraph [ref=e213]: No cause, no solution.
+      - generic [ref=e214]:
+        - heading "Choose the right variant" [level=2] [ref=e215]
+        - generic [ref=e216]:
+          - generic [ref=e217]:
+            - term [ref=e218]:
+              - generic [ref=e221]:
+                - generic [ref=e222]: "Information:"
+                - img [ref=e225]
+                - generic [ref=e228]:
+                  - generic: Read only.
+              - code [ref=e229]: info
+            - definition [ref=e230]: A useful detail, with no urgency.
+          - generic [ref=e231]:
+            - term [ref=e232]:
+              - generic [ref=e235]:
+                - generic [ref=e236]: "Success:"
+                - img [ref=e239]
+                - generic [ref=e243]:
+                  - generic: Saved.
+              - code [ref=e244]: success
+            - definition [ref=e245]: An action has just succeeded.
+          - generic [ref=e246]:
+            - term [ref=e247]:
+              - generic [ref=e250]:
+                - generic [ref=e251]: "Warning:"
+                - img [ref=e254]
+                - generic [ref=e257]:
+                  - generic: Three linked files.
+              - code [ref=e258]: warning
+            - definition [ref=e259]: A consequence to know before going on.
+          - generic [ref=e260]:
+            - term [ref=e261]:
+              - generic [ref=e264]:
+                - generic [ref=e265]: "Error:"
+                - img [ref=e268]
+                - generic [ref=e271]:
+                  - generic: Could not send.
+              - code [ref=e272]: danger
+            - definition [ref=e273]: Something is blocked.
+      - generic [ref=e274]:
+        - heading "What AI agents read" [level=2] [ref=e275]
+        - paragraph [ref=e276]: An agent that writes code reads this contract before placing the component.
+        - generic [ref=e277]:
+          - code [ref=e278]: "\"banner\": { \"intent\": \"Contextual inline message (callout/alert) — info, success, warning, error\", \"owner\": \"design-system-team\" }"
+          - generic [ref=e279]: json
+          - button "Copy code (json)" [ref=e280] [cursor=pointer]: Copy
+      - generic [ref=e281]:
+        - heading "Where these rules come from" [level=2] [ref=e282]
+        - paragraph [ref=e283]: Two decisions shaped this component. Choose one to see what it touches in the rest of the system.
+        - generic [ref=e287]:
+          - list [ref=e288]:
+            - listitem [ref=e289]:
+              - button "042 The banner June 3, 2026" [pressed] [ref=e290] [cursor=pointer]:
+                - generic [ref=e291]: "042"
+                - strong [ref=e292]: The banner
+                - generic [ref=e293]: June 3, 2026
+            - listitem [ref=e294]:
+              - button "045 The feedback color family is complete June 5, 2026" [ref=e295] [cursor=pointer]:
+                - generic [ref=e296]: "045"
+                - strong [ref=e297]: The feedback color family is complete
+                - generic [ref=e298]: June 5, 2026
+          - paragraph [ref=e299]:
+            - link "Decision 042, The banner" [ref=e300] [cursor=pointer]:
+              - /url: ../decisions/adr-042.html
+      - generic [ref=e301]:
+        - heading "Reference" [level=2] [ref=e302]
+        - generic [ref=e303]:
+          - group [ref=e304]:
+            - generic "Attributes of agtc-banner" [ref=e305] [cursor=pointer]:
+              - heading "Attributes of agtc-banner" [level=3] [ref=e306]:
+                - generic [ref=e307]:
+                  - text: Attributes of
+                  - code [ref=e308]: agtc-banner
+          - group [ref=e309]:
+            - generic "Events of agtc-banner" [ref=e310] [cursor=pointer]:
+              - heading "Events of agtc-banner" [level=3] [ref=e311]:
+                - generic [ref=e312]:
+                  - text: Events of
+                  - code [ref=e313]: agtc-banner
+          - group [ref=e314]:
+            - generic "Slots of agtc-banner" [ref=e315] [cursor=pointer]:
+              - heading "Slots of agtc-banner" [level=3] [ref=e316]:
+                - generic [ref=e317]:
+                  - text: Slots of
+                  - code [ref=e318]: agtc-banner
+          - group [ref=e319]:
+            - generic "Tokens" [ref=e320] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e321]
+          - group [ref=e322]:
+            - generic "The practices we studied" [ref=e323] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e324]
+      - generic [ref=e325]:
+        - paragraph [ref=e326]:
+          - generic [ref=e327]: "Next:"
+          - link "Link" [ref=e328] [cursor=pointer]:
+            - /url: ../components/link.html
+        - paragraph [ref=e329]:
+          - link "The full guide, on GitHub" [ref=e330] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/banner.md
+  - contentinfo [ref=e331]:
+    - navigation "Footer" [ref=e332]:
+      - generic [ref=e333]: Footer
+      - generic [ref=e334]:
+        - heading "Understand" [level=2] [ref=e335]
+        - list [ref=e336]:
+          - listitem [ref=e337]:
+            - link "Why" [ref=e338] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e339]:
+            - link "Architecture" [ref=e340] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e341]:
+            - link "Quality" [ref=e342] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e343]:
+            - link "AI" [ref=e344] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e345]:
+        - heading "Build" [level=2] [ref=e346]
+        - list [ref=e347]:
+          - listitem [ref=e348]:
+            - link "Get started" [ref=e349] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e350]:
+            - link "Foundations" [ref=e351] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e352]:
+            - link "Tokens" [ref=e353] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e354]:
+            - link "Components" [ref=e355] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e356]:
+            - link "Figma library" [ref=e357] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e358]:
+        - heading "Look up" [level=2] [ref=e359]
+        - list [ref=e360]:
+          - listitem [ref=e361]:
+            - link "Documentation" [ref=e362] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e363]:
+            - link "Decisions" [ref=e364] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e365]:
+            - link "AI agents" [ref=e366] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e367]:
+            - link "Pipelines" [ref=e368] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e369]:
+            - link "Storybook" [ref=e370] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e371]:
+            - link "GitHub" [ref=e372] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e373]:
+        - heading "Follow" [level=2] [ref=e374]
+        - list [ref=e375]:
+          - listitem [ref=e376]:
+            - link "Audit" [ref=e377] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e378]:
+            - link "Changelog" [ref=e379] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e380]:
+            - link "Continuity" [ref=e381] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e382]:
+            - link "AI brief" [ref=e383] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e384]:
+            - link "Privacy" [ref=e385] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e386]:
+      - generic [ref=e387]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e388] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e389] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | // Visual regressions for every component page (except button.html, already covered)
+  5  | const PAGES = [
+  6  |   'badge', 'banner', 'card', 'checkbox', 'code-block',
+  7  |   'icon', 'input', 'textarea', 'select', 'link', 'radio', 'segmented',
+  8  |   'table', 'tabs', 'toggle',
+  9  | ];
+  10 | 
+  11 | for (const name of PAGES) {
+  12 |   test.describe(`${name} — visual regressions`, () => {
+  13 |     for (const theme of ['light', 'dark']) {
+  14 |       test(`page ${name} — ${theme}`, async ({ page }) => {
+  15 |         // Set before the page loads: the drawings read their colors when they are built.
+  16 |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  17 |         await page.goto(`/components/${name}.html`);
+  18 |         await page.waitForLoadState('networkidle');
+  19 |         await drawEverything(page);
+> 20 |         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  21 |       });
+  22 |     }
+  23 |   });
+  24 | }
+  25 | 
+```

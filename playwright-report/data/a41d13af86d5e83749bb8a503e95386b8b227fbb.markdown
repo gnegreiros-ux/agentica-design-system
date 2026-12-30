@@ -1,0 +1,436 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/all-components.spec.js >> link — visual regressions >> page link — dark
+- Location: tests/visual/components/all-components.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  5 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: link-dark.png
+
+Call log:
+  - Expect "toHaveScreenshot(link-dark.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [pressed] [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e40]
+  - generic [ref=e41]:
+    - navigation "Components" [ref=e42]:
+      - generic [ref=e43]: Components
+      - list [ref=e44]:
+        - listitem [ref=e45]:
+          - link "Button" [ref=e46] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e47]:
+          - link "Icon" [ref=e48] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e49]:
+          - link "Input" [ref=e50] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e51]:
+          - link "Textarea" [ref=e52] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e53]:
+          - link "Select" [ref=e54] [cursor=pointer]:
+            - /url: ../components/select.html
+        - listitem [ref=e55]:
+          - link "Badge" [ref=e56] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e57]:
+          - link "Image" [ref=e58] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e59]:
+          - link "Card" [ref=e60] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e61]:
+          - link "Checkbox" [ref=e62] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e63]:
+          - link "Radio" [ref=e64] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e65]:
+          - link "Toggle" [ref=e66] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e67]:
+          - link "Table" [ref=e68] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e69]:
+          - link "Code block" [ref=e70] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e71]:
+          - link "Banner" [ref=e72] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e73]:
+          - link "Link" [ref=e74] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e75]:
+          - link "Segmented control" [ref=e76] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e77]:
+          - link "Tabs" [ref=e78] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e79]:
+          - link "Feature card" [ref=e80] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e81]:
+          - link "Top navigation" [ref=e82] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e83]:
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading "Link" [level=1] [ref=e86]
+          - paragraph [ref=e87]: It leads somewhere else. The underline says so, even without color.
+        - paragraph [ref=e89]:
+          - text: Read the
+          - link "decision about links" [ref=e91] [cursor=pointer]:
+            - /url: ../decisions/adr-043.html
+            - generic: decision about links
+          - text: .
+      - generic [ref=e92]:
+        - heading "From rule to code" [level=2] [ref=e93]
+        - table [ref=e95]:
+          - rowgroup [ref=e101]:
+            - row "Rule Result Token Code" [ref=e102]:
+              - columnheader "Rule" [ref=e103]
+              - columnheader "Result" [ref=e104]
+              - columnheader "Token" [ref=e105]
+              - columnheader "Code" [ref=e106]
+          - rowgroup [ref=e107]:
+            - row "Underline in text Color alone is not enough to spot a link. Decision 043 See the invoice component.link.default.text <agtc-link href=\"…\">" [ref=e108]:
+              - rowheader "Underline in text Color alone is not enough to spot a link. Decision 043" [ref=e109]:
+                - heading "Underline in text" [level=3] [ref=e110]
+                - paragraph [ref=e111]: Color alone is not enough to spot a link.
+                - link "Decision 043" [ref=e112] [cursor=pointer]:
+                  - /url: ../decisions/adr-043.html
+              - cell "See the invoice" [ref=e113]:
+                - link "See the invoice" [ref=e116] [cursor=pointer]:
+                  - /url: "#link"
+                  - generic: See the invoice
+              - cell "component.link.default.text" [ref=e117]:
+                - code [ref=e119]:
+                  - text: component.
+                  - text: link.
+                  - text: default.
+                  - text: text
+              - cell "<agtc-link href=\"…\">" [ref=e120]:
+                - code [ref=e122]:
+                  - text: <agtc-
+                  - text: link href="…">
+            - 'row "Warn before leaving An icon on screen, a sentence for screen readers. Decision 043 Lucide (opens in a new tab) No token: the rule is about behavior. <agtc-link href=\"https://…\" external>" [ref=e123]':
+              - rowheader "Warn before leaving An icon on screen, a sentence for screen readers. Decision 043" [ref=e124]:
+                - heading "Warn before leaving" [level=3] [ref=e125]
+                - paragraph [ref=e126]: An icon on screen, a sentence for screen readers.
+                - link "Decision 043" [ref=e127] [cursor=pointer]:
+                  - /url: ../decisions/adr-043.html
+              - cell "Lucide (opens in a new tab)" [ref=e128]:
+                - link "Lucide (opens in a new tab)" [ref=e130] [cursor=pointer]:
+                  - /url: https://lucide.dev
+                  - generic: Lucide
+                  - img [ref=e133]
+                  - generic [ref=e136]: (opens in a new tab)
+              - 'cell "No token: the rule is about behavior." [ref=e137]':
+                - paragraph [ref=e139]: "No token: the rule is about behavior."
+              - cell "<agtc-link href=\"https://…\" external>" [ref=e140]:
+                - code [ref=e142]:
+                  - text: <agtc-
+                  - text: link href="https://…" external>
+            - 'row "Write with the dark teal The teal of buttons fills. The teal of links stays readable when small. Decision 113 Color sample component.link.default.text color: var(--agtc-component-link-default-text)" [ref=e143]':
+              - rowheader "Write with the dark teal The teal of buttons fills. The teal of links stays readable when small. Decision 113" [ref=e144]:
+                - heading "Write with the dark teal" [level=3] [ref=e145]
+                - paragraph [ref=e146]: The teal of buttons fills. The teal of links stays readable when small.
+                - link "Decision 113" [ref=e147] [cursor=pointer]:
+                  - /url: ../decisions/adr-113.html
+              - cell "Color sample" [ref=e148]:
+                - generic [ref=e151]: Color sample
+              - cell "component.link.default.text" [ref=e152]:
+                - code [ref=e154]:
+                  - text: component.
+                  - text: link.
+                  - text: default.
+                  - text: text
+              - 'cell "color: var(--agtc-component-link-default-text)" [ref=e155]':
+                - code [ref=e157]:
+                  - text: "color: var(--"
+                  - text: agtc-
+                  - text: component-
+                  - text: link-
+                  - text: default-
+                  - text: text)
+      - generic [ref=e158]:
+        - heading "Do and don’t" [level=2] [ref=e159]
+        - generic [ref=e160]:
+          - generic [ref=e161]:
+            - heading "Do" [level=3] [ref=e162]:
+              - img [ref=e163]
+              - generic [ref=e166]: Do
+            - link "Download the March receipt" [ref=e169] [cursor=pointer]:
+              - /url: "#link"
+              - generic: Download the March receipt
+            - paragraph [ref=e170]: The text makes sense on its own, out of the sentence.
+          - generic [ref=e171]:
+            - heading "Don’t" [level=3] [ref=e172]:
+              - img [ref=e173]
+              - generic [ref=e177]: Don’t
+            - paragraph [ref=e179]:
+              - text: For the receipt,
+              - link "click here" [ref=e181] [cursor=pointer]:
+                - /url: "#link"
+                - generic: click here
+            - paragraph [ref=e182]: Read alone, this link does not say where it leads.
+      - generic [ref=e183]:
+        - heading "Link or button?" [level=2] [ref=e184]
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - term [ref=e187]:
+              - link "My invoices" [ref=e190] [cursor=pointer]:
+                - /url: "#link"
+                - generic: My invoices
+              - code [ref=e191]: agtc-link
+            - definition [ref=e192]: The person goes to another page or place.
+          - generic [ref=e193]:
+            - term [ref=e194]:
+              - generic [ref=e196]:
+                - button "Pay" [ref=e197] [cursor=pointer]:
+                  - generic [ref=e198]: Pay
+                - status [ref=e199]
+              - code [ref=e200]: agtc-button
+            - definition [ref=e201]: The person does something.
+          - generic [ref=e202]:
+            - term [ref=e203]:
+              - link "Invoices" [ref=e206] [cursor=pointer]:
+                - /url: "#link"
+                - generic: Invoices
+              - code [ref=e207]: underline="hover"
+            - definition [ref=e208]: A menu, where everything is already a link.
+      - generic [ref=e209]:
+        - heading "What AI agents read" [level=2] [ref=e210]
+        - paragraph [ref=e211]: An agent that writes code reads this contract before placing the component.
+        - generic [ref=e212]:
+          - code [ref=e213]: "\"link\": { \"intent\": \"Textual navigation link — inline or standalone, internal or external\", \"owner\": \"design-system-team\" }"
+          - generic [ref=e214]: json
+          - button "Copy code (json)" [ref=e215] [cursor=pointer]: Copy
+      - generic [ref=e216]:
+        - heading "Where these rules come from" [level=2] [ref=e217]
+        - paragraph [ref=e218]: Two decisions shaped this component. Choose one to see what it touches in the rest of the system.
+        - generic [ref=e222]:
+          - list [ref=e223]:
+            - listitem [ref=e224]:
+              - button "043 The link June 4, 2026" [pressed] [ref=e225] [cursor=pointer]:
+                - generic [ref=e226]: "043"
+                - strong [ref=e227]: The link
+                - generic [ref=e228]: June 4, 2026
+            - listitem [ref=e229]:
+              - button "113 The teal takes the exact Radix steps December 23, 2026" [ref=e230] [cursor=pointer]:
+                - generic [ref=e231]: "113"
+                - strong [ref=e232]: The teal takes the exact Radix steps
+                - generic [ref=e233]: December 23, 2026
+          - paragraph [ref=e234]:
+            - link "Decision 043, The link" [ref=e235] [cursor=pointer]:
+              - /url: ../decisions/adr-043.html
+      - generic [ref=e236]:
+        - heading "Reference" [level=2] [ref=e237]
+        - generic [ref=e238]:
+          - group [ref=e239]:
+            - generic "Attributes of agtc-link" [ref=e240] [cursor=pointer]:
+              - heading "Attributes of agtc-link" [level=3] [ref=e241]:
+                - generic [ref=e242]:
+                  - text: Attributes of
+                  - code [ref=e243]: agtc-link
+          - group [ref=e244]:
+            - generic "Slots of agtc-link" [ref=e245] [cursor=pointer]:
+              - heading "Slots of agtc-link" [level=3] [ref=e246]:
+                - generic [ref=e247]:
+                  - text: Slots of
+                  - code [ref=e248]: agtc-link
+          - group [ref=e249]:
+            - generic "Tokens" [ref=e250] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e251]
+          - group [ref=e252]:
+            - generic "The practices we studied" [ref=e253] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e254]
+      - generic [ref=e255]:
+        - paragraph [ref=e256]:
+          - generic [ref=e257]: "Next:"
+          - link "Segmented control" [ref=e258] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - paragraph [ref=e259]:
+          - link "The full guide, on GitHub" [ref=e260] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/link.md
+  - contentinfo [ref=e261]:
+    - navigation "Footer" [ref=e262]:
+      - generic [ref=e263]: Footer
+      - generic [ref=e264]:
+        - heading "Understand" [level=2] [ref=e265]
+        - list [ref=e266]:
+          - listitem [ref=e267]:
+            - link "Why" [ref=e268] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e269]:
+            - link "Architecture" [ref=e270] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e271]:
+            - link "Quality" [ref=e272] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e273]:
+            - link "AI" [ref=e274] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e275]:
+        - heading "Build" [level=2] [ref=e276]
+        - list [ref=e277]:
+          - listitem [ref=e278]:
+            - link "Get started" [ref=e279] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e280]:
+            - link "Foundations" [ref=e281] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e282]:
+            - link "Tokens" [ref=e283] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e284]:
+            - link "Components" [ref=e285] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e286]:
+            - link "Figma library" [ref=e287] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e288]:
+        - heading "Look up" [level=2] [ref=e289]
+        - list [ref=e290]:
+          - listitem [ref=e291]:
+            - link "Documentation" [ref=e292] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e293]:
+            - link "Decisions" [ref=e294] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e295]:
+            - link "AI agents" [ref=e296] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e297]:
+            - link "Pipelines" [ref=e298] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e299]:
+            - link "Storybook" [ref=e300] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e301]:
+            - link "GitHub" [ref=e302] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e303]:
+        - heading "Follow" [level=2] [ref=e304]
+        - list [ref=e305]:
+          - listitem [ref=e306]:
+            - link "Audit" [ref=e307] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e308]:
+            - link "Changelog" [ref=e309] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e310]:
+            - link "Continuity" [ref=e311] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e312]:
+            - link "AI brief" [ref=e313] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e314]:
+            - link "Privacy" [ref=e315] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e316]:
+      - generic [ref=e317]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e318] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e319] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | // Visual regressions for every component page (except button.html, already covered)
+  5  | const PAGES = [
+  6  |   'badge', 'banner', 'card', 'checkbox', 'code-block',
+  7  |   'icon', 'input', 'textarea', 'select', 'link', 'radio', 'segmented',
+  8  |   'table', 'tabs', 'toggle',
+  9  | ];
+  10 | 
+  11 | for (const name of PAGES) {
+  12 |   test.describe(`${name} — visual regressions`, () => {
+  13 |     for (const theme of ['light', 'dark']) {
+  14 |       test(`page ${name} — ${theme}`, async ({ page }) => {
+  15 |         // Set before the page loads: the drawings read their colors when they are built.
+  16 |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  17 |         await page.goto(`/components/${name}.html`);
+  18 |         await page.waitForLoadState('networkidle');
+  19 |         await drawEverything(page);
+> 20 |         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  21 |       });
+  22 |     }
+  23 |   });
+  24 | }
+  25 | 
+```

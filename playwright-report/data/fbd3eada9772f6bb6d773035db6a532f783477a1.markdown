@@ -1,0 +1,406 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: visual/components/all-components.spec.js >> icon — visual regressions >> page icon — light
+- Location: tests/visual/components/all-components.spec.js:14:7
+
+# Error details
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  5 pixels (ratio 0.01 of all image pixels) are different.
+
+  Snapshot: icon-light.png
+
+Call log:
+  - Expect "toHaveScreenshot(icon-light.png)" with timeout 5000ms
+    - verifying given screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+  - waiting 100ms before taking screenshot
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - captured a stable screenshot
+  - 5 pixels (ratio 0.01 of all image pixels) are different.
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Agentica, home" [ref=e4] [cursor=pointer]:
+      - /url: ../index.html
+      - generic [ref=e5]: Agentica, home
+    - navigation "Main menu" [ref=e6]:
+      - generic [ref=e7]: Main menu
+      - link "Why" [ref=e8] [cursor=pointer]:
+        - /url: ../pourquoi.html
+        - generic [ref=e9]: Why
+      - link "Foundations" [ref=e10] [cursor=pointer]:
+        - /url: ../foundations/index.html
+        - generic [ref=e11]: Foundations
+      - link "Tokens" [ref=e12] [cursor=pointer]:
+        - /url: ../tokens/index.html
+      - link "Components" [ref=e13] [cursor=pointer]:
+        - /url: ../components/index.html
+        - generic [ref=e14]: Components
+      - link "Decisions" [ref=e15] [cursor=pointer]:
+        - /url: ../decisions/index.html
+        - generic [ref=e16]: Decisions
+      - link "Get started" [ref=e17] [cursor=pointer]:
+        - /url: ../get-started.html
+        - generic [ref=e18]: Get started
+      - generic [ref=e19]:
+        - link "Storybook" [ref=e20] [cursor=pointer]:
+          - /url: https://agentica.design/storybook/
+          - img [ref=e21]
+          - generic [ref=e23]: Storybook
+        - link "GitHub" [ref=e24] [cursor=pointer]:
+          - /url: https://github.com/gnegreiros-ux/agentica-design-system
+          - img [ref=e25]
+          - generic [ref=e28]: GitHub
+        - button "Lire en français" [ref=e30] [cursor=pointer]: Français
+    - button "Dark theme" [ref=e31] [cursor=pointer]:
+      - generic [ref=e32]: Dark theme
+      - img [ref=e34]
+    - status [ref=e36]
+  - generic [ref=e37]:
+    - navigation "Components" [ref=e38]:
+      - generic [ref=e39]: Components
+      - list [ref=e40]:
+        - listitem [ref=e41]:
+          - link "Button" [ref=e42] [cursor=pointer]:
+            - /url: ../components/button.html
+        - listitem [ref=e43]:
+          - link "Icon" [ref=e44] [cursor=pointer]:
+            - /url: ../components/icon.html
+        - listitem [ref=e45]:
+          - link "Input" [ref=e46] [cursor=pointer]:
+            - /url: ../components/input.html
+        - listitem [ref=e47]:
+          - link "Textarea" [ref=e48] [cursor=pointer]:
+            - /url: ../components/textarea.html
+        - listitem [ref=e49]:
+          - link "Select" [ref=e50] [cursor=pointer]:
+            - /url: ../components/select.html
+        - listitem [ref=e51]:
+          - link "Badge" [ref=e52] [cursor=pointer]:
+            - /url: ../components/badge.html
+        - listitem [ref=e53]:
+          - link "Image" [ref=e54] [cursor=pointer]:
+            - /url: ../components/image.html
+        - listitem [ref=e55]:
+          - link "Card" [ref=e56] [cursor=pointer]:
+            - /url: ../components/card.html
+        - listitem [ref=e57]:
+          - link "Checkbox" [ref=e58] [cursor=pointer]:
+            - /url: ../components/checkbox.html
+        - listitem [ref=e59]:
+          - link "Radio" [ref=e60] [cursor=pointer]:
+            - /url: ../components/radio.html
+        - listitem [ref=e61]:
+          - link "Toggle" [ref=e62] [cursor=pointer]:
+            - /url: ../components/toggle.html
+        - listitem [ref=e63]:
+          - link "Table" [ref=e64] [cursor=pointer]:
+            - /url: ../components/table.html
+        - listitem [ref=e65]:
+          - link "Code block" [ref=e66] [cursor=pointer]:
+            - /url: ../components/code-block.html
+        - listitem [ref=e67]:
+          - link "Banner" [ref=e68] [cursor=pointer]:
+            - /url: ../components/banner.html
+        - listitem [ref=e69]:
+          - link "Link" [ref=e70] [cursor=pointer]:
+            - /url: ../components/link.html
+        - listitem [ref=e71]:
+          - link "Segmented control" [ref=e72] [cursor=pointer]:
+            - /url: ../components/segmented.html
+        - listitem [ref=e73]:
+          - link "Tabs" [ref=e74] [cursor=pointer]:
+            - /url: ../components/tabs.html
+        - listitem [ref=e75]:
+          - link "Feature card" [ref=e76] [cursor=pointer]:
+            - /url: ../components/feature-card.html
+        - listitem [ref=e77]:
+          - link "Top navigation" [ref=e78] [cursor=pointer]:
+            - /url: ../components/top-nav.html
+    - main [ref=e79]:
+      - generic [ref=e80]:
+        - generic [ref=e81]:
+          - heading "Icon" [level=1] [ref=e82]
+          - paragraph [ref=e83]: A drawing from the Lucide library, in three sizes. It carries a name, or stays silent.
+        - generic [ref=e85]:
+          - img [ref=e87]
+          - img [ref=e90]
+          - img [ref=e93]
+      - generic [ref=e95]:
+        - heading "From rule to code" [level=2] [ref=e96]
+        - table [ref=e98]:
+          - rowgroup [ref=e104]:
+            - row "Rule Result Token Code" [ref=e105]:
+              - columnheader "Rule" [ref=e106]
+              - columnheader "Result" [ref=e107]
+              - columnheader "Token" [ref=e108]
+              - columnheader "Code" [ref=e109]
+          - rowgroup [ref=e110]:
+            - 'row "On its own, it carries a name With no text beside it, screen readers read this name. Decision 022 Favorite No token: the rule is about behavior. <agtc-icon name=\"star\" label=\"Favorite\">" [ref=e111]':
+              - rowheader "On its own, it carries a name With no text beside it, screen readers read this name. Decision 022" [ref=e112]:
+                - heading "On its own, it carries a name" [level=3] [ref=e113]
+                - paragraph [ref=e114]: With no text beside it, screen readers read this name.
+                - link "Decision 022" [ref=e115] [cursor=pointer]:
+                  - /url: ../decisions/adr-022.html
+              - cell "Favorite" [ref=e116]:
+                - img "Favorite" [ref=e119]
+              - 'cell "No token: the rule is about behavior." [ref=e121]':
+                - paragraph [ref=e123]: "No token: the rule is about behavior."
+              - cell "<agtc-icon name=\"star\" label=\"Favorite\">" [ref=e124]:
+                - code [ref=e127]:
+                  - text: <agtc-
+                  - text: icon name="star" label="Favorite">
+            - 'row "Next to a word, it stays silent The word says it all. Reading it twice would get in the way. Decision 022 Favorites No token: the rule is about behavior. <agtc-icon name=\"star\" decorative>" [ref=e128]':
+              - rowheader "Next to a word, it stays silent The word says it all. Reading it twice would get in the way. Decision 022" [ref=e129]:
+                - heading "Next to a word, it stays silent" [level=3] [ref=e130]
+                - paragraph [ref=e131]: The word says it all. Reading it twice would get in the way.
+                - link "Decision 022" [ref=e132] [cursor=pointer]:
+                  - /url: ../decisions/adr-022.html
+              - cell "Favorites" [ref=e133]:
+                - generic [ref=e135]:
+                  - img [ref=e137]
+                  - generic [ref=e139]: Favorites
+              - 'cell "No token: the rule is about behavior." [ref=e140]':
+                - paragraph [ref=e142]: "No token: the rule is about behavior."
+              - cell "<agtc-icon name=\"star\" decorative>" [ref=e143]:
+                - code [ref=e145]:
+                  - text: <agtc-
+                  - text: icon name="star" decorative>
+            - row "The stroke follows the size The larger the icon, the thicker the stroke. The visual weight stays the same. Decision 091 The same icon, small then large semantic.icon.strokeWidth.nav <agtc-icon name=\"settings\" size=\"nav\">" [ref=e146]:
+              - rowheader "The stroke follows the size The larger the icon, the thicker the stroke. The visual weight stays the same. Decision 091" [ref=e147]:
+                - heading "The stroke follows the size" [level=3] [ref=e148]
+                - paragraph [ref=e149]: The larger the icon, the thicker the stroke. The visual weight stays the same.
+                - link "Decision 091" [ref=e150] [cursor=pointer]:
+                  - /url: ../decisions/adr-091.html
+              - cell "The same icon, small then large" [ref=e151]:
+                - generic [ref=e152]:
+                  - generic [ref=e153]:
+                    - img [ref=e155]
+                    - img [ref=e159]
+                  - generic [ref=e162]: The same icon, small then large
+              - cell "semantic.icon.strokeWidth.nav" [ref=e163]:
+                - code [ref=e165]:
+                  - text: semantic.
+                  - text: icon.
+                  - text: strokeWidth.
+                  - text: nav
+              - cell "<agtc-icon name=\"settings\" size=\"nav\">" [ref=e166]:
+                - code [ref=e168]:
+                  - text: <agtc-
+                  - text: icon name="settings" size="nav">
+      - generic [ref=e169]:
+        - heading "Do and don’t" [level=2] [ref=e170]
+        - generic [ref=e171]:
+          - generic [ref=e172]:
+            - heading "Do" [level=3] [ref=e173]:
+              - img [ref=e174]
+              - generic [ref=e177]: Do
+            - generic [ref=e179]:
+              - button "Delete" [ref=e180] [cursor=pointer]:
+                - img [ref=e184]
+              - status [ref=e187]
+            - paragraph [ref=e188]: "The button has no text: it carries a name."
+          - generic [ref=e189]:
+            - heading "Don’t" [level=3] [ref=e190]:
+              - img [ref=e191]
+              - generic [ref=e195]: Don’t
+            - generic [ref=e197]:
+              - img [ref=e199]
+              - img [ref=e202]
+              - img [ref=e205]
+            - paragraph [ref=e207]: Mixed sizes on the same line.
+      - generic [ref=e208]:
+        - heading "Choose the size" [level=2] [ref=e209]
+        - generic [ref=e210]:
+          - generic [ref=e211]:
+            - term [ref=e212]:
+              - img [ref=e215]
+              - code [ref=e218]: inline
+            - definition [ref=e219]: In text, at the size of the line.
+          - generic [ref=e220]:
+            - term [ref=e221]:
+              - img [ref=e224]
+              - code [ref=e227]: control
+            - definition [ref=e228]: In a button or a field.
+          - generic [ref=e229]:
+            - term [ref=e230]:
+              - img [ref=e233]
+              - code [ref=e236]: nav
+            - definition [ref=e237]: In the header and the navigation.
+      - generic [ref=e238]:
+        - heading "Where these rules come from" [level=2] [ref=e239]
+        - paragraph [ref=e240]: Two decisions shaped this component. Choose one to see what it touches in the rest of the system.
+        - generic [ref=e244]:
+          - list [ref=e245]:
+            - listitem [ref=e246]:
+              - button "022 Lucide as the icon library May 29, 2026" [pressed] [ref=e247] [cursor=pointer]:
+                - generic [ref=e248]: "022"
+                - strong [ref=e249]: Lucide as the icon library
+                - generic [ref=e250]: May 29, 2026
+            - listitem [ref=e251]:
+              - button "091 Icon stroke and color per variant July 30, 2026" [ref=e252] [cursor=pointer]:
+                - generic [ref=e253]: "091"
+                - strong [ref=e254]: Icon stroke and color per variant
+                - generic [ref=e255]: July 30, 2026
+          - paragraph [ref=e256]:
+            - link "Decision 022, Lucide as the icon library" [ref=e257] [cursor=pointer]:
+              - /url: ../decisions/adr-022.html
+      - generic [ref=e258]:
+        - heading "Reference" [level=2] [ref=e259]
+        - generic [ref=e260]:
+          - group [ref=e261]:
+            - generic "Attributes of agtc-icon" [ref=e262] [cursor=pointer]:
+              - heading "Attributes of agtc-icon" [level=3] [ref=e263]:
+                - generic [ref=e264]:
+                  - text: Attributes of
+                  - code [ref=e265]: agtc-icon
+          - group [ref=e266]:
+            - generic "Tokens" [ref=e267] [cursor=pointer]:
+              - heading "Tokens" [level=3] [ref=e268]
+          - group [ref=e269]:
+            - generic "The practices we studied" [ref=e270] [cursor=pointer]:
+              - heading "The practices we studied" [level=3] [ref=e271]
+      - generic [ref=e272]:
+        - paragraph [ref=e273]:
+          - generic [ref=e274]: "Next:"
+          - link "Input" [ref=e275] [cursor=pointer]:
+            - /url: ../components/input.html
+        - paragraph [ref=e276]:
+          - link "The full guide, on GitHub" [ref=e277] [cursor=pointer]:
+            - /url: https://github.com/gnegreiros-ux/agentica-design-system/blob/main/guidelines/components/icon.md
+  - contentinfo [ref=e278]:
+    - navigation "Footer" [ref=e279]:
+      - generic [ref=e280]: Footer
+      - generic [ref=e281]:
+        - heading "Understand" [level=2] [ref=e282]
+        - list [ref=e283]:
+          - listitem [ref=e284]:
+            - link "Why" [ref=e285] [cursor=pointer]:
+              - /url: ../pourquoi.html
+          - listitem [ref=e286]:
+            - link "Architecture" [ref=e287] [cursor=pointer]:
+              - /url: ../architecture.html
+          - listitem [ref=e288]:
+            - link "Quality" [ref=e289] [cursor=pointer]:
+              - /url: ../qualite.html
+          - listitem [ref=e290]:
+            - link "AI" [ref=e291] [cursor=pointer]:
+              - /url: ../ia.html
+      - generic [ref=e292]:
+        - heading "Build" [level=2] [ref=e293]
+        - list [ref=e294]:
+          - listitem [ref=e295]:
+            - link "Get started" [ref=e296] [cursor=pointer]:
+              - /url: ../get-started.html
+          - listitem [ref=e297]:
+            - link "Foundations" [ref=e298] [cursor=pointer]:
+              - /url: ../foundations/index.html
+          - listitem [ref=e299]:
+            - link "Tokens" [ref=e300] [cursor=pointer]:
+              - /url: ../tokens/index.html
+          - listitem [ref=e301]:
+            - link "Components" [ref=e302] [cursor=pointer]:
+              - /url: ../components/index.html
+          - listitem [ref=e303]:
+            - link "Figma library" [ref=e304] [cursor=pointer]:
+              - /url: ../resources.html
+      - generic [ref=e305]:
+        - heading "Look up" [level=2] [ref=e306]
+        - list [ref=e307]:
+          - listitem [ref=e308]:
+            - link "Documentation" [ref=e309] [cursor=pointer]:
+              - /url: ../documentation.html
+          - listitem [ref=e310]:
+            - link "Decisions" [ref=e311] [cursor=pointer]:
+              - /url: ../decisions/index.html
+          - listitem [ref=e312]:
+            - link "AI agents" [ref=e313] [cursor=pointer]:
+              - /url: ../agents/index.html
+          - listitem [ref=e314]:
+            - link "Pipelines" [ref=e315] [cursor=pointer]:
+              - /url: ../pipelines/index.html
+          - listitem [ref=e316]:
+            - link "Storybook" [ref=e317] [cursor=pointer]:
+              - /url: https://agentica.design/storybook/
+          - listitem [ref=e318]:
+            - link "GitHub" [ref=e319] [cursor=pointer]:
+              - /url: https://github.com/gnegreiros-ux/agentica-design-system
+      - generic [ref=e320]:
+        - heading "Follow" [level=2] [ref=e321]
+        - list [ref=e322]:
+          - listitem [ref=e323]:
+            - link "Audit" [ref=e324] [cursor=pointer]:
+              - /url: ../audit.html
+          - listitem [ref=e325]:
+            - link "Changelog" [ref=e326] [cursor=pointer]:
+              - /url: ../changelog.html
+          - listitem [ref=e327]:
+            - link "Continuity" [ref=e328] [cursor=pointer]:
+              - /url: ../continuite.html
+          - listitem [ref=e329]:
+            - link "AI brief" [ref=e330] [cursor=pointer]:
+              - /url: ../ai-brief.html
+          - listitem [ref=e331]:
+            - link "Privacy" [ref=e332] [cursor=pointer]:
+              - /url: ../privacy.html
+    - generic [ref=e333]:
+      - generic [ref=e334]: © 2026 Guilherme Negreiros
+      - link "Contact" [ref=e335] [cursor=pointer]:
+        - /url: mailto:guilherme@gnegreiros.com
+      - link "LinkedIn" [ref=e336] [cursor=pointer]:
+        - /url: https://www.linkedin.com/in/gnegreiros/
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { drawEverything } from '../draw-everything.js';
+  3  | 
+  4  | // Visual regressions for every component page (except button.html, already covered)
+  5  | const PAGES = [
+  6  |   'badge', 'banner', 'card', 'checkbox', 'code-block',
+  7  |   'icon', 'input', 'textarea', 'select', 'link', 'radio', 'segmented',
+  8  |   'table', 'tabs', 'toggle',
+  9  | ];
+  10 | 
+  11 | for (const name of PAGES) {
+  12 |   test.describe(`${name} — visual regressions`, () => {
+  13 |     for (const theme of ['light', 'dark']) {
+  14 |       test(`page ${name} — ${theme}`, async ({ page }) => {
+  15 |         // Set before the page loads: the drawings read their colors when they are built.
+  16 |         await page.addInitScript(t => localStorage.setItem('agtc-theme', t), theme);
+  17 |         await page.goto(`/components/${name}.html`);
+  18 |         await page.waitForLoadState('networkidle');
+  19 |         await drawEverything(page);
+> 20 |         await expect(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true });
+     |                            ^ Error: expect(page).toHaveScreenshot(expected) failed
+  21 |       });
+  22 |     }
+  23 |   });
+  24 | }
+  25 | 
+```
