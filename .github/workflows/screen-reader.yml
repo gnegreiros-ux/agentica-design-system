@@ -3,6 +3,9 @@ name: Screen reader (NVDA)
 # Manual only. Runs a real NVDA on Windows through Guidepup and uploads what it said.
 on:
   workflow_dispatch:
+  # Temporary, to test the audio step from its branch: remove before merging.
+  push:
+    branches: [test/screen-reader-nvda]
 
 permissions:
   contents: read
@@ -33,9 +36,16 @@ jobs:
         working-directory: screen-reader
         run: npx playwright test -c playwright.config.js
         continue-on-error: true
+      - name: Read the phrases aloud (audio for people)
+        if: always()
+        working-directory: screen-reader
+        shell: pwsh
+        run: ./make-audio.ps1
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: nvda-transcripts
+          name: nvda-transcripts-and-audio
+          # Audio is deleted by GitHub after two weeks.
+          retention-days: 14
           path: screen-reader/out/
           if-no-files-found: warn
