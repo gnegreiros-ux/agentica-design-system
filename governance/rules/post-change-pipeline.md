@@ -36,6 +36,7 @@ Active (blocking) pipelines:
 | 9 | Commit | `pipelines/commit.md` | ✅ `.github/workflows/commit-lint.yml` (PR only) |
 | 10 | Visual regression | `pipelines/playwright.md` | ✅ `.github/workflows/playwright.yml` — push to `main`: site pages + every Storybook story, light + dark (ADR-066, ADR-104); baselines via `workflow_dispatch` only |
 | 11 | Backlog reconciliation | `pipelines/backlog.md` | — (GitHub Projects has no API surface for CI to check against) |
+| 12 | Figma parity | `pipelines/figma-parity.md` | — (Figma cannot be reached from CI: run `node scripts/figma/token-parity.js`) |
 
 Pipeline 11 runs at a different cadence than 1–10: once **at the end of a PR**,
 across every commit it introduced, not after each individual commit — see
