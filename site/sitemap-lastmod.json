@@ -1,147 +1,147 @@
 {
   "index.html": {
-    "hash": "a2d6897459239398",
-    "lastmod": "2026-12-29"
+    "hash": "f5624707761ada7e",
+    "lastmod": "2026-12-31"
   },
   "get-started.html": {
-    "hash": "89a6b2e5829619cd",
-    "lastmod": "2026-12-27"
+    "hash": "53a20da3422b02f2",
+    "lastmod": "2026-12-31"
   },
   "pourquoi.html": {
-    "hash": "3fba7b826597ea55",
-    "lastmod": "2026-12-27"
+    "hash": "d29eb0f76a449448",
+    "lastmod": "2026-12-31"
   },
   "architecture.html": {
-    "hash": "3cda268a81857efe",
-    "lastmod": "2026-12-28"
+    "hash": "cc17e76815ad79f5",
+    "lastmod": "2026-12-31"
   },
   "qualite.html": {
     "hash": "8291a523089d0fc6",
     "lastmod": "2026-12-29"
   },
   "ia.html": {
-    "hash": "934d27b3f687a731",
-    "lastmod": "2026-12-27"
+    "hash": "4fac70213de2205c",
+    "lastmod": "2026-12-31"
   },
   "documentation.html": {
     "hash": "b1f22e670e39bd00",
     "lastmod": "2026-12-29"
   },
   "continuite.html": {
-    "hash": "d39af81dd2741cbf",
-    "lastmod": "2026-12-27"
+    "hash": "f3ece3ef204fe3ed",
+    "lastmod": "2026-12-31"
   },
   "resources.html": {
-    "hash": "6dccc1417a7adcf5",
-    "lastmod": "2026-12-27"
+    "hash": "483fe4cdb4bdf620",
+    "lastmod": "2026-12-31"
   },
   "foundations/index.html": {
     "hash": "46c1768c625f9a96",
     "lastmod": "2026-12-27"
   },
   "foundations/color.html": {
-    "hash": "29e3aa7aaa35a7b9",
-    "lastmod": "2026-12-27"
+    "hash": "78e5fe910ad25acd",
+    "lastmod": "2026-12-31"
   },
   "foundations/spacing.html": {
-    "hash": "cf779bca076f5a99",
-    "lastmod": "2026-12-27"
+    "hash": "706b26d778ae074d",
+    "lastmod": "2026-12-31"
   },
   "foundations/typography.html": {
-    "hash": "372f31bfccb1ab57",
-    "lastmod": "2026-12-27"
+    "hash": "ed1c0d7db82d5cec",
+    "lastmod": "2026-12-31"
   },
   "foundations/icons.html": {
-    "hash": "58e8f338216c7e1f",
-    "lastmod": "2026-12-27"
+    "hash": "4a1a01845da112ca",
+    "lastmod": "2026-12-31"
   },
   "foundations/contextes.html": {
-    "hash": "64501cdcf660ab8b",
-    "lastmod": "2026-12-27"
+    "hash": "42ce0f0a57e1782d",
+    "lastmod": "2026-12-31"
   },
   "components/index.html": {
     "hash": "62483a338db47a23",
     "lastmod": "2026-12-29"
   },
   "components/button.html": {
-    "hash": "4c39c19aa53ff06e",
-    "lastmod": "2026-12-29"
+    "hash": "0745411de151bcc0",
+    "lastmod": "2026-12-31"
   },
   "components/input.html": {
-    "hash": "336249f51e8b99b7",
-    "lastmod": "2026-12-29"
+    "hash": "cc144e934db59db1",
+    "lastmod": "2026-12-31"
   },
   "components/badge.html": {
-    "hash": "e3c018d8f914e0f7",
-    "lastmod": "2026-12-29"
+    "hash": "e4baa21eeda4153e",
+    "lastmod": "2026-12-31"
   },
   "components/card.html": {
-    "hash": "318e427398267064",
-    "lastmod": "2026-12-29"
+    "hash": "96c0eb6eccfa1ea0",
+    "lastmod": "2026-12-31"
   },
   "components/checkbox.html": {
-    "hash": "f4725b60429a6a52",
-    "lastmod": "2026-12-29"
+    "hash": "2ea5d0f50f8e5e0d",
+    "lastmod": "2026-12-31"
   },
   "components/radio.html": {
-    "hash": "4f71339ee4bdef14",
-    "lastmod": "2026-12-29"
+    "hash": "b91233a8d7010f85",
+    "lastmod": "2026-12-31"
   },
   "components/toggle.html": {
-    "hash": "5fe7c7269e84f77d",
-    "lastmod": "2026-12-29"
+    "hash": "f6b45b3f1daebc36",
+    "lastmod": "2026-12-31"
   },
   "components/table.html": {
-    "hash": "d19cf69fe4876bdc",
-    "lastmod": "2026-12-29"
+    "hash": "de337e1ca12b5848",
+    "lastmod": "2026-12-31"
   },
   "components/code-block.html": {
-    "hash": "2756f82fd605f024",
-    "lastmod": "2026-12-29"
+    "hash": "86a5737ba1a12bb3",
+    "lastmod": "2026-12-31"
   },
   "components/banner.html": {
-    "hash": "bd46978e771acb7d",
-    "lastmod": "2026-12-29"
+    "hash": "d3c703f559ea18cf",
+    "lastmod": "2026-12-31"
   },
   "components/link.html": {
-    "hash": "7dd4a6cb29ec4137",
-    "lastmod": "2026-12-29"
+    "hash": "66b6bccfc1eeaa1e",
+    "lastmod": "2026-12-31"
   },
   "components/segmented.html": {
-    "hash": "e17336ab2652b9bd",
-    "lastmod": "2026-12-29"
+    "hash": "b5e921bdf58abf89",
+    "lastmod": "2026-12-31"
   },
   "components/tabs.html": {
-    "hash": "421f245c9180a61f",
-    "lastmod": "2026-12-29"
+    "hash": "f132cee40f5c01c8",
+    "lastmod": "2026-12-31"
   },
   "components/icon.html": {
-    "hash": "4abb647fb5b4c737",
-    "lastmod": "2026-12-29"
+    "hash": "66a1c73f2cffbab8",
+    "lastmod": "2026-12-31"
   },
   "components/image.html": {
-    "hash": "80c1855e7693e5a9",
-    "lastmod": "2026-12-29"
+    "hash": "88be73f768f6456f",
+    "lastmod": "2026-12-31"
   },
   "components/feature-card.html": {
-    "hash": "69cfeef8cdc42f1e",
-    "lastmod": "2026-12-29"
+    "hash": "1557385f4f60d648",
+    "lastmod": "2026-12-31"
   },
   "components/top-nav.html": {
-    "hash": "f627f08c3d46b2b1",
-    "lastmod": "2026-12-29"
+    "hash": "61e14808cae5e395",
+    "lastmod": "2026-12-31"
   },
   "tokens/index.html": {
-    "hash": "376200357735d7a0",
-    "lastmod": "2026-12-28"
+    "hash": "be26547d3558ed7e",
+    "lastmod": "2026-12-31"
   },
   "decisions/index.html": {
     "hash": "00c13b7d32fd98c5",
     "lastmod": "2026-12-30"
   },
   "agents/index.html": {
-    "hash": "8c0f190b354feccf",
-    "lastmod": "2026-12-27"
+    "hash": "90147099f5a20fda",
+    "lastmod": "2026-12-31"
   },
   "pipelines/index.html": {
     "hash": "e798a397d88e0e60",
@@ -160,492 +160,492 @@
     "lastmod": "2026-12-27"
   },
   "decisions/adr-001.html": {
-    "hash": "2819a7b154a86723",
-    "lastmod": "2026-12-27"
+    "hash": "e59efcc9eade2a29",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-002.html": {
-    "hash": "e63f1a26296dfacc",
-    "lastmod": "2026-12-27"
+    "hash": "3ba1d91b120725f6",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-003.html": {
-    "hash": "1168610221a490f2",
-    "lastmod": "2026-12-27"
+    "hash": "e8ca53e6fb5c7827",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-004.html": {
-    "hash": "be364957ed2b1257",
-    "lastmod": "2026-12-27"
+    "hash": "e2f97e7860fbfe4e",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-005.html": {
-    "hash": "0ce4ebbe3dd66df1",
-    "lastmod": "2026-12-27"
+    "hash": "d87f9c8abdbcbeff",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-006.html": {
-    "hash": "54707a8d2b2940c6",
-    "lastmod": "2026-12-27"
+    "hash": "69cb0bd7e70b1b41",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-007.html": {
-    "hash": "7b7a879b602557e9",
-    "lastmod": "2026-12-27"
+    "hash": "cb115dc0115a0d3f",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-008.html": {
-    "hash": "24793aa2ce72f930",
-    "lastmod": "2026-12-27"
+    "hash": "1f33324a4797efe1",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-009.html": {
-    "hash": "31818e14f8f8eb40",
-    "lastmod": "2026-12-27"
+    "hash": "1d0d0ef721ddbdd2",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-010.html": {
-    "hash": "003e69334cf579a7",
-    "lastmod": "2026-12-27"
+    "hash": "4b6cd14ee93596a2",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-011.html": {
-    "hash": "6bfbab559a47229b",
-    "lastmod": "2026-12-27"
+    "hash": "d75be09c87d02517",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-012.html": {
-    "hash": "3f097fcc586e680f",
-    "lastmod": "2026-12-27"
+    "hash": "90f575fbf6247523",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-013.html": {
-    "hash": "9cda7f9de28808c0",
-    "lastmod": "2026-12-27"
+    "hash": "735f851799980246",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-014.html": {
-    "hash": "df7a8b5af668e689",
-    "lastmod": "2026-12-27"
+    "hash": "499f9f5a0d185e3d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-015.html": {
-    "hash": "3df5676b6407f913",
-    "lastmod": "2026-12-27"
+    "hash": "4965110f970e0279",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-016.html": {
-    "hash": "5bbe596320ba6f41",
-    "lastmod": "2026-12-27"
+    "hash": "2bca600f615647d5",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-017.html": {
-    "hash": "e908d2f040cf1a13",
-    "lastmod": "2026-12-27"
+    "hash": "ba6e682b8945cf54",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-018.html": {
-    "hash": "654798d167496cf4",
-    "lastmod": "2026-12-27"
+    "hash": "be4795e5df8f6c87",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-019.html": {
-    "hash": "d8f59744ba2b8d2d",
-    "lastmod": "2026-12-27"
+    "hash": "bddb8061f4e75ad7",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-020.html": {
-    "hash": "70dc8b0d459137ae",
-    "lastmod": "2026-12-27"
+    "hash": "b846a8c4941c5d53",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-021.html": {
-    "hash": "d49614ded03c905d",
-    "lastmod": "2026-12-27"
+    "hash": "634e302ba6f38f45",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-022.html": {
-    "hash": "8aee2271a468a5ed",
-    "lastmod": "2026-12-27"
+    "hash": "d033b8b2acfbd303",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-023.html": {
-    "hash": "a164bc2a4a43ae02",
-    "lastmod": "2026-12-27"
+    "hash": "0944097702660e9c",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-024.html": {
-    "hash": "9c69a3c7197608b7",
-    "lastmod": "2026-12-27"
+    "hash": "4a810f06d90b2140",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-025.html": {
-    "hash": "2fc42c462835ca69",
-    "lastmod": "2026-12-27"
+    "hash": "2136a2849e27693d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-026.html": {
-    "hash": "c4e4c53a6b0726fb",
-    "lastmod": "2026-12-27"
+    "hash": "900fc124e4158d52",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-027.html": {
-    "hash": "7d2412974e95a7ef",
-    "lastmod": "2026-12-27"
+    "hash": "70cf382a53fdfcc7",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-028.html": {
-    "hash": "2bc0fce58386f5df",
-    "lastmod": "2026-12-27"
+    "hash": "90dc2ce39e2b23ad",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-029.html": {
-    "hash": "e03b6202caf32096",
-    "lastmod": "2026-12-27"
+    "hash": "0924092105665fd6",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-030.html": {
-    "hash": "863d58ede30cbf5f",
-    "lastmod": "2026-12-27"
+    "hash": "5d9d64f66ebe390e",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-031.html": {
-    "hash": "5c2877b29f544f7d",
-    "lastmod": "2026-12-27"
+    "hash": "39e09fc7ba29d3bd",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-032.html": {
-    "hash": "d9a31e1a595f826c",
-    "lastmod": "2026-12-27"
+    "hash": "da9d041cf01e1de0",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-033.html": {
-    "hash": "c8547ca8b8f4734c",
-    "lastmod": "2026-12-29"
+    "hash": "16832d617f4683ee",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-034.html": {
-    "hash": "838bf7a0c9c3f351",
-    "lastmod": "2026-12-27"
+    "hash": "ac0a196a760a0dc3",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-035.html": {
-    "hash": "f58e936a3e17b037",
-    "lastmod": "2026-12-27"
+    "hash": "91e75bbcdb74dbe1",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-036.html": {
-    "hash": "552fa6bfde26438d",
-    "lastmod": "2026-12-29"
+    "hash": "f6b7d4db628a3bd8",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-037.html": {
-    "hash": "57774ebaebf9ffaf",
-    "lastmod": "2026-12-27"
+    "hash": "e10ea55b89404615",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-038.html": {
-    "hash": "2d901b6b9be4d5a9",
-    "lastmod": "2026-12-27"
+    "hash": "074079c565ff6047",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-039.html": {
-    "hash": "cdb480b661ffe837",
-    "lastmod": "2026-12-27"
+    "hash": "901dfcbdf91d0b94",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-040.html": {
-    "hash": "ab277af3482661b9",
-    "lastmod": "2026-12-27"
+    "hash": "1888ad0150dfb30d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-041.html": {
-    "hash": "dd19b790b4a57c37",
-    "lastmod": "2026-12-27"
+    "hash": "628f19c48e5bd4d0",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-042.html": {
-    "hash": "298e58d4fc43f6e1",
-    "lastmod": "2026-12-27"
+    "hash": "95c856c8387609c2",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-043.html": {
-    "hash": "41aeb9cea5a6cfd9",
-    "lastmod": "2026-12-27"
+    "hash": "f6115b35839b6673",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-044.html": {
-    "hash": "b97fd153bcc67442",
-    "lastmod": "2026-12-27"
+    "hash": "f501748a873875e8",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-045.html": {
-    "hash": "b9d8520739f7f9d9",
-    "lastmod": "2026-12-27"
+    "hash": "348fcf68ec0c0aa7",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-046.html": {
-    "hash": "974f3cd695a1fa7a",
-    "lastmod": "2026-12-27"
+    "hash": "9b25ec61c713a714",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-047.html": {
-    "hash": "8fe63fda4fcc81ff",
-    "lastmod": "2026-12-27"
+    "hash": "ab68088cff3c953c",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-048.html": {
-    "hash": "12e5606743609312",
-    "lastmod": "2026-12-27"
+    "hash": "28385ec01d99a4a7",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-049.html": {
-    "hash": "7b8dcfe4333fc58b",
-    "lastmod": "2026-12-27"
+    "hash": "99021950c3587d54",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-050.html": {
-    "hash": "52e4700132cd7821",
-    "lastmod": "2026-12-27"
+    "hash": "7cfaaccc1c2fe698",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-051.html": {
-    "hash": "a174703cd8fb23c0",
-    "lastmod": "2026-12-27"
+    "hash": "a0b92b5ea7fa5e60",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-052.html": {
-    "hash": "6165b9587a02a48e",
-    "lastmod": "2026-12-27"
+    "hash": "e63100a211dbf8d9",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-053.html": {
-    "hash": "69bf7d9e65436f4b",
-    "lastmod": "2026-12-27"
+    "hash": "a292a78138933c9a",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-054.html": {
-    "hash": "93efc6d0a3540711",
-    "lastmod": "2026-12-27"
+    "hash": "ebf21691a23429e1",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-055.html": {
-    "hash": "ffc5589b4443d552",
-    "lastmod": "2026-12-27"
+    "hash": "7aef98f2dbe223a4",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-056.html": {
-    "hash": "3aa3d7bba0437b8e",
-    "lastmod": "2026-12-27"
+    "hash": "f7565219cb468e5f",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-057.html": {
-    "hash": "571dd410bc54f544",
-    "lastmod": "2026-12-27"
+    "hash": "2f3d10e3ebb8368d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-058.html": {
-    "hash": "1939828a526a8151",
-    "lastmod": "2026-12-27"
+    "hash": "234d8c3a2fdd8a15",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-059.html": {
-    "hash": "b6dc392ae2d5016b",
-    "lastmod": "2026-12-27"
+    "hash": "888e1ce9bd4fdf23",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-060.html": {
-    "hash": "31e11790d8e5a281",
-    "lastmod": "2026-12-27"
+    "hash": "e24bdf64bf390627",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-061.html": {
-    "hash": "88fd1d55f80bc10d",
-    "lastmod": "2026-12-27"
+    "hash": "504f59ab451bc7fd",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-062.html": {
-    "hash": "79d43e92df42b718",
-    "lastmod": "2026-12-27"
+    "hash": "c0d3ed20574275ca",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-063.html": {
-    "hash": "0d7ac1bab5660070",
-    "lastmod": "2026-12-27"
+    "hash": "8632ca030d414951",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-064.html": {
-    "hash": "4be2635c46a5b88d",
-    "lastmod": "2026-12-27"
+    "hash": "3771b94a0b194a21",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-065.html": {
-    "hash": "f36f0ce0e32a7b4e",
-    "lastmod": "2026-12-27"
+    "hash": "1fc8a4196d0448aa",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-066.html": {
-    "hash": "6641fa3981b843f1",
-    "lastmod": "2026-12-27"
+    "hash": "2632a0d4d01089ec",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-067.html": {
-    "hash": "0446929c1a4a50fc",
-    "lastmod": "2026-12-27"
+    "hash": "46bb88e4e39620ca",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-068.html": {
-    "hash": "9bf3e4c268f95e64",
-    "lastmod": "2026-12-27"
+    "hash": "2cd8aec94fae03e6",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-069.html": {
-    "hash": "2bb41dc949d39b30",
-    "lastmod": "2026-12-27"
+    "hash": "0891d83c47905e5c",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-070.html": {
-    "hash": "15bf163c15563549",
-    "lastmod": "2026-12-27"
+    "hash": "faeeb17df31fc137",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-071.html": {
-    "hash": "90fe59fde0f2844f",
-    "lastmod": "2026-12-27"
+    "hash": "d1587dec2e88651d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-072.html": {
-    "hash": "854cd1da5655a0aa",
-    "lastmod": "2026-12-27"
+    "hash": "941c6a0618e99197",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-073.html": {
-    "hash": "f8e8efb959a404d8",
-    "lastmod": "2026-12-27"
+    "hash": "24c45f90ad6c1c4d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-074.html": {
-    "hash": "9df7b7552a983a8b",
-    "lastmod": "2026-12-27"
+    "hash": "8cf1f0d2a901014f",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-075.html": {
-    "hash": "95b818c5d6e9e568",
-    "lastmod": "2026-12-27"
+    "hash": "547eb9580af62a90",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-076.html": {
-    "hash": "4c0ac2a449e76348",
-    "lastmod": "2026-12-27"
+    "hash": "2581979948c55b6d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-077.html": {
-    "hash": "0087a1bbeb736f74",
-    "lastmod": "2026-12-27"
+    "hash": "8e7288df4701cca3",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-078.html": {
-    "hash": "54859e1572e788eb",
-    "lastmod": "2026-12-27"
+    "hash": "0f203a2b0f51fbc9",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-079.html": {
-    "hash": "7fd0d608fa976d57",
-    "lastmod": "2026-12-27"
+    "hash": "13fc7e5dbe9f26df",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-080.html": {
-    "hash": "9b5d87832b21a386",
-    "lastmod": "2026-12-27"
+    "hash": "37c5438787cd023c",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-081.html": {
-    "hash": "aaab8241fc2fbe59",
-    "lastmod": "2026-12-27"
+    "hash": "62dfb9b7a965e6f5",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-082.html": {
-    "hash": "40380d78ba89d927",
-    "lastmod": "2026-12-27"
+    "hash": "363939b2d6c96378",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-083.html": {
-    "hash": "b1024d9ab91dc9d9",
-    "lastmod": "2026-12-27"
+    "hash": "1915ee5011bf4405",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-084.html": {
-    "hash": "3f4bebcab3507375",
-    "lastmod": "2026-12-27"
+    "hash": "31e9ec97e22f7de2",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-085.html": {
-    "hash": "eac5fe1836b4c5e9",
-    "lastmod": "2026-12-27"
+    "hash": "9003254c1fdaec15",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-086.html": {
-    "hash": "0120b7e2cc9f0be0",
-    "lastmod": "2026-12-27"
+    "hash": "daaefb7e3b93ac01",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-087.html": {
-    "hash": "8a7f4888734b4cc1",
-    "lastmod": "2026-12-27"
+    "hash": "6d0064129ff5dfc9",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-088.html": {
-    "hash": "a46c20c3ac3843d3",
-    "lastmod": "2026-12-27"
+    "hash": "24489fda73f2bcde",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-089.html": {
-    "hash": "b5a6b0a4d99d47d1",
-    "lastmod": "2026-12-27"
+    "hash": "145ac7551bc8c722",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-090.html": {
-    "hash": "8489e869d243fffa",
-    "lastmod": "2026-12-27"
+    "hash": "66eae26e3f27cade",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-091.html": {
-    "hash": "e6eba2a8b9b681a6",
-    "lastmod": "2026-12-27"
+    "hash": "678791b75104e5ef",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-092.html": {
-    "hash": "3a88a097e432d136",
-    "lastmod": "2026-12-27"
+    "hash": "cce6210fc5974464",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-093.html": {
-    "hash": "66c70e999382093a",
-    "lastmod": "2026-12-27"
+    "hash": "80073fe4b3675c43",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-094.html": {
-    "hash": "d18ea6ccd16b0b72",
-    "lastmod": "2026-12-29"
+    "hash": "9d6d246d4b8aaedb",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-095.html": {
-    "hash": "122ddb71407c64c2",
-    "lastmod": "2026-12-27"
+    "hash": "4ea9ad926e8d6553",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-096.html": {
-    "hash": "152f08ff2100e088",
-    "lastmod": "2026-12-27"
+    "hash": "d42128e00bad6db7",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-097.html": {
-    "hash": "6b6693dc25c9acdb",
-    "lastmod": "2026-12-27"
+    "hash": "8b5693d057a7a034",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-098.html": {
-    "hash": "ab609fe5e8565808",
-    "lastmod": "2026-12-27"
+    "hash": "b60b6e52ef7fb1ae",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-099.html": {
-    "hash": "c424f726c1acd464",
-    "lastmod": "2026-12-27"
+    "hash": "47dbd4a0581cdb67",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-100.html": {
-    "hash": "1e9743c082a3610c",
-    "lastmod": "2026-12-27"
+    "hash": "fe2cb9392efe7474",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-101.html": {
-    "hash": "d562ee1924e551c3",
-    "lastmod": "2026-12-27"
+    "hash": "ab77096762a563da",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-102.html": {
-    "hash": "d2ce3579d92942e7",
-    "lastmod": "2026-12-27"
+    "hash": "2b7c362840b93546",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-103.html": {
-    "hash": "96c0d9fc3e73ba68",
-    "lastmod": "2026-12-27"
+    "hash": "3223f5415c752d2a",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-104.html": {
-    "hash": "6518d51bf74e2bd6",
-    "lastmod": "2026-12-27"
+    "hash": "c6f0f2f47f294e0b",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-105.html": {
-    "hash": "cf5715c573004d10",
-    "lastmod": "2026-12-27"
+    "hash": "eb1e2c500ad83a6d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-106.html": {
-    "hash": "964be123902e8266",
-    "lastmod": "2026-12-27"
+    "hash": "2a6bc16e8ebc0c19",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-107.html": {
-    "hash": "0360a67e91d04f2b",
-    "lastmod": "2026-12-27"
+    "hash": "68c99ab2ff288831",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-108.html": {
-    "hash": "c3b7a574a7a753ba",
-    "lastmod": "2026-12-27"
+    "hash": "b9b4185239da0088",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-109.html": {
-    "hash": "8e6cd834850ec5c8",
-    "lastmod": "2026-12-27"
+    "hash": "2cea306c9b89e2bd",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-110.html": {
-    "hash": "97e8f70576179da7",
-    "lastmod": "2026-12-27"
+    "hash": "ccdefeae6c1bc57b",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-111.html": {
-    "hash": "9812fc3cb8ba1b1f",
-    "lastmod": "2026-12-29"
+    "hash": "232c18b80a6b9d90",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-112.html": {
-    "hash": "20b16b1ace8b350c",
-    "lastmod": "2026-12-27"
+    "hash": "3f08eec6967d95d2",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-113.html": {
-    "hash": "e34db958a717c645",
-    "lastmod": "2026-12-27"
+    "hash": "9685697d1a9f83d0",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-114.html": {
-    "hash": "485d8828559b6454",
-    "lastmod": "2026-12-27"
+    "hash": "6b520ad522e01bd5",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-115.html": {
-    "hash": "90143076ac922064",
-    "lastmod": "2026-12-29"
+    "hash": "34a357ccfb6e2d03",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-116.html": {
-    "hash": "95a93bc26cb2b627",
-    "lastmod": "2026-12-29"
+    "hash": "f9d5b7ba9103735e",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-117.html": {
-    "hash": "2c8b7dc10e460d4d",
-    "lastmod": "2026-12-27"
+    "hash": "cf78b362f4b3d461",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-118.html": {
-    "hash": "885ae2fa74016563",
-    "lastmod": "2026-12-27"
+    "hash": "567589706ceba5d4",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-119.html": {
-    "hash": "9e8387541f3cd810",
-    "lastmod": "2026-12-27"
+    "hash": "40b7b345f430a37a",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-120.html": {
-    "hash": "808aec5493bfe8e0",
-    "lastmod": "2026-12-29"
+    "hash": "c6ddad02fff7c76d",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-121.html": {
-    "hash": "66a81c735ec77666",
-    "lastmod": "2026-12-29"
+    "hash": "0cc141a58a26c930",
+    "lastmod": "2026-12-31"
   },
   "decisions/adr-122.html": {
-    "hash": "4a5ff007a12ddc1b",
-    "lastmod": "2026-12-30"
+    "hash": "c59b72db45b34ce7",
+    "lastmod": "2026-12-31"
   },
   "pipelines/quality-gate.html": {
     "hash": "12af918e7a22792c",
@@ -708,15 +708,15 @@
     "lastmod": "2026-12-27"
   },
   "ai-brief.html": {
-    "hash": "d266513e17f366be",
-    "lastmod": "2026-12-30"
+    "hash": "a83abd13c1341050",
+    "lastmod": "2026-12-31"
   },
   "components/select.html": {
-    "hash": "7d68e99229dceff9",
-    "lastmod": "2026-12-30"
+    "hash": "1c54f28341b1ca12",
+    "lastmod": "2026-12-31"
   },
   "components/textarea.html": {
-    "hash": "e8f752af8aece617",
-    "lastmod": "2026-12-29"
+    "hash": "de3efe09b3bed63a",
+    "lastmod": "2026-12-31"
   }
 }

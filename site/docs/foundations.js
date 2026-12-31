@@ -101,7 +101,7 @@ ${section(t('Choisir un espace', 'Choosing a space'), table(RULE, WIDTHS, [
   ];
   const line = ([key, fr, en]) => {
     const variable = part => `var(--agtc-semantic-typography-${key.replace('.', '-')}-${part})`;
-    return `<li><span style="font-size:${variable('size')};font-weight:${variable('weight')};line-height:${variable('line-height')}">${t(fr, en)}</span><span role="text">${decimal(px(`s.typography.${key}.size`))}&nbsp;px, ${t('interligne', 'line height')} ${decimal(parseFloat(light(`s.typography.${key}.line-height`)))}</span>${code(`typography.${key}`)}</li>`;
+    return `<li><span style="font-size:${variable('size')};font-weight:${variable('weight')};line-height:${variable('line-height')}">${t(fr, en)}</span><span data-whole>${decimal(px(`s.typography.${key}.size`))}&nbsp;px, ${t('interligne', 'line height')} ${decimal(parseFloat(light(`s.typography.${key}.line-height`)))}</span>${code(`typography.${key}`)}</li>`;
   };
   const LETTERS = t('I majuscule, l minuscule, chiffre 1, O majuscule, chiffre 0', 'Capital I, lowercase l, digit 1, capital O, digit 0');
   const face = (className, name, text, sample, facts) => `<div class="${className}"><h3>${name}</h3><p>${text}</p>${sample}${pairs(facts)}</div>`;

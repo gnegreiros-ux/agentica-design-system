@@ -97,7 +97,7 @@ ${agents(name)}
 ${section(t('D’où viennent ces règles', 'Where these rules come from'), `<div class="why"><div class="ring"><canvas data-ring="${own.decisions.join(' ')}" data-base="../decisions/" aria-hidden="true"></canvas></div><div><ul role="list">${own.decisions.map(n => {
     const node = nodes[known.get(n)];
     return `<li><button type="button" data-decision="${n}" aria-pressed="false"><b>${n}</b><strong>${t(...node.title.map(esc))}</strong><small>${h.day(node.date)}</small></button></li>`;
-  }).join('')}</ul><p class="ring-text" role="text"></p></div></div>`, { text: own.decisions.length > 1
+  }).join('')}</ul><p class="ring-text" data-whole></p></div></div>`, { text: own.decisions.length > 1
     ? t(`${NUMBERS.fr[own.decisions.length]} décisions ont façonné ce composant. Choisissez-en une pour voir ce qu’elle touche dans le reste du système.`, `${NUMBERS.en[own.decisions.length]} decisions shaped this component. Choose one to see what it touches in the rest of the system.`)
     : t('Une décision a façonné ce composant. Voyez ce qu’elle touche dans le reste du système.', 'One decision shaped this component. See what it touches in the rest of the system.') })}
 <section id="reference"><h2>${t('Référence', 'Reference')}</h2><div>${tags.map(reference).join('')}${own.keys ? more(t('Clavier', 'Keyboard'), grid([t('Touche', 'Key'), t('Effet', 'Effect')], own.keys.map(([keys, text]) => [keys.split(', ').map(key => key.split(' ').map(k => `<kbd>${k}</kbd>`).join(' ')).join(', '), t(...text)]), [30, 70])) : ''}${tokenTable(name)}${patterns(name)}</div></section>
