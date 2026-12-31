@@ -165,6 +165,12 @@ them as effect styles (`Shadow/header`, `Shadow/raised`, `Shadow/card`, `Shadow/
 which must be kept in step with the tokens by hand. `scripts/figma/token-parity.js` skips them
 for that reason; check the effect styles in step 2 of `pipelines/figma-parity.md`.
 
+**Deliberate exemption — focus-ring radius.** The `focus-ring` layer of `Input` and `Select`
+has a 6px corner radius that is left unbound on purpose. In code the ring is a browser-drawn
+`outline: 2.5px solid` with `outline-offset: 2px`, so its corner is the control radius (4px) plus
+the offset (2px): a derived value, not a token. A `radius/focus-ring` variable would exist only in
+Figma and break the mirror. If the control radius changes, recompute the ring by hand.
+
 ---
 
 ## Components vs Variants — when to use which (sourced reminder)
