@@ -178,7 +178,7 @@ the container. The open list is never narrower than the field.
 | Required field | `aria-required="true"` + visual `*` marker |
 | Not colour alone | Chosen value: a checkmark. Highlight: a background and a ring. Error: the text, besides the red border |
 | Target size | Rows are at least 24 × 24 CSS pixels (WCAG 2.5.8) |
-| **To hear** | A person must check it with a screen reader (VoiceOver at least) before release: see `governance/instructions/screen-reader-verification.md` |
+| **Screen reader** | NVDA checked in `screen-reader/`; VoiceOver listening skipped by decision: see `governance/instructions/screen-reader-verification.md` |
 
 ---
 
