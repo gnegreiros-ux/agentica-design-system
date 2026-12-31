@@ -47,8 +47,8 @@ reactive forms, use the value accessors below.
 
 ### Value accessors (`src/app/agentica-forms.ts`, `/forms-accessors`)
 
-Three small directives connect the controls to `ngModel`, `formControl` and `formControlName`:
-text field, checkbox and toggle, radio group. Import `AGENTICA_FORMS` next to `FormsModule` or
+Four small directives connect the controls to `ngModel`, `formControl` and `formControlName`:
+text field, checkbox and toggle, radio group, select. Import `AGENTICA_FORMS` next to `FormsModule` or
 `ReactiveFormsModule`; no `ngDefaultControl`, no manual binding. Validators, `dirty`, `touched`,
 reset and disabled state work (`tests/forms-accessors.spec.ts`).
 

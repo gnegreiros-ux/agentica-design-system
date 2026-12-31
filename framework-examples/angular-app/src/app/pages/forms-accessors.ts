@@ -18,6 +18,7 @@ import { AGENTICA_FORMS } from '../agentica-forms';
         <agtc-radio value="monthly" label="Monthly"></agtc-radio>
         <agtc-radio value="yearly" label="Yearly"></agtc-radio>
       </agtc-radio-group>
+      <agtc-select label="Fruit" formControlName="fruit" [options]="fruits"></agtc-select>
     </form>
     <agtc-input label="Nickname" [ngModel]="nickname()" (ngModelChange)="nickname.set($event)"></agtc-input>
     <button type="button" (click)="fill()">Set from model</button>
@@ -33,7 +34,9 @@ export class FormsAccessorsPage {
     terms: [false, Validators.requiredTrue],
     alerts: [false],
     plan: ['', Validators.required],
+    fruit: ['', Validators.required],
   });
+  protected readonly fruits = ['Apple', 'Banana', 'Cherry'];
   protected readonly nickname = signal('');
 
   // The app is zoneless: turn the form's events into a signal so the template follows them.
@@ -51,7 +54,7 @@ export class FormsAccessorsPage {
   }
 
   protected fill(): void {
-    this.form.setValue({ name: 'from-model', terms: true, alerts: true, plan: 'yearly' });
+    this.form.setValue({ name: 'from-model', terms: true, alerts: true, plan: 'yearly', fruit: 'Banana' });
     this.nickname.set('nick');
   }
 
