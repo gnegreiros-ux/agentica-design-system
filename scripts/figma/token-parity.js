@@ -18,6 +18,9 @@
  *   - Figma names the control sizes `size/control/*` and `size/indicator/*`, the repo
  *     `semantic/size/...`: the `semantic/` prefix is dropped for those before comparing.
  *   - Primitives are only compared by count (reported, not diffed).
+ *   - Shadow tokens (`semantic/shadow/*`, `*/shadow`) are exempt: Figma holds them as effect
+ *     styles (`Shadow/header`, `Shadow/raised`, `Shadow/card`, `Shadow/card-hover`), not as
+ *     variables. See `governance/rules/figma-library-governance.md`.
  *
  * What the result means: `repoOnly` is drift to fix (variable to create in Figma) or to
  * exempt on purpose, with the reason written in `governance/rules/figma-library-governance.md`.
@@ -46,6 +49,7 @@ function normalise(name) {
 function read(file) {
   return flat(JSON.parse(fs.readFileSync(path.join(root, 'tokens', file), 'utf8')))
     .filter((n) => !n.split('/').includes('_readme'))
+    .filter((n) => !n.split('/').includes('shadow'))
     .map(normalise);
 }
 
