@@ -18,7 +18,7 @@
  *   - Figma names the control sizes `size/control/*` and `size/indicator/*`, the repo
  *     `semantic/size/...`: the `semantic/` prefix is dropped for those before comparing.
  *   - Primitives are only compared by count (reported, not diffed).
- *   - Shadow tokens (`semantic/shadow/*`, `*/shadow`) are exempt: Figma holds them as effect
+ *   - Shadow tokens (`semantic/shadow/...`, any `.../shadow`) are exempt: Figma holds them as effect
  *     styles (`Shadow/header`, `Shadow/raised`, `Shadow/card`, `Shadow/card-hover`), not as
  *     variables. See `governance/rules/figma-library-governance.md`.
  *
