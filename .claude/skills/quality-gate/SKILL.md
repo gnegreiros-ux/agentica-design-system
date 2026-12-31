@@ -47,6 +47,7 @@ Run this quality gate **after every modification**, regardless of size:
 | axe-core | `../pipelines/axe-core.md` | 🔜 Planned | Once active |
 | Playwright (visual regression, incl. Storybook stories) | `../pipelines/playwright.md` | ✅ Active | Yes (change to `components/`, `tokens/`, `.storybook/`, `site/`) — flag expected snapshot changes |
 | Backlog reconciliation | `../pipelines/backlog.md` | ✅ Active | Yes — at PR completion, not per-commit |
+| Figma parity (tokens ↔ variables, index pages) | `../pipelines/figma-parity.md` | ✅ Active (manual) | Yes (change to `tokens/`, a new or changed component, a package release) |
 
 ---
 

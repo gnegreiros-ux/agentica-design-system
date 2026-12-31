@@ -150,6 +150,7 @@ quality-gate's building blocks, run in this order:
 | playwright | ✅ Active — **CI-enforced** | Visual regression against committed baselines — site pages and every Storybook story, light + dark (`playwright.yml` on push to `main`; ADR-066, ADR-104 — replaces Chromatic). Baselines regenerated via `workflow_dispatch` only |
 | axe-core | 🔜 Report mode | Automated accessibility audit (non-blocking during burn-down) |
 | storybook | 🔜 Planned | Story presence and consistency with the token system |
+| figma-parity | ✅ Active (manual — Figma is not reachable from CI) | Tokens ↔ Figma variables and styles, index pages, component page (`scripts/figma/token-parity.js`) |
 | style-dictionary | 🔜 Planned | Token compilation output validation |
 | playwright | 🔜 Planned | End-to-end critical-journey tests |
 
