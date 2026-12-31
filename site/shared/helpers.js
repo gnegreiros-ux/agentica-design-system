@@ -44,8 +44,8 @@ function createHelpers({ l2: t, esc, adrs }) {
     return link(`decisions/adr-${n}.html`, t(`Décision&nbsp;${n}`, `Decision&nbsp;${n}`), 'ref');
   };
   // Long names break after a dot, a hyphen or a slash. Safari hands each piece to VoiceOver as a text of its own:
-  // role="text" keeps the name whole.
-  const whole = html => `<code${html.includes('<wbr>') ? ' role="text"' : ''}>${html}</code>`;
+  // data-whole keeps the name whole there (see site.js).
+  const whole = html => `<code${html.includes('<wbr>') ? ' data-whole' : ''}>${html}</code>`;
   const code = text => whole(esc(text.replace(/(?<=[.(/-])(?=[a-z])/g, '\0')).replace(/\0/g, '<wbr>').replace(/var\(<wbr>/g, '<wbr>var('));
   const block = (language, text) => `<pre class="code-block"><code class="lang-${language}">${esc(text)}</code></pre>`;
   // An attribute holds one language only: the name goes in a hidden element, which holds both.

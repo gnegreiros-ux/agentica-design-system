@@ -10,14 +10,27 @@ for (const path of PAGES) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
 
-    const cut = await page.locator('code:has(wbr):not([role="text"])').allTextContents();
-    expect(cut, 'a name that may break needs role="text"').toEqual([]);
+    const cut = await page.locator('code:has(wbr):not([data-whole])').allTextContents();
+    expect(cut, 'a name that may break needs data-whole').toEqual([]);
 
     // An example made only of drawings, or of an inert component, needs a hidden sentence.
     const silent = await page.locator('table.rules td > div').evaluateAll(cells => cells
       .filter(cell => !cell.innerText.trim() && !cell.querySelector('agtc-checkbox, agtc-toggle, agtc-input, agtc-icon[label]'))
       .map(cell => cell.innerHTML.slice(0, 80)));
     expect(silent).toEqual([]);
+  });
+}
+
+// role="text" is what Safari needs and what no other browser knows: see site.js.
+for (const [vendor, expected] of [['Apple Computer, Inc.', 'text'], ['Google Inc.', null]]) {
+  test(`names kept whole get role="text" in Safari only — ${vendor}`, async ({ page }) => {
+    await page.addInitScript(value => Object.defineProperty(navigator, 'vendor', { get: () => value }), vendor);
+    for (const path of PAGES) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const roles = await page.locator('[data-whole]').evaluateAll(all => all.map(element => element.getAttribute('role')));
+      expect(roles.filter(role => role !== expected), path).toEqual([]);
+    }
   });
 }
 

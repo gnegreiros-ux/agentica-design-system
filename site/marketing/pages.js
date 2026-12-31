@@ -72,7 +72,7 @@ function buildMarketing(site) {
       <span class="number" data-text="number">${t(...first.number)}</span>
       <strong><a href="decisions/adr-${nodes[START].id}.html" data-text="title">${t(...first.title)}</a></strong>
       <p>${icon('user-round', 16)}<span data-text="author">${t(...first.author)}</span></p>
-      <p>${icon('waypoints', 16)}<span data-text="links" role="text">${t(...first.links)}</span></p>
+      <p>${icon('waypoints', 16)}<span data-text="links" data-whole>${t(...first.links)}</span></p>
     </div>
     <span class="when" data-text="date" style="--at:${(START / (DECISIONS - 1)).toFixed(4)}" aria-hidden="true">${t(...first.date)}</span>
     ${name('time-name', 'Parcourir les décisions dans le temps', 'Browse the decisions over time')}

@@ -365,6 +365,14 @@ body{padding-bottom:var(--consent-bar-height,0px)}
 `; }
 
 function siteJS() { return `
+// VoiceOver on Safari cuts a text at each <wbr> or element. role="text" keeps it whole; it is a
+// WebKit role, not a valid ARIA one, so it is added in Safari only and never written in the pages.
+window.agtcWhole = element => {
+  if (navigator.vendor.startsWith('Apple')) element.setAttribute('role', 'text');
+  return element;
+};
+document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-whole]').forEach(window.agtcWhole));
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const root = document.documentElement;
