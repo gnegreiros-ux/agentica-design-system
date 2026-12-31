@@ -159,6 +159,12 @@ Code  : --agtc-component-button-primary-background
 No manual translation should be needed to connect the two — the Figma path with `/`
 replaced by `-` and prefixed with `--agtc-` MUST match exactly.
 
+**Deliberate exemption — shadows.** Shadow tokens (`semantic.shadow.*` and any component
+`.../shadow`) have no Figma variable: a variable cannot hold a multi-layer shadow. Figma carries
+them as effect styles (`Shadow/header`, `Shadow/raised`, `Shadow/card`, `Shadow/card-hover`),
+which must be kept in step with the tokens by hand. `scripts/figma/token-parity.js` skips them
+for that reason; check the effect styles in step 2 of `pipelines/figma-parity.md`.
+
 ---
 
 ## Components vs Variants — when to use which (sourced reminder)
