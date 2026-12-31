@@ -24,8 +24,8 @@
     return text;
   };
   // A long name may break after a dot or a hyphen, a color after a comma. The copied text stays the same,
-  // and role="text" keeps it whole for VoiceOver.
-  const code = (text, after, className = '') => element('code', { className, role: 'text' }, ...text.split(after).flatMap((part, i) => i ? [document.createElement('wbr'), part] : [part]));
+  // and agtcWhole() keeps it whole for VoiceOver.
+  const code = (text, after, className = '') => window.agtcWhole(element('code', { className, 'data-whole': '' }, ...text.split(after).flatMap((part, i) => i ? [document.createElement('wbr'), part] : [part])));
   const name = (text, className) => code(text, /(?<=[.-])(?=\w)/, className);
   const value = text => element('span', { className: 'value' }, ...(isColor(text) ? [element('i', { className: 'swatch', style: `background:${text}` })] : []), code(text, /(?<=,)(?=\S)/));
 
