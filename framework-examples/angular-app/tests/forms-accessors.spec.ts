@@ -13,9 +13,11 @@ test.describe('forms: Agentica value accessors', () => {
     await page.getByRole('checkbox', { name: 'Terms' }).check({ force: true });
     await page.getByRole('switch', { name: 'Alerts' }).check({ force: true });
     await page.getByRole('radio', { name: 'Yearly' }).click();
+    await page.getByRole('combobox', { name: 'Fruit' }).click();
+    await page.getByRole('option', { name: 'Cherry' }).click();
     await page.getByLabel('Nickname').fill('ada');
     await expect(page.getByTestId('model')).toHaveText(
-      '{"name":"Ada","terms":true,"alerts":true,"plan":"yearly","nickname":"ada"}',
+      '{"name":"Ada","terms":true,"alerts":true,"plan":"yearly","fruit":"Cherry","nickname":"ada"}',
     );
     await expect(page.getByTestId('state')).toHaveText('{"valid":true,"dirty":true,"touched":true}');
   });
@@ -33,12 +35,14 @@ test.describe('forms: Agentica value accessors', () => {
     await expect(page.getByRole('checkbox', { name: 'Terms' })).toBeChecked();
     await expect(page.getByRole('switch', { name: 'Alerts' })).toBeChecked();
     await expect(page.getByRole('radio', { name: 'Yearly' })).toBeChecked();
+    await expect(page.getByRole('combobox', { name: 'Fruit' })).toContainText('Banana');
 
     await page.getByRole('button', { name: 'Reset' }).click();
     await expect(page.getByLabel('Full name')).toHaveValue('');
     await expect(page.getByRole('checkbox', { name: 'Terms' })).not.toBeChecked();
     await expect(page.getByRole('switch', { name: 'Alerts' })).not.toBeChecked();
     await expect(page.getByRole('radio', { name: 'Yearly' })).not.toBeChecked();
+    await expect(page.getByRole('combobox', { name: 'Fruit' })).not.toContainText('Banana');
   });
 
   test('a disabled form disables the controls', async ({ page }) => {
@@ -46,6 +50,7 @@ test.describe('forms: Agentica value accessors', () => {
     await expect(page.getByLabel('Full name')).toBeDisabled();
     await expect(page.getByRole('checkbox', { name: 'Terms' })).toBeDisabled();
     await expect(page.getByRole('switch', { name: 'Alerts' })).toBeDisabled();
+    await expect(page.getByRole('combobox', { name: 'Fruit' })).toBeDisabled();
   });
 
   test('a disabled form ignores clicks on the radio options', async ({ page }) => {

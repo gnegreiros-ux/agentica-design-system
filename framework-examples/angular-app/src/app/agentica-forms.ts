@@ -86,4 +86,24 @@ export class AgtcRadioGroupAccessor extends AgtcAccessor<string> {
   }
 }
 
-export const AGENTICA_FORMS = [AgtcInputAccessor, AgtcCheckedAccessor, AgtcRadioGroupAccessor];
+@Directive({
+  selector: 'agtc-select[formControlName], agtc-select[formControl], agtc-select[ngModel]',
+  providers: [accessor(() => AgtcSelectAccessor)],
+  host: { '(agtc-change)': 'changed($event)', '(focusout)': 'onTouched()' },
+})
+export class AgtcSelectAccessor extends AgtcAccessor<string> {
+  writeValue(value: string | null): void {
+    this.el.value = value ?? '';
+  }
+
+  protected changed(event: Event): void {
+    this.onChange(detailOf<{ value: string }>(event).value);
+  }
+}
+
+export const AGENTICA_FORMS = [
+  AgtcInputAccessor,
+  AgtcCheckedAccessor,
+  AgtcRadioGroupAccessor,
+  AgtcSelectAccessor,
+];
