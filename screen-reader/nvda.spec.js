@@ -125,9 +125,9 @@ test('control: plain live regions next to a native textarea', async ({ page, nvd
 });
 
 // Control for the open list: the same select-only combobox written by hand in plain DOM, following
-// the APG pattern. If NVDA speaks the highlighted option here and not for agtc-select, the component
-// differs; if it speaks nothing here either, it is how NVDA treats a list that has just opened.
-const APG = (delay) => `
+// the APG pattern, with different ways of highlighting the first option. If NVDA speaks the option in one
+// of them and not for agtc-select, that way is worth copying; if none, it is how NVDA treats a new list.
+const HTML = `
   <button id="before">Before</button>
   <label id="l">Fruit</label>
   <div id="cb" role="combobox" tabindex="0" aria-labelledby="l" aria-controls="lb" aria-expanded="false">Choose</div>
@@ -135,29 +135,39 @@ const APG = (delay) => `
     <div id="o0" role="option">Apple</div><div id="o1" role="option">Apricot</div><div id="o2" role="option">Banana</div>
   </div>
   <button id="after">After</button>`;
-const APG_CODE = (delay) => `
+const OPEN = {
+  // Everything in the same tick, the list is shown first.
+  'same-tick': `lb.hidden = false; cb.setAttribute('aria-expanded', 'true'); cb.setAttribute('aria-activedescendant', 'o0');`,
+  // The highlighted option is named before the list is shown and expanded.
+  'descendant-first': `cb.setAttribute('aria-activedescendant', 'o0'); lb.hidden = false; cb.setAttribute('aria-expanded', 'true');`,
+  // The first option also carries aria-selected.
+  'selected': `lb.hidden = false; cb.setAttribute('aria-expanded', 'true'); document.querySelector('#o0').setAttribute('aria-selected', 'true'); cb.setAttribute('aria-activedescendant', 'o0');`,
+  // Named, then removed and named again after the list is settled.
+  'renamed-300': `lb.hidden = false; cb.setAttribute('aria-expanded', 'true'); cb.setAttribute('aria-activedescendant', 'o0'); setTimeout(() => { cb.removeAttribute('aria-activedescendant'); setTimeout(() => cb.setAttribute('aria-activedescendant', 'o0'), 50); }, 300);`,
+  // Expanded first; the option is named on the next frame and again 300 ms later.
+  'next-frame': `lb.hidden = false; cb.setAttribute('aria-expanded', 'true'); requestAnimationFrame(() => cb.setAttribute('aria-activedescendant', 'o0'));`,
+};
+const code = (open, openKey) => `
   const cb = document.querySelector('#cb'), lb = document.querySelector('#lb');
   cb.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && cb.getAttribute('aria-expanded') === 'false') {
-      e.preventDefault(); lb.hidden = false; cb.setAttribute('aria-expanded', 'true');
-      const set = () => cb.setAttribute('aria-activedescendant', 'o0');
-      ${delay ? `setTimeout(set, ${delay})` : 'set()'};
-    }
+    if (e.key === '${openKey}' && cb.getAttribute('aria-expanded') === 'false') { e.preventDefault(); ${open} }
   });`;
 
-for (const delay of [0, 150]) {
-  test(`control: plain DOM combobox, option highlighted ${delay ? `${delay} ms after` : 'with'} the list opening`, async ({ page, nvda }) => {
-    await mount(page, APG(delay), APG_CODE(delay));
-    await nvda.navigateToWebContent();
-    await page.locator('#before').focus();
-    await nvda.clearSpokenPhraseLog();
-    const steps = [];
-    for (const [label, key] of [['Tab in', 'Tab'], ['open', 'Enter']]) {
-      const before = (await nvda.spokenPhraseLog()).length;
-      await nvda.press(key);
-      await page.waitForTimeout(600);
-      steps.push({ label, key, spoken: (await nvda.spokenPhraseLog()).slice(before) });
-    }
-    save(`control-combobox-${delay}`, steps);
-  });
+for (const [name, open] of Object.entries(OPEN)) {
+  for (const key of name === 'same-tick' ? ['Enter', 'ArrowDown'] : ['Enter']) {
+    test(`control: plain DOM combobox, ${name}, opened with ${key}`, async ({ page, nvda }) => {
+      await mount(page, HTML, code(open, key));
+      await nvda.navigateToWebContent();
+      await page.locator('#before').focus();
+      await nvda.clearSpokenPhraseLog();
+      const steps = [];
+      for (const [label, k] of [['Tab in', 'Tab'], ['open', key]]) {
+        const before = (await nvda.spokenPhraseLog()).length;
+        await nvda.press(k);
+        await page.waitForTimeout(900);
+        steps.push({ label, key: k, spoken: (await nvda.spokenPhraseLog()).slice(before) });
+      }
+      save(`control-combobox-${name}-${key}`, steps);
+    });
+  }
 }
