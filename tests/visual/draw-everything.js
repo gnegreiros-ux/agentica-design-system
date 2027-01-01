@@ -23,5 +23,8 @@ export async function drawEverything(page) {
       canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
     }
   });
+  // The ring of decisions changes with the repository: a tick turns solid when a decision becomes Active, a new one
+  // adds a tick. It is drawn and checked above, then hidden (its space stays) so a decision never turns a reference red.
+  await page.addStyleTag({ content: 'canvas[data-ring], #weave canvas { visibility: hidden !important; }' });
   await page.waitForLoadState('networkidle');
 }
